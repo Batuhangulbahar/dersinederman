@@ -1,0 +1,51 @@
+# Dersime Derman
+
+Bir zincir düşün. Her halkası bir konu: rakam, sayı, toplama, çarpma, çarpım tablosu, bölme. Bir halka kırıksa zincir tam oradan kopar. Bölmede zorlanan bir çocuğun asıl sorunu bazen bölme değildir; 6 kere 7'nin kaç ettiğini bilmiyordur.
+
+Dersime Derman bir **dedektif** gibi çalışır: önce kolay, sonra biraz daha zor sorular sorar, zincirin nerede kırıldığını bulur ve "Önce bunu çalış" der. Sonra bir **öğretmen** gibi yardım eder: cevabı söylemez, ipucu verir; karıştırılan iki şeyi yan yana gösterir; dokunup oynanabilen küçük oyuncaklar açar. Öğretmen de bütün sınıfın haritasını görür.
+
+## Şu anki hedefimiz
+
+Uygulama kimsenin kafasını karıştırmasın. Bir çocuk yanlış yapacaksa, yalnızca **bilmediği bir şey** yüzünden yapsın; karışık bir yazı, yanlış bir çizim ya da şaşırtan bir düğme yüzünden değil.
+
+Bunu bulmak için ekip rol yapar: "Ben Ay'ın dönmesini dolanmasıyla karıştıran bir çocuğum" diyerek uygulamayı o çocuk gibi kullanırız ve uygulamanın doğru yeri bulup bulmadığına bakarız. Ayrıntı: [`testler/`](testler/) ve [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+## Üç sayfa
+
+| Sayfa | Kim için | Ne yapar |
+|---|---|---|
+| Keşif tahtaları ("Dokun ve dene") | Öğrenci | Animasyonu izle, sonra kendin dokun. Animasyon yazıyla aynı şeyi mi gösteriyor? |
+| Teşhis ("Kırık Halka") | Öğrenci | Kısa sorularla hangi konudan başlanacağını bulur. Sonuç cihazda kalır, öğretmene kısa bir kod verilir. |
+| Öğretmen paneli | Öğretmen | Öğrenci kodlarından sınıfın konu haritasını, "kim kime anlatsın" önerisini ve veli kartlarını çıkarır. |
+
+Şu an yayında olan 5. sınıf Fen, 1. ünite ("Gökyüzündeki Komşularımız ve Biz") sayfaları:
+
+- Keşif: https://ozgur79.github.io/dersime-derman-pages/fen5-unite1/ogr-kesif-fen5-unite1.html
+- Teşhis: https://ozgur79.github.io/dersime-derman-pages/fen5-unite1/ogr-teshis-fen5-unite1.html
+- Öğretmen paneli: https://ozgur79.github.io/dersime-derman-pages/fen5-unite1/ogrt-panel-fen5-unite1.html
+
+## Yol haritası
+
+1. **5. sınıf** ile denemek (şu an)
+2. **8. sınıf, LGS hazırlık** ile denemek
+3. **Telefon uygulaması** yapıp **TEKNOFEST**'te yarışmak
+
+## Depo yapısı
+
+```
+dersinederman/
+├── README.md
+├── CONTRIBUTING.md          # Ekip çalışma kuralları
+├── fen5-unite1/             # Ünite klasörü (yeni üniteler aynı düzende eklenir)
+├── testler/                 # Rol yapma test senaryoları ve sonuçları
+├── docs/                    # Kararlar, notlar
+└── .github/                 # Pull request ve sorun şablonları
+```
+
+## Gizlilik ilkesi
+
+Öğrenci adı toplanmaz. Sonuçlar öğrencinin cihazında kalır; öğretmene yalnızca kısa bir kod ve okul numarası gider. Bu ilkeyi bozan bir değişiklik kabul edilmez.
+
+## Ekip
+
+5 kişilik ekip. Katkı vermek için [`CONTRIBUTING.md`](CONTRIBUTING.md) dosyasını okuyun.

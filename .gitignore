@@ -1,0 +1,23 @@
+# İşletim sistemi
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editör
+.vscode/
+.idea/
+*.swp
+
+# Node (ileride kullanılırsa)
+node_modules/
+dist/
+.env
+
+# Geçici dosyalar
+*.tmp
+*.bak
+~$*
+
+# Gerçek öğrenci verisi asla depoya girmesin
+veri-gercek/
+*-gercek-ogrenci*
