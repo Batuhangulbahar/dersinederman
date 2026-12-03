@@ -30,6 +30,8 @@ Bunu bulmak için ekip rol yapar: "Ben Ay'ın dönmesini dolanmasıyla karışt�
 2. **8. sınıf, LGS hazırlık** ile denemek
 3. **Telefon uygulaması** yapıp **TEKNOFEST**'te yarışmak
 
+Aşamalar ve geçiş ölçütleri: [`docs/YOL-HARITASI.md`](docs/YOL-HARITASI.md). Şu anki test avı: [`testler/FEN5-UNITE1-AV-PLANI.md`](testler/FEN5-UNITE1-AV-PLANI.md).
+
 ## Depo yapısı
 
 ```
@@ -48,4 +50,4 @@ dersinederman/
 
 ## Ekip
 
-5 kişilik ekip. Katkı vermek için [`CONTRIBUTING.md`](CONTRIBUTING.md) dosyasını okuyun.
+5 kişilik ekip: Batu (kaptan, proje yöneticisi), Ali, Furkan, Serdar, Yusuf. Her cumartesi 14.00'te buluşuyoruz. Kim ne yapıyor: [`docs/EKIP.md`](docs/EKIP.md). Katkı vermek için [`CONTRIBUTING.md`](CONTRIBUTING.md) dosyasını okuyun.
