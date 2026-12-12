@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>8. Sınıf Fen · Mevsimler ve İklim · Keşfet</title>
+<!-- Taslak: bilimsel içerik öğretmen kontrolünden geçmeden yayına alınmaz. İnternetsiz çalışır; dış kaynak yok. -->
+<style>
+:root{
+  --zemin:#f7f5ef; --yuzey:#ffffff; --metin:#1f2430; --soluk:#5b6270;
+  --ana:#2457c5; --ana-acik:#e6edfb; --dogru:#1f7a4d; --yanlis:#b3261e; --uyari:#a15c00;
+  --yaricap:14px; --golge:0 1px 3px rgba(0,0,0,.08);
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  /* bu sayfaya özel */
+  --ana-metin:#ffffff; --cizgi:#d9d6cb; --gunes:#f2a900; --sicak:#e8742c; --soguk:#2f7fd6;
+  --yanlis-acik:#fbe9e7; --dogru-acik:#e3f4ea; --uyari-acik:#fdf0dc;
+  --dunya-gece:#2b3a55; --dunya-gunduz:#5fa8e8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --zemin:#14171f; --yuzey:#1e222d; --metin:#e8eaf0; --soluk:#a3a9b7;
+    --ana:#8fb0f5; --ana-acik:#25304a; --dogru:#58c58a; --yanlis:#ff8a80; --uyari:#f0b35a;
+    --golge:0 1px 3px rgba(0,0,0,.5);
+    --ana-metin:#0d1220; --cizgi:#363b49; --gunes:#ffc933; --sicak:#f08a4b; --soguk:#6aa8f0;
+    --yanlis-acik:#3a2220; --dogru-acik:#1d3328; --uyari-acik:#3a2d17;
+    --dunya-gece:#1a2438; --dunya-gunduz:#5fa8e8;
+  }
+}
+*{box-sizing:border-box}
+html{font-size:106.25%; scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+body{margin:0; background:var(--zemin); color:var(--metin); line-height:1.6; font-size:1rem}
+a{color:var(--ana)}
+.atla{position:absolute; left:-999px; top:0; background:var(--ana); color:var(--ana-metin); padding:.75rem 1rem; z-index:20}
+.atla:focus{left:8px; top:8px}
+:focus-visible{outline:3px solid var(--ana); outline-offset:2px}
+header.ust{padding:1.25rem 1rem .5rem; max-width:820px; margin:0 auto}
+h1{font-size:1.6rem; line-height:1.25; margin:.2rem 0 .4rem}
+.rozet{display:inline-block; font-size:1rem; padding:.1rem .6rem; border-radius:999px; background:var(--uyari-acik); color:var(--uyari); border:1px solid var(--uyari)}
+.giris{color:var(--soluk); margin:.25rem 0 .75rem}
+
+/* içindekiler + ilerleme */
+.menu{position:sticky; top:0; z-index:10; background:var(--zemin); border-bottom:1px solid var(--cizgi); padding:.5rem 0}
+.menu-ic{max-width:820px; margin:0 auto; padding:0 1rem}
+.ilerleme{display:flex; align-items:center; gap:.6rem; margin-bottom:.4rem}
+.ilerleme .cubuk{flex:1 1 50px; height:10px; background:var(--cizgi); border-radius:999px; overflow:hidden}
+.ilerleme .cubuk i{display:block; height:100%; width:0; background:var(--dogru); transition:width .3s}
+.ilerleme b{font-variant-numeric:tabular-nums}
+.chips{display:flex; gap:.4rem; overflow-x:auto; padding-bottom:.25rem; -webkit-overflow-scrolling:touch; scrollbar-width:thin}
+.chips a{flex:0 0 auto; min-height:44px; display:inline-flex; align-items:center; gap:.35rem; padding:.2rem .8rem; border:1px solid var(--cizgi); background:var(--yuzey); border-radius:999px; text-decoration:none; color:var(--metin); font-size:1rem; white-space:nowrap}
+.chips a[aria-current="true"]{border-color:var(--ana); background:var(--ana-acik)}
+.chips a .no{font-weight:700; color:var(--ana)}
+.chips a .ok{display:none; color:var(--dogru); font-weight:700}
+.chips a.okundu .ok{display:inline}
+
+main{max-width:820px; margin:0 auto; padding:0 1rem 3rem}
+section.halka{background:var(--yuzey); border-radius:var(--yaricap); box-shadow:var(--golge); padding:1rem 1.1rem 1.2rem; margin:1.1rem 0; scroll-margin-top:130px; border:1px solid var(--cizgi)}
+section.halka h2{font-size:1.3rem; line-height:1.3; margin:.1rem 0 .6rem}
+section.halka h2 .no{display:inline-block; min-width:2.2rem; text-align:center; background:var(--ana); color:var(--ana-metin); border-radius:8px; padding:0 .4rem; margin-right:.45rem; font-size:1rem}
+h3{font-size:1.05rem; margin:1rem 0 .3rem}
+p{margin:.5rem 0}
+.ornek,.yanilgi,.dene,.yokla{border-radius:12px; padding:.75rem .9rem; margin:.9rem 0}
+.ornek{background:var(--ana-acik); border-left:5px solid var(--ana)}
+.yanilgi{background:var(--uyari-acik); border-left:5px solid var(--uyari)}
+.yanilgi strong:first-child,.ornek strong:first-child{display:block}
+.dene{background:var(--zemin); border:2px dashed var(--ana)}
+.dene h3{margin-top:0}
+.yokla{background:var(--zemin); border:1px solid var(--cizgi)}
+.etiket{font-weight:700}
+.not{color:var(--soluk)}
+
+button,select,input[type=range]{font:inherit}
+.btn{min-height:44px; min-width:44px; padding:.35rem .9rem; border-radius:10px; border:1px solid var(--ana); background:var(--yuzey); color:var(--metin); cursor:pointer}
+.btn:hover{background:var(--ana-acik)}
+.btn[aria-pressed="true"]{background:var(--ana); color:var(--ana-metin)}
+.btn.birincil{background:var(--ana); color:var(--ana-metin)}
+.btn.okundu-btn[aria-pressed="true"]{background:var(--dogru); border-color:var(--dogru); color:#fff}
+@media (prefers-color-scheme: dark){ .btn.okundu-btn[aria-pressed="true"]{color:#0d1220} }
+.satir{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.5rem 0}
+.sag-alt{margin-top:.8rem}
+
+/* yoklama */
+.soru{border:0; padding:0; margin:.2rem 0 1rem}
+.soru legend{font-weight:600; padding:0; margin-bottom:.4rem}
+.sik{display:block; width:100%; text-align:left; min-height:44px; margin:.3rem 0; padding:.4rem .8rem; border-radius:10px; border:1px solid var(--cizgi); background:var(--yuzey); color:var(--metin); cursor:pointer}
+.sik:hover:not(:disabled){border-color:var(--ana)}
+.sik.yanlis{border-color:var(--yanlis); background:var(--yanlis-acik)}
+.sik.dogru{border-color:var(--dogru); background:var(--dogru-acik)}
+.sik:disabled{cursor:default}
+.geri{margin:.4rem 0 0; min-height:1.5rem}
+.geri.d{color:var(--dogru)} .geri.y{color:var(--yanlis)} .geri.i{color:var(--uyari)}
+
+/* etkileşim çizimleri */
+svg.cizim{width:100%; height:auto; display:block; background:var(--yuzey); border:1px solid var(--cizgi); border-radius:12px}
+svg text{fill:var(--metin); font-family:inherit}
+svg .soluk{fill:var(--soluk)}
+.kutu-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.6rem; margin:.7rem 0}
+.kart{background:var(--yuzey); border:1px solid var(--cizgi); border-radius:12px; padding:.6rem .8rem}
+.kart h4{margin:0 0 .2rem; font-size:1rem}
+.kart .buyuk{font-size:1.25rem; font-weight:700}
+.kayd{display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; margin:.6rem 0}
+.kayd label{font-weight:600}
+input[type=range]{flex:1 1 220px; min-height:44px; accent-color:var(--ana)}
+select{min-height:44px; padding:.2rem .5rem; border-radius:10px; border:1px solid var(--ana); background:var(--yuzey); color:var(--metin)}
+.olcu{height:14px; background:var(--cizgi); border-radius:999px; overflow:hidden}
+.olcu i{display:block; height:100%; background:var(--gunes); width:100%}
+
+footer{max-width:820px; margin:0 auto; padding:1rem 1rem 3rem; color:var(--soluk)}
+@keyframes akis{to{stroke-dashoffset:-24}}
+.akim{stroke-dasharray:8 8; animation:akis 1s linear infinite}
+@media (max-width:520px){
+  h1{font-size:1.4rem}
+  section.halka{padding:.8rem .8rem 1rem}
+}
+</style>
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<header class="ust">
+  <span class="rozet">Taslak · öğretmen kontrolü bekliyor</span>
+  <h1>Mevsimler ve İklim · Keşfet</h1>
+  <p class="giris">8. sınıf Fen Bilimleri, 1. ünite. Sekiz küçük halkayı sırayla oku, dokun ve dene, kendini yokla. Hiçbir yere ad yazman gerekmez; ilerlemen yalnız bu cihazda kalır.</p>
+</header>
+
+<nav class="menu" aria-label="Halka içindekiler">
+  <div class="menu-ic">
+    <div class="ilerleme">
+      <span>Okunan: <b id="ilerSayi">0/8</b></span>
+      <div class="cubuk" role="progressbar" aria-label="Okunan halka sayısı" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="ilerCubuk"><i></i></div>
+      <button type="button" class="btn" id="sifirla">Sıfırla</button>
+    </div>
+    <div class="chips" id="chips">
+      <a href="#h1"><span class="no">H1</span> Dönme ve dolanma <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h2"><span class="no">H2</span> Eksen eğikliği <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h3"><span class="no">H3</span> Işın açısı <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h4"><span class="no">H4</span> Dönence ve ekinoks <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h5"><span class="no">H5</span> Zıt mevsimler <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h6"><span class="no">H6</span> Hava ve iklim <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h7"><span class="no">H7</span> Gölge boyu <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h8"><span class="no">H8</span> Bilim dalları <span class="ok" aria-hidden="true">✓</span></a>
+    </div>
+  </div>
+</nav>
+
+<main id="icerik">
+
+<!-- ============ H1 ============ -->
+<section class="halka" id="h1" aria-labelledby="h1b">
+  <h2 id="h1b"><span class="no">H1</span>Dünya'nın dönmesi ve dolanması</h2>
+  <p>Dünya aynı anda iki ayrı hareket yapar.</p>
+  <p><strong>Dönme:</strong> Dünya kendi ekseni etrafında, batıdan doğuya doğru döner. Bir tam dönüş yaklaşık <strong>24 saat</strong> sürer. Buna bir <em>gün</em> diyoruz. Dönme sayesinde Dünya'nın Güneş'e bakan yarısı gündüz, bakmayan yarısı gece olur.</p>
+  <p><strong>Dolanma:</strong> Dünya aynı zamanda Güneş'in etrafında bir yörüngede dolanır. Bir tam tur yaklaşık <strong>365 gün 6 saat</strong> sürer. Buna bir <em>yıl</em> diyoruz.</p>
+  <!-- KONTROL: "yaklaşık 24 saat" ve "365 gün 6 saat" ders kitabı düzeyinde yuvarlanmış değerler (gerçek: 23 sa 56 dk yıldız günü, ≈365,25 gün). Kitaptaki ifade ile eşleştir. -->
+  <div class="ornek"><strong>Örnek</strong>
+    Dönen bir salıncak yarışmasında bir çocuk kendi etrafında dönerken aynı anda büyük bir daire çiziyor olsun. Kendi etrafında dönmesi <em>dönme</em>, büyük daireyi çizmesi <em>dolanma</em> gibidir. Dünya'da bir dolanma sırasında yaklaşık 365 kez dönme olur; bu yüzden bir yılda yaklaşık 365 gün vardır.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Gece ve gündüz, Dünya Güneş'in etrafında dolandığı için olur." Hayır. Gece-gündüzü <em>dönme</em> yapar. Dolanma ise yılı belirler.</div>
+  <div class="yokla" data-yokla="h1"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h1" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H2 ============ -->
+<section class="halka" id="h2" aria-labelledby="h2b">
+  <h2 id="h2b"><span class="no">H2</span>Eksenin eğik olması</h2>
+  <p>Dünya'nın dönme ekseni, yörüngesinin düzlemine dik olan çizgiye göre yaklaşık <strong>23,5°</strong> eğiktir. Bu eğiklik yıl boyunca değişmez: eksenin ucu her zaman uzaydaki aynı yönü (Kutup Yıldızı'na yakın bir yönü) gösterir.</p>
+  <!-- KONTROL: 23,5° (23°27′) değeri ve "Kutup Yıldızı'na yakın" ifadesi ders kitabıyla doğrulanmalı. -->
+  <p>Dünya yörüngede ilerlerken eksen "Güneş'i takip etmez". Bu yüzden yılın bir döneminde Kuzey Yarım Küre Güneş'e doğru eğikken, altı ay sonra Güneş'ten uzağa doğru eğik olur.</p>
+  <div class="ornek"><strong>Örnek</strong>
+    Bir masanın ortasına lamba koy. Elindeki kalemi hep aynı yöne eğik tutarak lambanın çevresinde yürü. Bir yanda kalemin ucu lambaya yaklaşır, karşı yanda lambadan uzaklaşır. Kalem, Dünya'nın eksenidir. Aşağıdaki "Dokun ve dene" bölümünde (<a href="#h4">H4</a>) Dünya'yı yörüngede kaydırarak bunu görebilirsin.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Dünya'nın ekseni dik durur" ya da "eksen yıl içinde Güneş'e dönmek için yön değiştirir." İkisi de yanlış: eksen eğiktir ve yıl boyunca aynı yönü gösterir.</div>
+  <div class="yokla" data-yokla="h2"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h2" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H3 ============ -->
+<section class="halka" id="h3" aria-labelledby="h3b">
+  <h2 id="h3b"><span class="no">H3</span>Güneş ışınlarının geliş açısı</h2>
+  <p>Güneş ışınları Dünya'ya paralel gelir. Ama yüzeyin her yerine aynı açıyla çarpmaz. Işın yüzeye <strong>dik</strong> gelirse bir ışık demeti küçük bir alana düşer; enerji o küçük alanda toplanır, orası daha çok ısınır.</p>
+  <p>Işın yüzeye <strong>eğik</strong> gelirse aynı demet daha geniş bir alana yayılır. Birim yüzeye düşen enerji azalır, orası daha az ısınır.</p>
+  <p>İşte yaz ile kış arasındaki fark büyük ölçüde buradan gelir. Yazın Güneş ışınları bulunduğun yere daha dik gelir. Ayrıca yazın gündüz daha uzun sürdüğü için Güneş yüzeyi daha uzun süre ısıtır.</p>
+  <div class="dene" id="deneIsin">
+    <h3>Dokun ve dene: Işın açısı</h3>
+    <p>Kaydırıcıyı oynat. Aynı genişlikteki ışın demeti yere dik ya da eğik gelince ne olduğuna bak.</p>
+    <svg class="cizim" id="isinSvg" viewBox="0 0 560 270" role="img" aria-label="Güneş ışınlarının yere geliş açısı. Kaydırıcıyla açı değişince ışının yerde kapladığı uzunluk değişir. Sonuçlar aşağıdaki yazılarda da verilir.">
+      <rect x="0" y="210" width="560" height="60" fill="#7a6a4f" opacity=".35"/>
+      <line x1="0" y1="210" x2="560" y2="210" stroke="var(--metin)" stroke-width="2"/>
+      <g id="isinCetvel"></g>
+      <polygon id="isinDemet" fill="var(--gunes)" opacity=".4"/>
+      <g id="isinKenar" stroke="var(--gunes)" stroke-width="3"><line id="isinK1"/><line id="isinK2"/></g>
+      <line id="isinIz" stroke="var(--yanlis)" stroke-width="8" stroke-linecap="round"/>
+      <circle id="isinGunes" r="20" fill="var(--gunes)"/>
+      <text id="isinYazi" x="280" y="250" text-anchor="middle" font-size="18" class="soluk">Kırmızı çizgi: ışığın yerde kapladığı uzunluk</text>
+    </svg>
+    <div class="kayd">
+      <label for="isinKayd">Işının yüzeyle yaptığı açı: <b id="isinAci">90°</b></label>
+      <input type="range" id="isinKayd" min="15" max="90" step="1" value="90" aria-describedby="isinOzet">
+    </div>
+    <div class="satir" role="group" aria-label="Hazır açılar">
+      <button type="button" class="btn" data-isin="90">Dik (90°)</button>
+      <button type="button" class="btn" data-isin="50">Orta (50°)</button>
+      <button type="button" class="btn" data-isin="20">Çok eğik (20°)</button>
+    </div>
+    <div class="kutu-grid">
+      <div class="kart"><h4>Işığın kapladığı uzunluk</h4><div class="buyuk" id="isinUzun">1,0 katı</div></div>
+      <div class="kart"><h4>Birim yüzeye düşen enerji</h4><div class="buyuk" id="isinEnerji">%100</div>
+        <div class="olcu" aria-hidden="true"><i id="isinOlcu"></i></div></div>
+    </div>
+    <p id="isinOzet" aria-live="polite"></p>
+    <!-- KONTROL: Ders kitaplarında "geliş açısı" bazen ışının yüzeyle yaptığı açı (dik = 90°), bazen normalle yaptığı açı (dik = 0°) olarak geçer. Burada "yüzeyle yaptığı açı" kullanıldı; MEB kitabındaki tanımla eşleştir. -->
+    <!-- KONTROL: Birim alana düşen enerji ∝ sin(açı) basitleştirmesidir (atmosfer soğurması hesaba katılmadı). -->
+  </div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Yazın Dünya Güneş'e yaklaştığı için sıcaktır." Yanlış. Mevsimlerin sebebi uzaklık değildir. Dünya'nın Güneş'e en yakın olduğu zaman ocak başı, en uzak olduğu zaman temmuz başıdır; yani Kuzey Yarım Küre'de kış iken Dünya Güneş'e daha yakındır. Fark, ışınların geliş açısı ve gündüzün uzunluğudur.</div>
+  <!-- KONTROL: Günberi ≈ ocak başı (≈147 milyon km), günöte ≈ temmuz başı (≈152 milyon km). Sayıları sayfaya yazmadım; kitapta varsa kontrol et. -->
+  <div class="yokla" data-yokla="h3"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h3" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H4 ============ -->
+<section class="halka" id="h4" aria-labelledby="h4b">
+  <h2 id="h4b"><span class="no">H4</span>Dönenceler, ekinokslar ve gün uzunluğu</h2>
+  <p>Eksen eğik ve hep aynı yöne baktığı için, Dünya yörüngede dolanırken Güneş ışınlarının en dik geldiği yer (öğle vaktinde) Kuzey ile Güney arasında kayar gider.</p>
+  <p>Işınların dik gelebildiği en kuzey ve en güney paraleller <strong>dönencelerdir</strong>: <strong>Yengeç Dönencesi</strong> (yaklaşık 23,5° K) ve <strong>Oğlak Dönencesi</strong> (yaklaşık 23,5° G). Işınlar yıl boyunca bu ikisi arasında gidip gelir. Işınların bir dönenceye dik geldiği iki tarih (21 Haziran ve 21 Aralık; bazı kaynaklarda <em>gün dönümü</em> da denir) ile Ekvator'a dik geldiği iki tarih (21 Mart ve 23 Eylül, yani <strong>ekinoks</strong>) önemlidir.</p>
+  <!-- KONTROL: TYMM anahtar kavramları "dönence" ve "ekinoks" (programda "gün dönümü" terimi yok; yalnızca bu ilk geçişte açıklama olarak anıldı). -->
+  <ul>
+    <li><strong>21 Haziran:</strong> Işınlar Kuzey Yarım Küre'de Yengeç Dönencesi'ne (yaklaşık 23,5° K) dik gelir. Kuzey Yarım Küre'de gündüz en uzun, yaz başlar.</li>
+    <li><strong>21 Aralık:</strong> Işınlar Güney Yarım Küre'de Oğlak Dönencesi'ne (yaklaşık 23,5° G) dik gelir. Kuzey Yarım Küre'de gündüz en kısa, kış başlar.</li>
+    <li><strong>21 Mart ve 23 Eylül (ekinokslar):</strong> Işınlar Ekvator'a dik gelir. Dünya'nın her yerinde gece ile gündüz yaklaşık eşit, yani 12 saattir.</li>
+  </ul>
+  <!-- KONTROL: Tarihler ders kitabı tarihleridir; gerçekte yıla göre 1 gün oynayabilir (20–22 Haziran/Aralık, 20–21 Mart, 22–23 Eylül). Kitap "22 Aralık" diyorsa düzelt. -->
+  <!-- KONTROL: "Ekinokslarda her yerde gece-gündüz eşit" kutup noktaları için tam doğru değildir (kırılma yüzünden gündüz biraz uzun); ders düzeyinde "eşit" bırakıldı. -->
+  <div class="ornek"><strong>Örnek</strong>
+    Haziranda Türkiye'de gün yaklaşık 15 saat, aralıkta yaklaşık 9 saattir. Haziranda öğle Güneşi çok yükseklerde, aralıkta alçaktadır. İki etki birleşir: uzun gün + dik ışın = sıcak yaz.</div>
+  <!-- KONTROL: "yaklaşık 15 saat / 9 saat" yaklaşık değerler (≈39° K için hesaplanan 14,7 / 9,3 sa; kırılma ile biraz daha uzun). -->
+
+  <div class="dene" id="deneYorunge">
+    <h3>Dokun ve dene: Dünya'yı yörüngede gezdir</h3>
+    <p>Dünya'yı sürükle ya da kaydırıcıyı oynat. Eksenin hep aynı yöne eğik kaldığına, Güneş'e doğru eğilen yarım kürenin değiştiğine bak.</p>
+    <svg class="cizim" id="yorSvg" viewBox="0 0 560 340" style="touch-action:pan-y; cursor:grab" role="img" aria-label="Güneş ve Dünya'nın yörüngesi. Dünya'yı sürükleyerek tarihi değiştirebilirsin. Eksen her zaman aynı yöne eğiktir. Sonuçlar aşağıdaki kartlarda yazı olarak da verilir.">
+      <defs>
+        <radialGradient id="gunesGrad"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#f2a900"/></radialGradient>
+        <linearGradient id="dunyaGrad" gradientUnits="objectBoundingBox" x1="0" y1="0.5" x2="1" y2="0.5">
+          <stop offset="0.42" stop-color="var(--dunya-gece)"/><stop offset="0.58" stop-color="var(--dunya-gunduz)"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="280" cy="170" rx="210" ry="105" fill="none" stroke="var(--soluk)" stroke-width="2" stroke-dasharray="6 6"/>
+      <g id="yorHayalet"></g>
+      <g id="yorArka"></g>
+      <circle cx="280" cy="170" r="30" fill="url(#gunesGrad)"/>
+      <text x="280" y="176" text-anchor="middle" font-size="16" fill="#4a3000" style="fill:#4a3000">Güneş</text>
+      <g id="yorOn"></g>
+      <g id="yorDunya" tabindex="0" role="slider" aria-label="Dünya'nın yörüngedeki yeri (yılın günü)" aria-valuemin="1" aria-valuemax="365" aria-valuenow="172" aria-valuetext="21 Haziran" style="cursor:grab">
+        <circle id="yorDisk" r="26" fill="url(#dunyaGrad)" stroke="var(--metin)" stroke-width="1.5"/>
+        <line id="yorEksen" stroke="var(--metin)" stroke-width="3" stroke-linecap="round"/>
+        <text id="yorK" font-size="16" font-weight="700" text-anchor="middle">K</text>
+      </g>
+      <text x="14" y="332" font-size="16" class="soluk">Eksen eğikliği hep aynı yönde (sağa doğru)</text>
+    </svg>
+    <div class="kayd">
+      <label for="yorKayd">Tarih: <b id="yorTarih">21 Haziran</b></label>
+      <input type="range" id="yorKayd" min="1" max="365" step="1" value="172" aria-describedby="yorOzet">
+    </div>
+    <div class="satir" role="group" aria-label="Önemli tarihler">
+      <button type="button" class="btn" data-gun="80">21 Mart</button>
+      <button type="button" class="btn" data-gun="172">21 Haziran</button>
+      <button type="button" class="btn" data-gun="266">23 Eylül</button>
+      <button type="button" class="btn" data-gun="355">21 Aralık</button>
+      <label for="yorEnlem" style="margin-left:.4rem">Enlem:</label>
+      <select id="yorEnlem">
+        <option value="0">Ekvator (0°)</option>
+        <option value="23.5">Dönence (23,5°)</option>
+        <option value="39" selected>Türkiye (≈39°)</option>
+        <option value="60">60°</option>
+        <option value="70">70°</option>
+      </select>
+    </div>
+    <div class="kutu-grid" id="yorKartlar">
+      <div class="kart"><h4>Güneş ışınları öğlen dik gelir</h4><div class="buyuk" id="yorDik">—</div></div>
+      <div class="kart"><h4>Kuzey Yarım Küre</h4><div class="buyuk" id="yorK1">—</div><div id="yorK2" class="not"></div></div>
+      <div class="kart"><h4>Güney Yarım Küre</h4><div class="buyuk" id="yorG1">—</div><div id="yorG2" class="not"></div></div>
+    </div>
+    <p id="yorOzet" aria-live="polite"></p>
+    <p class="not">Gün uzunluğu basit bir hesapla bulunur (atmosferin ışığı kırması hesaba katılmaz), bu yüzden yaklaşık değerdir. Seçtiğin enlem iki yarım küre için de aynı sayıdır (örneğin 39° K ve 39° G).</p>
+    <!-- KONTROL: Gün uzunluğu = (24/π)·arccos(−tanφ·tanδ), δ = 23,44°·cos(faz). Faz, dört dönüm noktası arasında doğrusal ilerletilmiştir (21 Mart, 21 Haziran, 23 Eylül, 21 Aralık tarihleri tam oturur). Yörünge hızının değişmesi ve kırılma yok sayılmıştır. -->
+  </div>
+
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Ekinokslarda gün her yerde 12 saat olduğuna göre ışınlar her yere dik gelir." Hayır. Işınlar yalnızca <em>Ekvator'a</em> dik gelir. Enlem arttıkça ışınlar daha eğik gelir. Gün uzunluğunun eşit olması ile ışınların dik gelmesi aynı şey değildir. Yukarıdaki oyuncakta 21 Mart'ı seç, enlemi değiştir: gün 12 saat kalır ama öğle Güneşi'nin yüksekliği düşer.</div>
+  <div class="yokla" data-yokla="h4"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h4" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H5 ============ -->
+<section class="halka" id="h5" aria-labelledby="h5b">
+  <h2 id="h5b"><span class="no">H5</span>İki yarım kürede zıt mevsimler</h2>
+  <p>Eksen eğik olduğu için Dünya yörüngede bir yerdeyken Kuzey Yarım Küre Güneş'e doğru eğilir; o sırada Güney Yarım Küre Güneş'ten uzağa doğru eğilir. Bu yüzden iki yarım kürede <strong>aynı anda zıt mevsim</strong> yaşanır.</p>
+  <ul>
+    <li>Kuzey Yarım Küre'de yaz iken Güney Yarım Küre'de kış vardır.</li>
+    <li>Kuzey'de ilkbahar iken Güney'de sonbahardır.</li>
+  </ul>
+  <div class="ornek"><strong>Örnek</strong>
+    Türkiye'de temmuz sıcak bir yaz ayıdır. Aynı ay Güney Yarım Küre'deki Arjantin'de ve Avustralya'da kıştır. Aralıkta Türkiye'de kış, Avustralya'da yaz yaşanır. H4'teki oyuncakta "Kuzey" ve "Güney" kartlarının hep zıt mevsim yazdığına bak.</div>
+  <!-- KONTROL: Ekvator çevresinde (tropikler) belirgin dört mevsim yoktur; sayfada yalnız "orta enlemler" mantığı anlatıldı. Kitap bu ayrıntıyı istiyorsa ekle. -->
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Mevsimler bütün Dünya'da aynı anda yaşanır." Yanlış. Mevsim, bulunduğun yarım küreye bağlıdır.</div>
+  <div class="yokla" data-yokla="h5"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h5" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H6 ============ -->
+<section class="halka" id="h6" aria-labelledby="h6b">
+  <h2 id="h6b"><span class="no">H6</span>Hava olayları ve iklim</h2>
+  <p><strong>Hava olayı</strong>, bir yerde kısa süre içinde görülen durumdur: sıcaklık, yağış, rüzgâr, bulutluluk. Dar bir bölgeyi anlatır ve her gün değişebilir. <em>Yağmur, kar, dolu, sis, kırağı ve çiy</em> birer hava olayıdır: hava küredeki su buharının yoğuşması, donması ya da süblimleşmesiyle oluşurlar.</p>
+  <p>Örneğin “dün sabah sis vardı” ya da “bu gece kırağı düştü” hava olayıdır; çünkü kısa süre için ve dar bir yer için geçerlidir. Bir bölgede kışın hep kar yağıyorsa, bu uzun yıllara dayanan bir iklim bilgisidir.</p>
+  <!-- KONTROL: TYMM FB.8.1.2 uygulamalarında yağmur, kar, dolu, kırağı, çiy, sis oluşumları ve hâl değişimleri (donma, yoğuşma, süblimleşme, kırağılaşma) geçiyor; bu ünite temel kabul olarak hâl değişimlerini varsayar. Ayrı halka açılmadı, h6 içinde örnek olarak verildi. -->
+  <p><strong>İklim</strong>, geniş bir bölgede <em>uzun yıllar</em> boyunca görülen hava olaylarının ortalama durumudur. Kolay değişmez.</p>
+  <!-- KONTROL: İklim için "uzun yıllar" denildi (meteorolojide yaygın ölçüt 30 yıl ve üzeri gözlem). MEB kitabındaki süre ifadesiyle eşleştir. -->
+  <div class="ornek"><strong>Örnek</strong>
+    "Bugün İzmir'de hava yağmurlu" bir hava olayıdır. "İzmir'de yazlar sıcak ve kurak, kışlar ılık ve yağışlıdır" ise iklim bilgisidir. Birincisi bir gün için, ikincisi onlarca yıllık gözlem için geçerlidir.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Bu hafta çok soğuk oldu, demek ki buranın iklimi değişti." Hayır. Bir hafta ya da bir yıl iklimi belirlemez. İklimi anlamak için uzun yıllara bakılır.</div>
+  <div class="yokla" data-yokla="h6"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h6" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H7 ============ -->
+<section class="halka" id="h7" aria-labelledby="h7b">
+  <h2 id="h7b"><span class="no">H7</span>Gölge boyu ve Güneş'in yüksekliği</h2>
+  <p>Güneş ışınları bir cisme çarpınca cismin arkasında <strong>gölge</strong> oluşur. Gölgenin boyu, Güneş'in gökyüzündeki yüksekliğine, yani ışınların yere düşme açısına bağlıdır.</p>
+  <ul>
+    <li>Güneş <strong>alçaktayken</strong> (sabah, akşam, kışın öğle) ışınlar yere eğik gelir ve gölge <strong>uzundur</strong>.</li>
+    <li>Güneş <strong>yüksekteyken</strong> (öğle, yazın öğle) ışınlar yere daha dik gelir ve gölge <strong>kısadır</strong>.</li>
+  </ul>
+  <p>Gün içinde gölge öğle vakti en kısadır. Yıl içinde de aynı çubuğun öğle gölgesi yazın kısa, kışın uzundur. Bu, <a href="#h3">H3</a>'te gördüğün ışın açısıyla aynı olaydır: yazın ışınlar daha dik gelir.</p>
+  <p>Bir hafta boyunca her gün öğle vakti aynı çubuğun gölgesini ölçersen, gölgenin kısaldığını ya da uzadığını görürsün. Gölge kısalıyorsa öğle Güneşi her gün biraz daha yükseliyor demektir.</p>
+  <div class="dene" id="deneGolge">
+    <h3>Dokun ve dene: Gölge boyu</h3>
+    <p>Boyu 100 cm olan bir çubuk var. Güneş'in yüksekliğini (ışının yerle yaptığı açıyı) değiştir; gölgenin boyuna bak.</p>
+    <svg class="cizim" id="golSvg" viewBox="0 0 560 250" role="img" aria-label="Dik bir çubuk ve gölgesi. Güneş'in yüksekliği kaydırıcıyla değişir; Güneş yükseldikçe gölge kısalır. Sonuçlar aşağıdaki yazılarda da verilir.">
+      <rect x="0" y="200" width="560" height="50" fill="#7a6a4f" opacity=".35"/>
+      <line x1="0" y1="200" x2="560" y2="200" stroke="var(--metin)" stroke-width="2"/>
+      <line id="golCubuk" x1="470" y1="200" x2="470" y2="100" stroke="var(--metin)" stroke-width="6" stroke-linecap="round"/>
+      <line id="golIsin" stroke="var(--gunes)" stroke-width="3"/>
+      <line id="golGolge" y1="200" y2="200" stroke="var(--yanlis)" stroke-width="8" stroke-linecap="butt"/>
+      <circle id="golGunes" r="18" fill="var(--gunes)"/>
+      <text x="14" y="24" font-size="16" class="soluk">Çubuk 100 cm · kırmızı çizgi: gölge</text>
+    </svg>
+    <div class="kayd">
+      <label for="golKayd">Güneş'in yüksekliği: <b id="golAci">50°</b></label>
+      <input type="range" id="golKayd" min="15" max="90" step="1" value="50" aria-describedby="golOzet">
+    </div>
+    <div class="satir" role="group" aria-label="Hazır durumlar (yaklaşık 39° kuzey enlemi için öğle vakti)">
+      <button type="button" class="btn" data-golge="74">Yaz öğle (≈74°)</button>
+      <button type="button" class="btn" data-golge="51">İlkbahar/sonbahar öğle (≈51°)</button>
+      <button type="button" class="btn" data-golge="27">Kış öğle (≈27°)</button>
+      <button type="button" class="btn" id="golH4">H4 oyuncağındaki öğle Güneşi</button>
+    </div>
+    <div class="kutu-grid">
+      <div class="kart"><h4>Gölge boyu</h4><div class="buyuk" id="golUz">84 cm</div></div>
+      <div class="kart"><h4>Çubuğa göre</h4><div class="buyuk" id="golKat">0,8 katı</div></div>
+    </div>
+    <p id="golOzet" aria-live="polite"></p>
+    <!-- KONTROL: Gölge boyu = çubuk boyu ÷ tan(Güneş yüksekliği) basitleştirmesidir (düz zemin, nokta Güneş). Öğle Güneşi yükseklikleri ≈39° K enlemi için 90° − |enlem − Güneş'in meyli| ile hesaplandı (Haziran ≈74°, ekinoks ≈51°, Aralık ≈27°); ders kitabındaki örnek enlemle eşleştir. -->
+    <!-- KONTROL: Düğmeler ekranda hesap formülü göstermez; TYMM bu ünitede formüle girmeyi değil, gölge boyunu ışının yüzeye düşme açısıyla ilişkilendirmeyi hedefliyor. -->
+  </div>
+  <div class="ornek"><strong>Örnek</strong>
+    Bahçede bir çubuk dik. Sabah gölge uzun, öğleye doğru kısalır, öğleden sonra yine uzar. Yazın öğle gölgesi kışın öğle gölgesinden kısadır; bu yüzden Haziran'daki gölgeyi Aralık'taki gölgeyle karşılaştırırsan Güneş'in yaz ve kışın nasıl farklı yükseklikte olduğunu görürsün.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Yazın Güneş daha sıcak olduğu için gölge daha uzundur" ya da "gölge boyu hep aynıdır." İkisi de yanlış: yazın öğle Güneşi daha yüksektir, ışınlar daha dik gelir ve gölge <em>kısadır</em>.</div>
+  <div class="yokla" data-yokla="h7"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h7" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H8 ============ -->
+<section class="halka" id="h8" aria-labelledby="h8b">
+  <h2 id="h8b"><span class="no">H8</span>İklim bilimi ve meteoroloji</h2>
+  <p><strong>İklim bilimi</strong> iklimi inceler: yıllar boyunca toplanan verilerle bir yerin iklim özelliklerini ve iklimin zamanla nasıl değiştiğini araştırır. Bu işi yapan kişiye <strong>iklim bilimci</strong> denir.</p>
+  <p><strong>Meteoroloji</strong> atmosferdeki olayları (sıcaklık, yağış, rüzgâr, basınç) gözler, ölçer ve yakın gelecek için <strong>hava tahmini</strong> yapar. Bu işi yapan kişiye <strong>meteorolog</strong> denir.</p>
+  <!-- KONTROL: Kitabın iki bilim dalını nasıl ayırdığına bak (bazı kaynaklarda iklim bilimi meteorolojinin bir dalı sayılır; TYMM anahtar kavramları: iklim bilimi, iklim bilimci, meteoroloji, meteorolog). Burada 8. sınıf düzeyinde "iklim = uzun dönem, hava tahmini = kısa dönem" ayrımı kullanıldı. -->
+  <div class="ornek"><strong>Örnek</strong>
+    "Yarın Ankara'da yağmur bekleniyor" cümlesini hava tahmini yapan bir meteorolog söyler. "Son 50 yılda Ankara'nın yıllık ortalama sıcaklığı yükseldi" cümlesi ise iklim bilimcinin incelediği bir sonuçtur.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Meteorolog ile iklim bilimci aynı işi yapar." Birbirine çok yakınlar ama odakları farklı: meteorolog daha çok kısa süreli hava durumuyla, iklim bilimci uzun süreli iklimle ilgilenir.</div>
+  <div class="yokla" data-yokla="h8"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h8" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+</main>
+<footer>
+  <p>Sekiz halkayı da okuduktan sonra teşhis testine geçebilirsin: <a href="ogr-teshis-fen8-unite1.html">Teşhis testi</a>.</p>
+  <p class="not">Bu sayfa taslaktır; içerik öğretmen kontrolünden geçmeden yayına alınmaz.</p>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var ON='dd-fen8u1-';
+var $=function(s,k){return (k||document).querySelector(s)};
+var $$=function(s,k){return Array.prototype.slice.call((k||document).querySelectorAll(s))};
+var NS='http://www.w3.org/2000/svg';
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function sayi(x,o){return x.toFixed(o===undefined?1:o).replace('.',',')}
+function ls(f){try{return f()}catch(e){return null}}
+
+/* ---------- ilerleme ---------- */
+var H=['h1','h2','h3','h4','h5','h6','h7','h8'];
+var okunan={};
+function oku(){H.forEach(function(h){okunan[h]=ls(function(){return localStorage.getItem(ON+'okundu-'+h)})==='1'})}
+function ciz(){
+  var n=0;
+  H.forEach(function(h){
+    if(okunan[h])n++;
+    var b=$('[data-okundu="'+h+'"]');
+    b.setAttribute('aria-pressed',okunan[h]?'true':'false');
+    b.textContent=okunan[h]?'✓ Okudum (geri almak için dokun)':'Bu halkayı okudum';
+    $('#chips a[href="#'+h+'"]').classList.toggle('okundu',okunan[h]);
+  });
+  $('#ilerSayi').textContent=n+'/8';
+  var c=$('#ilerCubuk');c.setAttribute('aria-valuenow',n);c.firstElementChild.style.width=(n/8*100)+'%';
+}
+$$('[data-okundu]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var h=b.getAttribute('data-okundu');okunan[h]=!okunan[h];
+    ls(function(){localStorage.setItem(ON+'okundu-'+h,okunan[h]?'1':'0')});ciz();
+  });
+});
+$('#sifirla').addEventListener('click',function(){
+  if(!window.confirm('Okundu işaretlerinin hepsi silinsin mi?'))return;
+  H.forEach(function(h){okunan[h]=false;ls(function(){localStorage.removeItem(ON+'okundu-'+h)})});ciz();
+});
+oku();ciz();
+
+/* menüde bulunulan bölümü işaretle */
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        $$('#chips a').forEach(function(a){a.removeAttribute('aria-current')});
+        var a=$('#chips a[href="#'+e.target.id+'"]');
+        a.setAttribute('aria-current','true');
+        var ch=$('#chips');
+        if(ch.scrollWidth>ch.clientWidth){ch.scrollLeft=a.offsetLeft-ch.clientWidth/2+a.offsetWidth/2}
+      }
+    });
+  },{rootMargin:'-30% 0px -60% 0px'});
+  $$('section.halka').forEach(function(s){io.observe(s)});
+}
+
+/* ---------- kendini yokla ---------- */
+var SORU={
+ h1:[
+  {q:'Gece ve gündüzün oluşmasının sebebi hangisidir?',
+   s:['Dünya\'nın Güneş etrafında dolanması','Dünya\'nın kendi ekseni etrafında dönmesi','Dünya\'nın ekseninin eğik olması'],d:1,
+   i:'Gece-gündüz bir günde (yaklaşık 24 saatte) bir kez değişir. Hangi hareket bir günde tamamlanır?',
+   a:'Dönme bir günde tamamlanır; Dünya döndükçe Güneş\'e bakan yarı değişir.'},
+  {q:'Dünya Güneş etrafındaki bir turunu yaklaşık ne kadar sürede tamamlar?',
+   s:['24 saat','30 gün','365 gün 6 saat'],d:2,
+   i:'Bu süre bir "yıl" olarak adlandırılır.',
+   a:'Dolanma bir yıl sürer.'}],
+ h2:[
+  {q:'Dünya yörüngede ilerlerken ekseninin eğikliği nasıl değişir?',
+   s:['Hep Güneş\'e doğru döner','Her gün biraz daha dikleşir','Uzayda hep aynı yöne bakar'],d:2,
+   i:'H4\'teki oyuncakta Dünya\'yı gezdirirken eksen çizgisine bak. Yönü değişiyor mu?',
+   a:'Eksen yıl boyunca uzayda aynı yönü gösterir; Güneş\'e göre durumu değiştiği için mevsimler oluşur.'},
+  {q:'Dünya\'nın ekseni yörünge düzlemine tam dik olsaydı ne olurdu?',
+   s:['Belirgin mevsim farkı olmazdı','Yıl 12 ay yerine 6 ay sürerdi','Dünya dönmeyi bırakırdı'],d:0,
+   i:'Mevsimlerin oluşması için hangi özellik gerekiyordu?',
+   a:'Mevsimleri eksen eğikliği oluşturur; dik olsaydı Güneş ışınları yıl boyunca aynı yerlere aynı açıyla gelirdi.'}],
+ h3:[
+  {q:'Güneş ışınları yüzeye dik gelirse birim yüzeye düşen enerji nasıl olur?',
+   s:['Daha fazla olur','Daha az olur','Hiç değişmez'],d:0,
+   i:'Yukarıdaki kaydırıcıyı 90°\'ye getir. Işığın kapladığı uzunluk ve enerji göstergesi ne oluyor?',
+   a:'Dik gelen ışın küçük bir alana düşer, o alan daha çok enerji alır.'},
+  {q:'Aşağıdakilerden hangisi mevsimlerin oluşma sebebi değildir?',
+   s:['Işınların geliş açısının değişmesi','Dünya\'nın Güneş\'e yaklaşıp uzaklaşması','Eksen eğikliği'],d:1,
+   i:'Kuzey Yarım Küre\'de kış iken Dünya Güneş\'e yakın mı uzak mı?',
+   a:'Uzaklık mevsimin sebebi değildir; sebep eksen eğikliğine bağlı geliş açısı ve gündüz süresidir.'}],
+ h4:[
+  {q:'21 Haziran\'da Kuzey Yarım Küre\'de hangisi doğrudur?',
+   s:['Gündüz en kısadır','Gündüz en uzundur','Gece ve gündüz eşittir'],d:1,
+   i:'Oyuncakta 21 Haziran\'ı seç. Kuzey kartındaki gün uzunluğuna bak.',
+   a:'Kuzey Yarım Küre Güneş\'e doğru eğik olduğu için gündüz yılın en uzun değerindedir.'},
+  {q:'Ekinokslarda (21 Mart, 23 Eylül) hangisi doğrudur?',
+   s:['Işınlar her yere dik gelir','Işınlar Ekvator\'a dik gelir','Işınlar Yengeç Dönencesi\'ne dik gelir'],d:1,
+   i:'Oyuncakta 21 Mart\'ı seç, "Güneş ışınları öğlen dik gelir" kartına bak.',
+   a:'Dik gelen enlem 0° yani Ekvator\'dur. Gün uzunluğu eşit olsa da ışınlar her yere dik gelmez.'}],
+ h5:[
+  {q:'Temmuz ayında Türkiye\'de yaz yaşanırken Avustralya\'da hangi mevsim yaşanır?',
+   s:['Yaz','Kış','İlkbahar'],d:1,
+   i:'Türkiye Kuzey, Avustralya Güney Yarım Küre\'dedir. Kuzey ve Güney kartlarının mevsimleri aynı mı?',
+   a:'Güney Yarım Küre\'de o sırada Güneş\'ten uzağa eğiklik vardır; kış yaşanır.'},
+  {q:'21 Aralık\'ta Güney Yarım Küre\'de hangi mevsim başlar?',
+   s:['Kış','Sonbahar','Yaz'],d:2,
+   i:'21 Aralık\'ta Kuzey\'de kış başlar. Güney bunun zıddıdır.',
+   a:'Güney Yarım Küre Güneş\'e doğru eğiktir ve yaz başlar.'}],
+ h6:[
+  {q:'"Bu şehirde kışlar soğuk ve karlıdır" cümlesi neyi anlatır?',
+   s:['Hava olayını','İklimi','Rüzgârı'],d:1,
+   i:'Bu cümle tek bir gün için mi, uzun yıllar için mi söyleniyor?',
+   a:'Uzun yıllar boyunca görülen genel durum iklimdir.'},
+  {q:'Aşağıdakilerden hangisi bir hava olayıdır?',
+   s:['Karadeniz\'de her mevsim yağış görülmesi','Bugün öğleden sonra şehirde sağanak yağması','Sahraların kurak olması'],d:1,
+   i:'Hangisi kısa süreli ve dar alanlı bir durum?',
+   a:'Bugünkü sağanak kısa süreli bir hava olayıdır; diğerleri uzun yılların genel durumudur.'}],
+ h7:[
+  {q:'Öğle vakti Güneş gökyüzünde en yüksekteyken dik bir çubuğun gölgesi nasıl olur?',
+   s:['En uzun','En kısa','Hiç oluşmaz'],d:1,
+   i:'Yukarıdaki kaydırıcıyı 90°\'ye doğru götür. Gölgeye bak.',
+   a:'Güneş yükseldikçe ışınlar daha dik gelir ve gölge kısalır; öğle gölgesi gün içinde en kısadır.'},
+  {q:'Kuzey Yarım Küre\'de aynı çubuğun öğle gölgesi hangi mevsimde daha kısadır?',
+   s:['Yazın','Kışın','İkisinde de aynıdır'],d:0,
+   i:'"Yaz öğle" ve "Kış öğle" düğmelerini dene.',
+   a:'Yazın öğle Güneşi daha yüksektedir; ışınlar daha dik gelir ve gölge kısadır.'}],
+ h8:[
+  {q:'Yarın için yağış tahmini yapan kişi hangisidir?',
+   s:['Meteorolog','İklim bilimci','Haritacı'],d:0,
+   i:'Kısa süreli hava durumunu kim tahmin eder?',
+   a:'Hava tahmini meteorolojinin işidir.'},
+  {q:'Bir bölgenin son 50 yıldaki sıcaklık değişimini inceleyen kişi kimdir?',
+   s:['İklim bilimci','Meteorolog (hava tahmini için)','Jeolog'],d:0,
+   i:'"Son 50 yıl" kısa mı uzun süre mi?',
+   a:'Uzun dönemli iklim verilerini inceleyen kişi iklim bilimcidir.'}]
+};
+$$('[data-yokla]').forEach(function(kutu){
+  var h=kutu.getAttribute('data-yokla');
+  SORU[h].forEach(function(q,qi){
+    var fs=document.createElement('fieldset');fs.className='soru';
+    var lg=document.createElement('legend');lg.textContent=(qi+1)+'. '+q.q;fs.appendChild(lg);
+    var ipB=document.createElement('button');ipB.type='button';ipB.className='btn';ipB.textContent='İpucu';
+    var gec=document.createElement('p');gec.className='geri';gec.setAttribute('aria-live','polite');
+    var yanlisSay=0,bitti=false;
+    var ipuT=document.createElement('p');ipuT.className='geri i';ipuT.hidden=true;ipuT.textContent='İpucu: '+q.i;
+    var btns=q.s.map(function(t,i){
+      var b=document.createElement('button');b.type='button';b.className='sik';b.textContent=t;
+      b.addEventListener('click',function(){
+        if(bitti)return;
+        if(i===q.d){
+          bitti=true;b.classList.add('dogru');b.setAttribute('aria-label',t+' (doğru)');
+          gec.className='geri d';gec.textContent='Doğru. '+q.a;
+          btns.forEach(function(x){x.disabled=true});ipB.hidden=true;ipuT.hidden=true;
+          if(gosB.parentNode)gosB.parentNode.removeChild(gosB);
+        }else{
+          yanlisSay++;b.classList.add('yanlis');b.disabled=true;b.setAttribute('aria-label',t+' (yanlış)');
+          gec.className='geri y';
+          gec.textContent='Henüz değil. Bir kez daha düşün; ipucuna bakabilirsin.';
+          ipuT.hidden=false;
+          if(yanlisSay>=2&&!gosB.parentNode){fs.appendChild(gosB)}
+        }
+      });
+      fs.appendChild(b);return b;
+    });
+    var gosB=document.createElement('button');gosB.type='button';gosB.className='btn';gosB.textContent='Cevabı göster';
+    gosB.addEventListener('click',function(){
+      bitti=true;btns.forEach(function(x,i){x.disabled=true;if(i===q.d)x.classList.add('dogru')});
+      gec.className='geri i';gec.textContent='Cevap: '+q.s[q.d]+'. '+q.a;ipB.hidden=true;ipuT.hidden=true;
+      if(gosB.parentNode)gosB.parentNode.removeChild(gosB);
+    });
+    ipB.addEventListener('click',function(){ipuT.hidden=!ipuT.hidden});
+    fs.appendChild(ipB);fs.appendChild(ipuT);fs.appendChild(gec);
+    kutu.appendChild(fs);
+  });
+});
+
+/* ---------- (2) ışın açısı ---------- */
+(function(){
+  var kayd=$('#isinKayd'),Y=210,W=80,CX=280,Hh=170;
+  var cet=$('#isinCetvel');
+  var poly=$('#isinDemet'),k1=$('#isinK1'),k2=$('#isinK2'),iz=$('#isinIz'),gun=$('#isinGunes');
+  var oz=$('#isinOzet');
+  function ciz(){
+    var e=+kayd.value,r=e*Math.PI/180,s=Math.sin(r),c=Math.cos(r);
+    var L=W/s,xa=CX-L/2,xb=CX+L/2;
+    var hx=Hh*c,hy=Hh*s;
+    poly.setAttribute('points',[xa,Y,xb,Y,xb-hx,Y-hy,xa-hx,Y-hy].join(' '));
+    k1.setAttribute('x1',xa);k1.setAttribute('y1',Y);k1.setAttribute('x2',xa-hx);k1.setAttribute('y2',Y-hy);
+    k2.setAttribute('x1',xb);k2.setAttribute('y1',Y);k2.setAttribute('x2',xb-hx);k2.setAttribute('y2',Y-hy);
+    iz.setAttribute('x1',xa);iz.setAttribute('x2',xb);iz.setAttribute('y1',Y+8);iz.setAttribute('y2',Y+8);
+    gun.setAttribute('cx',(xa+xb)/2-hx-10*c);gun.setAttribute('cy',Y-hy-10*s);
+    var buyuk=1/s,enerji=s*100;
+    $('#isinAci').textContent=e+'°';
+    $('#isinUzun').textContent=sayi(buyuk,1)+' katı';
+    $('#isinEnerji').textContent='%'+Math.round(enerji);
+    $('#isinOlcu').style.width=enerji+'%';
+    var d=e>=85?'Işın yere neredeyse dik geliyor: demet en küçük alana düştü, enerji en yoğun.':
+      (e>=45?'Işın biraz eğik: aynı demet biraz daha geniş bir alana yayıldı.':'Işın çok eğik: aynı demet çok geniş bir alana yayıldı, her kareye az enerji düşüyor.');
+    oz.textContent=d+' ('+sayi(buyuk,1)+' kat uzunlukta yayılıyor, birim alanda enerji yaklaşık %'+Math.round(enerji)+'.)';
+    kayd.setAttribute('aria-valuetext',e+' derece');
+  }
+  /* cetvel çizgileri: her W/4 uzunlukta işaret */
+  for(var x=0;x<=560;x+=20){el('line',{x1:x,y1:210,x2:x,y2:216,stroke:'var(--soluk)','stroke-width':1},cet)}
+  kayd.addEventListener('input',ciz);
+  $$('[data-isin]').forEach(function(b){b.addEventListener('click',function(){kayd.value=b.getAttribute('data-isin');ciz()})});
+  ciz();
+})();
+
+/* ---------- (1) Dünya yörüngede ---------- */
+(function(){
+  var CX=280,CY=170,RX=210,RY=105,TILT=23.5*Math.PI/180;
+  var kayd=$('#yorKayd'),svg=$('#yorSvg'),dunya=$('#yorDunya'),arka=$('#yorArka'),on=$('#yorOn');
+  var disk=$('#yorDisk'),eks=$('#yorEksen'),kyaz=$('#yorK');
+  var AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+  var GUN=[31,28,31,30,31,30,31,31,30,31,30,31];
+  var NOK=[[-10,-180],[80,-90],[172,0],[266,90],[355,180],[445,270]];
+  function tarih(d){var m=0;while(m<11&&d>GUN[m]){d-=GUN[m];m++}return d+' '+AY[m]}
+  function faz(d){
+    for(var i=0;i<NOK.length-1;i++){
+      if(d>=NOK[i][0]&&d<=NOK[i+1][0]){var t=(d-NOK[i][0])/(NOK[i+1][0]-NOK[i][0]);return NOK[i][1]+t*(NOK[i+1][1]-NOK[i][1])}
+    }return 0;
+  }
+  function gunden(p){ /* faz (derece) -> yılın günü */
+    p=((p+180)%360+360)%360-180; /* -180..180 */
+    for(var i=0;i<NOK.length-1;i++){
+      var a=NOK[i][1],b=NOK[i+1][1];
+      if(p>=a&&p<=b){var d=NOK[i][0]+(p-a)/(b-a)*(NOK[i+1][0]-NOK[i][0]);if(d<1)d+=365;if(d>365)d-=365;return d}
+    }return 172;
+  }
+  function mevsimK(d){return d>=80&&d<172?'İlkbahar':d>=172&&d<266?'Yaz':d>=266&&d<355?'Sonbahar':'Kış'}
+  var ZIT={'İlkbahar':'Sonbahar','Yaz':'Kış','Sonbahar':'İlkbahar','Kış':'Yaz'};
+  function gunUz(fi,dl){
+    var x=-Math.tan(fi)*Math.tan(dl);
+    if(x<=-1)return 24; if(x>=1)return 0;
+    return 24/Math.PI*Math.acos(x);
+  }
+  function saatYaz(h){
+    if(h>=23.995)return '24 sa (Güneş batmaz)';
+    if(h<=0.005)return '0 sa (Güneş doğmaz)';
+    var s=Math.floor(h),dk=Math.round((h-s)*60);if(dk===60){s++;dk=0}
+    return s+' sa '+dk+' dk';
+  }
+  /* hayalet Dünyalar */
+  var hay=$('#yorHayalet');
+  [[0,'21 Haz',-1],[90,'23 Eyl',1],[180,'21 Ara',1],[270,'21 Mar',-1]].forEach(function(o){
+    var a=o[0]*Math.PI/180,x=CX-RX*Math.cos(a),y=CY+RY*Math.sin(a);
+    var g=el('g',{opacity:.55},hay);
+    el('circle',{cx:x,cy:y,r:12,fill:'none',stroke:'var(--soluk)','stroke-width':1.5},g);
+    el('line',{x1:x-Math.sin(TILT)*18,y1:y+Math.cos(TILT)*18,x2:x+Math.sin(TILT)*18,y2:y-Math.cos(TILT)*18,stroke:'var(--soluk)','stroke-width':2},g);
+    var t=el('text',{x:x,y:y+(o[2]>0?36:-22),'text-anchor':'middle','font-size':16,class:'soluk'},g);t.textContent=o[1];
+  });
+  function ciz(d){
+    d=Math.max(1,Math.min(365,d));
+    var p=faz(d),a=p*Math.PI/180;
+    var x=CX-RX*Math.cos(a),y=CY+RY*Math.sin(a);
+    var yak=Math.sin(a); /* ön:+ arka:- */
+    var r=24+3*yak;
+    dunya.setAttribute('transform','translate('+x+','+y+')');
+    disk.setAttribute('r',r);
+    var L=r+14,tx=Math.sin(TILT)*L,ty=Math.cos(TILT)*L;
+    eks.setAttribute('x1',-tx);eks.setAttribute('y1',ty);eks.setAttribute('x2',tx);eks.setAttribute('y2',-ty);
+    kyaz.setAttribute('x',tx+8);kyaz.setAttribute('y',-ty-4);kyaz.textContent='K';
+    var hedef=yak<0?arka:on;
+    if(dunya.parentNode!==hedef){var odak=document.activeElement===dunya;hedef.appendChild(dunya);if(odak)dunya.focus()}
+    /* aydınlık yarı: Güneş'e bakan taraf */
+    var dx=CX-x,dy=CY-y,n=Math.sqrt(dx*dx+dy*dy);dx/=n;dy/=n;
+    var g=$('#dunyaGrad');
+    g.setAttribute('x1',0.5-0.5*dx);g.setAttribute('y1',0.5-0.5*dy);g.setAttribute('x2',0.5+0.5*dx);g.setAttribute('y2',0.5+0.5*dy);
+    var dl=23.44*Math.cos(a),dlr=dl*Math.PI/180;
+    var fi=+$('#yorEnlem').value*Math.PI/180;
+    var di=Math.round(d);
+    var ts=tarih(di);
+    $('#yorTarih').textContent=ts;
+    kayd.value=di;
+    dunya.setAttribute('aria-valuenow',di);dunya.setAttribute('aria-valuetext',ts);
+    kayd.setAttribute('aria-valuetext',ts);
+    var dik=Math.abs(dl)<0.4?'Ekvator (0°)':sayi(Math.abs(dl),1)+'° '+(dl>0?'Kuzey':'Güney');
+    $('#yorDik').textContent=dik;
+    var mk=mevsimK(di);
+    var uzK=gunUz(fi,dlr),uzG=gunUz(-fi,dlr);
+    var yukK=90-Math.abs(fi*180/Math.PI-dl),yukG=90-Math.abs(-fi*180/Math.PI-dl);
+    window.__ddOgle=yukK;
+    $('#yorK1').textContent=mk;
+    $('#yorK2').textContent='Gün: '+saatYaz(uzK)+' · öğle Güneşi '+Math.round(yukK)+'° yüksekte';
+    $('#yorG1').textContent=ZIT[mk];
+    $('#yorG2').textContent='Gün: '+saatYaz(uzG)+' · öğle Güneşi '+Math.round(yukG)+'° yüksekte';
+    var egik=Math.abs(dl)<0.4?'Eksen Güneş\'e doğru da uzağa da eğik değil; Güneş ışınları Ekvator\'a dik.':
+      (dl>0?'Kuzey Yarım Küre Güneş\'e doğru eğik: ışınlar kuzeye kaymış, gündüz uzun.':'Güney Yarım Küre Güneş\'e doğru eğik: ışınlar güneye kaymış, Kuzey\'de gündüz kısa.');
+    $('#yorOzet').textContent=ts+': '+egik;
+  }
+  var gunNo=172;
+  function set(d){gunNo=d;ciz(d)}
+  kayd.addEventListener('input',function(){set(+kayd.value)});
+  $$('[data-gun]').forEach(function(b){b.addEventListener('click',function(){set(+b.getAttribute('data-gun'))})});
+  $('#yorEnlem').addEventListener('change',function(){ciz(gunNo)});
+  /* sürükleme */
+  var surukle=false;
+  function noktadan(ev){
+    var pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;
+    var q=pt.matrixTransform(svg.getScreenCTM().inverse());
+    var ay=(q.y-CY)/RY,ax=(CX-q.x)/RX;
+    var p=Math.atan2(ay,ax)*180/Math.PI;
+    set(gunden(p));
+  }
+  svg.addEventListener('pointerdown',function(ev){surukle=true;try{svg.setPointerCapture(ev.pointerId)}catch(e){};svg.style.cursor='grabbing';noktadan(ev)});
+  svg.addEventListener('pointermove',function(ev){if(surukle)noktadan(ev)});
+  function birak(){surukle=false;svg.style.cursor='grab'}
+  svg.addEventListener('pointerup',birak);svg.addEventListener('pointercancel',birak);
+  dunya.addEventListener('keydown',function(ev){
+    var k=ev.key,s=0;
+    if(k==='ArrowRight'||k==='ArrowUp')s=1;else if(k==='ArrowLeft'||k==='ArrowDown')s=-1;
+    else if(k==='PageUp')s=10;else if(k==='PageDown')s=-10;
+    if(s){ev.preventDefault();set(Math.max(1,Math.min(365,gunNo+s)))}
+  });
+  set(172);
+})();
+
+/* ---------- (3) gölge boyu ---------- */
+(function(){
+  var kayd=$('#golKayd'); if(!kayd) return;
+  var CX=470, YER=200, H=100; /* çubuk 100 cm = 100 birim */
+  function say(x){return (Math.round(x*10)/10).toString().replace('.',',')}
+  function ciz(){
+    var a=+kayd.value, r=a*Math.PI/180, uz=H/Math.tan(r), ls=Math.min(uz,400);
+    var gx=CX-ls, ux=CX-90*Math.cos(r), uy=(YER-H)-90*Math.sin(r);
+    var g=$('#golGolge');g.setAttribute('x1',CX);g.setAttribute('x2',gx);
+    var i=$('#golIsin');i.setAttribute('x1',ux);i.setAttribute('y1',uy);i.setAttribute('x2',gx);i.setAttribute('y2',YER);
+    var gn=$('#golGunes');gn.setAttribute('cx',ux);gn.setAttribute('cy',uy);
+    $('#golAci').textContent=a+'°';
+    $('#golUz').textContent=say(uz)+' cm';
+    $('#golKat').textContent=say(uz/H)+' katı';
+    $('#golOzet').textContent= a>=70 ? 'Güneş yüksekte: ışınlar yere dik gibi geliyor, gölge kısa.' : a>=40 ? 'Güneş orta yükseklikte: gölge çubuktan biraz kısa ya da ona yakın.' : 'Güneş alçakta: ışınlar yere eğik geliyor, gölge uzun.';
+  }
+  kayd.addEventListener('input',ciz);ciz();
+  $$('[data-golge]').forEach(function(b){b.addEventListener('click',function(){kayd.value=b.getAttribute('data-golge');ciz()})});
+  var h4b=$('#golH4');
+  if(h4b)h4b.addEventListener('click',function(){
+    var y=window.__ddOgle; if(typeof y!=='number'){$('#golOzet').textContent='Önce H4\'teki yörünge oyuncağında bir tarih seç; sonra bu düğmeye dokun.';return}
+    kayd.value=Math.max(15,Math.min(90,Math.round(y)));ciz();
+    $('#golOzet').textContent='H4 oyuncağındaki öğle Güneşi ('+Math.round(y)+'°) alındı. '+$('#golOzet').textContent;
+  });
+})();
+})();
+</script>
+</body>
+</html>

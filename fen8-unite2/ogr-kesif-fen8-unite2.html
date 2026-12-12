@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>8. Sınıf Fen · Yaşamı Kolaylaştıran Kuvvet · Keşfet</title>
+<!-- Taslak: bilimsel içerik öğretmen kontrolünden geçmeden yayına alınmaz. İnternetsiz çalışır; dış kaynak yok. Program: TYMM 8. sınıf Fen Bilimleri, 2. ünite (tymm.meb.gov.tr/fen-bilimleri-dersi/unite/436). -->
+<style>
+:root{
+  --zemin:#f7f5ef; --yuzey:#ffffff; --metin:#1f2430; --soluk:#5b6270;
+  --ana:#2457c5; --ana-acik:#e6edfb; --dogru:#1f7a4d; --yanlis:#b3261e; --uyari:#a15c00;
+  --yaricap:14px; --golge:0 1px 3px rgba(0,0,0,.08);
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  /* bu sayfaya özel */
+  --ana-metin:#ffffff; --cizgi:#d9d6cb; --gunes:#f2a900; --sicak:#e8742c; --soguk:#2f7fd6;
+  --yanlis-acik:#fbe9e7; --dogru-acik:#e3f4ea; --uyari-acik:#fdf0dc;
+  --dunya-gece:#2b3a55; --dunya-gunduz:#5fa8e8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --zemin:#14171f; --yuzey:#1e222d; --metin:#e8eaf0; --soluk:#a3a9b7;
+    --ana:#8fb0f5; --ana-acik:#25304a; --dogru:#58c58a; --yanlis:#ff8a80; --uyari:#f0b35a;
+    --golge:0 1px 3px rgba(0,0,0,.5);
+    --ana-metin:#0d1220; --cizgi:#363b49; --gunes:#ffc933; --sicak:#f08a4b; --soguk:#6aa8f0;
+    --yanlis-acik:#3a2220; --dogru-acik:#1d3328; --uyari-acik:#3a2d17;
+    --dunya-gece:#1a2438; --dunya-gunduz:#5fa8e8;
+  }
+}
+*{box-sizing:border-box}
+html{font-size:106.25%; scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+body{margin:0; background:var(--zemin); color:var(--metin); line-height:1.6; font-size:1rem}
+a{color:var(--ana)}
+.atla{position:absolute; left:-999px; top:0; background:var(--ana); color:var(--ana-metin); padding:.75rem 1rem; z-index:20}
+.atla:focus{left:8px; top:8px}
+:focus-visible{outline:3px solid var(--ana); outline-offset:2px}
+header.ust{padding:1.25rem 1rem .5rem; max-width:820px; margin:0 auto}
+h1{font-size:1.6rem; line-height:1.25; margin:.2rem 0 .4rem}
+.rozet{display:inline-block; font-size:1rem; padding:.1rem .6rem; border-radius:999px; background:var(--uyari-acik); color:var(--uyari); border:1px solid var(--uyari)}
+.giris{color:var(--soluk); margin:.25rem 0 .75rem}
+
+/* içindekiler + ilerleme */
+.menu{position:sticky; top:0; z-index:10; background:var(--zemin); border-bottom:1px solid var(--cizgi); padding:.5rem 0}
+.menu-ic{max-width:820px; margin:0 auto; padding:0 1rem}
+.ilerleme{display:flex; align-items:center; gap:.6rem; margin-bottom:.4rem}
+.ilerleme .cubuk{flex:1 1 50px; height:10px; background:var(--cizgi); border-radius:999px; overflow:hidden}
+.ilerleme .cubuk i{display:block; height:100%; width:0; background:var(--dogru); transition:width .3s}
+.ilerleme b{font-variant-numeric:tabular-nums}
+.chips{display:flex; gap:.4rem; overflow-x:auto; padding-bottom:.25rem; -webkit-overflow-scrolling:touch; scrollbar-width:thin}
+.chips a{flex:0 0 auto; min-height:44px; display:inline-flex; align-items:center; gap:.35rem; padding:.2rem .8rem; border:1px solid var(--cizgi); background:var(--yuzey); border-radius:999px; text-decoration:none; color:var(--metin); font-size:1rem; white-space:nowrap}
+.chips a[aria-current="true"]{border-color:var(--ana); background:var(--ana-acik)}
+.chips a .no{font-weight:700; color:var(--ana)}
+.chips a .ok{display:none; color:var(--dogru); font-weight:700}
+.chips a.okundu .ok{display:inline}
+
+main{max-width:820px; margin:0 auto; padding:0 1rem 3rem}
+section.halka{background:var(--yuzey); border-radius:var(--yaricap); box-shadow:var(--golge); padding:1rem 1.1rem 1.2rem; margin:1.1rem 0; scroll-margin-top:130px; border:1px solid var(--cizgi)}
+section.halka h2{font-size:1.3rem; line-height:1.3; margin:.1rem 0 .6rem}
+section.halka h2 .no{display:inline-block; min-width:2.2rem; text-align:center; background:var(--ana); color:var(--ana-metin); border-radius:8px; padding:0 .4rem; margin-right:.45rem; font-size:1rem}
+h3{font-size:1.05rem; margin:1rem 0 .3rem}
+p{margin:.5rem 0}
+.ornek,.yanilgi,.dene,.yokla{border-radius:12px; padding:.75rem .9rem; margin:.9rem 0}
+.ornek{background:var(--ana-acik); border-left:5px solid var(--ana)}
+.yanilgi{background:var(--uyari-acik); border-left:5px solid var(--uyari)}
+.yanilgi strong:first-child,.ornek strong:first-child{display:block}
+.dene{background:var(--zemin); border:2px dashed var(--ana)}
+.dene h3{margin-top:0}
+.yokla{background:var(--zemin); border:1px solid var(--cizgi)}
+.etiket{font-weight:700}
+.not{color:var(--soluk)}
+
+button,select,input[type=range]{font:inherit}
+.btn{min-height:44px; min-width:44px; padding:.35rem .9rem; border-radius:10px; border:1px solid var(--ana); background:var(--yuzey); color:var(--metin); cursor:pointer}
+.btn:hover{background:var(--ana-acik)}
+.btn[aria-pressed="true"]{background:var(--ana); color:var(--ana-metin)}
+.btn.birincil{background:var(--ana); color:var(--ana-metin)}
+.btn.okundu-btn[aria-pressed="true"]{background:var(--dogru); border-color:var(--dogru); color:#fff}
+@media (prefers-color-scheme: dark){ .btn.okundu-btn[aria-pressed="true"]{color:#0d1220} }
+.satir{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.5rem 0}
+.sag-alt{margin-top:.8rem}
+
+/* yoklama */
+.soru{border:0; padding:0; margin:.2rem 0 1rem}
+.soru legend{font-weight:600; padding:0; margin-bottom:.4rem}
+.sik{display:block; width:100%; text-align:left; min-height:44px; margin:.3rem 0; padding:.4rem .8rem; border-radius:10px; border:1px solid var(--cizgi); background:var(--yuzey); color:var(--metin); cursor:pointer}
+.sik:hover:not(:disabled){border-color:var(--ana)}
+.sik.yanlis{border-color:var(--yanlis); background:var(--yanlis-acik)}
+.sik.dogru{border-color:var(--dogru); background:var(--dogru-acik)}
+.sik:disabled{cursor:default}
+.geri{margin:.4rem 0 0; min-height:1.5rem}
+.geri.d{color:var(--dogru)} .geri.y{color:var(--yanlis)} .geri.i{color:var(--uyari)}
+
+/* etkileşim çizimleri */
+svg.cizim{width:100%; height:auto; display:block; background:var(--yuzey); border:1px solid var(--cizgi); border-radius:12px}
+svg text{fill:var(--metin); font-family:inherit}
+svg .soluk{fill:var(--soluk)}
+.kutu-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.6rem; margin:.7rem 0}
+.kart{background:var(--yuzey); border:1px solid var(--cizgi); border-radius:12px; padding:.6rem .8rem}
+.kart h4{margin:0 0 .2rem; font-size:1rem}
+.kart .buyuk{font-size:1.25rem; font-weight:700}
+.kayd{display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; margin:.6rem 0}
+.kayd label{font-weight:600}
+input[type=range]{flex:1 1 220px; min-height:44px; accent-color:var(--ana)}
+select{min-height:44px; padding:.2rem .5rem; border-radius:10px; border:1px solid var(--ana); background:var(--yuzey); color:var(--metin)}
+.olcu{height:14px; background:var(--cizgi); border-radius:999px; overflow:hidden}
+.olcu i{display:block; height:100%; background:var(--gunes); width:100%}
+
+footer{max-width:820px; margin:0 auto; padding:1rem 1rem 3rem; color:var(--soluk)}
+@keyframes akis{to{stroke-dashoffset:-24}}
+.akim{stroke-dasharray:8 8; animation:akis 1s linear infinite}
+@media (max-width:520px){
+  h1{font-size:1.4rem}
+  section.halka{padding:.8rem .8rem 1rem}
+}
+</style>
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<header class="ust">
+  <span class="rozet">Taslak · öğretmen kontrolü bekliyor</span>
+  <h1>Yaşamı Kolaylaştıran Kuvvet · Keşfet</h1>
+  <p class="giris">8. sınıf Fen Bilimleri, 2. ünite. Sekiz küçük halkayı sırayla oku, dokun ve dene, kendini yokla. Hiçbir yere ad yazman gerekmez; ilerlemen yalnız bu cihazda kalır.</p>
+</header>
+
+<nav class="menu" aria-label="Halka içindekiler">
+  <div class="menu-ic">
+    <div class="ilerleme">
+      <span>Okunan: <b id="ilerSayi">0/8</b></span>
+      <div class="cubuk" role="progressbar" aria-label="Okunan halka sayısı" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="ilerCubuk"><i></i></div>
+      <button type="button" class="btn" id="sifirla">Sıfırla</button>
+    </div>
+    <div class="chips" id="chips">
+      <a href="#h1"><span class="no">H1</span> İş ve enerji <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h2"><span class="no">H2</span> Basit makine <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h3"><span class="no">H3</span> Kaldıraç <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h4"><span class="no">H4</span> Makaralar <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h5"><span class="no">H5</span> Eğik düzlem ve vida <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h6"><span class="no">H6</span> Çıkrık, çark, kasnak <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h7"><span class="no">H7</span> Sınıflandırma <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h8"><span class="no">H8</span> Model tasarlama <span class="ok" aria-hidden="true">✓</span></a>
+    </div>
+  </div>
+</nav>
+
+<main id="icerik">
+
+<!-- ============ H1 ============ -->
+<section class="halka" id="h1" aria-labelledby="h1b">
+  <h2 id="h1b"><span class="no">H1</span>İş, enerji ve enerjinin korunumu</h2>
+  <p>Bu halka bir <strong>hazırlık halkasıdır</strong>. Basit makineleri anlamak için iki şeyi bilmen gerekir.</p>
+  <p><strong>İş:</strong> Bir cisme kuvvet uygulayıp onu kuvvetin yönünde yer değiştirirsen fiziksel anlamda <em>iş</em> yapmış olursun. Kuvvet de, yer değiştirme de gerekir. Duvarı var gücünle itip duvar kıpırdamıyorsa iş yapılmamıştır.</p>
+  <p><strong>Enerjinin korunumu:</strong> Enerji yok olmaz, yoktan var da olmaz. Yalnızca bir türden başka bir türe dönüşür. Yapılan iş, cisme aktarılan enerjiye eşittir (sürtünme önemsizse).</p>
+  <!-- KONTROL: TYMM'de "iş" ve "enerjinin korunumu" bu ünitenin temel kabulleri (önkoşul). Tanım ders kitabıyla uyumlu mu? Burada iş = kuvvet × yer değiştirme yalnızca fikir düzeyinde anlatıldı. -->
+  <div class="ornek"><strong>Örnek</strong>
+    Bir kutuyu yerden alıp rafa koyuyorsun. Kutuya kuvvet uyguladın ve kutu yükseldi: iş yaptın. Kutunun kazandığı yükseklik enerjisi, senin yaptığın işe eşit. Enerji yoktan var olmadı; senin kas enerjin kutunun enerjisine dönüştü.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Makineler enerji üretir ya da işi azaltır." Hayır. Enerji korunur; makineler yalnızca işi <em>kolaylaştırır</em>.</div>
+  <div class="yokla" data-yokla="h1"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h1" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H2 ============ -->
+<section class="halka" id="h2" aria-labelledby="h2b">
+  <h2 id="h2b"><span class="no">H2</span>Basit makine, giriş ve çıkış kuvveti</h2>
+  <p><strong>Basit makine</strong>, işi kolaylaştırmak için kullandığımız basit araçtır. Kuvvetin büyüklüğünü, yönünü ya da kuvvetin etki ettiği yolu değiştirir.</p>
+  <p>Makineyi çalıştıran, bizim uyguladığımız kuvvete <strong>giriş kuvveti</strong> denir. Makinenin yüke uyguladığı kuvvete <strong>çıkış kuvveti</strong> denir. Giriş kuvveti çıkış kuvvetinden küçükse <em>kuvvetten kazanç</em> vardır.</p>
+  <p><strong>Çok önemli kural:</strong> Kuvvetten kazanırsan yoldan kaybedersin. Kuvvet yarıya inerse yol iki katına çıkar. Böylece yapılan iş aynı kalır.</p>
+  <!-- KONTROL: TYMM sınırlaması: basit makineler formüle girilmeden, yalnızca oran-orantı ile incelenir. Burada hesap formülü yok; "biri yarıya inerse öbürü iki katına çıkar" oran fikri verildi. -->
+  <div class="ornek"><strong>Örnek</strong>
+    100 N'luk kuvvetle 1 m çekmek yerine 50 N'luk kuvvetle 2 m çekebilirsin. Daha az kuvvet uyguladın ama daha uzun yol çektin. Kuvvet yarıya indi, yol iki katına çıktı; yaptığın iş aynı kaldı.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Basit makineyle hem daha az kuvvet uygularım hem de daha kısa yol çekerim." Hayır. İkisini birden kazanamazsın; biri kazanılırsa öteki kaybedilir.</div>
+  <div class="yokla" data-yokla="h2"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h2" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H3 ============ -->
+<section class="halka" id="h3" aria-labelledby="h3b">
+  <h2 id="h3b"><span class="no">H3</span>Kaldıraç</h2>
+  <p><strong>Kaldıraç</strong>, bir <em>destek noktası</em> etrafında dönebilen sert bir çubuktur. Destek noktasından yüke olan uzaklığa <strong>yük kolu</strong>, kuvvetin uygulandığı yere olan uzaklığa <strong>kuvvet kolu</strong> denir.</p>
+  <p>Kuvvet kolu yük kolundan ne kadar uzunsa, yükü dengelemek için gereken kuvvet o kadar küçüktür. Kuvvet kolu yük kolunun 2 katıysa kuvvet yükün yarısı kadar olur. Kuvvet kolu 4 katıysa kuvvet yükün dörtte biri olur.</p>
+  <div class="dene" id="deneKaldirac">
+    <h3>Dokun ve dene: Kaldıraç</h3>
+    <p>Yük hep 60 N ve yük kolu 20 cm. Kaydırıcıyla kuvvet kolunu değiştir ve gereken kuvvete bak.</p>
+    <svg class="cizim" id="kalSvg" viewBox="0 0 520 190" role="img" aria-label="Bir kaldıraç. Sol uçta 60 Newton'luk yük asılı, destek noktası solda. Kuvvet kolunun uzunluğu kaydırıcıyla değişir. Sonuçlar aşağıdaki yazılarda da verilir.">
+      <polygon id="kalDestek" fill="var(--soluk)"/>
+      <rect id="kalCubuk" y="92" height="10" rx="3" fill="var(--metin)"/>
+      <rect id="kalYuk" y="50" width="46" height="42" rx="4" fill="var(--ana-acik)" stroke="var(--ana)" stroke-width="2"/>
+      <text id="kalYukY" y="77" font-size="16" font-weight="700" text-anchor="middle">60 N</text>
+      <line id="kalOk" y1="30" stroke="var(--yanlis)" stroke-width="4" stroke-linecap="round"/>
+      <polygon id="kalOkU" fill="var(--yanlis)"/>
+      <text id="kalFY" y="22" font-size="16" font-weight="700" text-anchor="middle">F</text>
+      <text id="kalKol1" y="150" font-size="14" text-anchor="middle" class="soluk">yük kolu 20 cm</text>
+      <text id="kalKol2" y="174" font-size="14" text-anchor="middle" class="soluk">kuvvet kolu</text>
+    </svg>
+    <div class="kayd">
+      <label for="kalKayd">Kuvvet kolu: <b id="kalKol">20 cm</b></label>
+      <input type="range" id="kalKayd" min="10" max="100" step="10" value="20" aria-describedby="kalOzet">
+    </div>
+    <div class="kutu-grid">
+      <div class="kart"><h4>Kuvvet kolu / yük kolu</h4><div class="buyuk" id="kalOran">1 kat</div></div>
+      <div class="kart"><h4>Gereken kuvvet</h4><div class="buyuk" id="kalKuv">60 N</div></div>
+    </div>
+    <p id="kalOzet" aria-live="polite"></p>
+    <!-- KONTROL: Çubuğun ağırlığı ve sürtünme önemsiz kabul edildi. Kuvvet kolu kaç kat uzarsa kuvvet o kadar kat azalır; ekranda hesap formülü gösterilmedi, oran olarak anlatıldı. -->
+  </div>
+  <div class="ornek"><strong>Örnek</strong>
+    Tahterevallide ağır arkadaşın desteğe yakın, hafif arkadaşın desteğe uzak oturursa denge kurulur. 40 kg'lık biri desteğe 1 m uzaktaysa, 20 kg'lık biri 2 m uzakta oturmalıdır.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Denge için kollar hep eşit uzunlukta olmalı." Hayır. Kollar eşit olursa yalnızca yükler eşitken denge olur. Kollar farklıysa kuvvetler de farklı olur.</div>
+  <div class="yokla" data-yokla="h3"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h3" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H4 ============ -->
+<section class="halka" id="h4" aria-labelledby="h4b">
+  <h2 id="h4b"><span class="no">H4</span>Sabit ve hareketli makara, makara sistemi</h2>
+  <p><strong>Sabit makara</strong> bir yere bağlıdır ve yerinde döner. Kuvvetin yalnızca <em>yönünü</em> değiştirir; kuvvetten de yoldan da kazanç sağlamaz. Bayrağı yukarı çekmek için ipi aşağı çekersin.</p>
+  <p><strong>Hareketli makara</strong> yükle birlikte yukarı çıkar. Yük iki ip parçasına paylaşılır; bu yüzden kuvvet yükün <em>yarısı</em> kadar olur. Karşılığında ipi iki kat uzun çekersin.</p>
+  <p><strong>Makara sistemi</strong>, sabit ve hareketli makaraların birlikte kullanılmasıdır. Sabit makara yönü değiştirir, hareketli makara kuvveti azaltır.</p>
+  <div class="dene" id="deneMakara">
+    <h3>Dokun ve dene: Makaralar</h3>
+    <p>60 N'luk yükü 1 m yukarı çıkarıyorsun. Bir düzenek seç, kuvvete ve çekilen ip uzunluğuna bak.</p>
+    <div class="satir" role="group" aria-label="Makara düzeneği seç">
+      <button type="button" class="btn" data-mak="sabit" aria-pressed="false">Sabit makara</button>
+      <button type="button" class="btn" data-mak="hareketli" aria-pressed="false">Hareketli makara</button>
+      <button type="button" class="btn" data-mak="sistem" aria-pressed="false">Sabit + hareketli</button>
+    </div>
+    <div class="kutu-grid">
+      <div class="kart"><h4>Gereken kuvvet</h4><div class="buyuk" id="makKuv">–</div></div>
+      <div class="kart"><h4>Çekilen ip uzunluğu</h4><div class="buyuk" id="makYol">–</div></div>
+      <div class="kart"><h4>Kuvvetin yönü</h4><div class="buyuk" id="makYon">–</div></div>
+    </div>
+    <p id="makOzet" aria-live="polite">Bir düzenek seç.</p>
+    <!-- KONTROL: Makara ağırlıkları ve sürtünme önemsiz kabul edildi. "Sabit + hareketli" tek sabit ve tek hareketli makaralı sistem (kuvvet yarıya iner, yol iki katına çıkar, yön değişir). Çok makaralı palanga anlatılmadı. -->
+  </div>
+  <div class="ornek"><strong>Örnek</strong>
+    Bayrak direğinde sabit makara vardır: aşağı çekersin, bayrak yukarı çıkar. İnşaatta kullanılan vinçte hareketli makaralar vardır: ağır yükü az kuvvetle kaldırır, ama halatı uzun çekersin.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Sabit makara kuvveti yarıya indirir." Hayır. Kuvveti yarıya indiren hareketli makaradır. Sabit makara yalnızca yönü değiştirir.</div>
+  <div class="yokla" data-yokla="h4"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h4" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H5 ============ -->
+<section class="halka" id="h5" aria-labelledby="h5b">
+  <h2 id="h5b"><span class="no">H5</span>Eğik düzlem ve vida</h2>
+  <p><strong>Eğik düzlem</strong> (rampa), yükü doğrudan yukarı kaldırmak yerine yatık bir yüzeyden çıkarmaktır. Eğim ne kadar azsa (rampa ne kadar uzunsa) gereken kuvvet o kadar küçüktür, ama kat edilen yol uzar.</p>
+  <p><strong>Vida</strong>, bir silindirin etrafına sarılmış eğik düzlemdir. Dişleri ne kadar sıksa vida o kadar az kuvvetle döner, ama o kadar çok dönmek gerekir.</p>
+  <div class="dene" id="deneEgik">
+    <h3>Dokun ve dene: Eğik düzlem</h3>
+    <p>200 N'luk bir yükü 1 m yukarı çıkarıyorsun. Rampanın uzunluğunu değiştir.</p>
+    <svg class="cizim" id="egSvg" viewBox="0 0 520 170" role="img" aria-label="Bir rampa. Yükseklik hep 1 metre. Rampanın uzunluğu kaydırıcıyla değişir; rampa uzadıkça gereken kuvvet azalır. Sonuçlar aşağıdaki yazılarda da verilir.">
+      <line x1="10" y1="140" x2="510" y2="140" stroke="var(--cizgi)" stroke-width="2"/>
+      <polygon id="egUcgen" fill="var(--gunes)" opacity=".35"/>
+      <line id="egEgim" stroke="var(--metin)" stroke-width="4" stroke-linecap="round"/>
+      <rect id="egYuk" width="22" height="22" rx="3" fill="var(--ana-acik)" stroke="var(--ana)" stroke-width="2"/>
+      <text x="14" y="26" font-size="14" class="soluk">Yükseklik hep 1 m</text>
+    </svg>
+    <div class="kayd">
+      <label for="egKayd">Rampanın uzunluğu: <b id="egUz">2 m</b></label>
+      <input type="range" id="egKayd" min="1" max="5" step="0.5" value="2" aria-describedby="egOzet">
+    </div>
+    <div class="kutu-grid">
+      <div class="kart"><h4>Gereken kuvvet</h4><div class="buyuk" id="egKuv">100 N</div></div>
+      <div class="kart"><h4>Kat edilen yol</h4><div class="buyuk" id="egIs">2 m</div></div>
+    </div>
+    <p id="egOzet" aria-live="polite"></p>
+    <!-- KONTROL: Sürtünme önemsiz kabul edildi. Rampa 2 kat uzayınca kuvvet yarıya iner (oran-orantı); iş çarpımı ekranda gösterilmedi (TYMM formüle girmiyor). -->
+  </div>
+  <div class="ornek"><strong>Örnek</strong>
+    Bir dağ yolu dik tırmanmak yerine kıvrılarak uzar. Yol uzar ama yokuş az eğimli olur; araç daha az kuvvetle çıkar. Vida da böyledir: sık dişli vida az kuvvetle ama çok dönüşle girer.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Rampa uzun olunca iş azalır." Hayır. Kuvvet azalır, yol uzar; yapılan iş aynı kalır.</div>
+  <div class="yokla" data-yokla="h5"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h5" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H6 ============ -->
+<section class="halka" id="h6" aria-labelledby="h6b">
+  <h2 id="h6b"><span class="no">H6</span>Çıkrık, çark ve kasnaklar</h2>
+  <p><strong>Çıkrık</strong>, bir silindirin (ipin sarıldığı yer) ve ona bağlı bir kolun birlikte dönmesidir. Kolun yarıçapı silindirin yarıçapından <em>büyükse</em> kuvvetten kazanç vardır. Kol silindirin 3 katıysa kuvvet 3 kat azalır.</p>
+  <p><strong>Çarklar</strong> birbirine geçen dişlilerdir. Hareketi birbirine aktarırlar ve <em>zıt yönde</em> dönerler. <strong>Kasnaklar</strong> bir kayışla birbirine bağlıdır. Büyük kasnak, küçüğe göre daha yavaş (daha az tur) döner.</p>
+  <!-- KONTROL: Çark ve kasnakta dişli sayısı/çevre oranı formülü verilmedi; yalnız "büyük olan daha az döner" ve yarıçap oranı fikri anlatıldı (TYMM: formüle girilmez). -->
+  <div class="ornek"><strong>Örnek</strong>
+    Kuyudan su çeken çıkrığın kolu uzundur, ipin sarıldığı silindir inceydi. Kolu uzun tuttuğun için ağır kovayı az kuvvetle çıkarırsın ama kolu çok çevirmen gerekir. Bisikletin zinciri iki dişliyi bağlar; pedalın dişlisi büyükse tekerlek dişlisi küçük olduğundan tekerlek pedaldan daha çok döner.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Bağlı iki çark hep aynı yönde döner." Hayır. Dişleri birbirine geçen çarklar zıt yönde döner.</div>
+  <div class="yokla" data-yokla="h6"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h6" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H7 ============ -->
+<section class="halka" id="h7" aria-labelledby="h7b">
+  <h2 id="h7b"><span class="no">H7</span>Basit makineleri sınıflandırma ve bileşik makine</h2>
+  <p>Sekiz basit makine var: <strong>kaldıraç, sabit makara, hareketli makara, makara sistemi, eğik düzlem, çıkrık, vida, çark ve kasnaklar</strong>. Bunları kullanım amaçlarına göre gruplayabiliriz:</p>
+  <ul>
+    <li><strong>Kuvvetten kazanç sağlayanlar:</strong> kaldıraç (kuvvet kolu uzunsa), hareketli makara, makara sistemi, eğik düzlem, vida, çıkrık.</li>
+    <li><strong>Yoldan (hızdan) kazanç sağlayanlar:</strong> kuvvet kolu kısa olan kaldıraç, küçük çarkı büyük çarkla döndüren düzenekler.</li>
+    <li><strong>Yönü değiştirenler:</strong> sabit makara, dişlileri geçmiş çarklar.</li>
+  </ul>
+  <p><strong>Bileşik makine</strong>, iki ya da daha çok basit makinenin birlikte çalıştığı araçtır. Bisiklet, makas ve vinç örnektir. Bileşik makinelerde de enerji korunur.</p>
+  <!-- KONTROL: TYMM'de gruplama ölçütleri "kuvvetten veya yoldan kazanç, kuvvetin yönünü değiştirme, enerji türünü başka türe dönüştürme" olarak geçiyor. "Enerji türünü dönüştürme" (ör. çıkrığı çevirerek ip/kuvvet) bu sayfada yalnızca anıldı. Bileşik makinede sadece avantaj/nitelik düzeyi anlatıldı, hesap yok. -->
+  <div class="ornek"><strong>Örnek</strong>
+    Bisiklette pedal kolu (kaldıraç/çıkrık gibi), zincir ve dişli çarklar birlikte çalışır. Makasta iki kaldıraç, tek bir destek noktasında birleşir.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Elektrik motoru ya da kalem bir basit makinedir." Basit makineler sınırlı bir listedir; elektrik motoru basit makine değildir.</div>
+  <div class="yokla" data-yokla="h7"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h7" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H8 ============ -->
+<section class="halka" id="h8" aria-labelledby="h8b">
+  <h2 id="h8b"><span class="no">H8</span>Model tasarlama</h2>
+  <p>İş kolaylığı sağlayacak bir basit makine modeli tasarlarken şu sırayı izle:</p>
+  <ol>
+    <li><strong>Problemi belirle:</strong> Hangi işi kolaylaştırmak istiyorsun? (Ağır yük, yüksek yer, dönme…)</li>
+    <li><strong>Uygun basit makineyi seç:</strong> Kuvvetten kazanç mı, yön değiştirmek mi istiyorsun?</li>
+    <li><strong>Modeli yap ve dene.</strong></li>
+    <li><strong>Sonuçlara göre yenile:</strong> İşe yaramayan yeri düzelt (ör. kuvvet kolunu uzat).</li>
+  </ol>
+  <!-- KONTROL: TYMM FB.8.2.2 bir performans görevidir (model önerir, yeni kanıta göre yeniler). Sayfada yalnızca süreç özetlendi; model yapma etkinliği sınıfta/evde yapılır. -->
+  <div class="ornek"><strong>Örnek</strong>
+    Kardeşinin ağır oyuncak sandığını yüksek bir rafa koymak istiyorsun. Uzun bir rampa yaparsan (eğik düzlem) az kuvvetle çıkarırsın. İlk deneyde rampa çok dikse, eğimi azaltmak için uzatırsın: modeli deneme sonucuna göre yenilemiş olursun.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Bir kere yaptım, bitti." Tasarım denenir ve sonuçlara göre yenilenir; ilk model nadiren kusursuzdur.</div>
+  <div class="yokla" data-yokla="h8"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h8" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+</main>
+<footer>
+  <p>Sekiz halkayı da okuduktan sonra teşhis testine geçebilirsin: <a href="ogr-teshis-fen8-unite2.html">Teşhis testi</a>.</p>
+  <p class="not">Bu sayfa taslaktır; içerik öğretmen kontrolünden geçmeden yayına alınmaz.</p>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var ON='dd-fen8u2-';
+var $=function(s,k){return (k||document).querySelector(s)};
+var $$=function(s,k){return Array.prototype.slice.call((k||document).querySelectorAll(s))};
+var NS='http://www.w3.org/2000/svg';
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function sayi(x,o){return x.toFixed(o===undefined?1:o).replace('.',',')}
+function ls(f){try{return f()}catch(e){return null}}
+
+/* ---------- ilerleme ---------- */
+var H=['h1','h2','h3','h4','h5','h6','h7','h8'];
+var okunan={};
+function oku(){H.forEach(function(h){okunan[h]=ls(function(){return localStorage.getItem(ON+'okundu-'+h)})==='1'})}
+function ciz(){
+  var n=0;
+  H.forEach(function(h){
+    if(okunan[h])n++;
+    var b=$('[data-okundu="'+h+'"]');
+    b.setAttribute('aria-pressed',okunan[h]?'true':'false');
+    b.textContent=okunan[h]?'✓ Okudum (geri almak için dokun)':'Bu halkayı okudum';
+    $('#chips a[href="#'+h+'"]').classList.toggle('okundu',okunan[h]);
+  });
+  $('#ilerSayi').textContent=n+'/8';
+  var c=$('#ilerCubuk');c.setAttribute('aria-valuenow',n);c.firstElementChild.style.width=(n/8*100)+'%';
+}
+$$('[data-okundu]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var h=b.getAttribute('data-okundu');okunan[h]=!okunan[h];
+    ls(function(){localStorage.setItem(ON+'okundu-'+h,okunan[h]?'1':'0')});ciz();
+  });
+});
+$('#sifirla').addEventListener('click',function(){
+  if(!window.confirm('Okundu işaretlerinin hepsi silinsin mi?'))return;
+  H.forEach(function(h){okunan[h]=false;ls(function(){localStorage.removeItem(ON+'okundu-'+h)})});ciz();
+});
+oku();ciz();
+
+/* menüde bulunulan bölümü işaretle */
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        $$('#chips a').forEach(function(a){a.removeAttribute('aria-current')});
+        var a=$('#chips a[href="#'+e.target.id+'"]');
+        a.setAttribute('aria-current','true');
+        var ch=$('#chips');
+        if(ch.scrollWidth>ch.clientWidth){ch.scrollLeft=a.offsetLeft-ch.clientWidth/2+a.offsetWidth/2}
+      }
+    });
+  },{rootMargin:'-30% 0px -60% 0px'});
+  $$('section.halka').forEach(function(s){io.observe(s)});
+}
+
+/* ---------- kendini yokla ---------- */
+var SORU={
+ h1:[
+  {q:'Hangi durumda fiziksel anlamda iş yapılmış olur?',
+   s:['Duvarı itiyorsun ama duvar kıpırdamıyor','Bir kutuyu kaldırıp rafa koyuyorsun','Ödev yaparken yoruluyorsun'],d:1,
+   i:'İş için hem kuvvet hem yer değiştirme gerekir.',
+   a:'Kutuya kuvvet uyguladın ve kutu yer değiştirdi; fiziksel anlamda iş yapıldı.'},
+  {q:'Enerjinin korunumu ne demektir?',
+   s:['Enerji bazen yok olur','Enerji yok edilemez, yalnız bir türden başka türe dönüşür','Makineler enerji üretir'],d:1,
+   i:'Sürtünen ellerin ısınmasını düşün: enerji nereye gitti?',
+   a:'Enerji yoktan var olmaz, yok da olmaz; şekil değiştirir.'}],
+ h2:[
+  {q:'Bir basit makineyle kuvvetten kazanç sağlıyorsan ne olur?',
+   s:['Yoldan da kazanç sağlarsın','Yoldan kaybedersin','İş azalır'],d:1,
+   i:'Kuvvet yarıya inerse yol ne olmalı ki iş aynı kalsın?',
+   a:'Kuvvetten kazanç yoldan kayıp getirir; iş aynı kalır.'},
+  {q:'Giriş kuvveti çıkış kuvvetinden küçükse ne söylenir?',
+   s:['Kuvvetten kazanç vardır','Yoldan kazanç yoktur ama enerji artar','Makine çalışmaz'],d:0,
+   i:'Giriş kuvvetini sen uyguluyorsun. Küçükse işin kolaylaştı mı?',
+   a:'Daha küçük kuvvetle daha büyük bir çıkış kuvveti elde ediyorsan kuvvetten kazanç vardır.'}],
+ h3:[
+  {q:'Kuvvet kolu yük kolunun 2 katıysa, yükü dengelemek için kuvvet ne kadar olmalıdır?',
+   s:['Yükün yarısı kadar','Yükün 2 katı kadar','Yükle aynı'],d:0,
+   i:'Yukarıdaki kaydırıcıda kuvvet kolunu 40 cm yap (yük kolu 20 cm). Kuvvete bak.',
+   a:'Kuvvet kolu uzadıkça kuvvet azalır: kol 2 katıysa kuvvet yarıya iner.'},
+  {q:'20 kg\'lık Bora, 40 kg\'lık Ali ile tahterevalli dengede olsun. Ali desteğe 1 m uzaktaysa Bora desteğe kaç m uzakta oturmalı?',
+   s:['0,5 m','1 m','2 m'],d:2,
+   i:'Hafif olan kişi desteğe yakın mı uzak mı oturmalı?',
+   a:'Bora\'nın kütlesi yarı olduğu için kolu iki kat uzun olmalı: 2 m.'}],
+ h4:[
+  {q:'Sabit makara ne yapar?',
+   s:['Kuvveti yarıya indirir','Kuvvetin yönünü değiştirir','Yolu yarıya indirir'],d:1,
+   i:'Yukarıdaki oyuncakta "Sabit makara" düğmesini seç. Kuvvet ve ip uzunluğu değişiyor mu?',
+   a:'Sabit makara yalnızca yönü değiştirir; kuvvet ve yol değişmez.'},
+  {q:'Tek hareketli makarayla yük 1 m yukarı çıkarılırsa ip kaç m çekilir?',
+   s:['0,5 m','1 m','2 m'],d:2,
+   i:'Hareketli makarada kuvvet yarıya iner. Yol ne olur?',
+   a:'Kuvvet yarıya inince yol iki katına çıkar: 2 m çekilir.'}],
+ h5:[
+  {q:'Rampa uzadıkça (eğim azaldıkça) yükü çıkarmak için gereken kuvvet ne olur?',
+   s:['Azalır','Artar','Değişmez'],d:0,
+   i:'Yukarıdaki kaydırıcıyı 5 m\'ye getir. Kuvvete bak.',
+   a:'Rampa uzadıkça kuvvet azalır; ama yol uzar ve iş aynı kalır.'},
+  {q:'Sık dişli bir vida için hangisi doğrudur?',
+   s:['Daha az kuvvetle, ama daha çok dönüşle girer','Daha çok kuvvetle, daha az dönüşle girer','Hiç dönmeden girer'],d:0,
+   i:'Vida, silindire sarılmış bir eğik düzlemdir. Sık dişli vida dik mi yatık mı bir rampa gibi?',
+   a:'Sık dişli vida yatık bir rampa gibidir: az kuvvet, çok dönüş.'}],
+ h6:[
+  {q:'Çıkrıkta kuvvetten kazanç için kol yarıçapı nasıl olmalıdır?',
+   s:['Silindir yarıçapından küçük','Silindir yarıçapından büyük','Silindirle eşit'],d:1,
+   i:'Kolu uzun tutarsan kuvvet kolu uzar. Bu iyi mi kötü mü?',
+   a:'Kol silindirden büyükse kuvvet azalır.'},
+  {q:'Dişlileri birbirine geçmiş iki çark nasıl döner?',
+   s:['Aynı yönde','Zıt yönde','Hiç dönmez'],d:1,
+   i:'İki elini birbirine geçirip çevirdiğini düşün.',
+   a:'Geçmiş dişliler hareketi aktarır ve zıt yönde döner.'}],
+ h7:[
+  {q:'Aşağıdakilerden hangisi basit makine değildir?',
+   s:['Makara','Eğik düzlem','Elektrik motoru'],d:2,
+   i:'Hangisi elektrikle çalışıyor?',
+   a:'Elektrik motoru elektrik enerjisini harekete çevirir; basit makine listesinde yoktur.'},
+  {q:'Bileşik makine nedir?',
+   s:['İki ya da daha çok basit makinenin birlikte çalıştığı araç','Yalnız elektrikle çalışan araç','Tek bir kaldıraç'],d:0,
+   i:'"Bileşik" sözcüğü birleşmiş şeyleri anlatır.',
+   a:'Bisiklet, makas ve vinç gibi araçlar birden çok basit makineden oluşur.'}],
+ h8:[
+  {q:'Model tasarlarken ilk adım nedir?',
+   s:['Hemen malzemeleri kesmek','Problemi ve ihtiyacı belirlemek','Arkadaşının modelini kopyalamak'],d:1,
+   i:'Çözeceğin sorunu bilmeden hangi aracı seçersin?',
+   a:'Önce ihtiyaç ve problem belirlenir; sonra uygun basit makine seçilir.'},
+  {q:'Modelin yükü kaldıramıyor. En doğru davranış nedir?',
+   s:['Modeli bırakmak','Deney sonucuna göre modeli yenilemek (ör. kuvvet kolunu uzatmak)','Hiçbir şeyi değiştirmeden tekrar denemek'],d:1,
+   i:'Tasarım süreci sonuçlara göre geliştirilir.',
+   a:'Model, yeni kanıtlara göre yenilenir.'}]
+};
+$$('[data-yokla]').forEach(function(kutu){
+  var h=kutu.getAttribute('data-yokla');
+  SORU[h].forEach(function(q,qi){
+    var fs=document.createElement('fieldset');fs.className='soru';
+    var lg=document.createElement('legend');lg.textContent=(qi+1)+'. '+q.q;fs.appendChild(lg);
+    var ipB=document.createElement('button');ipB.type='button';ipB.className='btn';ipB.textContent='İpucu';
+    var gec=document.createElement('p');gec.className='geri';gec.setAttribute('aria-live','polite');
+    var yanlisSay=0,bitti=false;
+    var ipuT=document.createElement('p');ipuT.className='geri i';ipuT.hidden=true;ipuT.textContent='İpucu: '+q.i;
+    var btns=q.s.map(function(t,i){
+      var b=document.createElement('button');b.type='button';b.className='sik';b.textContent=t;
+      b.addEventListener('click',function(){
+        if(bitti)return;
+        if(i===q.d){
+          bitti=true;b.classList.add('dogru');b.setAttribute('aria-label',t+' (doğru)');
+          gec.className='geri d';gec.textContent='Doğru. '+q.a;
+          btns.forEach(function(x){x.disabled=true});ipB.hidden=true;ipuT.hidden=true;
+          if(gosB.parentNode)gosB.parentNode.removeChild(gosB);
+        }else{
+          yanlisSay++;b.classList.add('yanlis');b.disabled=true;b.setAttribute('aria-label',t+' (yanlış)');
+          gec.className='geri y';
+          gec.textContent='Henüz değil. Bir kez daha düşün; ipucuna bakabilirsin.';
+          ipuT.hidden=false;
+          if(yanlisSay>=2&&!gosB.parentNode){fs.appendChild(gosB)}
+        }
+      });
+      fs.appendChild(b);return b;
+    });
+    var gosB=document.createElement('button');gosB.type='button';gosB.className='btn';gosB.textContent='Cevabı göster';
+    gosB.addEventListener('click',function(){
+      bitti=true;btns.forEach(function(x,i){x.disabled=true;if(i===q.d)x.classList.add('dogru')});
+      gec.className='geri i';gec.textContent='Cevap: '+q.s[q.d]+'. '+q.a;ipB.hidden=true;ipuT.hidden=true;
+      if(gosB.parentNode)gosB.parentNode.removeChild(gosB);
+    });
+    ipB.addEventListener('click',function(){ipuT.hidden=!ipuT.hidden});
+    fs.appendChild(ipB);fs.appendChild(ipuT);fs.appendChild(gec);
+    kutu.appendChild(fs);
+  });
+});
+
+
+function say(x){return (Math.round(x*10)/10).toString().replace('.',',')}
+/* ---------- (2) kaldıraç ---------- */
+(function(){
+  var kayd=$('#kalKayd'); if(!kayd) return;
+  var X0=110, OLC=3.5;
+  function ciz(){
+    var kol=+kayd.value, xf=X0+kol*OLC, F=60*20/kol;
+    $('#kalDestek').setAttribute('points',X0+',102 '+(X0-14)+',132 '+(X0+14)+',132');
+    var c=$('#kalCubuk');c.setAttribute('x',30);c.setAttribute('width',xf-30+8);
+    $('#kalYuk').setAttribute('x',X0-20*OLC-23);$('#kalYukY').setAttribute('x',X0-20*OLC);
+    $('#kalOk').setAttribute('x1',xf);$('#kalOk').setAttribute('x2',xf);$('#kalOk').setAttribute('y2',82);
+    $('#kalOkU').setAttribute('points',(xf-8)+',80 '+(xf+8)+',80 '+xf+',94');
+    $('#kalFY').setAttribute('x',xf);$('#kalFY').textContent='F = '+say(F)+' N';
+    $('#kalKol1').setAttribute('x',X0-20*OLC/2);$('#kalKol1').textContent='yük kolu 20 cm';
+    $('#kalKol2').setAttribute('x',X0+kol*OLC/2);$('#kalKol2').textContent='kuvvet kolu '+kol+' cm';
+    $('#kalKol').textContent=kol+' cm';
+    $('#kalOran').textContent=say(kol/20)+' kat';
+    $('#kalKuv').textContent=say(F)+' N';
+    var o=kol/20;
+    $('#kalOzet').textContent= kol<20 ? 'Kuvvet kolu yük kolundan kısa: kuvvet yükten büyük olur, kuvvetten kazanç yoktur.'
+      : kol===20 ? 'Kollar eşit: kuvvet yüke eşittir.'
+      : 'Kuvvet kolu yük kolunun '+say(o)+' katı: kuvvet '+say(o)+' kat azalır.';
+  }
+  kayd.addEventListener('input',ciz);ciz();
+})();
+/* ---------- (3) makaralar ---------- */
+(function(){
+  var btn=$$('[data-mak]'); if(!btn.length) return;
+  var V={sabit:['60 N','1 m','Değişir: ipi aşağı çekersin, yük yukarı çıkar','Sabit makara yalnızca yönü değiştirir; kuvvet ve yol aynı kalır.'],
+         hareketli:['30 N','2 m','Aynı: yukarı çekersin','Hareketli makara kuvveti yarıya indirir; karşılığında ip iki kat uzun çekilir.'],
+         sistem:['30 N','2 m','Değişir: aşağı çekersin','Sabit makara yönü değiştirir, hareketli makara kuvveti yarıya indirir.']};
+  btn.forEach(function(b){b.addEventListener('click',function(){
+    var k=b.getAttribute('data-mak'),v=V[k];
+    btn.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    $('#makKuv').textContent=v[0];$('#makYol').textContent=v[1];$('#makYon').textContent=v[2];$('#makOzet').textContent=v[3];
+  })});
+})();
+/* ---------- (4) eğik düzlem ---------- */
+(function(){
+  var kayd=$('#egKayd'); if(!kayd) return;
+  function ciz(){
+    var L=+kayd.value, F=200/L, h=Math.sqrt(L*L-1)*60, x0=30;
+    $('#egUcgen').setAttribute('points',x0+',140 '+(x0+h)+',140 '+(x0+h)+',80');
+    var e=$('#egEgim');e.setAttribute('x1',x0);e.setAttribute('y1',140);e.setAttribute('x2',x0+h);e.setAttribute('y2',80);
+    var t=0.6, cx=x0+h*t, cy=140-60*t;
+    var y=$('#egYuk');y.setAttribute('x',cx-11);y.setAttribute('y',cy-24);
+    $('#egUz').textContent=say(L)+' m';$('#egKuv').textContent=say(F)+' N';$('#egIs').textContent=say(L)+' m';
+    $('#egOzet').textContent='Rampa '+say(L)+' m: kuvvet '+say(F)+' N, yol '+say(L)+' m. Rampa uzadıkça kuvvet aynı oranda azalır, yol aynı oranda uzar; ikisi birbirini dengeler, iş azalmaz.';
+  }
+  kayd.addEventListener('input',ciz);ciz();
+})();
+
+})();
+</script>
+</body>
+</html>

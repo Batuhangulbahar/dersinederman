@@ -1,0 +1,7 @@
+  - TYMM FB.8.3.1–8.3.8 (kaynak: tymm.meb.gov.tr/fen-bilimleri-dersi/unite/437). Sınırlamalara uyuldu: nükleotid hesabı yok; pürin–pirimidin ve bağ adları yok; mitoz/mayoz evreleri yok (yalnız "mayoz iki aşamadan oluşur"); çaprazlamada yalnız bezelye ve baskın/çekinik alel; büyüklük sıralaması yok.
+  - h2-4: "Kromozomlar DNA içerir" sadeleştirmesi (kromozom = DNA + protein). h2-1: "nükleotid DNA'nın yapı birimi" ifadesi kitapla aynı mı?
+  - h3-3: eşleşme tablosu için A–T, G–C kullanıldı; h3-4 DNA eşlenmesi çok basit anlatıldı (TYMM: video/animasyon düzeyi).
+  - h4-3: tablodaki "mitozda bölünme aşaması sayısı 1" sadeleştirmedir; kitap "mitoz evresiz" ise satırı değiştir. "Mayozda 4 hücre, mitozda 2 hücre" bilgisi 8. sınıf kitabıyla uyumlu mu?
+  - h6-1: "İnsanda cinsiyet babadan gelen eşey kromozomuyla belirlenir" (TYMM FB.8.3.5 uygulamasında var). h6-2/4: oranlar bezelye örnekleriyle (yuvarlak/kırışık tohum) verildi.
+  - h7: Akraba evliliği soruları hassas bir konu; ifade "risk artar, kesin değil" olarak tutuldu (TYMM: mantıksal tutarsızlıkları tespit etme). Metni öğretmen gözden geçirsin.
+  - h8: FB.8.3.7 (mutasyon) ve 8.3.8 (adaptasyon: varyasyon, doğal seçilim) tek halkada birleştirildi; "bilgi toplama" ve "model/poster" etkinlikleri sayfada anlatılmadı.

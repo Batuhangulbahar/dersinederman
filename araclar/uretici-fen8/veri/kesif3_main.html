@@ -1,0 +1,146 @@
+<!-- ============ H1 ============ -->
+<section class="halka" id="h1" aria-labelledby="h1b">
+  <h2 id="h1b"><span class="no">H1</span>Çekirdek, kalıtım maddesi, hücre bölünmesi ve üreme</h2>
+  <p>Hücrenin <strong>yönetim merkezi çekirdektir</strong>. Canlının kalıtsal bilgisi, yani <strong>kalıtım maddesi</strong>, çekirdekte bulunur.</p>
+  <p>Canlılar <strong>hücre bölünmesiyle</strong> büyür, gelişir ve yıpranan dokularını onarır. Yavru canlılar ise üremeyle oluşur. <strong>Eşeysiz üremede</strong> tek ebeveyn vardır; yavru ona benzer. <strong>Eşeyli üremede</strong> iki üreme hücresi birleşir (döllenme) ve yavru iki ebeveynden de özellik alır.</p>
+  <!-- KONTROL: TYMM'de çekirdek-kalıtım materyali, hücre bölünmesi-büyüme/gelişme ve eşeyli/eşeysiz üreme bu ünitenin temel kabulleridir (önkoşul). Bu halka yalnız hatırlatma amaçlı. -->
+  <div class="ornek"><strong>Örnek</strong>
+    Dizin yaran iyileşirken yeni hücreler hücre bölünmesiyle oluşur. Bir bitkinin dalından yeni bitki yetiştirmek eşeysiz üremedir; iki ebeveynden doğan bir kedi yavrusu ise eşeyli üremenin sonucudur.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    “Eşeysiz üremede yavru iki ebeveynin genlerini taşır.” Hayır. Eşeysiz üremede tek ebeveyn vardır.</div>
+  <div class="yokla" data-yokla="h1"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h1" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H2 ============ -->
+<section class="halka" id="h2" aria-labelledby="h2b">
+  <h2 id="h2b"><span class="no">H2</span>Nükleotid, gen, DNA ve kromozom</h2>
+  <p><strong>Nükleotid</strong> DNA'nın yapı birimidir. Nükleotidler birbirine bağlanıp <strong>DNA</strong>'yı oluşturur. DNA'nın üzerinde kalıtsal bir özelliği belirleyen bölgelere <strong>gen</strong> denir. DNA, çekirdekte <strong>kromozom</strong> hâlinde paketlenmiş olarak bulunur.</p>
+  <p>Hepsi uyumlu bir bütündür: nükleotidler → DNA (üzerinde genler) → kromozom.</p>
+  <!-- KONTROL: TYMM sınırlaması: bu kavramların büyüklük sıralamasına girilmez, yalnız hiyerarşik ilişki kurulur. "Kromozom = DNA + protein" ayrıntısı verilmedi. -->
+  <div class="ornek"><strong>Örnek</strong>
+    Bir kitap düşün: harfler nükleotid, cümleler gen, kitabın tamamı DNA, ciltlenmiş kitap takımı kromozom gibidir. Her harf (nükleotid) tek başına özellik belirlemez; dizilişleri belirler.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    “Genler birleşerek nükleotidi oluşturur.” Tersi doğrudur: nükleotidler DNA'yı, DNA da genleri (ve kromozomu) oluşturur.</div>
+  <div class="yokla" data-yokla="h2"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h2" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H3 ============ -->
+<section class="halka" id="h3" aria-labelledby="h3b">
+  <h2 id="h3b"><span class="no">H3</span>DNA'nın yapısı</h2>
+  <p>DNA <strong>çift zincirli</strong> bir moleküldür; burgulu bir merdivene benzer. Yan kolları <strong>şeker ve fosfat</strong>, basamakları ise <strong>azotlu organik bazlar</strong> oluşturur. Dört baz vardır: <strong>A (adenin), T (timin), G (guanin), C (sitozin)</strong>.</p>
+  <p>Bazlar basamakta eşleşir: <strong>A ile T</strong>, <strong>G ile C</strong>. Bu yüzden bir zincirin dizisi bilinirse karşı zincirin dizisi bulunur. DNA kendini eşlerken zincirler ayrılır, her biri bu kuralla yeni bir karşı zincir oluşturur; böylece ilk DNA ile aynı iki yeni DNA olur.</p>
+  <div class="dene" id="deneDna">
+    <h3>Dokun ve dene: Baz eşleştirme</h3>
+    <p>Üst zincirdeki her bazın karşısına doğru eşi seç. Bitirince “Yeni dizi” ile başka bir dizi dene.</p>
+    <div id="dnaOyun" class="kutu-grid" role="group" aria-label="DNA baz eşleştirme oyunu"></div>
+    <p id="dnaOzet" aria-live="polite">Doğru eşleşme: 0/6</p>
+    <div class="satir"><button type="button" class="btn" id="dnaYeni">Yeni dizi</button></div>
+    <!-- KONTROL: Yalnız azotlu organik bazların isimleri ve eşleşmesi öğretilir (TYMM sınırlaması); pürin/pirimidin ayrımı ve bağ adları yok. Rastgele dizi: Math.random. -->
+  </div>
+“DNA tek zincirli bir çubuktur” ya da “A ile G eşleşir.” Hayır: DNA çift zincirlidir ve A–T, G–C eşleşir.  <div class="ornek"><strong>Örnek</strong>
+    </div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    Bir DNA zincirinin bir kısmı A T G C ise karşı zincir T A C G olur. A ile T'nin; G ile C'nin eşleşmesi sabittir.</div>
+  <div class="yokla" data-yokla="h3"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h3" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H4 ============ -->
+<section class="halka" id="h4" aria-labelledby="h4b">
+  <h2 id="h4b"><span class="no">H4</span>Mitoz ve mayoz bölünme</h2>
+  <p><strong>Mitoz</strong> vücut hücrelerinde olur. Bir ana hücreden <strong>aynı kromozom sayısında 2 hücre</strong> oluşur. Büyüme, gelişme ve onarımı sağlar.</p>
+  <p><strong>Mayoz</strong> üreme ana hücrelerinde olur ve iki aşamadan oluşur. Bir ana hücreden <strong>kromozom sayısı yarıya inmiş 4 hücre</strong> (gamet) oluşur. Döllenmede iki gamet birleşince kromozom sayısı yeniden tamamlanır.</p>
+  <!-- KONTROL: TYMM sınırlaması: mitoz ve mayozun evreleri anlatılmaz; yalnız mayozun iki aşamadan oluştuğuna değinilir. "Mitozda 2, mayozda 4 hücre" bilgisi ders kitabıyla doğrulanmalı. -->
+  <table class="tablo" style="border-collapse:collapse;width:100%;margin:.6rem 0">
+    <caption class="not" style="text-align:left">Mitoz ve mayoz karşılaştırması</caption>
+    <thead><tr><th style="text-align:left;border:1px solid var(--cizgi);padding:.3rem">Özellik</th><th style="text-align:left;border:1px solid var(--cizgi);padding:.3rem">Mitoz</th><th style="text-align:left;border:1px solid var(--cizgi);padding:.3rem">Mayoz</th></tr></thead>
+    <tbody>
+      <tr><td style="border:1px solid var(--cizgi);padding:.3rem">Hücre türü</td><td style="border:1px solid var(--cizgi);padding:.3rem">Vücut hücresi</td><td style="border:1px solid var(--cizgi);padding:.3rem">Üreme ana hücresi</td></tr>
+      <tr><td style="border:1px solid var(--cizgi);padding:.3rem">Oluşan hücre sayısı</td><td style="border:1px solid var(--cizgi);padding:.3rem">2</td><td style="border:1px solid var(--cizgi);padding:.3rem">4</td></tr>
+      <tr><td style="border:1px solid var(--cizgi);padding:.3rem">Kromozom sayısı</td><td style="border:1px solid var(--cizgi);padding:.3rem">Ana hücreyle aynı</td><td style="border:1px solid var(--cizgi);padding:.3rem">Yarıya iner</td></tr>
+      <tr><td style="border:1px solid var(--cizgi);padding:.3rem">Görev</td><td style="border:1px solid var(--cizgi);padding:.3rem">Büyüme, gelişme, onarım</td><td style="border:1px solid var(--cizgi);padding:.3rem">Gamet oluşturma</td></tr>
+    </tbody>
+  </table>
+  <div class="ornek"><strong>Örnek</strong>
+    Çocuğun boyunun uzaması ve yaranın kapanması mitozla olur. Çocuğun ileride sahip olacağı çocuğa verecek üreme hücrelerinin oluşması mayozla olur.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    “Mayozda kromozom sayısı artar.” Hayır, yarıya iner.</div>
+  <div class="yokla" data-yokla="h4"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h4" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H5 ============ -->
+<section class="halka" id="h5" aria-labelledby="h5b">
+  <h2 id="h5b"><span class="no">H5</span>Kalıtım kavramları</h2>
+  <p>Bir canlının bir <strong>karakter</strong> (ör. tohum şekli) için gen çiftinde her gene <strong>alel</strong> denir. İki alel aynıysa <strong>saf döl</strong> (AA ya da aa), farklıysa <strong>melez döl</strong> (Aa) olur. Fenotipte görünen alele <strong>baskın</strong>, melez dölde gizli kalan alele <strong>çekinik</strong> denir.</p>
+  <p><strong>Genotip</strong> canlının gen çiftidir (ör. Aa). <strong>Fenotip</strong> dışarıdan görünen özelliktir (ör. yuvarlak tohum). AA ve Aa'nın genotipi farklıdır ama baskın alel yüzünden fenotipi aynıdır.</p>
+  <!-- KONTROL: TYMM anahtar kavramları: karakter, gen, alel, baskın, çekinik, saf döl, melez döl, genotip, fenotip. "Homozigot/heterozigot" terimleri kullanılmadı. -->
+  <div class="ornek"><strong>Örnek</strong>
+    Bezelyede yuvarlak tohum (A) baskın, kırışık tohum (a) çekiniktir. AA ve Aa genotipli bitkilerin tohumu yuvarlaktır; yalnız aa genotipli bitkinin tohumu kırışıktır.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    “Fenotipi aynı olanların genotipi de aynıdır.” Hayır: AA ve Aa'nın fenotipi aynı, genotipi farklıdır.</div>
+  <div class="yokla" data-yokla="h5"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h5" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H6 ============ -->
+<section class="halka" id="h6" aria-labelledby="h6b">
+  <h2 id="h6b"><span class="no">H6</span>Tek karakter çaprazlama</h2>
+  <p>Mendel, <strong>bezelye</strong> bitkileriyle yaptığı çaprazlamalarda kalıtımın kurallarını buldu. <strong>Tek karakter çaprazlamada</strong> iki ebeveynin tek bir özelliğine (ör. tohum şekli) bakılır. Her ebeveyn bir gametine bir alel verir; gametler <strong>çaprazlama karesinde</strong> birleştirilir.</p>
+  <p>İki melez (Aa × Aa) bezelye çaprazlanırsa yavrularda AA, Aa, Aa, aa oluşur. <strong>Genotip oranı 1 : 2 : 1</strong>, <strong>fenotip oranı 3 : 1</strong> olur (3 yuvarlak, 1 kırışık).</p>
+  <p>İnsanda <strong>cinsiyeti babadan gelen eşey kromozomu belirler</strong>: anne hep X verir; baba X ya da Y verir.</p>
+  <div class="dene" id="deneCapraz">
+    <h3>Dokun ve dene: Çaprazlama karesi (bezelye)</h3>
+    <p>Tohum şekli: yuvarlak (A) baskın, kırışık (a) çekinik. İki ebeveynin genotipini seç.</p>
+    <div class="satir">
+      <label for="cpAnne">Anne bitki:</label>
+      <select id="cpAnne"><option value="AA">AA</option><option value="Aa" selected>Aa</option><option value="aa">aa</option></select>
+      <label for="cpBaba">Baba bitki:</label>
+      <select id="cpBaba"><option value="AA">AA</option><option value="Aa" selected>Aa</option><option value="aa">aa</option></select>
+    </div>
+    <table class="tablo" id="cpKare" style="border-collapse:collapse;margin:.6rem 0"><caption class="not" style="text-align:left">Çaprazlama karesi</caption></table>
+    <div class="kutu-grid">
+      <div class="kart"><h4>Genotip oranı</h4><div class="buyuk" id="cpGeno">–</div></div>
+      <div class="kart"><h4>Fenotip oranı</h4><div class="buyuk" id="cpFeno">–</div></div>
+    </div>
+    <p id="cpOzet" aria-live="polite"></p>
+    <!-- KONTROL: TYMM: yalnız bezelye ve baskın/çekinik alel (diğer canlılarda benzer aktarım vurgulanır, çaprazlamalara girilmez). Karedeki kutular tek bir kutuya göre %25 olasılıktır. -->
+  </div>
+“Aa × Aa çaprazlamasının fenotip oranı 1:2:1’dir.” Hayır: 1:2:1 genotip oranıdır. Fenotip oranı 3 : 1’dir.  <div class="ornek"><strong>Örnek</strong>
+    </div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    Rr (yuvarlak, melez) × rr (kırışık): yavrular Rr, Rr, rr, rr olur. Yarısı yuvarlak, yarısı kırışıktır.</div>
+  <div class="yokla" data-yokla="h6"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h6" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H7 ============ -->
+<section class="halka" id="h7" aria-labelledby="h7b">
+  <h2 id="h7b"><span class="no">H7</span>Akraba evliliklerinin genetik sonuçları</h2>
+  <p>Akrabalar ortak atalardan aynı genleri taşıyor olabilir. Anne ve baba <strong>aynı çekinik hastalık aleli</strong> (a) taşıyorsa çocuğa iki a gelme olasılığı vardır. Bu yüzden akraba evliliklerinde kalıtsal hastalık riski <strong>artar</strong>.</p>
+  <p>Ama sonuç <strong>kesin değildir</strong>: hastalığın görülme olasılığı yükselir, her çocukta görülmez. Akraba olmayan evliliklerde de daha düşük olasılıkla benzer sonuçlar olabilir. Örneğin her iki ebeveyn Aa ise çocukların <strong>%25</strong>'i aa (hasta) olur.</p>
+  <!-- KONTROL: Hassas konu: ifade “risk artar, kesin değil” düzeyinde tutuldu (TYMM FB.8.3.6: mantıksal temellendirme ve tutarsızlık tespiti). Ülke verileri (genetik hastalık, ölü/engelli doğum sıklığı) sayfada yok; sınıfta veri analiziyle yapılır. Metni öğretmen gözden geçirsin. -->
+  <div class="ornek"><strong>Örnek</strong>
+    İki ebeveynin ikisi de Aa ise dört çocuktan biri aa olabilir. Ama aynı ailede bir çocuk aa, diğerleri AA ya da Aa olabilir; yani sonuç her çocukta aynı değildir.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    “Akraba evliliğinden doğan her çocuk hasta olur.” Hayır; olasılık artar ama kesin değildir.</div>
+  <div class="yokla" data-yokla="h7"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h7" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H8 ============ -->
+<section class="halka" id="h8" aria-labelledby="h8b">
+  <h2 id="h8b"><span class="no">H8</span>Mutasyon, varyasyon ve adaptasyon</h2>
+  <p><strong>Mutasyon</strong>, DNA'daki kalıtsal bilgide oluşan değişikliktir. Üreme hücrelerinde oluşan mutasyon yavruya aktarılabilir. Mutasyonlar canlı için olumlu, olumsuz ya da etkisiz olabilir.</p>
+  <p>Aynı türün bireyleri arasındaki kalıtsal farklara <strong>varyasyon</strong> denir. Çevre koşullarına uygun kalıtsal özelliğe sahip canlılar daha çok hayatta kalır ve üreyip bu özelliği sonraki nesillere aktarır. Buna <strong>doğal seçilim</strong>, sonuçta canlının çevresine uyum sağlamasına <strong>adaptasyon</strong> denir.</p>
+  <!-- KONTROL: TYMM'de mutasyon (FB.8.3.7, bilgi toplama etkinliği) ve adaptasyon (FB.8.3.8, çöl tilkisi, boz ayı, kutup tilkisi örnekleri) ayrı kazanımlar; bu sayfada tek halkada özetlendi. Mutajenler (radyasyon, kimyasallar) yalnız anıldı. -->
+  <div class="ornek"><strong>Örnek</strong>
+    Kutup tilkisinin kalın ve beyaz kürkü karda saklanmasını ve soğuğa dayanmasını sağlar. Daha uygun kürklü tilkiler daha çok yaşar ve yavrularına bu özelliği aktarır.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    “Canlılar çevreye uyum için özelliklerini isteyerek değiştirir.” Hayır: çevreye uygun kalıtsal özelliği taşıyanlar daha çok yaşar ve üreyerek özelliği yayar.</div>
+  <div class="yokla" data-yokla="h8"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h8" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+

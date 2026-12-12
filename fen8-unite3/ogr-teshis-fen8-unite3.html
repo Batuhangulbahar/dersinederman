@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Yaşamın Gizemi · Kırık Halka Testi (8. sınıf Fen, 3. ünite)</title>
+<!--
+  Dersime Derman · 8. sınıf Fen Bilimleri · 3. ünite · Test + Kırık Halka teşhisi (TYMM programı)
+  Tek dosya, internetsiz, öğrenci adı yok. Sonuç yalnız localStorage'da ("dd-fen8u3-" önekli anahtarlar).
+  Halka kimlikleri fen8-unite3/README.md ile aynıdır; DEĞİŞTİRMEYİN.
+
+  KONTROL listesi (öğretmen/ekip bilimsel olarak doğrulasın):
+  - TYMM FB.8.3.1–8.3.8 (kaynak: tymm.meb.gov.tr/fen-bilimleri-dersi/unite/437). Sınırlamalara uyuldu: nükleotid hesabı yok; pürin–pirimidin ve bağ adları yok; mitoz/mayoz evreleri yok (yalnız "mayoz iki aşamadan oluşur"); çaprazlamada yalnız bezelye ve baskın/çekinik alel; büyüklük sıralaması yok.
+  - h2-4: "Kromozomlar DNA içerir" sadeleştirmesi (kromozom = DNA + protein). h2-1: "nükleotid DNA'nın yapı birimi" ifadesi kitapla aynı mı?
+  - h3-3: eşleşme tablosu için A–T, G–C kullanıldı; h3-4 DNA eşlenmesi çok basit anlatıldı (TYMM: video/animasyon düzeyi).
+  - h4-3: tablodaki "mitozda bölünme aşaması sayısı 1" sadeleştirmedir; kitap "mitoz evresiz" ise satırı değiştir. "Mayozda 4 hücre, mitozda 2 hücre" bilgisi 8. sınıf kitabıyla uyumlu mu?
+  - h6-1: "İnsanda cinsiyet babadan gelen eşey kromozomuyla belirlenir" (TYMM FB.8.3.5 uygulamasında var). h6-2/4: oranlar bezelye örnekleriyle (yuvarlak/kırışık tohum) verildi.
+  - h7: Akraba evliliği soruları hassas bir konu; ifade "risk artar, kesin değil" olarak tutuldu (TYMM: mantıksal tutarsızlıkları tespit etme). Metni öğretmen gözden geçirsin.
+  - h8: FB.8.3.7 (mutasyon) ve 8.3.8 (adaptasyon: varyasyon, doğal seçilim) tek halkada birleştirildi; "bilgi toplama" ve "model/poster" etkinlikleri sayfada anlatılmadı.
+-->
+<style>
+:root{
+  --zemin:#f7f5ef; --yuzey:#ffffff; --metin:#1f2430; --soluk:#5b6270;
+  --ana:#2457c5; --ana-acik:#e6edfb; --dogru:#1f7a4d; --yanlis:#b3261e; --uyari:#a15c00;
+  --yaricap:14px; --golge:0 1px 3px rgba(0,0,0,.08);
+  --cizgi:#d9d6cc; --ana-uzeri:#ffffff;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --zemin:#14161c; --yuzey:#1e222b; --metin:#e8eaf0; --soluk:#a8aebc;
+    --ana:#8fb0ff; --ana-acik:#23304f; --dogru:#5fd29a; --yanlis:#ff8f86; --uyari:#f0b35a;
+    --golge:none; --cizgi:#363b48; --ana-uzeri:#0f1320;
+  }
+}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;background:var(--zemin);color:var(--metin);font-size:1.0625rem;line-height:1.55}
+.sar{max-width:46rem;margin:0 auto;padding:1rem 1rem 3rem}
+h1{font-size:1.6rem;line-height:1.25;margin:.4rem 0 .6rem}
+h2{font-size:1.3rem;line-height:1.3;margin:.2rem 0 .6rem}
+h3{font-size:1.1rem;margin:0 0 .3rem}
+p{margin:.4rem 0 .8rem}
+:focus-visible{outline:3px solid var(--ana);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+a{color:var(--ana)}
+.kart{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:var(--yaricap);box-shadow:var(--golge);padding:1rem 1.1rem;margin:0 0 1rem}
+.soluk{color:var(--soluk)}
+.kucuk{font-size:1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;min-width:44px;padding:.55rem 1.1rem;border-radius:var(--yaricap);border:2px solid var(--ana);background:var(--yuzey);color:var(--ana);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.dolu{background:var(--ana);color:var(--ana-uzeri)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn:hover:not([disabled]){filter:brightness(.96)}
+.sira{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0}
+.etiket{display:inline-block;font-size:1rem;font-weight:600;padding:.1rem .6rem;border-radius:999px;border:1.5px solid currentColor}
+.dogru{color:var(--dogru)} .yanlis{color:var(--yanlis)} .uyari{color:var(--uyari)}
+.onay{display:flex;align-items:center;gap:.6rem;min-height:44px}
+.onay input{width:1.4rem;height:1.4rem;accent-color:var(--ana)}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0;font-weight:600}
+.secenek{display:flex;align-items:flex-start;gap:.7rem;min-height:44px;padding:.65rem .8rem;margin:.5rem 0;border:2px solid var(--cizgi);border-radius:var(--yaricap);background:var(--yuzey);cursor:pointer}
+.secenek:hover{border-color:var(--ana)}
+.secenek input{margin-top:.3rem;width:1.3rem;height:1.3rem;accent-color:var(--ana);flex:none}
+.secenek.secili{border-color:var(--ana);background:var(--ana-acik)}
+.secenek b{flex:none;min-width:1.4rem}
+.ifade{margin:.4rem 0 .8rem;padding-left:0;list-style:none}
+.ifade li{margin:.25rem 0}
+.tablo{border-collapse:collapse;margin:.6rem 0;width:100%;font-size:1rem}
+.tablo th,.tablo td{border:1px solid var(--cizgi);padding:.4rem .6rem;text-align:left}
+.tablo th{background:var(--ana-acik)}
+.sekil{display:block;width:100%;max-width:30rem;height:auto;margin:.6rem auto;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:var(--yaricap)}
+.sv-m{fill:var(--metin);font:14px system-ui,sans-serif}
+.sv-ms{fill:var(--soluk);font:12.5px system-ui,sans-serif}
+.sv-c{stroke:var(--metin);fill:none;stroke-width:1.5}
+.sv-g{stroke:var(--cizgi);fill:none;stroke-width:1}
+.sv-yor{stroke:var(--soluk);fill:none;stroke-width:1.5;stroke-dasharray:5 4}
+.sv-gunes{fill:#f2b01e;stroke:#a96d00;stroke-width:1.5}
+.sv-dunya{fill:#4a90d9;stroke:#1d4f86;stroke-width:1.5}
+.sv-gece{fill:#0b1b33;fill-opacity:.55}
+.sv-eksen{stroke:var(--metin);stroke-width:2.2;stroke-linecap:round}
+.sv-kuzey{fill:#d63a2f}
+.sv-ok{stroke:var(--ana);fill:none;stroke-width:2.5}
+.sv-isin{fill:#f2b01e;fill-opacity:.35;stroke:none}
+.sv-isinc{stroke:#c98500;stroke-width:2}
+.sv-yuz{stroke:var(--metin);stroke-width:3}
+.sv-yuzv{stroke:var(--yanlis);stroke-width:6;stroke-linecap:butt}
+.sv-deniz{fill:#4a90d9;fill-opacity:.55}
+.sv-kara{fill:#c9a66b;fill-opacity:.7}
+.sv-bar{fill:var(--ana);fill-opacity:.55}
+.sv-cizgi2{stroke:var(--yanlis);stroke-width:2.5;fill:none}
+.sv-nokta{fill:var(--yanlis)}
+.sv-pt{fill:var(--ana-acik);stroke:var(--ana);stroke-width:2}
+.ipucu{border-left:5px solid var(--uyari);background:var(--ana-acik);padding:.6rem .8rem;border-radius:0 var(--yaricap) var(--yaricap) 0;margin:.6rem 0}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+progress{width:100%;height:.9rem;accent-color:var(--ana)}
+.halka-satir{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem 0;border-top:1px solid var(--cizgi)}
+.halka-satir:first-child{border-top:0}
+.halka-satir .ad{flex:1}
+.kod{font:700 1.6rem/1.2 ui-monospace,Consolas,monospace;letter-spacing:.08em;padding:.5rem .8rem;border:2px dashed var(--ana);border-radius:var(--yaricap);display:inline-block;background:var(--ana-acik);user-select:all}
+.kirik{border:2px solid var(--uyari)}
+.dogru-kutu{border-left:5px solid var(--dogru);padding-left:.7rem}
+.yanlis-kutu{border-left:5px solid var(--yanlis);padding-left:.7rem}
+.ust{display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap}
+@media (max-width:30rem){ h1{font-size:1.4rem} .btn{width:100%} .sira .btn{flex:1 1 100%} }
+@media (prefers-reduced-motion: no-preference){ .secenek,.btn{transition:background-color .15s,border-color .15s} }
+@media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+</style>
+</head>
+<body>
+<main class="sar" id="uygulama" aria-live="off">
+  <noscript><p class="kart">Bu sayfanın çalışması için tarayıcıda JavaScript açık olmalı.</p></noscript>
+</main>
+<div id="duyuru" class="sr" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   Dersime Derman · 8. sınıf Fen · Kırık Halka teşhisi (ortak şablon; ünite verisi ayrı üretilir)
+   Bölümler: 1) Halka tanımları  2) Soru bankası  3) Şekiller  4) Teşhis motoru
+             5) Öğretmen kodu (kodUret / kodCoz)  6) Arayüz
+   Bölüm 1–5 tarayıcıdan bağımsızdır (DOM kullanmaz); testler Node'da çalıştırır.
+   ===================================================================== */
+(function (global) {
+"use strict";
+
+/* ---------- 1) HALKALAR ---------- */
+var UNITE={no:3,ad:"Yaşamın Gizemi",kod:"F83",anahtar:"dd-fen8u3-",kesif:"ogr-kesif-fen8-unite3.html"};
+var HALKA_ID = ["h1","h2","h3","h4","h5","h6","h7","h8"];
+/* Ağaç: h1 → h2 → h3 → h8 ; h2 → h5 → h6 → h7 ; h1 → h4. Yanılınca önkoşul (onkosul) halkaya inilir. */
+var HALKALAR = {
+  h1:{ad:"Çekirdek, kalıtım maddesi, hücre bölünmesi ve üreme", zincir:"A", derinlik:1, onkosul:null,
+      yanilgi:"Kalıtım maddesinin çekirdekte olduğunu, hücre bölünmesinin büyüme-onarımla ilişkisini ve eşeyli/eşeysiz üreme farkını karıştırmak."},
+  h2:{ad:"Nükleotid, gen, DNA ve kromozom ilişkisi", zincir:"A", derinlik:2, onkosul:"h1",
+      yanilgi:"Bu dört kavramın sırasını ve birbirini oluşturma yönünü ters kurmak."},
+  h3:{ad:"DNA'nın yapısı (çift zincir, azotlu bazlar, eşleşme)", zincir:"A", derinlik:3, onkosul:"h2",
+      yanilgi:"Bazların eşleşmesini karıştırmak (A–T, G–C) ve DNA'yı tek zincirli sanmak."},
+  h4:{ad:"Mitoz ve mayoz bölünme", zincir:"A", derinlik:2, onkosul:"h1",
+      yanilgi:"Mitoz ile mayozun görevini ve kromozom sayısındaki farkı karıştırmak."},
+  h5:{ad:"Kalıtım kavramları (gen, alel, baskın–çekinik, genotip–fenotip, saf–melez)", zincir:"A", derinlik:3, onkosul:"h2",
+      yanilgi:"Genotip ile fenotipi, saf döl ile melez dölü karıştırmak."},
+  h6:{ad:"Tek karakter çaprazlama", zincir:"A", derinlik:4, onkosul:"h5",
+      yanilgi:"Oranları karıştırmak (3:1 fenotip, 1:2:1 genotip) ve çaprazlama karesini yanlış doldurmak."},
+  h7:{ad:"Akraba evliliklerinin genetik sonuçları", zincir:"A", derinlik:5, onkosul:"h6",
+      yanilgi:"Akraba evliliğinden doğan her çocuğun hasta olacağını sanmak ya da riski yok saymak."},
+  h8:{ad:"Mutasyon, varyasyon ve adaptasyon", zincir:"A", derinlik:4, onkosul:"h3",
+      yanilgi:"Canlının çevreye uyum için isteğiyle değiştiğini sanmak; mutasyonla adaptasyonu karıştırmak."}
+};
+var MIN_SORU = {h3:2,h4:2,h5:2,h6:2,h7:2,h8:2};
+var GIRIS_SIRASI = ["h7","h8","h6","h4","h3","h5","h2","h1"];
+
+var SORULAR = [
+{"id":"h1-1","h":"h1","z":1,"kok":"Hücrenin yönetim merkezi olan ve kalıtım maddesinin bulunduğu bölüm aşağıdakilerden hangisidir?","sec":{"A":"Sitoplazma","B":"Koful","C":"Çekirdek","D":"Hücre zarı"},"dogru":"C","not":{"A":["organel-karisik","Sitoplazma organelleri taşıyan sıvıdır; hücreyi yöneten ve kalıtım maddesini taşıyan yer çekirdektir."],"B":["organel-karisik","Koful besin ve su depolar; kalıtım maddesi çekirdekte bulunur."],"D":["organel-karisik","Hücre zarı hücreyi çevreler ve madde alışverişini düzenler; kalıtım maddesi çekirdektedir."]},"ac":"Çekirdek hücrenin yönetim merkezidir ve kalıtım maddesini (DNA) taşır.","ip":"Hücreyi yöneten bölüm hangisi?"},
+{"id":"h1-2","h":"h1","z":2,"kok":"Eşeyli üremeyle ilgili aşağıdakilerden hangisi doğrudur?","sec":{"A":"Yavru, ebeveynlerinden birinin tıpatıp aynısıdır.","B":"Yavru, tek bir canlıdan döllenme olmadan oluşur.","C":"Yavru, iki üreme hücresinin birleşmesiyle (döllenme) oluşur.","D":"Yalnızca bitkilerde görülür."},"dogru":"C","not":{"A":["esey-ayni","Eşeyli üremede yavru iki ebeveynden de kalıtsal özellik alır; hiçbirinin tıpatıp aynısı olmaz."],"B":["esey-karisik","Tek canlıdan döllenme olmadan oluşan yavru eşeysiz üremenin sonucudur."],"D":["esey-karisik","Eşeyli üreme hayvanlarda da bitkilerde de görülür."]},"ac":"Eşeyli üremede iki üreme hücresi birleşir (döllenme) ve yeni canlı oluşur; yavru iki ebeveynden de özellik alır.","ip":"Eşeyli üremede kaç ebeveyn rol oynar?"},
+{"id":"h1-3","h":"h1","z":2,"kok":"Bir kişinin dizindeki yara zamanla iyileşiyor. Bu süreçle ilgili aşağıdakilerden hangisi doğrudur?","sec":{"A":"Yeni hücreler, hücre bölünmesiyle oluşur.","B":"Yara bölgesinde yeni genler oluşur.","C":"Hücreler bölünmeden büyür.","D":"Yara bölgesindeki hücreler başka bir canlıya dönüşür."},"dogru":"A","not":{"B":["bolunme-gen","Hücre bölünmesinde yeni gen oluşmaz; mevcut kalıtım maddesi yeni hücrelere aktarılır."],"C":["bolunme-karisik","Doku onarımı için hücre sayısı artmalıdır; bu hücre bölünmesiyle olur."],"D":["bolunme-karisik","Hücreler başka canlıya dönüşmez; bölünerek aynı türde hücreler üretir."]},"ac":"Yara iyileşmesinde ve büyümede hücre sayısı hücre bölünmesiyle (mitozla) artar.","ip":"Yeni hücreler nereden gelir?"},
+{"id":"h1-4","h":"h1","z":3,"kok":"Kalıtım ve üremeyle ilgili aşağıdaki ifadeler veriliyor.","ifadeler":["Kalıtım maddesi çekirdekte bulunur.","Hücre bölünmesi büyüme, gelişme ve onarımda rol oynar.","Eşeysiz üremede yavru, iki ebeveynin genlerini taşır."],"son":"Bu ifadelerden hangileri doğrudur?","sec":{"A":"Yalnız I","B":"I ve III","C":"II ve III","D":"I ve II"},"dogru":"D","not":{"A":["bilgi-eksik","I doğru, ama II de doğru: hücre bölünmesi büyüme ve onarımla ilişkilidir."],"B":["esey-karisik","III yanlış: eşeysiz üremede tek ebeveyn vardır; yavru onun özelliklerini taşır."],"C":["esey-karisik","III yanlış: eşeysiz üremede tek ebeveyn vardır. I de doğrudur."]},"ac":"I ve II doğrudur. Eşeysiz üremede tek ebeveyn vardır; iki ebeveynin genleri eşeyli üremede birleşir.","ip":"III'te kaç ebeveynden söz ediliyor, eşeysiz üremede kaç ebeveyn var?"},
+{"id":"h2-1","h":"h2","z":1,"kok":"DNA'nın yapı birimi aşağıdakilerden hangisidir?","sec":{"A":"Hücre zarı","B":"Kromozom","C":"Gen","D":"Nükleotid"},"dogru":"D","not":{"A":["organel-karisik","Hücre zarı DNA'nın bir parçası değildir."],"B":["hiyerarsi-ters","Kromozom, DNA'dan oluşan daha büyük bir yapıdır; DNA'nın yapı birimi nükleotiddir."],"C":["hiyerarsi-ters","Gen, DNA'nın üzerindeki bilgi taşıyan bir bölgedir; DNA'nın yapı birimi değildir."]},"ac":"DNA, nükleotid adı verilen yapı birimlerinin birbirine bağlanmasıyla oluşur.","ip":"Zinciri oluşturan tek tek halkalara ne denir?"},
+{"id":"h2-2","h":"h2","z":2,"kok":"Gen ile ilgili aşağıdakilerden hangisi doğrudur?","sec":{"A":"Yalnız çekirdeğin dışında bulunur.","B":"Kromozomun içinde yer almaz.","C":"Kalıtsal bir özelliği belirleyen DNA parçasıdır.","D":"Tek bir nükleotidden oluşur."},"dogru":"C","not":{"A":["organel-karisik","Genler DNA üzerindedir ve DNA çekirdekte bulunur."],"B":["hiyerarsi-ters","Genler DNA üzerinde, DNA da kromozom yapısında bulunur; yani genler kromozomun üzerinde yer alır."],"D":["hiyerarsi-ters","Gen tek nükleotid değil, birçok nükleotidin dizilmesiyle oluşur."]},"ac":"Gen, bir kalıtsal özelliği belirleyen DNA parçasıdır; DNA'nın nükleotid dizisinden oluşur.","ip":"Gen DNA'nın neresidir: bütünü mü, bir parçası mı?"},
+{"id":"h2-3","h":"h2","z":2,"kok":"Nükleotid, gen, DNA ve kromozom arasındaki ilişkiyi en doğru anlatan ifade hangisidir?","sec":{"A":"Nükleotidler birleşerek DNA'yı oluşturur; DNA üzerindeki bilgi taşıyan bölgeler genlerdir; DNA kromozomu oluşturur.","B":"Genler birleşerek nükleotidi oluşturur.","C":"Nükleotid, DNA ve kromozomdan bağımsız bir yapıdır.","D":"Kromozomlar birleşerek geni oluşturur."},"dogru":"A","not":{"B":["hiyerarsi-ters","Yönü ters kurmuşsun: nükleotidler DNA'yı, DNA da genleri (üzerinde) ve kromozomu oluşturur."],"C":["hiyerarsi-ters","Nükleotid DNA'nın yapı birimidir; DNA da kromozomu oluşturur."],"D":["hiyerarsi-ters","Gen, kromozomun bir parçasıdır; kromozomlar genleri birleştirip oluşturmaz."]},"ac":"Nükleotidler → DNA (üzerinde genler bulunur) → kromozom: bu kavramlar birbirini oluşturan uyumlu bir bütündür.","ip":"En küçük yapı birimi hangisi? Ondan başlayarak sırala."},
+{"id":"h2-4","h":"h2","z":3,"kok":"Kalıtım materyaliyle ilgili aşağıdaki ifadeler veriliyor.","ifadeler":["Gen, DNA üzerinde yer alan bir bölgedir.","Kromozomlar DNA içerir.","Nükleotidler genlerden oluşur."],"son":"Bu ifadelerden hangileri doğrudur?","sec":{"A":"Yalnız II","B":"I ve II","C":"II ve III","D":"I, II ve III"},"dogru":"B","not":{"A":["bilgi-eksik","II doğru, ama I de doğru: gen, DNA'nın üzerindeki bir bölgedir."],"C":["hiyerarsi-ters","III yanlış: genler nükleotid dizisinden oluşur; tersi değil. I de doğrudur."],"D":["hiyerarsi-ters","III yanlış: nükleotidler genlerden oluşmaz; genler nükleotid dizisidir."]},"ac":"I ve II doğrudur. Genler nükleotid dizilerinden oluşur; nükleotidler genlerden oluşmaz.","ip":"III'te hangisi hangisinden oluşuyor? Yönü kontrol et.","kontrol":"“Kromozomlar DNA içerir” sadeleştirilmiştir (kromozomlar DNA ile proteinden oluşur). TYMM büyüklük sıralamasına girilmemesini istiyor; soru yalnız ilişkiyi sorar."},
+{"id":"h3-1","h":"h3","z":1,"sekil":"dna","kok":"Şekilde DNA molekülünün sadeleştirilmiş modeli verilmiştir. K, iki yandaki uzun zincirleri; L ise zincirler arasındaki basamakları göstermektedir.","son":"Buna göre L ile gösterilen basamakları aşağıdakilerden hangisi oluşturur?","sec":{"A":"Şeker ve fosfat","B":"Eşleşmiş azotlu organik bazlar","C":"Gen","D":"Kromozom"},"dogru":"B","not":{"A":["dna-omurga","Şeker ve fosfat, yandaki uzun zincirleri (K) oluşturur. Basamaklar eşleşmiş bazlardır."],"C":["hiyerarsi-ters","Gen, DNA üzerindeki bir bölgedir; basamakları oluşturan yapı değildir."],"D":["hiyerarsi-ters","Kromozom, DNA'nın oluşturduğu yapıdır; DNA'nın basamağı değildir."]},"ac":"DNA'nın yan zincirleri şeker ve fosfattan, basamakları ise karşılıklı eşleşmiş azotlu organik bazlardan oluşur.","ip":"Merdivenin yan kolları ile basamaklarını ayrı düşün. Basamaklarda harfler var."},
+{"id":"h3-2","h":"h3","z":2,"kok":"Bir nükleotid hangi üç parçadan oluşur?","sec":{"A":"Fosfat, amino asit ve şeker","B":"Protein, yağ ve karbonhidrat","C":"Fosfat, şeker ve azotlu organik baz","D":"Şeker, su ve mineral"},"dogru":"C","not":{"A":["nukleotid-yapi","Amino asit proteinlerin yapı birimidir; nükleotidin parçası değildir."],"B":["nukleotid-yapi","Bunlar besin gruplarıdır; nükleotidin parçaları değildir."],"D":["nukleotid-yapi","Su ve mineral nükleotidin yapısında yer almaz."]},"ac":"Her nükleotid bir fosfat, bir şeker ve bir azotlu organik bazdan oluşur.","ip":"DNA'nın yan zincirleri hangi iki parçadan, basamakları hangi parçadan oluşuyordu?"},
+{"id":"h3-3","h":"h3","z":2,"kok":"Bir DNA'nın zincirlerinden birinde azotlu organik bazlar aşağıdaki sırayla dizilmiştir.","tablo":{"b":["Zincir 1","Zincir 2"],"s":[["A  T  G  C  T","?  ?  ?  ?  ?"]]},"son":"Karşı zincirde (Zincir 2) bu bazlara karşılık gelen dizi hangisidir? (Eşleşmeler: A–T, G–C)","sec":{"A":"T  A  C  G  A","B":"A  T  G  C  T","C":"T  A  G  C  A","D":"C  G  A  T  A"},"dogru":"A","not":{"B":["esleme-yanlis","Karşı zincir aynı dizi değildir; her baz eşiyle (A–T, G–C) değişir."],"C":["esleme-yanlis","A–T'yi doğru yapmışsın, ama G'nin karşısına G, C'nin karşısına C yazılmış; G–C eşleşir."],"D":["esleme-yanlis","A'nın eşi T, G'nin eşi C'dir. Burada A'nın karşısına C yazılmış; bu eşleşme geçerli değil."]},"ac":"A karşısına T, T karşısına A, G karşısına C, C karşısına G, T karşısına A gelir: T A C G A.","ip":"Her baz için eşini bul: A ile T, G ile C."},
+{"id":"h3-4","h":"h3","z":3,"kok":"Bir DNA molekülü kendini eşlediğinde iki yeni DNA molekülü oluşur.","son":"Bu yeni DNA moleküllerinin ilk DNA ile ilişkisi aşağıdakilerden hangisidir?","sec":{"A":"Her ikisi de tek zincirli olur.","B":"Her ikisi de ilk DNA ile aynı baz dizisine sahiptir.","C":"Yalnız biri ilk DNA ile aynı dizidedir, diğeri değişmiştir.","D":"Her ikisinin baz dizisi tamamen farklıdır."},"dogru":"B","not":{"A":["dna-tek","Yeni DNA molekülleri de çift zincirlidir; her biri bir eski, bir yeni zincirden oluşur."],"C":["esleme-hata","İki yeni DNA'dan her biri ilk DNA'yı birebir kopyalar; biri farklı olmaz (hata yoksa)."],"D":["esleme-hata","DNA eşlenmesinde baz eşleşme kuralı (A–T, G–C) kopya olmasını sağlar; diziler aynı olur."]},"ac":"DNA eşlenirken zincirler ayrılır ve her biri bazların eşleşme kuralıyla yeni bir karşı zincir oluşturur. Sonuçta iki DNA, ilk DNA ile aynı diziyi taşır.","ip":"Eşleşme kuralı sabit olduğuna göre kopya nasıl olur?","kontrol":"TYMM: eşlenme yalnız çift zincirli yapı üzerinden basitçe anlatılır (video/animasyon). Soru ayrıntıya (yarı korunumlu) girmez."},
+{"id":"h4-1","h":"h4","z":1,"kok":"Mitoz bölünme hangi hücrelerde gerçekleşir ve canlı için ne sağlar?","sec":{"A":"Yalnız bitki hücrelerinde; çiçek oluşturur.","B":"Üreme hücrelerinde; kromozom sayısını yarıya indirir.","C":"Üreme ana hücrelerinde; gamet (üreme hücresi) oluşturur.","D":"Vücut hücrelerinde; büyüme ve onarımı sağlar."},"dogru":"D","not":{"A":["mitoz-mayoz-karisik","Mitoz bitkilerde de hayvanlarda da vücut hücrelerinde görülür."],"B":["mitoz-mayoz-karisik","Kromozom sayısını yarıya indiren bölünme mayozdur."],"C":["mitoz-mayoz-karisik","Gamet oluşturan bölünme mayozdur."]},"ac":"Mitoz vücut hücrelerinde olur; büyüme, gelişme ve onarım için hücre sayısını artırır.","ip":"Yaranın iyileşmesini sağlayan bölünme hangisi?"},
+{"id":"h4-2","h":"h4","z":2,"kok":"Mayoz bölünme sonucunda oluşan hücrelerin kromozom sayısı, ana hücrenin kromozom sayısına göre nasıldır?","sec":{"A":"Aynıdır.","B":"Yarıya iner.","C":"Hiç kromozom kalmaz.","D":"İki katına çıkar."},"dogru":"B","not":{"A":["mitoz-mayoz-karisik","Kromozom sayısı aynı kalan bölünme mitozdur. Mayozda sayı yarıya iner."],"C":["mayoz-artar","Hücrelerde kromozom kalmaması hücrenin yaşamasını engeller; mayozda sayı yarıya iner."],"D":["mayoz-artar","Mayozda kromozom sayısı artmaz; yarıya iner. Döllenmede iki gamet birleşince sayı tekrar tamamlanır."]},"ac":"Mayozda kromozom sayısı yarıya iner. Böylece döllenmede iki gamet birleşince tür için kromozom sayısı yeniden tamamlanır.","ip":"Anne ve babadan gelen iki gamet birleşince sayı korunuyorsa, her gamet sayının ne kadarını taşımalı?"},
+{"id":"h4-3","h":"h4","z":2,"kok":"Aşağıdaki tabloda mitoz ve mayozla ilgili bazı bilgiler verilmiştir.","tablo":{"b":["Özellik","Mitoz","Mayoz"],"s":[["Bölünme aşaması sayısı","1","2"],["Oluşan hücre sayısı","4","2"],["Görev","Büyüme ve onarım","Gamet (üreme hücresi) oluşumu"]]},"son":"Tabloda hangi satırdaki bilgi yanlıştır?","sec":{"A":"Oluşan hücre sayısı","B":"Görev","C":"Bölünme aşaması sayısı","D":"Hiçbirinde yanlış yoktur."},"dogru":"A","not":{"B":["mitoz-mayoz-karisik","Bu satır doğru: mitoz büyüme ve onarımı, mayoz gamet oluşumunu sağlar."],"C":["mitoz-mayoz-karisik","Bu satır doğru: mayoz iki aşamadan oluşur, mitoz tek aşamadır."],"D":["mitoz-mayoz-karisik","İkinci satırda yanlış var: mitozda 2, mayozda 4 hücre oluşur."]},"ac":"Mitozda bir ana hücreden 2, mayozda 4 hücre oluşur. Tablodaki ikinci satır ters yazılmıştır.","ip":"Hangi bölünmede daha çok hücre oluşur: mayoz mu mitoz mu?","kontrol":"TYMM: evreler anlatılmaz, yalnız “mayoz iki aşamadan oluşur”. Mitozun “tek aşama” olarak yazılması bir sadeleştirmedir; kitap ifadesine göre düzelt."},
+{"id":"h4-4","h":"h4","z":3,"kok":"Mitoz ve mayozla ilgili aşağıdaki ifadeler veriliyor.","ifadeler":["Mitozda oluşan hücrelerin kromozom sayısı ana hücreyle aynıdır.","Mayoz, eşeyli üremede gamet oluşumunu sağlar.","Mayozla oluşan hücrelerin kromozom sayısı ana hücreden fazladır."],"son":"Bu ifadelerden hangileri doğrudur?","sec":{"A":"I ve II","B":"II ve III","C":"Yalnız I","D":"I, II ve III"},"dogru":"A","not":{"B":["mayoz-artar","III yanlış: mayozda kromozom sayısı yarıya iner. I de doğrudur."],"C":["bilgi-eksik","I doğru, ama II de doğru: mayoz gamet oluşumunu sağlar."],"D":["mayoz-artar","III yanlış: mayozla oluşan hücrelerin kromozom sayısı ana hücreden azdır."]},"ac":"I ve II doğrudur. Mayozda kromozom sayısı yarıya iner; fazla olması söz konusu değildir.","ip":"III'te mayozun kromozom sayısını artırdığı söyleniyor. Gerçekte ne olur?"},
+{"id":"h5-1","h":"h5","z":1,"kok":"Bir canlının kalıtsal özelliklerinin dışarıdan görünen hâline ne ad verilir?","sec":{"A":"Genotip","B":"Alel","C":"Fenotip","D":"Gamet"},"dogru":"C","not":{"A":["geno-feno","Genotip, canlının sahip olduğu gen çiftidir (ör. Aa). Dışarıdan görünen özellik fenotiptir."],"B":["geno-feno","Alel, bir genin farklı biçimlerinden her biridir; dışarıdan görünen özellik değildir."],"D":["geno-feno","Gamet, üreme hücresidir."]},"ac":"Fenotip, kalıtsal özelliklerin dışarıdan görünen hâlidir. Genotip ise gen çiftini gösterir.","ip":"“Fenomen” gibi: gözlemlediğimiz, görünen hâl."},
+{"id":"h5-2","h":"h5","z":2,"kok":"Baskın alel ile ilgili aşağıdakilerden hangisi doğrudur?","sec":{"A":"Yalnız saf döl (iki aynı alel) durumunda etkili olur.","B":"Fenotipte hiçbir zaman görünmez.","C":"Her zaman çekinik aleli yok eder.","D":"Melez dölde (iki farklı alel) de fenotipte kendini gösterir."},"dogru":"D","not":{"A":["baskin-cekinik","Baskın alel, tek başına bile (melez dölde) kendini gösterir; çekinik alel ise yalnız saf döl durumunda görünür."],"B":["baskin-cekinik","Baskın alel fenotipte görünen alendir; görünmeyen çekinik aleldir."],"C":["baskin-cekinik","Çekinik alel yok olmaz; melez dölde gizli kalır ve sonraki nesillerde yine ortaya çıkabilir."]},"ac":"Baskın alel melez dölde de fenotipte görünür; çekinik alel ise yalnız iki çekinik alel bir arada olduğunda görünür.","ip":"Aa genotipinde hangi alelin özelliğini görürüz?"},
+{"id":"h5-3","h":"h5","z":2,"kok":"Aşağıdaki genotiplerden hangisi melez döldür? (A: baskın alel, a: çekinik alel)","sec":{"A":"Aa","B":"AA","C":"aa","D":"AA ve aa"},"dogru":"A","not":{"B":["saf-melez","AA iki aynı alel taşır, yani saf döldür."],"C":["saf-melez","aa iki aynı alel taşır, yani saf döldür."],"D":["saf-melez","İkisi de iki aynı alel taşır, yani saf döldür. Melez döl iki farklı alel taşır (Aa)."]},"ac":"Melez döl, aynı karakter için iki farklı alel taşır (Aa). AA ve aa saf dölleri gösterir.","ip":"Melez, “karışık” anlamına gelir: iki alel aynı mı, farklı mı?"},
+{"id":"h5-4","h":"h5","z":3,"kok":"Kalıtım kavramlarıyla ilgili aşağıdaki ifadeler veriliyor.","ifadeler":["Bir karakter için bir canlıda iki alel bulunur.","Genotipi AA olan canlı ile Aa olan canlının fenotipi (A baskın) aynıdır.","Fenotipi aynı olan iki canlının genotipi her zaman aynıdır."],"son":"Bu ifadelerden hangileri doğrudur?","sec":{"A":"Yalnız I","B":"II ve III","C":"I ve III","D":"I ve II"},"dogru":"D","not":{"A":["bilgi-eksik","I doğru, ama II de doğru: baskın alel melez dölde de kendini gösterir."],"B":["geno-feno","III yanlış: aynı fenotipte olan AA ve Aa'nın genotipleri farklıdır."],"C":["geno-feno","III yanlış: AA ve Aa'nın fenotipi aynı, genotipi farklıdır."]},"ac":"I ve II doğrudur. AA ile Aa'da fenotip aynıdır ama genotip farklıdır; bu yüzden III yanlıştır.","ip":"AA ve Aa'yı yan yana yaz. Fenotipleri aynı mı? Genotipleri?"},
+{"id":"h6-1","h":"h6","z":1,"kok":"İnsanda bebeğin cinsiyetini belirleyen eşey kromozomunu hangi ebeveyn aktarır?","sec":{"A":"İkisi de aynı oranda","B":"Anne","C":"Baba","D":"Cinsiyeti çevre koşulları belirler."},"dogru":"C","not":{"A":["cinsiyet-anne","Cinsiyeti belirleyen kromozom babadan gelir: X ise kız, Y ise erkek."],"B":["cinsiyet-anne","Anne her zaman X kromozomu aktarır; bebeğin cinsiyetini belirleyen, babadan gelen X ya da Y kromozomudur."],"D":["cinsiyet-anne","İnsanda cinsiyet kalıtsaldır; babadan gelen eşey kromozomuyla belirlenir."]},"ac":"Anne yalnız X kromozomu taşıyan gamet verir. Baba X ya da Y taşıyan gamet verebilir; cinsiyeti babadan gelen kromozom belirler.","ip":"Anne hangi eşey kromozomunu aktarır? Baba kaç çeşit aktarabilir?"},
+{"id":"h6-2","h":"h6","z":2,"kok":"Tohum şekli için yuvarlak (A) baskın, kırışık (a) çekiniktir. İki melez (Aa) bezelye çaprazlanıyor.","son":"Yavruların fenotip oranı hangisidir?","sec":{"A":"1 yuvarlak : 1 kırışık","B":"4 yuvarlak : 0 kırışık","C":"1 yuvarlak : 2 yuvarlak : 1 kırışık","D":"3 yuvarlak : 1 kırışık"},"dogru":"D","not":{"A":["oran-karisik","1:1 oranı Aa × aa çaprazlamasında görülür. Aa × Aa'da 3:1 çıkar."],"B":["oran-karisik","Bu oran yalnız ebeveynlerden en az biri AA ise görülür. Aa × Aa'da aa genotipi (kırışık) %25 olasılıkla çıkar."],"C":["oran-karisik","1:2:1 genotip oranıdır (AA : Aa : aa). Fenotip oranı 3:1'dir; AA ve Aa ikisi de yuvarlaktır."]},"ac":"Aa × Aa → AA, Aa, Aa, aa. AA ve Aa yuvarlak (3), aa kırışıktır (1): fenotip oranı 3 : 1.","ip":"Dört gamet birleşimini yaz: AA, Aa, Aa, aa. Kaçı yuvarlak?"},
+{"id":"h6-3","h":"h6","z":2,"sekil":"punnett","kok":"Şekilde iki melez (Aa) bezelyenin çaprazlanmasına ait çaprazlama karesi verilmiştir. Karedeki bir kutu soru işaretiyle gösterilmiştir.","son":"Soru işareti ile gösterilen kutuda hangi genotip bulunmalıdır?","sec":{"A":"aa","B":"Aa","C":"A","D":"AA"},"dogru":"B","not":{"A":["punnett-hata","aa için iki a gerekir; bu kutuda sol gamet a, üst gamet A'dır."],"C":["punnett-hata","Her kutu iki gametin birleşimidir; tek harf olmaz."],"D":["punnett-hata","Bu kutu a (sol) ile A (üst) gametinin birleşimidir; AA değil, Aa olmalıdır."]},"ac":"Sol gamet a, üst gamet A olduğundan kutuda Aa bulunur.","ip":"Soldaki ve üstteki harfi birleştir. Baskın alel büyük harfle önce yazılır."},
+{"id":"h6-4","h":"h6","z":3,"kok":"Tohum şekli için yuvarlak (R) baskın, kırışık (r) çekiniktir. Melez (Rr) yuvarlak tohumlu bir bezelye ile kırışık (rr) tohumlu bir bezelye çaprazlanıyor.","son":"Yavruların yüzde kaçının kırışık tohumlu olması beklenir?","sec":{"A":"%0","B":"%100","C":"%50","D":"%25"},"dogru":"C","not":{"A":["punnett-hata","rr bitkiden her zaman bir r gelir; Rr'den gelen r ile birleşince rr olabilir. Kırışık olasılığı %0 değildir."],"B":["punnett-hata","Yavruların hepsi rr olsaydı Rr bitkiden yalnız r gelmesi gerekirdi; ama Rr bitki R de verebilir."],"D":["oran-karisik","%25, Rr × Rr çaprazlamasının sonucudur. Burada Rr × rr: yavruların yarısı Rr, yarısı rr olur."]},"ac":"Rr × rr → Rr, Rr, rr, rr. Yarısı (%50) kırışıktır.","ip":"Rr bitki hangi iki gamet verir? rr bitki hangisini?"},
+{"id":"h7-1","h":"h7","z":1,"kok":"Akraba evliliklerinde çocuklarda kalıtsal hastalık görülme riskinin artmasının temel nedeni aşağıdakilerden hangisidir?","sec":{"A":"Akrabaların farklı genler taşıması","B":"Anne ve babanın aynı çekinik hastalık aleli taşıma olasılığının artması","C":"Akraba evliliğinde mutasyonların kesin olarak artması","D":"Kalıtsal hastalıkların akrabalar arasında bulaşması"},"dogru":"B","not":{"A":["akraba-yanlis","Tersine: akrabaların ortak atalardan aynı genleri taşıma olasılığı daha yüksektir."],"C":["akraba-mutasyon","Akraba evliliği mutasyon sayısını artırmaz; mevcut çekinik alellerin bir araya gelme olasılığını artırır."],"D":["akraba-bulasici","Kalıtsal hastalıklar mikrop gibi bulaşmaz; genlerle aktarılır."]},"ac":"Akrabalar ortak atalardan aynı çekinik alelleri taşıyabilir. İki ebeveynin aynı çekinik aleli taşıma ve çocuğa ikisinin birden aktarma olasılığı artar.","ip":"Akrabalar ortak atalardan hangi şeyi paylaşıyor olabilir?"},
+{"id":"h7-2","h":"h7","z":2,"kok":"Akraba evliliklerinin genetik sonuçlarıyla ilgili aşağıdakilerden hangisi doğrudur?","sec":{"A":"Hastalıklı çocuk doğma olasılığı artar, ama her çocukta görülmez.","B":"Akraba olmayan kişilerin evliliğinde genetik hastalık riski hiç yoktur.","C":"Her çocuk mutlaka hasta doğar.","D":"Risk yalnızca babadan kaynaklanır."},"dogru":"A","not":{"B":["akraba-risksiz","Akraba olmayan evliliklerde de daha düşük olasılıkla genetik hastalık görülebilir."],"C":["akraba-kesin","Bu kesin bir sonuç değildir; risk artar ama her çocukta görülmez."],"D":["akraba-yanlis","Risk iki ebeveynin de aynı çekinik aleli taşımasından kaynaklanır; yalnız babadan değil."]},"ac":"Akraba evliliğinde riskli durumların olasılığı artar; ama bu kesinlik değildir. Akraba olmayan evliliklerde de daha düşük olasılıkla görülebilir.","ip":"“Olasılık artar” ile “kesinlikle olur” aynı mıdır?"},
+{"id":"h7-3","h":"h7","z":3,"kok":"Bir genetik hastalık çekinik bir alelle (a) kalıtılmaktadır. Hastalık aleli taşıyan ama hasta olmayan (Aa) anne ve baba çocuk sahibi oluyor.","son":"Çocuklarının yüzde kaçının hasta (aa) olması beklenir?","sec":{"A":"%0","B":"%50","C":"%100","D":"%25"},"dogru":"D","not":{"A":["akraba-kesin","Her iki ebeveyn de a aleli taşıdığı için çocuğa iki a gelme olasılığı vardır; risk %0 değildir."],"B":["oran-karisik","%50 olasılık Aa × aa için geçerlidir. Aa × Aa'da AA, Aa, Aa, aa oluşur: aa %25'tir."],"C":["akraba-kesin","Her çocuk hasta olmaz; Aa × Aa'da yalnız aa genotipli çocuk hastadır (%25)."]},"ac":"Aa × Aa → AA, Aa, Aa, aa. Hasta (aa) olma olasılığı dörtte bir, yani %25'tir.","ip":"Dört çocuk genotipini yaz. Kaç tanesi aa?"},
+{"id":"h7-4","h":"h7","z":2,"kok":"Akraba evlilikleriyle ilgili aşağıdaki ifadeler veriliyor.","ifadeler":["Akraba evliliklerinde anne ve babanın aynı çekinik hastalık aleli taşıma olasılığı daha yüksektir.","Akraba olmayan kişilerin evliliğinde de genetik hastalıklı çocuk doğabilir.","Akraba evliliğinden doğan bütün çocuklar hastadır."],"son":"Bu ifadelerden hangileri doğrudur?","sec":{"A":"Yalnız I","B":"I ve II","C":"II ve III","D":"I, II ve III"},"dogru":"B","not":{"A":["bilgi-eksik","I doğru, ama II de doğru: akraba olmayan evliliklerde de düşük olasılıkla görülebilir."],"C":["akraba-kesin","III yanlış: akraba evliliğinden doğan her çocuk hasta olmaz. II doğrudur ama I de doğrudur."],"D":["akraba-kesin","III yanlış: risk artar ama her çocuk hasta doğmaz."]},"ac":"I ve II doğrudur. III kesin bir ifadedir ve yanlıştır; sonuçlar her çocukta görülmez.","ip":"III'teki “bütün” sözcüğü bilimsel olarak savunulabilir mi?"},
+{"id":"h8-1","h":"h8","z":1,"kok":"Mutasyon aşağıdakilerden hangisidir?","sec":{"A":"DNA'daki kalıtsal bilgide meydana gelen değişiklik","B":"Canlının çevreye uyum sağlaması","C":"Özelliklerin ebeveynden aynen aktarılması","D":"Hücrenin ikiye bölünmesi"},"dogru":"A","not":{"B":["mut-adapt","Çevreye uyum adaptasyondur; mutasyon DNA'daki değişikliktir."],"C":["mut-karisik","Özelliklerin aynen aktarılması kalıtımdır; mutasyon bu bilginin değişmesidir."],"D":["mut-karisik","Hücrenin ikiye bölünmesi hücre bölünmesidir; mutasyon DNA'daki değişikliktir."]},"ac":"Mutasyon, DNA'daki kalıtsal bilgide oluşan değişikliktir.","ip":"“Mutant” sözcüğünü hatırla: değişmiş."},
+{"id":"h8-2","h":"h8","z":2,"kok":"Aşağıdakilerden hangisi mutasyonlarla ilgili doğrudur?","sec":{"A":"Mutasyonların hepsi sonraki nesle aktarılır.","B":"Mutasyonlar hiçbir zaman sonraki nesle aktarılamaz.","C":"Yalnız olumlu mutasyonlar kalıtsaldır.","D":"Üreme hücrelerinde oluşan mutasyon yavruya aktarılabilir."},"dogru":"D","not":{"A":["mut-vucut","Sonraki nesle yalnız üreme hücrelerindeki mutasyonlar aktarılır; vücut hücrelerindekiler aktarılmaz."],"B":["mut-hic","Üreme hücrelerinde oluşan mutasyon yavruya aktarılabilir."],"C":["mut-olumlu","Kalıtsal olması mutasyonun olumlu ya da olumsuz olmasına bağlı değil, üreme hücresinde oluşmasına bağlıdır."]},"ac":"Üreme hücrelerinde (gametlerde) oluşan mutasyonlar yavruya aktarılabilir; vücut hücrelerindeki mutasyonlar aktarılmaz.","ip":"Yavruya hangi hücreler geçiyor: deri hücresi mi, gamet mi?","kontrol":"TYMM FB.8.3.7: “üreme hücrelerinde oluşan mutasyonun kalıtsal olduğu vurgulanır”. Olumlu/olumsuz etkiler ve mutajenler (radyasyon vb.) için ayrı soru yazılmadı."},
+{"id":"h8-3","h":"h8","z":2,"kok":"Adaptasyon (çevreye uyum) ile ilgili aşağıdakilerden hangisi doğrudur?","sec":{"A":"Canlı, istediği zaman özelliklerini değiştirerek çevreye uyum sağlar.","B":"Çevreye uygun kalıtsal özelliklere sahip canlılar hayatta kalma ve üreme şansı daha yüksektir.","C":"Yalnız kutuplarda yaşayan canlılarda görülür.","D":"Çevre koşulları genleri doğrudan yeniden yazar."},"dogru":"B","not":{"A":["adapt-istek","Canlılar özelliklerini isteğiyle değiştirmez. Çevreye uygun özelliği taşıyanlar daha çok yaşar ve üreyerek bu özelliği aktarır."],"C":["adapt-karisik","Adaptasyon her ortamda görülür: çölde, ormanda, denizde, kutuplarda."],"D":["adapt-istek","Çevre genleri doğrudan değiştirmez; zaten var olan çeşitlilik arasından uygun olanlar seçilir."]},"ac":"Çevreye uygun kalıtsal özelliklere sahip bireyler daha çok yaşar ve üreyerek bu özellikleri sonraki nesillere aktarır; böylece adaptasyon oluşur.","ip":"Çevreye daha uygun olan canlının yaşama şansı nasıl olur?"},
+{"id":"h8-4","h":"h8","z":3,"kok":"Bir adada aynı türden açık renkli ve koyu renkli böcekler yaşıyor. Böcekler, koyu renkli ağaç gövdelerinin üzerinde duruyor. Kuşlar açık renkli böcekleri daha kolay fark edip yiyor.","son":"Birkaç nesil sonra adadaki böceklerle ilgili ne beklenir?","sec":{"A":"Açık renkli böceklerin oranı artar.","B":"Böceklerin renk dağılımı hiç değişmez.","C":"Koyu renkli böceklerin oranı artar.","D":"Böceklerin hepsi birdenbire koyu renge dönüşür."},"dogru":"C","not":{"A":["adapt-ters","Açık renkliler daha kolay yendiği için azalır; koyu renkliler daha çok hayatta kalır ve üreyerek oranlarını artırır."],"B":["adapt-sabit","Kuşlar bir tür seçilim baskısı yaratır; koyu renkliler daha çok yaşadığı için oran değişir."],"D":["adapt-istek","Böcekler kendiliğinden ve birdenbire renk değiştirmez. Koyu renkli bireylerin hayatta kalma ve çoğalma şansı artar."]},"ac":"Koyu renkli böcekler fark edilmediği için daha çok yaşar ve üreyerek bu özelliği aktarır. Doğal seçilimle koyu renkli böceklerin oranı artar.","ip":"Hangi böcek kuşlara daha az yakalanır?"}
+];
+
+var ANAHTAR = UNITE.anahtar;
+var MAKS_TESHIS = 15;
+var SERBEST_ADET = 10;
+
+/* ---------- 3) ŞEKİLLER (inline SVG, internetsiz) ---------- */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function f1(n){return Math.round(n*10)/10;}
+function svgSar(vb,aria,ic){return '<svg class="sekil" viewBox="'+vb+'" role="img" aria-label="'+esc(aria)+'" xmlns="http://www.w3.org/2000/svg">'+ic+'</svg>';}
+function okTanim(id){return '<defs><marker id="'+id+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ana)"/></marker></defs>';}
+function yay(cx,cy,r,a0,a1){ /* derece cinsinden, ekran koordinatı */
+  var p0=[cx+r*Math.cos(a0*Math.PI/180),cy+r*Math.sin(a0*Math.PI/180)];
+  var p1=[cx+r*Math.cos(a1*Math.PI/180),cy+r*Math.sin(a1*Math.PI/180)];
+  var buyuk=Math.abs(a1-a0)>180?1:0, yon=a1>a0?1:0;
+  return 'M'+f1(p0[0])+','+f1(p0[1])+' A'+r+','+r+' 0 '+buyuk+' '+yon+' '+f1(p1[0])+','+f1(p1[1]);
+}
+/* Dünya: gx,gy Güneş'in yönü (birim vektör). Gece yarısı Güneş'in tersindedir. Eksen yıl boyu aynı (sağa eğik). */
+function dunyaSvg(cx,cy,r,gx,gy){
+  var aci=Math.atan2(-gy,-gx)*180/Math.PI-180;
+  var dx=11.5, dy=26;
+  return '<circle class="sv-dunya" cx="'+cx+'" cy="'+cy+'" r="'+r+'"/>'+
+    '<path class="sv-gece" d="M0,'+(-r)+' A'+r+','+r+' 0 0 0 0,'+r+' Z" transform="translate('+cx+','+cy+') rotate('+f1(aci)+')"/>'+
+    '<line class="sv-eksen" x1="'+(cx-dx)+'" y1="'+(cy+dy)+'" x2="'+(cx+dx)+'" y2="'+(cy-dy)+'"/>'+
+    '<circle class="sv-kuzey" cx="'+(cx+dx)+'" cy="'+(cy-dy)+'" r="3.6"/>';
+}
+var SEKIL = {
+  dna:function(){
+    var yl=[["A","T"],["G","C"],["T","A"],["C","G"],["A","T"],["G","C"]], s='';
+    s+='<line class="sv-c" x1="80" y1="24" x2="80" y2="216" style="stroke-width:6;stroke:var(--ana)"/>'+
+       '<line class="sv-c" x1="220" y1="24" x2="220" y2="216" style="stroke-width:6;stroke:var(--ana)"/>';
+    yl.forEach(function(p,i){
+      var y=44+i*32;
+      s+='<line class="sv-c" x1="100" y1="'+y+'" x2="200" y2="'+y+'" style="stroke-width:3;stroke:var(--yanlis)"/>'+
+         '<text class="sv-m" x="88" y="'+(y+5)+'" font-weight="700">'+p[0]+'</text>'+
+         '<text class="sv-m" x="204" y="'+(y+5)+'" font-weight="700">'+p[1]+'</text>';
+    });
+    s+='<text class="sv-m" x="22" y="124" font-weight="700">K</text><line class="sv-c" x1="40" y1="120" x2="76" y2="120"/>'+
+       '<text class="sv-m" x="146" y="30" font-weight="700">L</text><line class="sv-c" x1="150" y1="34" x2="150" y2="41"/>';
+    return svgSar("0 0 300 240","DNA'nın sadeleştirilmiş modeli: iki yanda uzun zincirler (K), aralarında basamaklar (L). Basamaklarda A–T, G–C, T–A, C–G, A–T, G–C baz çiftleri yazıyor.",s);
+  },
+  punnett:function(){
+    var s='<text class="sv-ms" x="170" y="20" text-anchor="middle">Baba (Aa)</text>'+
+      '<text class="sv-ms" x="12" y="140" transform="rotate(-90 12 140)" text-anchor="middle">Anne (Aa)</text>';
+    var x0=90,y0=50,w=80,h=60;
+    var cols=["A","a"], rows=["A","a"];
+    cols.forEach(function(c,i){s+='<text class="sv-m" x="'+(x0+w*i+w/2)+'" y="'+(y0-6)+'" text-anchor="middle" font-weight="700">'+c+'</text>'});
+    rows.forEach(function(r,j){s+='<text class="sv-m" x="'+(x0-14)+'" y="'+(y0+h*j+h/2+5)+'" text-anchor="middle" font-weight="700">'+r+'</text>'});
+    var hu=[["AA","Aa"],["?","aa"]];
+    for(var j=0;j<2;j++)for(var i=0;i<2;i++){
+      s+='<rect x="'+(x0+w*i)+'" y="'+(y0+h*j)+'" width="'+w+'" height="'+h+'" class="sv-pt"/>'+
+         '<text class="sv-m" x="'+(x0+w*i+w/2)+'" y="'+(y0+h*j+h/2+7)+'" text-anchor="middle" font-size="22" font-weight="700">'+hu[j][i]+'</text>';
+    }
+    return svgSar("0 0 340 190","Çaprazlama karesi. Üstte baba gametleri A ve a, solda anne gametleri A ve a. Kutular: sol üstte AA, sağ üstte Aa, sol altta soru işareti, sağ altta aa.",s);
+  }
+};
+
+
+/* ---------- 4) TEŞHİS MOTORU ---------- */
+var SORU_ID = {}; SORULAR.forEach(function(q){SORU_ID[q.id]=q;});
+function soruBul(id){return SORU_ID[id]||null;}
+
+/* Bir halkanın sayımı: say=true olan cevaplar "doğru" (ipucusuz doğru), diğerleri "yanlış". */
+function sayim(cev,h){
+  var r=0,w=0,mz=0;
+  cev.forEach(function(c){ if(c.halka!==h)return; if(c.say){r++; if(c.z>mz)mz=c.z;} else w++; });
+  return {r:r,w:w,n:r+w,mz:mz};
+}
+/* Durum kodu: 0 = bakılmadı, 1 = zayıf, 2 = sağlam. En az bir yanlış var ve yanlış >= doğru ise zayıf. */
+function durumHesapla(cev){
+  var d={};
+  HALKA_ID.forEach(function(h){
+    var s=sayim(cev,h);
+    d[h]= s.n===0 ? 0 : ((s.w>=1 && s.w>=s.r) ? 1 : 2);
+  });
+  return d;
+}
+/* Kırık halka sırası: önce en çok zayıf halkası olan zincir (A, B, C), zincir içinde önkoşula en yakın halka. */
+function calismaSirasi(durum){
+  var zayif=HALKA_ID.filter(function(h){return durum[h]===1;});
+  var say={}; zayif.forEach(function(h){var z=HALKALAR[h].zincir; say[z]=(say[z]||0)+1;});
+  zayif.sort(function(a,b){
+    var za=HALKALAR[a].zincir, zb=HALKALAR[b].zincir;
+    if(say[za]!==say[zb]) return say[zb]-say[za];
+    if(za!==zb) return za<zb?-1:1;
+    return HALKALAR[a].derinlik-HALKALAR[b].derinlik;
+  });
+  return zayif;
+}
+
+function karistir(dizi,rng){
+  var a=dizi.slice(), i, j, t;
+  for(i=a.length-1;i>0;i--){ j=Math.floor(rng()*(i+1)); t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+
+/**
+ * Uyarlamalı teşhis oturumu.
+ * Kurallar: (1) yanlış yapılan halkanın önkoşulu hiç sorulmadıysa hemen ona inilir;
+ * (2) hiç sorulmamış halkalar GIRIS_SIRASI ile yoklanır; (3) tek yanlış/eşit durumda aynı halkadan
+ * doğrulama sorusu sorulur; (4) hep doğru ama yalnız kolay soruyla sınanan halkaya daha zor soru sorulur.
+ * En çok MAKS_TESHIS soru. Zorluk: son cevaba göre bir basamak yukarı/aşağı (başlangıç 1).
+ */
+function yeniTeshis(rng){
+  rng=rng||Math.random;
+  var cev=[], sorulan={}, seviye=1;
+  function aday(h,hedef,filtre){
+    var l=SORULAR.filter(function(q){return q.h===h && !sorulan[q.id] && (!filtre||filtre(q));});
+    if(!l.length) return null;
+    var en=Math.min.apply(null,l.map(function(q){return Math.abs(q.z-hedef);}));
+    var k=l.filter(function(q){return Math.abs(q.z-hedef)===en;});
+    return k[Math.floor(rng()*k.length)];
+  }
+  function siradaki(){
+    var i,h,q,s;
+    if(cev.length>=MAKS_TESHIS) return null;
+    /* 1) iniş: son yanlıştan geriye, önkoşulu hiç sorulmamış halka */
+    for(i=cev.length-1;i>=0;i--){
+      if(!cev[i].say){
+        var p=HALKALAR[cev[i].halka].onkosul;
+        if(p && sayim(cev,p).n===0){ q=aday(p,Math.max(1,seviye)); if(q) return q; }
+      }
+    }
+    /* 2) kapsama */
+    for(i=0;i<GIRIS_SIRASI.length;i++){
+      h=GIRIS_SIRASI[i];
+      if(sayim(cev,h).n===0){ q=aday(h,seviye); if(q) return q; }
+    }
+    /* 3) doğrulama: köke yakın halka önce */
+    var belirsiz=HALKA_ID.filter(function(x){
+      var c=sayim(cev,x); return c.n<3 && ((c.r===0&&c.w===1)||(c.r===c.w&&c.r>0));
+    }).sort(function(a,b){return HALKALAR[a].derinlik-HALKALAR[b].derinlik||HALKA_ID.indexOf(a)-HALKA_ID.indexOf(b);});
+    for(i=0;i<belirsiz.length;i++){
+      h=belirsiz[i]; s=sayim(cev,h);
+      var sonYanlis=0; cev.forEach(function(c){if(c.halka===h&&!c.say)sonYanlis=c.z;});
+      q=aday(h,s.r===0?Math.max(1,sonYanlis-1):2); if(q) return q;
+    }
+    /* 3b) asgari soru sayısı */
+    for(i=0;i<GIRIS_SIRASI.length;i++){
+      h=GIRIS_SIRASI[i]; s=sayim(cev,h);
+      if(MIN_SORU[h] && s.n>0 && s.n<MIN_SORU[h]){ q=aday(h,Math.max(1,Math.min(3,seviye))); if(q) return q; }
+    }
+    /* 4) yükseltme: yalnız kolay soruyla "sağlam" çıkan halka */
+    for(i=0;i<GIRIS_SIRASI.length;i++){
+      h=GIRIS_SIRASI[i]; s=sayim(cev,h);
+      if(s.r>=1 && s.w===0 && s.mz<2){ q=aday(h,3,function(x){return x.z>s.mz;}); if(q) return q; }
+    }
+    return null;
+  }
+  function cevapla(id,secim,ipucu){
+    var q=soruBul(id); if(!q) throw new Error("bilinmeyen soru: "+id);
+    var dogru=(secim===q.dogru);
+    var rec={id:id,halka:q.h,z:q.z,secim:secim||null,dogru:dogru,ipucu:!!ipucu,say:dogru&&!ipucu};
+    cev.push(rec); sorulan[id]=true;
+    seviye = rec.say ? Math.min(3,seviye+1) : Math.max(1,seviye-1);
+    return rec;
+  }
+  function sonuc(){
+    var durum=durumHesapla(cev), sira=calismaSirasi(durum), ayr={};
+    HALKA_ID.forEach(function(h){
+      var notlar=[];
+      cev.forEach(function(c){
+        if(c.halka!==h||c.say) return;
+        var q=soruBul(c.id), t;
+        if(!c.secim) t="Bir soruda “bilmiyorum” dedin.";
+        else if(c.dogru) t="Bir soruyu ipucuyla doğru buldun; bu halka henüz oturmamış.";
+        else t=q.not[c.secim][1];
+        if(notlar.indexOf(t)<0) notlar.push(t);
+      });
+      ayr[h]={durum:durum[h],notlar:notlar,sayim:sayim(cev,h)};
+    });
+    return {durum:durum,kod:kodUret(durum),sayi:cev.length,kirik:sira.length?sira[0]:null,sira:sira,ayrinti:ayr};
+  }
+  return {cevaplar:cev,siradaki:siradaki,cevapla:cevapla,sonuc:sonuc,
+          get seviye(){return seviye;}, get sayi(){return cev.length;}};
+}
+
+/** Serbest test: her halkadan dengeli 10 soru seçer, zorluğa göre dizer (kolaydan zora). */
+function serbestSorular(rng){
+  rng=rng||Math.random;
+  var grup={}, sira=[], sec=[], i, k;
+  HALKA_ID.forEach(function(h){grup[h]=karistir(SORULAR.filter(function(q){return q.h===h;}),rng);});
+  var haO=karistir(HALKA_ID,rng);
+  k=0;
+  while(sec.length<SERBEST_ADET && k<100){
+    for(i=0;i<haO.length && sec.length<SERBEST_ADET;i++){ if(grup[haO[i]].length) sec.push(grup[haO[i]].shift()); }
+    k++;
+  }
+  sec=karistir(sec,rng);
+  sec.sort(function(a,b){return a.z-b.z;}); /* kararlı olmayabilir; zorluk sırası yeterli */
+  return sec.map(function(q){return q.id;});
+}
+function serbestDegerlendir(cevaplar){ /* cevaplar: [{id, secim}] */
+  var dogru=0, yanlislar=[];
+  cevaplar.forEach(function(c){
+    var q=soruBul(c.id), ok=(c.secim===q.dogru);
+    if(ok) dogru++; else yanlislar.push({id:c.id,secim:c.secim||null,halka:q.h});
+  });
+  return {dogru:dogru,toplam:cevaplar.length,yanlislar:yanlislar};
+}
+
+/* ---------- 5) ÖĞRETMEN KODU ----------
+   Biçim: "F8N" (N = ünite no; Ü2 için F82) + 4 veri karakteri + 1 kontrol karakteri = 8 karakter (gösterimde F8N-XXXX-C).
+   - "F8N": Fen 8. sınıf, N. ünite (sürüm etiketi). Ad, numara, tarih YOKTUR.
+   - Veri: sekiz halkanın (h1…h8) her biri 0 = bakılmadı, 1 = zayıf, 2 = sağlam. Üçlü sayı sistemi:
+           n = Σ durum[hk] · 3^(k-1)   (0 … 6560), 31 karakterli alfabede 4 basamakla yazılır.
+   - Kontrol: ilk 7 karakterin değerlerinin (konum+1) ile ağırlıklı toplamının 31'e göre kalanı.
+     31 asal ve alfabe 31 karakter olduğu için tek karakter hatası ve yan yana iki karakterin yer
+     değiştirmesi her zaman yakalanır.
+   Alfabede 0/O, 1/I/L karışıklığı olmaması için O, I, L, U, Z yoktur; çözerken O→0, I ve L→1 kabul edilir. */
+var KOD_ALFABE="0123456789ABCDEFGHJKMNPQRSTVWXY";
+var KOD_ONEK=UNITE.kod;
+function kodDeger(ch){return KOD_ALFABE.indexOf(ch);}
+function kodKontrol(yedi){
+  var t=0,i;
+  for(i=0;i<yedi.length;i++) t+=(i+1)*kodDeger(yedi.charAt(i));
+  return KOD_ALFABE.charAt(t%31);
+}
+/**
+ * Halka durumlarından öğretmen kodu üretir.
+ * @param {Object} durum  {h1:0|1|2, … h8:0|1|2}; eksik halka 0 (bakılmadı) sayılır.
+ * @returns {string} "F8N-XXXX-C" biçiminde kod (tireler gösterim içindir; çözerken atılır).
+ */
+function kodUret(durum){
+  var n=0, kat=1;
+  HALKA_ID.forEach(function(h){
+    var v=durum && durum[h]!=null ? durum[h] : 0;
+    if(v!==0&&v!==1&&v!==2) throw new Error("geçersiz durum: "+h+"="+v);
+    n+=v*kat; kat*=3;
+  });
+  var veri="",i;
+  for(i=0;i<4;i++){ veri=KOD_ALFABE.charAt(n%31)+veri; n=Math.floor(n/31); }
+  var yedi=KOD_ONEK+veri;
+  return KOD_ONEK+"-"+veri+"-"+kodKontrol(yedi);
+}
+/**
+ * Öğretmen kodunu çözer.
+ * @param {string} girdi  Elle yazılmış kod (küçük harf, boşluk ve tire serbest).
+ * @returns {{gecerli:true, durum:Object}|{gecerli:false, neden:string}}
+ *   neden: "uzunluk" | "onek" | "karakter" | "kontrol" | "aralik"
+ */
+function kodCoz(girdi){
+  var k=String(girdi==null?"":girdi).toUpperCase().replace(/[\s\-_.]/g,"").replace(/O/g,"0").replace(/[IL]/g,"1");
+  if(k.length!==8) return {gecerli:false,neden:"uzunluk"};
+  if(k.indexOf(KOD_ONEK)!==0) return {gecerli:false,neden:"onek"};
+  var i;
+  for(i=0;i<8;i++) if(kodDeger(k.charAt(i))<0) return {gecerli:false,neden:"karakter"};
+  if(kodKontrol(k.substring(0,7))!==k.charAt(7)) return {gecerli:false,neden:"kontrol"};
+  var n=0; for(i=3;i<7;i++) n=n*31+kodDeger(k.charAt(i));
+  if(n>6560) return {gecerli:false,neden:"aralik"};
+  var durum={}, j;
+  for(j=0;j<HALKA_ID.length;j++){ durum[HALKA_ID[j]]=n%3; n=Math.floor(n/3); }
+  return {gecerli:true,durum:durum};
+}
+
+var API={ANAHTAR:ANAHTAR,MAKS_TESHIS:MAKS_TESHIS,SERBEST_ADET:SERBEST_ADET,HALKA_ID:HALKA_ID,HALKALAR:HALKALAR,SORULAR:SORULAR,
+  soruBul:soruBul,yeniTeshis:yeniTeshis,serbestSorular:serbestSorular,serbestDegerlendir:serbestDegerlendir,
+  durumHesapla:durumHesapla,calismaSirasi:calismaSirasi,kodUret:kodUret,kodCoz:kodCoz,SEKIL:SEKIL};
+global.DD_FEN8U1=API;
+
+/* ---------- 6) ARAYÜZ ---------- */
+if(typeof document==="undefined") return;
+
+var kok=document.getElementById("uygulama");
+var duyuruKutu=document.getElementById("duyuru");
+var K=UNITE.kesif;
+var S={mod:null,oturum:null,sorular:null,idx:0,soru:null,secim:null,ipucu:false,baslangic:0,sureAcik:false,sureZ:null,serbestCev:[],gecen:0};
+
+function depo(){try{var x=global.localStorage;x.setItem(ANAHTAR+"t","1");x.removeItem(ANAHTAR+"t");return x;}catch(e){return null;}}
+var DEPO=depo();
+function oku(a){try{return DEPO?JSON.parse(DEPO.getItem(ANAHTAR+a)):null;}catch(e){return null;}}
+function yaz(a,v){try{if(DEPO)DEPO.setItem(ANAHTAR+a,JSON.stringify(v));}catch(e){}}
+function sil(a){try{if(DEPO)DEPO.removeItem(ANAHTAR+a);}catch(e){}}
+function duyur(m){duyuruKutu.textContent="";setTimeout(function(){duyuruKutu.textContent=m;},30);}
+function odak(){var e=kok.querySelector("[data-odak]");if(e){e.setAttribute("tabindex","-1");e.focus({preventScroll:false});}}
+function bas(html){clearInterval(S.sureZ);S.sureZ=null;kok.innerHTML=html;odak();global.scrollTo(0,0);}
+function halkaLink(h){return K+"#"+h;}
+function tarih(ms){try{return new Date(ms).toLocaleDateString("tr-TR");}catch(e){return "";}}
+function sureYaz(sn){var d=Math.floor(sn/60), s=sn%60; return d+" dk "+(s<10?"0":"")+s+" sn";}
+
+var DURUM_ADI={0:"Bakılmadı",1:"Zayıf",2:"Sağlam"};
+var DURUM_SIMGE={0:"–",1:"⚠",2:"✔"};
+var DURUM_SINIF={0:"soluk",1:"uyari",2:"dogru"};
+
+function giris(){
+  S.mod=null;
+  var son=oku("son");
+  var onc="";
+  if(son&&son.durum){
+    var kirikAd=son.kirik?("Kırık halka: "+son.kirik.toUpperCase()+" — "+HALKALAR[son.kirik].ad):"Zayıf halka bulunmadı";
+    onc='<section class="kart" aria-labelledby="oncb"><h2 id="oncb">Son teşhisin</h2>'+
+      '<p>'+esc(tarih(son.t))+' · '+esc(kirikAd)+'<br>Öğretmen kodu: <span class="kod" style="font-size:1.1rem;padding:.1rem .5rem">'+esc(son.kod)+'</span></p>'+
+      '<div class="sira"><button class="btn" id="b-eski">Sonucu göster</button><button class="btn" id="b-sil">Kaydı sil</button></div></section>';
+  }
+  bas('<h1 data-odak id="ana-baslik">'+esc(UNITE.ad)+' · Kırık Halka Testi</h1>'+
+    '<p>8. sınıf Fen Bilimleri, '+UNITE.no+'. ünite. Birkaç soruyla bu konunun hangi basamağında takıldığını bulalım. <b>Adını yazman gerekmez;</b> sonuçların yalnız bu cihazda kalır.</p>'+
+    '<section class="kart" aria-labelledby="t1"><h2 id="t1">Kırık halka teşhisi</h2>'+
+    '<p>En çok '+MAKS_TESHIS+' soru. Bir konuda yanılırsan bir önceki konuya iner, nerede takıldığını bulur. Sonda “önce şunu çalış” önerisi alırsın.</p>'+
+    '<p class="soluk kucuk">İstersen her soruda ipucu alabilirsin; ama ipucuyla bulduğun cevap bu konuyu henüz pekiştirmediğin anlamına gelir. “Bilmiyorum” demekten çekinme: teşhis için en dürüst cevap odur.</p>'+
+    '<div class="sira"><button class="btn dolu" id="b-teshis">Teşhisi başlat</button></div></section>'+
+    '<section class="kart" aria-labelledby="t2"><h2 id="t2">Serbest test</h2>'+
+    '<p>'+SERBEST_ADET+' soruluk deneme. Sonda yanlışların açıklanır.</p>'+
+    '<label class="onay"><input type="checkbox" id="sure-ac"> Süre sayacı göster</label>'+
+    '<div class="sira"><button class="btn dolu" id="b-serbest">Testi başlat</button></div></section>'+
+    onc+
+    '<p class="soluk kucuk">Önce konuyu keşfetmek istersen: <a href="'+K+'">Konu anlatımı</a>. Bu sayfa taslaktır; bilimsel içerik öğretmen kontrolünden geçmeden yayına alınmaz.</p>');
+  document.getElementById("b-teshis").onclick=function(){baslat("teshis");};
+  document.getElementById("b-serbest").onclick=function(){S.sureAcik=document.getElementById("sure-ac").checked;baslat("serbest");};
+  var be=document.getElementById("b-eski");
+  if(be){be.onclick=function(){teshisSonucGoster(son,true);}; document.getElementById("b-sil").onclick=function(){if(global.confirm("Kayıtlı sonucu bu cihazdan silmek istiyor musun?")){sil("son");sil("serbest");giris();}};}
+}
+
+function baslat(mod){
+  S.mod=mod; S.baslangic=Date.now(); S.serbestCev=[]; S.idx=0;
+  if(mod==="teshis"){S.oturum=yeniTeshis(); S.soru=S.oturum.siradaki();}
+  else {S.sorular=serbestSorular(); S.soru=soruBul(S.sorular[0]);}
+  soruGoster();
+}
+
+function sekilHtml(q){return q.sekil?SEKIL[q.sekil]():"";}
+function tabloHtml(t){
+  if(!t) return "";
+  return '<table class="tablo"><thead><tr>'+t.b.map(function(x){return '<th scope="col">'+esc(x)+'</th>';}).join("")+'</tr></thead><tbody>'+
+    t.s.map(function(r){return '<tr>'+r.map(function(x,i){return i===0?'<th scope="row">'+esc(x)+'</th>':'<td>'+esc(x)+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table>';
+}
+var ROMA=["I","II","III"];
+function soruGoster(){
+  var q=S.soru; S.secim=null; S.ipucu=false;
+  var n=(S.mod==="teshis")?S.oturum.sayi+1:S.idx+1;
+  var toplam=(S.mod==="teshis")?("en çok "+MAKS_TESHIS):SERBEST_ADET;
+  var maks=(S.mod==="teshis")?MAKS_TESHIS:SERBEST_ADET;
+  var html='<div class="ust"><p class="soluk" style="margin:0" id="sayac">'+(S.mod==="teshis"?"Teşhis":"Serbest test")+' · Soru '+n+' / '+toplam+'</p>'+
+    (S.mod==="serbest"&&S.sureAcik?'<p class="soluk" style="margin:0" id="sure" aria-hidden="true">Süre: 0 dk 00 sn</p>':'')+'</div>'+
+    '<progress max="'+maks+'" value="'+(n-1)+'" aria-label="İlerleme"></progress>'+
+    '<section class="kart" style="margin-top:.8rem" aria-labelledby="sk">'+
+    '<h2 id="sk" data-odak style="font-size:1.1rem">'+esc(q.kok)+'</h2>'+
+    (q.ifadeler?'<ul class="ifade">'+q.ifadeler.map(function(t,i){return '<li><b>'+ROMA[i]+'.</b> '+esc(t)+'</li>';}).join("")+'</ul>':'')+
+    tabloHtml(q.tablo)+sekilHtml(q)+
+    (q.son?'<p><b>'+esc(q.son)+'</b></p>':'')+
+    '<form id="f" onsubmit="return false"><fieldset><legend class="sr">Cevap şıkları</legend>'+
+    ["A","B","C","D"].map(function(h){return '<label class="secenek" data-h="'+h+'"><input type="radio" name="s" value="'+h+'"><span><b>'+h+')</b> '+esc(q.sec[h])+'</span></label>';}).join("")+
+    '</fieldset></form>'+
+    '<div id="ip-yer"></div>'+
+    '<div class="sira"><button class="btn" id="b-ip" type="button">İpucu al</button><button class="btn" id="b-bil" type="button">Bilmiyorum</button>'+
+    '<button class="btn dolu" id="b-ilerle" type="button" disabled>'+((S.mod==="serbest"&&S.idx===SERBEST_ADET-1)?"Bitir":"Cevabı kaydet ve ilerle")+'</button></div>'+
+    '<p class="soluk kucuk" style="margin-bottom:0">Klavye: A, B, C, D tuşlarıyla şık seçebilirsin. İpucuyla bulunan cevap, konuyu pekiştirmiş saymaz.</p>'+
+    '</section>';
+  bas(html);
+  var secenekler=kok.querySelectorAll(".secenek");
+  Array.prototype.forEach.call(kok.querySelectorAll('input[name="s"]'),function(inp){
+    inp.addEventListener("change",function(){sec(inp.value);});
+  });
+  document.getElementById("b-ip").onclick=function(){
+    S.ipucu=true; document.getElementById("ip-yer").innerHTML='<div class="ipucu" role="note"><b>İpucu:</b> '+esc(q.ip)+'</div>';
+    this.disabled=true; duyur("İpucu gösterildi");
+  };
+  document.getElementById("b-bil").onclick=function(){S.secim=null;bitirSoru(true);};
+  document.getElementById("b-ilerle").onclick=function(){bitirSoru(false);};
+  if(S.mod==="serbest"&&S.sureAcik){
+    var onceki=S.gecen||0;
+    if(n===1){S.serbestBas=Date.now();}
+    S.sureZ=setInterval(function(){var e=document.getElementById("sure");if(e)e.textContent="Süre: "+sureYaz(Math.floor((Date.now()-S.serbestBas)/1000));},1000);
+  }
+  void secenekler;
+}
+function sec(v){
+  S.secim=v;
+  Array.prototype.forEach.call(kok.querySelectorAll(".secenek"),function(l){l.classList.toggle("secili",l.getAttribute("data-h")===v);});
+  document.getElementById("b-ilerle").disabled=false;
+}
+function bitirSoru(bilmiyor){
+  var q=S.soru;
+  if(!bilmiyor&&!S.secim) return;
+  var secim=bilmiyor?null:S.secim;
+  if(S.mod==="teshis"){
+    S.oturum.cevapla(q.id,secim,S.ipucu);
+    var s=S.oturum.siradaki();
+    if(!s){teshisBitir();return;}
+    S.soru=s; soruGoster();
+  } else {
+    S.serbestCev.push({id:q.id,secim:secim,ipucu:S.ipucu});
+    S.idx++;
+    if(S.idx>=S.sorular.length){serbestBitir();return;}
+    S.soru=soruBul(S.sorular[S.idx]); soruGoster();
+  }
+}
+
+function teshisBitir(){
+  var r=S.oturum.sonuc();
+  var kayit={t:Date.now(),durum:r.durum,kod:r.kod,kirik:r.kirik,sira:r.sira,sayi:r.sayi,notlar:{}};
+  HALKA_ID.forEach(function(h){kayit.notlar[h]=r.ayrinti[h].notlar;});
+  yaz("son",kayit);
+  var gecmis=oku("gecmis")||[]; gecmis.unshift({t:kayit.t,kod:kayit.kod,kirik:kayit.kirik}); yaz("gecmis",gecmis.slice(0,10));
+  teshisSonucGoster(kayit,false);
+}
+
+function teshisSonucGoster(r,eski){
+  var ana=r.kirik;
+  var baslik, kutu;
+  if(ana){
+    baslik='Kırık halka: '+ana.toUpperCase()+' — '+esc(HALKALAR[ana].ad);
+    kutu='<section class="kart kirik" aria-labelledby="kb"><h2 id="kb" data-odak>'+baslik+'</h2>'+
+      '<p><b>Önce bunu çalış.</b> '+esc(HALKALAR[ana].yanilgi)+'</p>'+
+      '<div class="sira"><a class="btn dolu" href="'+halkaLink(ana)+'">'+ana.toUpperCase()+' konusuna git</a></div>'+
+      (r.sira&&r.sira.length>1?'<p class="soluk kucuk">Sonra bunlara da bak: '+r.sira.slice(1).map(function(h){return '<a href="'+halkaLink(h)+'">'+h.toUpperCase()+' · '+esc(HALKALAR[h].ad)+'</a>';}).join(", ")+'.</p>':'')+'</section>';
+  } else {
+    var bakilan=HALKA_ID.some(function(h){return r.durum[h]!==0;});
+    kutu='<section class="kart" aria-labelledby="kb"><h2 id="kb" data-odak>'+(bakilan?'Zayıf halka bulunmadı':'Sonuç çıkmadı')+'</h2>'+
+      '<p>'+(bakilan?'Sorulan konularda sağlam görünüyorsun. İstersen serbest testle kendini dene.':'Henüz yeterli soru cevaplanmadı.')+'</p></section>';
+  }
+  var satirlar=HALKA_ID.map(function(h){
+    var d=r.durum[h], n=(r.notlar&&r.notlar[h])||[];
+    return '<div class="halka-satir"><div class="ad"><h3>'+h.toUpperCase()+' · '+esc(HALKALAR[h].ad)+'</h3>'+
+      (d===1?(n.length?'<ul style="margin:.2rem 0;padding-left:1.2rem">'+n.map(function(t){return '<li>'+esc(t)+'</li>';}).join("")+'</ul>':'')+'<a href="'+halkaLink(h)+'">Konuya git</a>':'')+
+      (d===0?'<span class="soluk">Soru sınırı dolduğu için bu halkaya bakılmadı.</span>':'')+
+      '</div><span class="etiket '+DURUM_SINIF[d]+'">'+DURUM_SIMGE[d]+' '+DURUM_ADI[d]+'</span></div>';
+  }).join("");
+  bas('<h1 style="font-size:1.4rem">Teşhis sonucun</h1>'+(eski?'<p class="soluk">Kayıt tarihi: '+esc(tarih(r.t))+'</p>':'')+kutu+
+    '<section class="kart" aria-labelledby="hb"><h2 id="hb" style="font-size:1.15rem">Halka halka durum</h2>'+satirlar+'</section>'+
+    '<section class="kart" aria-labelledby="kod"><h2 id="kod" style="font-size:1.15rem">Öğretmenine gösterilecek kod</h2>'+
+    '<p>Bu kodda adın yok; yalnızca yukarıdaki durumlar var. Öğretmenin isterse kodu açar.</p>'+
+    '<p><span class="kod" id="kodmetin">'+esc(r.kod)+'</span></p>'+
+    '<div class="sira"><button class="btn" id="b-kopya">Kodu kopyala</button></div></section>'+
+    '<div class="sira"><button class="btn dolu" id="b-yeni">Yeniden başla</button><button class="btn" id="b-sb">Serbest teste geç</button><button class="btn" id="b-ana">Ana ekran</button></div>');
+  var kb=document.getElementById("b-kopya");
+  kb.onclick=function(){
+    var m=r.kod;
+    function tamam(){duyur("Kod kopyalandı");kb.textContent="Kopyalandı ✔";}
+    function yedek(){var rg=document.createRange();rg.selectNodeContents(document.getElementById("kodmetin"));var se=global.getSelection();se.removeAllRanges();se.addRange(rg);try{document.execCommand("copy");tamam();}catch(e){duyur("Kodu elle kopyala");}}
+    if(global.navigator&&navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m).then(tamam,yedek);}else yedek();
+  };
+  document.getElementById("b-yeni").onclick=function(){baslat("teshis");};
+  document.getElementById("b-sb").onclick=function(){S.sureAcik=false;baslat("serbest");};
+  document.getElementById("b-ana").onclick=giris;
+  duyur("Teşhis sonucu hazır");
+}
+
+function serbestBitir(){
+  var gecen=Math.floor((Date.now()-S.baslangic)/1000);
+  var d=serbestDegerlendir(S.serbestCev);
+  yaz("serbest",{t:Date.now(),dogru:d.dogru,toplam:d.toplam,sure:S.sureAcik?gecen:null});
+  var yan=d.yanlislar.map(function(y){
+    var q=soruBul(y.id);
+    var cev=y.secim?('<b>'+y.secim+')</b> '+esc(q.sec[y.secim])):'<i>Bilmiyorum dedin</i>';
+    return '<section class="kart yanlis-kutu"><h3>'+esc(q.kok)+'</h3>'+
+      (q.ifadeler?'<ul class="ifade">'+q.ifadeler.map(function(t,i){return '<li><b>'+ROMA[i]+'.</b> '+esc(t)+'</li>';}).join("")+'</ul>':'')+
+      (q.son?'<p><b>'+esc(q.son)+'</b></p>':'')+
+      '<p><span class="yanlis"><b>Senin cevabın:</b></span> '+cev+'</p>'+
+      (y.secim?'<p><b>Neden olmadı?</b> '+esc(q.not[y.secim][1])+'</p>':'')+
+      '<p><span class="dogru"><b>Doğru cevap:</b></span> <b>'+q.dogru+')</b> '+esc(q.sec[q.dogru])+'</p>'+
+      '<p>'+esc(q.ac)+'</p><p><a href="'+halkaLink(q.h)+'">'+q.h.toUpperCase()+' · '+esc(HALKALAR[q.h].ad)+' konusuna git</a></p></section>';
+  }).join("");
+  bas('<h1 data-odak style="font-size:1.4rem">Serbest test sonucu</h1>'+
+    '<section class="kart"><h2 style="font-size:1.15rem" id="skor">'+d.dogru+' / '+d.toplam+' doğru</h2>'+
+    (S.sureAcik?'<p>Süre: '+esc(sureYaz(gecen))+'</p>':'')+
+    '<p>'+(d.yanlislar.length?'Yanlış yaptığın '+d.yanlislar.length+' soru aşağıda açıklandı.':'Hepsini doğru yaptın. Harika!')+'</p></section>'+yan+
+    '<div class="sira"><button class="btn dolu" id="b-yeni">Yeni deneme</button><button class="btn" id="b-teshis">Kırık halka teşhisine geç</button><button class="btn" id="b-ana">Ana ekran</button></div>');
+  document.getElementById("b-yeni").onclick=function(){baslat("serbest");};
+  document.getElementById("b-teshis").onclick=function(){baslat("teshis");};
+  document.getElementById("b-ana").onclick=giris;
+  duyur("Serbest test sonucu hazır");
+}
+
+document.addEventListener("keydown",function(e){
+  if(!S.soru||!document.getElementById("f")) return;
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  var t=e.target&&e.target.tagName;
+  if(t==="BUTTON"||t==="A"||t==="TEXTAREA") return;
+  var k=(e.key||"").toUpperCase();
+  if("ABCD".indexOf(k)>=0&&k.length===1){
+    var inp=kok.querySelector('input[value="'+k+'"]'); if(inp){inp.checked=true;sec(k);inp.focus();}
+  }
+});
+
+giris();
+})(typeof window!=="undefined"?window:globalThis);
+</script>
+</body>
+</html>

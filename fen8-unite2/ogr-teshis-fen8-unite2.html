@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Yaşamı Kolaylaştıran Kuvvet · Kırık Halka Testi (8. sınıf Fen, 2. ünite)</title>
+<!--
+  Dersime Derman · 8. sınıf Fen Bilimleri · 2. ünite · Test + Kırık Halka teşhisi (TYMM programı)
+  Tek dosya, internetsiz, öğrenci adı yok. Sonuç yalnız localStorage'da ("dd-fen8u2-" önekli anahtarlar).
+  Halka kimlikleri fen8-unite2/README.md ile aynıdır; DEĞİŞTİRMEYİN.
+
+  KONTROL listesi (öğretmen/ekip bilimsel olarak doğrulasın):
+  - TYMM FB.8.2.1/8.2.2: kazanımlar yalnız basit makineleri sınıflama ve model; formül yok, "yalnızca oran-orantı". Sorular ve anlatım bu dilde yazıldı ("kuvvetten kazanç yoldan kayıp"; "kol 2 katı ise kuvvet yarı"); iş çarpımı (kuvvet × yol) metinlerde yoktur. Tablolardaki sayılar yalnız oranı göstermek içindir.
+  - h1: "fiziksel iş / enerjinin korunumu" TYMM'de "temel kabul" (önkoşul); ders kitabındaki ifadeyle uyumu kontrol et.
+  - h3-3, h3-4, h4-2, h4-4, h6-2, h6-4: sayılar ideal (ağırlıksız, sürtünmesiz) varsayımlıdır; metinde belirtildi.
+  - h4: "makara sistemi" yalnız bir sabit + bir hareketli makara ile soruldu; daha karmaşık sistemler (çok makaralı palanga) sorulmadı.
+  - h6-3/h6-4: çark–kasnak sorularında dişli sayısı yerine yarıçap oranı kullanıldı; kitap dişli sayısı kullanıyorsa uyarla.
+  - h7-4: "makas kaldıraç ilkesiyle çalışır", "el arabası kaldıraçtır" ifadeleri kitap sınıflamasıyla aynı mı?
+  - h8: model tasarımı performans görevidir; test yalnız seçim/yenileme mantığını sınar.
+-->
+<style>
+:root{
+  --zemin:#f7f5ef; --yuzey:#ffffff; --metin:#1f2430; --soluk:#5b6270;
+  --ana:#2457c5; --ana-acik:#e6edfb; --dogru:#1f7a4d; --yanlis:#b3261e; --uyari:#a15c00;
+  --yaricap:14px; --golge:0 1px 3px rgba(0,0,0,.08);
+  --cizgi:#d9d6cc; --ana-uzeri:#ffffff;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --zemin:#14161c; --yuzey:#1e222b; --metin:#e8eaf0; --soluk:#a8aebc;
+    --ana:#8fb0ff; --ana-acik:#23304f; --dogru:#5fd29a; --yanlis:#ff8f86; --uyari:#f0b35a;
+    --golge:none; --cizgi:#363b48; --ana-uzeri:#0f1320;
+  }
+}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;background:var(--zemin);color:var(--metin);font-size:1.0625rem;line-height:1.55}
+.sar{max-width:46rem;margin:0 auto;padding:1rem 1rem 3rem}
+h1{font-size:1.6rem;line-height:1.25;margin:.4rem 0 .6rem}
+h2{font-size:1.3rem;line-height:1.3;margin:.2rem 0 .6rem}
+h3{font-size:1.1rem;margin:0 0 .3rem}
+p{margin:.4rem 0 .8rem}
+:focus-visible{outline:3px solid var(--ana);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+a{color:var(--ana)}
+.kart{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:var(--yaricap);box-shadow:var(--golge);padding:1rem 1.1rem;margin:0 0 1rem}
+.soluk{color:var(--soluk)}
+.kucuk{font-size:1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;min-width:44px;padding:.55rem 1.1rem;border-radius:var(--yaricap);border:2px solid var(--ana);background:var(--yuzey);color:var(--ana);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.dolu{background:var(--ana);color:var(--ana-uzeri)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn:hover:not([disabled]){filter:brightness(.96)}
+.sira{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0}
+.etiket{display:inline-block;font-size:1rem;font-weight:600;padding:.1rem .6rem;border-radius:999px;border:1.5px solid currentColor}
+.dogru{color:var(--dogru)} .yanlis{color:var(--yanlis)} .uyari{color:var(--uyari)}
+.onay{display:flex;align-items:center;gap:.6rem;min-height:44px}
+.onay input{width:1.4rem;height:1.4rem;accent-color:var(--ana)}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0;font-weight:600}
+.secenek{display:flex;align-items:flex-start;gap:.7rem;min-height:44px;padding:.65rem .8rem;margin:.5rem 0;border:2px solid var(--cizgi);border-radius:var(--yaricap);background:var(--yuzey);cursor:pointer}
+.secenek:hover{border-color:var(--ana)}
+.secenek input{margin-top:.3rem;width:1.3rem;height:1.3rem;accent-color:var(--ana);flex:none}
+.secenek.secili{border-color:var(--ana);background:var(--ana-acik)}
+.secenek b{flex:none;min-width:1.4rem}
+.ifade{margin:.4rem 0 .8rem;padding-left:0;list-style:none}
+.ifade li{margin:.25rem 0}
+.tablo{border-collapse:collapse;margin:.6rem 0;width:100%;font-size:1rem}
+.tablo th,.tablo td{border:1px solid var(--cizgi);padding:.4rem .6rem;text-align:left}
+.tablo th{background:var(--ana-acik)}
+.sekil{display:block;width:100%;max-width:30rem;height:auto;margin:.6rem auto;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:var(--yaricap)}
+.sv-m{fill:var(--metin);font:14px system-ui,sans-serif}
+.sv-ms{fill:var(--soluk);font:12.5px system-ui,sans-serif}
+.sv-c{stroke:var(--metin);fill:none;stroke-width:1.5}
+.sv-g{stroke:var(--cizgi);fill:none;stroke-width:1}
+.sv-yor{stroke:var(--soluk);fill:none;stroke-width:1.5;stroke-dasharray:5 4}
+.sv-gunes{fill:#f2b01e;stroke:#a96d00;stroke-width:1.5}
+.sv-dunya{fill:#4a90d9;stroke:#1d4f86;stroke-width:1.5}
+.sv-gece{fill:#0b1b33;fill-opacity:.55}
+.sv-eksen{stroke:var(--metin);stroke-width:2.2;stroke-linecap:round}
+.sv-kuzey{fill:#d63a2f}
+.sv-ok{stroke:var(--ana);fill:none;stroke-width:2.5}
+.sv-isin{fill:#f2b01e;fill-opacity:.35;stroke:none}
+.sv-isinc{stroke:#c98500;stroke-width:2}
+.sv-yuz{stroke:var(--metin);stroke-width:3}
+.sv-yuzv{stroke:var(--yanlis);stroke-width:6;stroke-linecap:butt}
+.sv-deniz{fill:#4a90d9;fill-opacity:.55}
+.sv-kara{fill:#c9a66b;fill-opacity:.7}
+.sv-bar{fill:var(--ana);fill-opacity:.55}
+.sv-cizgi2{stroke:var(--yanlis);stroke-width:2.5;fill:none}
+.sv-nokta{fill:var(--yanlis)}
+.sv-pt{fill:var(--ana-acik);stroke:var(--ana);stroke-width:2}
+.ipucu{border-left:5px solid var(--uyari);background:var(--ana-acik);padding:.6rem .8rem;border-radius:0 var(--yaricap) var(--yaricap) 0;margin:.6rem 0}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+progress{width:100%;height:.9rem;accent-color:var(--ana)}
+.halka-satir{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem 0;border-top:1px solid var(--cizgi)}
+.halka-satir:first-child{border-top:0}
+.halka-satir .ad{flex:1}
+.kod{font:700 1.6rem/1.2 ui-monospace,Consolas,monospace;letter-spacing:.08em;padding:.5rem .8rem;border:2px dashed var(--ana);border-radius:var(--yaricap);display:inline-block;background:var(--ana-acik);user-select:all}
+.kirik{border:2px solid var(--uyari)}
+.dogru-kutu{border-left:5px solid var(--dogru);padding-left:.7rem}
+.yanlis-kutu{border-left:5px solid var(--yanlis);padding-left:.7rem}
+.ust{display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap}
+@media (max-width:30rem){ h1{font-size:1.4rem} .btn{width:100%} .sira .btn{flex:1 1 100%} }
+@media (prefers-reduced-motion: no-preference){ .secenek,.btn{transition:background-color .15s,border-color .15s} }
+@media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+</style>
+</head>
+<body>
+<main class="sar" id="uygulama" aria-live="off">
+  <noscript><p class="kart">Bu sayfanın çalışması için tarayıcıda JavaScript açık olmalı.</p></noscript>
+</main>
+<div id="duyuru" class="sr" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   Dersime Derman · 8. sınıf Fen · Kırık Halka teşhisi (ortak şablon; ünite verisi ayrı üretilir)
+   Bölümler: 1) Halka tanımları  2) Soru bankası  3) Şekiller  4) Teşhis motoru
+             5) Öğretmen kodu (kodUret / kodCoz)  6) Arayüz
+   Bölüm 1–5 tarayıcıdan bağımsızdır (DOM kullanmaz); testler Node'da çalıştırır.
+   ===================================================================== */
+(function (global) {
+"use strict";
+
+/* ---------- 1) HALKALAR ---------- */
+var UNITE={no:2,ad:"Yaşamı Kolaylaştıran Kuvvet",kod:"F82",anahtar:"dd-fen8u2-",kesif:"ogr-kesif-fen8-unite2.html"};
+var HALKA_ID = ["h1","h2","h3","h4","h5","h6","h7","h8"];
+/* Ağaç yapısı: h1 → h2 → (h3, h4, h5, h6, h7) ; h7 → h8. Yanılınca önkoşul (onkosul) halkaya inilir. */
+var HALKALAR = {
+  h1:{ad:"İş, enerji ve enerjinin korunumu", zincir:"A", derinlik:1, onkosul:null,
+      yanilgi:"Makinelerin enerjiden ya da işten tasarruf ettiğini sanmak. İş ve enerji korunur."},
+  h2:{ad:"Basit makine: giriş–çıkış kuvveti, kuvvetten ve yoldan kazanç", zincir:"A", derinlik:2, onkosul:"h1",
+      yanilgi:"Hem kuvvetten hem yoldan aynı anda kazanç sağlanabileceğini sanmak."},
+  h3:{ad:"Kaldıraç", zincir:"A", derinlik:3, onkosul:"h2",
+      yanilgi:"Kollar eşit değilken bile eşit kuvvet gerektiğini ya da kolu ters yorumlamak."},
+  h4:{ad:"Sabit ve hareketli makara, makara sistemi", zincir:"A", derinlik:3, onkosul:"h2",
+      yanilgi:"Sabit makarada kuvvetten kazanç olduğunu sanmak; hareketli makarada yoldan kaybı unutmak."},
+  h5:{ad:"Eğik düzlem ve vida", zincir:"A", derinlik:3, onkosul:"h2",
+      yanilgi:"Eğim azalınca kuvvetin arttığını ya da yolun kısaldığında işin azaldığını sanmak."},
+  h6:{ad:"Çıkrık, çark ve kasnaklar", zincir:"A", derinlik:3, onkosul:"h2",
+      yanilgi:"Kol yarıçapı ile silindir yarıçapı oranını ya da çark–kasnak dönüş oranını ters kurmak."},
+  h7:{ad:"Basit makineleri sınıflandırma ve bileşik makine", zincir:"A", derinlik:3, onkosul:"h2",
+      yanilgi:"Elektrikle çalışan her aleti basit makine saymak; bileşik makineyi karıştırmak."},
+  h8:{ad:"Model tasarlama: uygun basit makineyi seçme ve modeli yenileme", zincir:"A", derinlik:4, onkosul:"h7",
+      yanilgi:"Tasarımda amaca uygun basit makineyi seçememek; modeli kanıta göre yenilememek."}
+};
+var MIN_SORU = {h3:2,h4:2,h5:2,h6:2,h7:2};
+var GIRIS_SIRASI = ["h8","h3","h4","h5","h6","h7","h2","h1"];
+
+var SORULAR = [
+{"id":"h1-1","h":"h1","z":1,"kok":"Fiziksel anlamda iş yapıldığını söyleyebilmek için aşağıdakilerden hangisi gerekir?","sec":{"A":"Kişinin yorulması","B":"Cismin yalnızca yer değiştirmesi","C":"Cisme yalnızca kuvvet uygulanması","D":"Cisme kuvvet uygulanması ve cismin kuvvet doğrultusunda yer değiştirmesi"},"dogru":"D","not":{"A":["is-yorgunluk","Yorulmak iş yaptığın anlamına gelmez; fiziksel iş kuvvet ve yer değiştirmeyle tanımlanır."],"B":["is-yerdegistirme","Cisim kuvvet uygulanmadan, kendi hızıyla yer değiştiriyorsa o cisme iş yapılmamıştır. Hem kuvvet hem yer değiştirme gerekir."],"C":["is-kuvvet","Kuvvet uygulamak tek başına yetmez. Duvarı itip duvar yerinden oynamıyorsa fiziksel anlamda iş yapılmamıştır; yer değiştirme de gerekir."]},"ac":"İş, cisme uygulanan kuvvetin cismi kendi doğrultusunda yer değiştirmesiyle yapılır. Kuvvet de yer değiştirme de olmalıdır.","ip":"Duvarı itip yerinden oynatamayan biri fiziksel anlamda iş yapmış mı?"},
+{"id":"h1-2","h":"h1","z":2,"kok":"Enerjinin korunumuyla ilgili aşağıdakilerden hangisi doğrudur?","sec":{"A":"Sürtünmeyle harcanan enerji yok olur.","B":"Enerji bazen yok olur.","C":"Enerji bir türden başka bir türe dönüşebilir; toplam enerji korunur.","D":"Makineler yeni enerji üretir."},"dogru":"C","not":{"A":["enerji-yok","Sürtünmede enerji yok olmaz; büyük bölümü ısıya dönüşür."],"B":["enerji-yok","Enerji yoktan var olmaz, vardan yok olmaz; yalnız şekil değiştirir."],"D":["makine-enerji","Makineler enerji üretmez; var olan enerjiyi bir türden diğerine ya da bir yerden başka yere aktarır."]},"ac":"Enerji yoktan var edilemez, yok edilemez; yalnızca bir türden diğerine dönüşür.","ip":"Sürtünen ellerin ısındığını düşün. Enerji nereye gitti?"},
+{"id":"h1-3","h":"h1","z":2,"kok":"Sürtünmenin önemsiz olduğu bir ortamda bir yük, bir yüksekliğe çıkarılıyor. Yükü çıkarmak için yapılan iş, yükün kazandığı enerjiyle nasıl ilişkilidir?","sec":{"A":"Yapılan iş, yükün kazandığı enerjiden küçüktür.","B":"Yapılan iş, yükün kazandığı enerjiye eşittir.","C":"İkisi arasında bir ilişki yoktur.","D":"Yapılan iş, yükün kazandığı enerjiden büyüktür."},"dogru":"B","not":{"A":["makine-is-azalir","İşten tasarruf edilmez. Sürtünme yoksa yapılan işin tamamı yükün enerjisine dönüşür."],"C":["iliski-yok","Yapılan iş, cisme aktarılan enerjiye eşittir; ikisi yakından ilişkilidir."],"D":["is-fazla","Sürtünme önemsizse fazladan iş gerekmez; iş ile kazanılan enerji eşit olur."]},"ac":"Sürtünme yoksa yapılan iş, yükün kazandığı enerjiye eşittir.","ip":"Enerji korunuyorsa, yapılan iş nereye gider?"},
+{"id":"h1-4","h":"h1","z":3,"kok":"İş ve enerjiyle ilgili aşağıdaki ifadeler veriliyor.","ifadeler":["Kuvvet uygulanıp cisim yer değiştirmiyorsa iş yapılmaz.","Sürtünmenin önemsiz olduğu durumda yapılan iş kadar enerji dönüşür.","Basit makineler yapılan işi azaltır."],"son":"Bu ifadelerden hangileri doğrudur?","sec":{"A":"Yalnız I","B":"I ve III","C":"I ve II","D":"I, II ve III"},"dogru":"C","not":{"A":["bilgi-eksik","I doğru, ama II de doğru: yapılan iş kadar enerji dönüşür."],"B":["makine-is-azalir","III yanlış: basit makineler işi azaltmaz, işi kolaylaştırır (kuvveti, yönü ya da yolu değiştirir)."],"D":["makine-is-azalir","III yanlış: basit makineler yapılan işi azaltmaz."]},"ac":"I ve II doğrudur. Basit makineler işi azaltmaz; yalnızca işi kolaylaştırır.","ip":"III'te “işi azaltır” ifadesi enerjinin korunumuyla uyuşuyor mu?"},
+{"id":"h2-1","h":"h2","z":1,"kok":"Basit makinelerle ilgili aşağıdakilerden hangisi doğrudur?","sec":{"A":"Yalnızca elektrikle çalışır.","B":"Yeni enerji kazandırır.","C":"Yapılan işi azaltır.","D":"İşi kolaylaştırır; kuvvetin büyüklüğünü, yönünü ya da uygulandığı yolu değiştirebilir."},"dogru":"D","not":{"A":["elektrik","Basit makineler elektrik gerektirmez; bizim uyguladığımız kuvvetle çalışır."],"B":["makine-enerji","Basit makine enerji kazandırmaz; enerji korunur."],"C":["makine-is-azalir","Basit makine işi azaltmaz; iş kolaylaşır ama yapılan iş aynı kalır."]},"ac":"Basit makineler işi kolaylaştırır; kuvvetin büyüklüğünü, yönünü ya da yolunu değiştirir. Yapılan işi azaltmaz.","ip":"Basit makine işi “yapmayı kolaylaştırır” mı yoksa “işi yok eder” mi?"},
+{"id":"h2-2","h":"h2","z":2,"kok":"Bir basit makineyle yük kaldırırken kuvvetten kazanç sağlanıyorsa aşağıdakilerden hangisi kesinlikle gerçekleşir? (Sürtünme önemsizdir.)","sec":{"A":"Yoldan kayıp olur.","B":"Enerji artar.","C":"Yapılan iş azalır.","D":"Yoldan da kazanç sağlanır."},"dogru":"A","not":{"B":["makine-enerji","Enerji artmaz; korunur."],"C":["makine-is-azalir","İş azalmaz; kuvvet azalırken yol uzar ve iş aynı kalır."],"D":["kuvvet-yol-ikisi","Hem kuvvetten hem yoldan kazanç sağlanmaz. Kuvvetten ne kadar kazanırsan yoldan o kadar kaybedersin."]},"ac":"Kuvvetten kazanç, yoldan kayıp demektir. Kuvvet küçülür, yol uzar; iş değişmez.","ip":"Kuvvet yarıya inerken yol ne olmalı ki iş aynı kalsın?"},
+{"id":"h2-3","h":"h2","z":2,"kok":"Aşağıdaki tabloda aynı yükü aynı yüksekliğe çıkaran üç düzeneğin uyguladığı kuvvet ve kuvvetin etkidiği yol verilmiştir. Sürtünme önemsizdir.","tablo":{"b":["Düzenek","Uygulanan kuvvet","Kuvvetin yolu"],"s":[["K","100 N","1 m"],["L","50 N","2 m"],["M","25 N","4 m"]]},"son":"Tabloya göre aşağıdakilerden hangisi doğrudur?","sec":{"A":"Kuvvet küçüldükçe iş de azalır; M'de iş en azdır.","B":"Kuvvet yarıya indikçe yol iki katına çıkar; üç düzenek aynı işi yapar.","C":"Yol uzadıkça iş artar; L'de iş en fazladır.","D":"Yol kısaldıkça iş azalır; K'de iş en azdır."},"dogru":"B","not":{"A":["makine-is-azalir","Kuvvet küçülürken yol aynı oranda uzuyor: kuvvetten kazanılan, yoldan kaybedilir. İş azalmaz."],"C":["kuvvet-yol-ikisi","Kuvvet yarıya inerken yol iki katına çıkıyor; kazanç ve kayıp dengelenir, iş artmaz."],"D":["yol-kisa-is-az","K'de yol kısa ama kuvvet büyük: yoldan kazanılan, kuvvetten kaybedilir. İş azalmaz."]},"ac":"K'dan L'ye geçerken kuvvet yarıya iniyor, yol iki katına çıkıyor; L'den M'ye geçerken de aynı oranlar korunuyor. Kuvvetten ne kadar kazanılırsa yoldan o kadar kaybedilir; yapılan iş aynı kalır.","ip":"Kuvvet yarıya inerken yol ne oluyor? Bu iki değişim birbirini dengeler mi?"},
+{"id":"h2-4","h":"h2","z":3,"kok":"Basit makinelerde kullanıcının uyguladığı kuvvete giriş kuvveti, makinenin yüke uyguladığı kuvvete çıkış kuvveti denir. Bununla ilgili aşağıdaki ifadeler veriliyor.","ifadeler":["Giriş kuvvetini kullanıcı uygular.","Giriş kuvveti çıkış kuvvetinden küçükse kuvvetten kazanç vardır.","Kuvvetten kazanç sağlanan makinede aynı zamanda yoldan da kazanç sağlanır."],"son":"Bu ifadelerden hangileri doğrudur?","sec":{"A":"I ve II","B":"II ve III","C":"Yalnız I","D":"I, II ve III"},"dogru":"A","not":{"B":["kuvvet-yol-ikisi","III yanlış: kuvvetten kazanç yoldan kayıp getirir. I de doğrudur."],"C":["bilgi-eksik","I doğru, ama II de doğru: giriş kuvveti küçükse kuvvetten kazanç vardır."],"D":["kuvvet-yol-ikisi","III yanlış: kuvvetten kazanç, yoldan kayıp demektir."]},"ac":"I ve II doğrudur. Kuvvetten kazanılan yerde yoldan kaybedilir; ikisi birden kazanılmaz.","ip":"III'ü enerji ve iş korunumuyla karşılaştır."},
+{"id":"h3-1","h":"h3","z":1,"kok":"Bir kaldıraçta, çubuğun üzerinde dönmesini sağlayan sabit noktaya ne denir?","sec":{"A":"Yük noktası","B":"Kuvvet noktası","C":"Destek noktası","D":"Çıkış noktası"},"dogru":"C","not":{"A":["nokta-karisik","Yük noktası, yükün asılı ya da bağlı olduğu yerdir; çubuğun etrafında döndüğü yer değildir."],"B":["nokta-karisik","Kuvvet noktası, bizim kuvveti uyguladığımız yerdir; çubuğun döndüğü yer destek noktasıdır."],"D":["nokta-karisik","“Çıkış noktası” kaldıraçta kullanılan bir terim değildir; dönme noktasına destek noktası denir."]},"ac":"Kaldıraç, destek noktası etrafında dönen bir çubuktur. Kuvvet ve yük bu noktanın iki yanında ya da aynı yanında olabilir.","ip":"Tahterevallinin ortasındaki sabit parçayı düşün."},
+{"id":"h3-2","h":"h3","z":2,"kok":"Bir kaldıraçta kuvvet kolu, yük kolunun 2 katıdır. Çubuğun ağırlığı önemsizdir. Yükü dengelemek için uygulanması gereken kuvvet, yükün ağırlığına göre nasıldır?","sec":{"A":"Yükün ağırlığının 4 katıdır.","B":"Yükün ağırlığının 2 katıdır.","C":"Yükün ağırlığına eşittir.","D":"Yükün ağırlığının yarısıdır."},"dogru":"D","not":{"A":["kol-ters","Kuvvet kolu uzadıkça gereken kuvvet küçülür; artmaz."],"B":["kol-ters","Kolu ters yorumlamışsın. Kuvvet kolu uzunsa kuvvet küçülür: kol 2 kat ise kuvvet yarıya iner."],"C":["kol-esit","Kollar eşit olsaydı kuvvet ve yük eşit olurdu. Burada kuvvet kolu 2 kat uzun olduğu için kuvvet yarıya iner."]},"ac":"Kuvvet kolu ne kadar uzunsa gereken kuvvet o oranda küçülür. Kol 2 katıysa kuvvet yarıya iner.","ip":"Uzun kolla itmek mi kolay, kısa kolla mı? Kapı kolunu menteşeye yakın itmeyi düşün."},
+{"id":"h3-3","h":"h3","z":3,"sekil":"kaldirac","kok":"Şekildeki ağırlığı önemsiz kaldıraç dengededir. Yük 80 N, yükün destek noktasına uzaklığı 20 cm, kuvvetin destek noktasına uzaklığı 80 cm'dir.","son":"Dengeyi sağlayan F kuvveti kaç N'dur?","sec":{"A":"20 N","B":"10 N","C":"320 N","D":"80 N"},"dogru":"A","not":{"B":["oran-hata","Kuvvet kolu yük kolunun 4 katı: kuvvet yükün 4'te 1'i olur. 80 N'un 4'te 1'i 20 N'dur."],"C":["kol-ters","Oranı ters kurmuşsun. Kuvvet kolu uzun olduğundan kuvvet küçülür, büyümez."],"D":["kol-esit","Kolların eşit olmadığını gözden kaçırmışsın. Kuvvet kolu daha uzun olduğu için kuvvet yükten küçüktür."]},"ac":"Kuvvet kolu (80 cm) yük kolunun (20 cm) 4 katıdır. Bu yüzden kuvvet yükün 4'te 1'i kadar olur: 80 N ÷ 4 = 20 N.","ip":"80 cm kaç tane 20 cm eder? Kuvvet o kadar kat küçülür."},
+{"id":"h3-4","h":"h3","z":2,"kok":"Bir tahterevallide 40 kg'lık Ali, destek noktasından 1 m uzakta oturuyor. Karşı tarafa oturan 20 kg'lık Bora'nın dengeyi sağlaması için destek noktasından kaç metre uzakta oturması gerekir? (Tahterevallinin kendi ağırlığı önemsizdir.)","sec":{"A":"2 m","B":"4 m","C":"0,5 m","D":"1 m"},"dogru":"A","not":{"B":["oran-hata","Bora'nın kütlesi Ali'nin yarısı, bu yüzden kolu 2 kat uzun olmalı: 2 m. 4 m çok olur."],"C":["kol-ters","Hafif kişi desteğe yaklaşırsa kolu kısalır ve etkisi daha da azalır; denge bozulur."],"D":["kol-esit","Kütleler farklı olduğu için eşit uzaklık denge sağlamaz. Hafif olan, ağır olandan daha uzakta oturmalıdır."]},"ac":"Bora'nın kütlesi Ali'nin yarısı olduğundan kolu 2 kat uzun olmalıdır: 1 m × 2 = 2 m.","ip":"Hafif olan kişi, desteğe yakın mı uzak mı oturmalı?"},
+{"id":"h4-1","h":"h4","z":1,"kok":"Sabit makara ile ilgili aşağıdakilerden hangisi doğrudur?","sec":{"A":"Yoldan kazanç sağlar.","B":"Kuvvetin yönünü değiştirir; kuvvetten kazanç sağlamaz.","C":"Yükle birlikte yukarı çıkar.","D":"Kuvvetten yarı yarıya kazanç sağlar."},"dogru":"B","not":{"A":["sabit-kazanc","Sabit makarada ne kuvvetten ne yoldan kazanç vardır; yalnız kuvvetin yönü değişir."],"C":["sabit-hareketli","Yükle birlikte yukarı çıkan makara hareketli makaradır. Sabit makara yerinde durur."],"D":["sabit-kazanc","Sabit makarada kuvvetten kazanç yoktur; yük kadar kuvvet uygulanır. Yarı yarıya kazanç hareketli makaranın özelliğidir."]},"ac":"Sabit makara yerinde durur; yalnızca kuvvetin yönünü değiştirir. Kuvvetten de yoldan da kazanç sağlamaz.","ip":"Bayrak direğinde makara bayrakla birlikte yukarı çıkıyor mu?"},
+{"id":"h4-2","h":"h4","z":2,"kok":"Tek bir hareketli makaraya asılı 60 N'luk yük, makara ağırlığı ve sürtünme önemsiz olacak biçimde dengeleniyor. Dengeyi sağlayan kuvvet kaç N'dur?","sec":{"A":"60 N","B":"15 N","C":"30 N","D":"120 N"},"dogru":"C","not":{"A":["sabit-kazanc","Eşit kuvvet gerektiği sabit makarada olur. Hareketli makarada kuvvet yükün yarısı kadardır."],"B":["oran-hata","Tek hareketli makarada kuvvet yarıya iner (4'te 1'ine değil): 60 ÷ 2 = 30 N."],"D":["makara-ters","Kuvvet yükten büyük olmaz; hareketli makara kuvveti yarıya indirir."]},"ac":"Hareketli makarada yük iki ip parçasına paylaşılır; kuvvet yükün yarısı olur: 60 N ÷ 2 = 30 N.","ip":"Yük kaç ip parçası tarafından taşınıyor?"},
+{"id":"h4-3","h":"h4","z":2,"kok":"Tek hareketli makara kullanılarak bir yük 2 m yukarı çıkarılıyor. İpin ucundan çekilen uzunluk kaç metre olur?","sec":{"A":"2 m","B":"1 m","C":"8 m","D":"4 m"},"dogru":"D","not":{"A":["kuvvet-yol-ikisi","Yol 2 m kalırsa hem kuvvetten hem yoldan kazanç sağlanmış olurdu; bu olmaz. Kuvvet yarıya inince yol iki kat uzar."],"B":["yol-yari","Kuvvet yarıya iner ama yol yarıya inmez; tam tersine iki katına çıkar. Kuvvet ve yol ters orantılıdır."],"C":["oran-hata","Yol 2 kat uzar (4 kat değil): 2 m × 2 = 4 m."]},"ac":"Hareketli makarada kuvvet yarıya iner, yol iki katına çıkar. Yük 2 m çıkarken ip 4 m çekilir.","ip":"Kuvvetten kazanılırsa yoldan ne olur?"},
+{"id":"h4-4","h":"h4","z":3,"sekil":"makara","kok":"Şekilde bir sabit ve bir hareketli makaradan oluşan sistemle 60 N'luk yük dengelenmektedir. Makara ağırlıkları ve sürtünme önemsizdir.","son":"Dengeyi sağlayan F kuvveti kaç N'dur?","sec":{"A":"60 N","B":"30 N","C":"15 N","D":"120 N"},"dogru":"B","not":{"A":["sabit-kazanc","Sabit makara kuvveti değiştirmez, ama sistemdeki hareketli makara kuvveti yarıya indirir; kuvvet 60 N olmaz."],"C":["oran-hata","İki makara olması kuvveti 4'e bölmez. Yalnız hareketli makara kuvveti yarıya indirir; sabit makara yalnızca yönü değiştirir."],"D":["makara-ters","Kuvvet yükten büyük olamaz; hareketli makara kuvveti azaltır."]},"ac":"Hareketli makara kuvveti yarıya indirir (60 ÷ 2 = 30 N). Sabit makara yalnızca yönü değiştirir, kuvveti değiştirmez.","ip":"Hangi makara kuvveti değiştirir: sabit mi, hareketli mi?"},
+{"id":"h5-1","h":"h5","z":1,"kok":"Eğik düzlemle ilgili aşağıdakilerden hangisi doğrudur?","sec":{"A":"Eğim azaldıkça gereken kuvvet artar.","B":"Yapılan iş azalır.","C":"Yükü yukarı çıkarmak için her zaman yükün ağırlığı kadar kuvvet gerekir.","D":"Eğim azaldıkça (yol uzadıkça) yükü çıkarmak için gereken kuvvet azalır."},"dogru":"D","not":{"A":["egim-ters","Ters düşünmüşsün: rampa ne kadar yatıksa (eğim ne kadar azsa) kuvvet o kadar azalır, yol uzar."],"B":["makine-is-azalir","İş azalmaz; kuvvet azalırken yol uzar, iş aynı kalır."],"C":["egik-esit","Yükün ağırlığı kadar kuvvet, yükü doğrudan yukarı kaldırırken gerekir. Eğik düzlem bu kuvveti azaltır."]},"ac":"Eğik düzlemde eğim azaldıkça yol uzar ama gereken kuvvet azalır. Yapılan iş değişmez.","ip":"Yük arabasını dik mi yoksa uzun bir rampadan mı çıkarmak daha kolay?"},
+{"id":"h5-2","h":"h5","z":2,"sekil":"egik","kok":"Şekilde aynı yükü aynı yüksekliğe çıkarmak için kullanılan, uzunlukları 2 m (K) ve 4 m (L) olan iki rampa gösterilmiştir. Sürtünme önemsizdir.","son":"Buna göre aşağıdakilerden hangisi doğrudur?","sec":{"A":"L rampasında gereken kuvvet, K rampasındakinin yarısıdır.","B":"İki rampada da gereken kuvvet eşittir.","C":"L rampasında gereken kuvvet, K rampasındakinin 2 katıdır.","D":"L rampasında yapılan iş daha azdır."},"dogru":"A","not":{"B":["egik-esit","Yollar farklı olduğu için kuvvetler eşit olmaz. Yol 2 kat uzayınca kuvvet yarıya iner."],"C":["egim-ters","Oranı ters kurmuşsun: L daha uzun ve daha yatık, bu yüzden kuvvet daha az gerekir."],"D":["makine-is-azalir","İş iki rampada da eşittir; L'de kuvvet azdır ama yol uzundur."]},"ac":"L rampası 2 kat uzun ve daha yatıktır. Yol iki katına çıkınca kuvvet yarıya iner; yapılan iş eşit kalır.","ip":"Hangi rampa daha uzun? Daha uzun rampada kuvvet nasıl değişir?"},
+{"id":"h5-3","h":"h5","z":2,"kok":"İki vidadan K'nın diş araları (adım) sık, L'nin seyrektir. İkisi de aynı ahşaba aynı derinliğe sokuluyor.","son":"Buna göre aşağıdakilerden hangisi doğrudur?","sec":{"A":"İkisinde de gereken kuvvet eşittir.","B":"L vidası daha az kuvvetle sokulur.","C":"K vidası daha az kuvvetle, ama daha çok dönüşle sokulur.","D":"K vidası daha çok kuvvetle, daha az dönüşle sokulur."},"dogru":"C","not":{"A":["egik-esit","Vida, silindire sarılmış bir eğik düzlemdir. Dişler sıksa eğim azalır ve kuvvet azalır."],"B":["egim-ters","Diş araları seyrek olan vida daha dik bir eğik düzleme benzer; daha çok kuvvet ister."],"D":["egim-ters","Diş araları sıksa eğim azdır; kuvvet azalır, dönüş sayısı (yol) artar."]},"ac":"Vida, silindire sarılmış eğik düzlemdir. Dişler sıksa eğim azdır: kuvvet azalır ama aynı derinliğe inmek için daha çok dönmek gerekir.","ip":"Sık dişli vida hangi rampa gibi: dik mi yatık mı?"},
+{"id":"h5-4","h":"h5","z":3,"kok":"200 N'luk bir yük 1,2 m yüksekliğe çıkarılıyor. Aşağıdaki tabloda üç farklı yolun uzunluğu ve yükü çıkarmak için gereken kuvvet verilmiştir. Sürtünme önemsizdir.","tablo":{"b":["Yol","Yolun uzunluğu","Gereken kuvvet"],"s":[["K (rampa)","2,4 m","100 N"],["L (daha uzun rampa)","4,8 m","50 N"],["M (dikey kaldırma)","1,2 m","200 N"]]},"son":"Tabloya göre aşağıdakilerden hangisi doğrudur?","sec":{"A":"M'de yol en kısa olduğu için yapılan iş en azdır.","B":"Eğimin en az olduğu L yolunda gereken kuvvet en büyüktür.","C":"Yol kaç kat uzarsa gereken kuvvet o kadar kat azalır; üç yolda da yapılan iş aynıdır.","D":"L'de kuvvet en küçük olduğu için yapılan iş en azdır."},"dogru":"C","not":{"A":["yol-kisa-is-az","M'de yol kısa ama kuvvet büyük: yol yarıya inince kuvvet iki katına çıkıyor. Kazanç ve kayıp dengelenir, iş azalmaz."],"B":["egim-ters","L en uzun ve en yatık yol; kuvvet en küçüğü 50 N'dur. Eğim azaldıkça kuvvet azalır."],"D":["makine-is-azalir","L'de kuvvet küçük ama yol uzun: yol iki katına çıkınca kuvvet yarıya iniyor. İş azalmaz."]},"ac":"K'ye göre L'de yol 2 kat uzun, kuvvet yarı; M'de yol yarı, kuvvet iki kat. Yol ile kuvvet ters orantılıdır, bu yüzden yapılan iş üç yolda da aynıdır.","ip":"Yol uzadıkça kuvvet nasıl değişiyor? İkisini karşılaştır."},
+{"id":"h6-1","h":"h6","z":1,"kok":"Bir çıkrıkta kuvvetten kazanç sağlanması için hangi koşul gerekir?","sec":{"A":"Kolun ve silindirin yarıçapları eşit olmalıdır.","B":"Kolun dönme yarıçapı, ipin sarıldığı silindirin yarıçapından büyük olmalıdır.","C":"Silindir mümkün olduğunca kalın olmalıdır.","D":"Kolun dönme yarıçapı, ipin sarıldığı silindirin yarıçapından küçük olmalıdır."},"dogru":"B","not":{"A":["cikrik-esit","Yarıçaplar eşitse kuvvetten kazanç olmaz; kol daha uzun olmalıdır."],"C":["cikrik-ters","Silindir kalınlaştıkça yük kolu da büyür ve kazanç azalır."],"D":["cikrik-ters","Kol kısa olursa kuvvet kolu kısalır ve kazanç olmaz. Kol uzun (yarıçap büyük) olmalıdır."]},"ac":"Çıkrık, kol yarıçapı silindir yarıçapından büyük olduğunda kuvvetten kazanç sağlar.","ip":"Kuyudaki çıkrığın kolu mu uzun, ipin sarıldığı silindir mi?"},
+{"id":"h6-2","h":"h6","z":2,"kok":"Kolunun yarıçapı, ipin sarıldığı silindirin yarıçapının 3 katı olan çıkrıkla 90 N'luk yük dengelenecektir. Sürtünme önemsizdir. Gereken kuvvet kaç N'dur?","sec":{"A":"270 N","B":"3 N","C":"90 N","D":"30 N"},"dogru":"D","not":{"A":["cikrik-ters","Oranı ters kurmuşsun: kol 3 kat uzunsa kuvvet 3'e bölünür, 3 ile çarpılmaz."],"B":["oran-hata","90 N'u 30'a böldüğün için 3 N bulmuşsun. Oran 3'tür: 90 ÷ 3 = 30 N."],"C":["cikrik-esit","Yarıçaplar eşit olsaydı kuvvet 90 N olurdu. Burada kol 3 kat uzun olduğu için kuvvet 3 kat azalır."]},"ac":"Kol, silindirin 3 katı uzunluğunda olduğu için kuvvet 3 kat azalır: 90 N ÷ 3 = 30 N.","ip":"Kol 3 kat uzunsa kuvvet 3 kat artar mı, azalır mı?"},
+{"id":"h6-3","h":"h6","z":2,"kok":"Dişlileri birbirine geçmiş iki çark ile ilgili aşağıdakilerden hangisi doğrudur?","sec":{"A":"İki çark zıt yönde döner.","B":"İki çark aynı yönde döner.","C":"İki çark da aynı sayıda tur atar.","D":"Çarklardan biri durursa diğeri dönmeye devam eder."},"dogru":"A","not":{"B":["cark-yon","Birbirine geçmiş dişliler zıt yönde döner: biri saat yönünde, diğeri saat yönünün tersinde."],"C":["cark-esit","Dişli sayıları ya da yarıçapları farklıysa tur sayıları farklı olur. Küçük çark daha çok döner."],"D":["cark-bagimsiz","Dişliler geçmiş durumdayken biri durursa diğeri de durur; hareketi birbirine aktarırlar."]},"ac":"Dişlileri birbirine geçmiş çarklar hareketi birbirine aktarır ve zıt yönde döner.","ip":"İki parmağını birbirine geçirip çevirdiğini hayal et. Yönler aynı mı?"},
+{"id":"h6-4","h":"h6","z":3,"kok":"Yarıçapı 5 cm olan küçük kasnak, kayışla yarıçapı 15 cm olan büyük kasnağı döndürüyor. Küçük kasnak 6 tam tur attığında büyük kasnak kaç tur atar?","sec":{"A":"2 tur","B":"6 tur","C":"18 tur","D":"3 tur"},"dogru":"A","not":{"B":["kasnak-esit","Kasnakların yarıçapları farklı olduğunda tur sayıları da farklı olur."],"C":["kasnak-ters","Oranı ters kurmuşsun. Büyük kasnak daha büyük çevreye sahip olduğundan daha az döner."],"D":["oran-hata","Yarıçap oranı 15 ÷ 5 = 3. Büyük kasnak 3 kat daha az döner: 6 ÷ 3 = 2 tur."]},"ac":"Büyük kasnağın yarıçapı küçüğünün 3 katıdır. Bu yüzden büyük kasnak 3 kat daha az döner: 6 ÷ 3 = 2 tur.","ip":"Büyük kasnağın çevresi küçükten kaç kat büyük? Büyük kasnak buna göre daha az mı çok mu döner?"},
+{"id":"h7-1","h":"h7","z":1,"kok":"Aşağıdakilerden hangisi basit makine değildir?","sec":{"A":"Kaldıraç","B":"Makara","C":"Elektrik motoru","D":"Vida"},"dogru":"C","not":{"A":["basit-sayma","Kaldıraç basit makinedir."],"B":["basit-sayma","Makara basit makinedir."],"D":["basit-sayma","Vida basit makinedir (silindire sarılmış eğik düzlem)."]},"ac":"Kaldıraç, makara, eğik düzlem, vida, çıkrık, çark ve kasnaklar basit makinedir. Elektrik motoru, elektrik enerjisini hareket enerjisine dönüştüren bir araçtır.","ip":"Hangisi bizim uyguladığımız kuvvetle değil, elektrikle çalışıyor?"},
+{"id":"h7-2","h":"h7","z":2,"kok":"Aşağıdaki basit makinelerden hangisi yalnızca kuvvetin yönünü değiştirmek amacıyla kullanılır?","sec":{"A":"Eğik düzlem","B":"Sabit makara","C":"Pense (uzun saplı kaldıraç)","D":"Hareketli makara"},"dogru":"B","not":{"A":["amac-karisik","Eğik düzlem kuvvetten kazanç sağlar; yönü değiştirmek asıl amacı değildir."],"C":["amac-karisik","Pense, uzun sapıyla kuvvetten kazanç sağlar; asıl amacı yön değiştirmek değildir."],"D":["amac-karisik","Hareketli makara kuvveti yarıya indirir; amacı kuvvetten kazanç sağlamaktır."]},"ac":"Sabit makara yerinde durur ve yalnızca kuvvetin yönünü değiştirir (örneğin bayrak çekerken aşağı çekip bayrağı yukarı çıkarmak).","ip":"Bayrağı yukarı çıkarmak için ipi hangi yöne çekersin?"},
+{"id":"h7-3","h":"h7","z":2,"kok":"Bileşik makinelerle ilgili aşağıdakilerden hangisi doğrudur?","sec":{"A":"Yalnızca elektrikle çalışan makinelerdir.","B":"Basit makinelerden daha az iş yaparlar.","C":"Tek bir basit makineden oluşurlar.","D":"İki ya da daha fazla basit makinenin birlikte çalıştığı araçlardır."},"dogru":"D","not":{"A":["elektrik","Bileşik makine elektrikle çalışmak zorunda değildir; bisiklet gibi kas gücüyle çalışanlar da vardır."],"B":["makine-is-azalir","Bileşik makine de enerjiyi korur; iş azalmaz."],"C":["bilesik-tek","Bileşik makine, birden çok basit makinenin birleşiminden oluşur."]},"ac":"Bileşik makineler birden çok basit makinenin birlikte çalıştığı araçlardır (örneğin bisiklet).","ip":"“Bileşik” sözcüğü birleşmiş şeyleri anlatır."},
+{"id":"h7-4","h":"h7","z":3,"kok":"Günlük yaşamdaki araçlarla ilgili aşağıdaki ifadeler veriliyor.","ifadeler":["Makas, kaldıraç ilkesiyle çalışır.","El arabası, kaldıraç olarak çalışır.","Sabit makara kuvvetten kazanç sağlar."],"son":"Bu ifadelerden hangileri doğrudur?","sec":{"A":"Yalnız I","B":"I ve II","C":"II ve III","D":"I, II ve III"},"dogru":"B","not":{"A":["bilgi-eksik","I doğru, ama II de doğru: el arabasının tekerleği destek noktası olan bir kaldıraçtır."],"C":["sabit-kazanc","III yanlış: sabit makara yalnız yön değiştirir. I de doğrudur."],"D":["sabit-kazanc","III yanlış: sabit makarada kuvvetten kazanç yoktur."]},"ac":"I ve II doğrudur. Sabit makara kuvvetten kazanç sağlamaz, yalnızca yönü değiştirir.","ip":"III'ü sabit makaranın özellikleriyle karşılaştır."},
+{"id":"h8-1","h":"h8","z":1,"kok":"Günlük yaşamdaki bir işi kolaylaştıracak bir basit makine modeli tasarlarken ilk yapılması gereken aşağıdakilerden hangisidir?","sec":{"A":"Çözülmesi gereken problemi ve ihtiyacı belirlemek","B":"Hemen malzemeleri kesmeye başlamak","C":"Arkadaşının modelini aynen yapmak","D":"Modeli denemeden başarılı ilan etmek"},"dogru":"A","not":{"B":["tasarim-sirasiz","Önce neyi çözmek istediğini bilmen gerekir; yoksa model işe yaramaz."],"C":["tasarim-sirasiz","Özgün ve kendi ihtiyacına uygun bir model hedeflenir."],"D":["tasarim-sirasiz","Model önce denenmeli, sonuçlara göre yenilenmelidir."]},"ac":"Tasarım sürecinde önce problem ve ihtiyaç belirlenir; sonra uygun basit makine seçilir, model yapılır, denenir ve kanıtlara göre yenilenir.","ip":"Çözmek istediğin sorunu bilmeden hangi aracı seçebilirsin?"},
+{"id":"h8-2","h":"h8","z":2,"kok":"Ağır bir sandığı, yerden 1 m yüksekteki kamyon kasasına yükleyecek bir kişi, sandığı kaldırmadan daha az kuvvetle çıkarmak istiyor. Aşağıdakilerden hangisini kullanması en uygundur?","sec":{"A":"Sabit makara","B":"Çark","C":"Kasnak ve kayış","D":"Uzun bir rampa (eğik düzlem)"},"dogru":"D","not":{"A":["amac-karisik","Sabit makara yalnızca yönü değiştirir; kuvvetten kazanç sağlamaz."],"B":["amac-karisik","Çark hareketi aktarır; yükü çıkarmak için uygun bir seçim değildir."],"C":["amac-karisik","Kasnak ve kayış hareketi aktarmak için kullanılır; yükü yukarı çıkarmak için uygun değildir."]},"ac":"Yükü kaldırmadan daha az kuvvetle çıkarmanın yolu uzun bir rampadır; eğik düzlem kuvvetten kazanç sağlar.","ip":"Hangi araç yükü daha uzun bir yoldan, ama daha az kuvvetle çıkarır?"},
+{"id":"h8-3","h":"h8","z":2,"kok":"Bir öğrencinin tasarladığı kaldıraç modeli, yükü kaldırmak için gereken kuvveti çok büyük çıkarıyor. Deney sonucuna göre modeli yenilemek için aşağıdakilerden hangisini yapması uygundur?","sec":{"A":"Kuvvet kolunu kısaltmak","B":"Modeli bırakıp yeni bir deneme yapmamak","C":"Kuvvet kolunu uzatıp yükü destek noktasına yaklaştırmak","D":"Yük kolunu uzatmak"},"dogru":"C","not":{"A":["kol-ters","Kuvvet kolu kısalırsa gereken kuvvet daha da artar."],"B":["tasarim-sirasiz","Model, deneme sonuçlarına göre yenilenerek geliştirilir; bırakmak çözüm değildir."],"D":["kol-ters","Yük kolu uzarsa yük daha zor kaldırılır; kuvvet artar."]},"ac":"Kuvvet kolu ne kadar uzun, yük kolu ne kadar kısaysa gereken kuvvet o kadar küçüktür. Model buna göre yenilenir.","ip":"Kuvveti azaltmak için kuvvet kolu mu uzamalı kısalmalı?"},
+{"id":"h8-4","h":"h8","z":3,"kok":"İki öğrenci 60 N'luk yükü aynı yüksekliğe çıkaran iki model tasarladı. Sürtünme önemsizdir.","tablo":{"b":["Model","Basit makine","Uygulanan kuvvet","Kuvvetin yolu"],"s":[["M1","Makara sistemi","30 N","4 m"],["M2","Eğik düzlem","20 N","6 m"]]},"son":"Amaç “en az kuvvetle çıkarmak” olduğuna göre hangi model tercih edilmelidir ve neden?","sec":{"A":"M1; çünkü kuvvet daha büyüktür.","B":"M2; çünkü kuvvetten daha çok kazanç sağlar, ama yol daha uzundur.","C":"M1; çünkü yol daha kısa olduğu için iş daha azdır.","D":"M2; çünkü yapılan iş daha azdır."},"dogru":"B","not":{"A":["kuvvet-ters","Amaç en az kuvvet olduğundan daha küçük kuvvet gerektiren model seçilmelidir."],"C":["yol-kisa-is-az","Yol kısa diye iş azalmaz; M1'de kuvvet daha büyük. Kuvvetten kazanılan yerde yoldan kayıp olur."],"D":["makine-is-azalir","İş azalmaz: M2'de kuvvet daha küçük ama yol daha uzun; kazanç ve kayıp dengelenir."]},"ac":"M2 daha küçük kuvvet gerektirir; karşılığında yolu daha uzundur. Basit makineler işi azaltmaz, kuvvet ile yolu dengeler.","ip":"Kuvvetleri karşılaştır. Daha küçük kuvvetin karşılığı olarak yolda ne oluyor?"}
+];
+
+var ANAHTAR = UNITE.anahtar;
+var MAKS_TESHIS = 15;
+var SERBEST_ADET = 10;
+
+/* ---------- 3) ŞEKİLLER (inline SVG, internetsiz) ---------- */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function f1(n){return Math.round(n*10)/10;}
+function svgSar(vb,aria,ic){return '<svg class="sekil" viewBox="'+vb+'" role="img" aria-label="'+esc(aria)+'" xmlns="http://www.w3.org/2000/svg">'+ic+'</svg>';}
+function okTanim(id){return '<defs><marker id="'+id+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ana)"/></marker></defs>';}
+function yay(cx,cy,r,a0,a1){ /* derece cinsinden, ekran koordinatı */
+  var p0=[cx+r*Math.cos(a0*Math.PI/180),cy+r*Math.sin(a0*Math.PI/180)];
+  var p1=[cx+r*Math.cos(a1*Math.PI/180),cy+r*Math.sin(a1*Math.PI/180)];
+  var buyuk=Math.abs(a1-a0)>180?1:0, yon=a1>a0?1:0;
+  return 'M'+f1(p0[0])+','+f1(p0[1])+' A'+r+','+r+' 0 '+buyuk+' '+yon+' '+f1(p1[0])+','+f1(p1[1]);
+}
+/* Dünya: gx,gy Güneş'in yönü (birim vektör). Gece yarısı Güneş'in tersindedir. Eksen yıl boyu aynı (sağa eğik). */
+function dunyaSvg(cx,cy,r,gx,gy){
+  var aci=Math.atan2(-gy,-gx)*180/Math.PI-180;
+  var dx=11.5, dy=26;
+  return '<circle class="sv-dunya" cx="'+cx+'" cy="'+cy+'" r="'+r+'"/>'+
+    '<path class="sv-gece" d="M0,'+(-r)+' A'+r+','+r+' 0 0 0 0,'+r+' Z" transform="translate('+cx+','+cy+') rotate('+f1(aci)+')"/>'+
+    '<line class="sv-eksen" x1="'+(cx-dx)+'" y1="'+(cy+dy)+'" x2="'+(cx+dx)+'" y2="'+(cy-dy)+'"/>'+
+    '<circle class="sv-kuzey" cx="'+(cx+dx)+'" cy="'+(cy-dy)+'" r="3.6"/>';
+}
+var SEKIL = {
+  kaldirac:function(){
+    var ic=okTanim("okk")+
+      '<polygon points="104,104 90,134 118,134" style="fill:var(--soluk)"/>'+
+      '<rect x="40" y="96" width="320" height="8" rx="2" style="fill:var(--metin)"/>'+
+      '<rect x="22" y="56" width="36" height="40" rx="3" class="sv-pt"/><text class="sv-m" x="26" y="81" font-weight="700">80 N</text>'+
+      '<line class="sv-ok" x1="360" y1="30" x2="360" y2="92" marker-end="url(#okk)"/><text class="sv-m" x="338" y="22" font-weight="700">F = ?</text>'+
+      '<line class="sv-g" x1="40" y1="150" x2="104" y2="150"/><text class="sv-ms" x="46" y="168">20 cm</text>'+
+      '<line class="sv-g" x1="104" y1="150" x2="360" y2="150"/><text class="sv-ms" x="212" y="168">80 cm</text>'+
+      '<text class="sv-ms" x="76" y="152" style="display:none"></text>'+
+      '<text class="sv-ms" x="122" y="128">destek</text>';
+    return svgSar("0 0 400 180","Bir kaldıraç çubuğu. Soldan 20 santimetre uzakta destek noktası var. Çubuğun sol ucunda 80 Newton'luk yük asılı. Çubuğun sağ ucunda, destek noktasına 80 santimetre uzakta, aşağı yönlü bilinmeyen F kuvveti uygulanıyor.",ic);
+  },
+  makara:function(){
+    var ic=okTanim("okm")+
+      '<line x1="60" y1="10" x2="260" y2="10" style="stroke:var(--metin);stroke-width:5"/>'+
+      '<line class="sv-c" x1="152" y1="10" x2="152" y2="34"/>'+
+      '<circle class="sv-pt" cx="152" cy="50" r="16"/><circle cx="152" cy="50" r="2.5" style="fill:var(--metin)"/>'+
+      '<circle class="sv-pt" cx="120" cy="120" r="16"/><circle cx="120" cy="120" r="2.5" style="fill:var(--metin)"/>'+
+      '<path class="sv-c" d="M104,10 V120 A16,16 0 0 0 136,120 V50 A16,16 0 0 1 168,50 V150" style="stroke-width:2"/>'+
+      '<line class="sv-c" x1="120" y1="136" x2="120" y2="156"/>'+
+      '<rect x="98" y="156" width="44" height="28" rx="3" class="sv-pt"/><text class="sv-m" x="104" y="175" font-weight="700">60 N</text>'+
+      '<line class="sv-ok" x1="168" y1="150" x2="168" y2="196" marker-end="url(#okm)"/><text class="sv-m" x="180" y="186" font-weight="700">F = ?</text>'+
+      '<text class="sv-ms" x="178" y="54">sabit</text><text class="sv-ms" x="12" y="124">hareketli</text>';
+    return svgSar("0 0 260 205","Tavana bağlı bir makara düzeneği. Üstte bir sabit makara, altta bir hareketli makara var. Hareketli makaradan 60 Newton'luk yük asılı. İpin bir ucu tavana bağlı, ip hareketli makaranın altından geçip sabit makaranın üstünden aşağı iniyor ve ucunda F kuvveti uygulanıyor.",ic);
+  },
+  egik:function(){
+    var ic='<line class="sv-g" x1="10" y1="150" x2="410" y2="150"/>'+
+      '<polygon points="20,150 106.6,150 106.6,100" class="sv-isin"/>'.replace('106.6,150 106.6,100','106.6,150 106.6,100')+
+      '<line class="sv-yuz" x1="20" y1="150" x2="106.6" y2="100" /><line class="sv-g" x1="106.6" y1="100" x2="106.6" y2="150"/>'+
+      '<text class="sv-m" x="30" y="86" font-weight="700">K · 2 m</text>'+
+      '<polygon points="150,150 343.6,150 343.6,100" class="sv-isin"/>'+
+      '<line class="sv-yuz" x1="150" y1="150" x2="343.6" y2="100"/><line class="sv-g" x1="343.6" y1="100" x2="343.6" y2="150"/>'+
+      '<text class="sv-m" x="200" y="86" font-weight="700">L · 4 m</text>'+
+      '<text class="sv-ms" x="108" y="172">Yükseklik iki rampada da aynı</text>';
+    return svgSar("0 0 420 185","İki rampa. K rampası 2 metre uzunlukta ve daha dik. L rampası 4 metre uzunlukta ve daha yatık. İki rampa da aynı yüksekliğe çıkıyor.",ic);
+  }
+};
+
+
+/* ---------- 4) TEŞHİS MOTORU ---------- */
+var SORU_ID = {}; SORULAR.forEach(function(q){SORU_ID[q.id]=q;});
+function soruBul(id){return SORU_ID[id]||null;}
+
+/* Bir halkanın sayımı: say=true olan cevaplar "doğru" (ipucusuz doğru), diğerleri "yanlış". */
+function sayim(cev,h){
+  var r=0,w=0,mz=0;
+  cev.forEach(function(c){ if(c.halka!==h)return; if(c.say){r++; if(c.z>mz)mz=c.z;} else w++; });
+  return {r:r,w:w,n:r+w,mz:mz};
+}
+/* Durum kodu: 0 = bakılmadı, 1 = zayıf, 2 = sağlam. En az bir yanlış var ve yanlış >= doğru ise zayıf. */
+function durumHesapla(cev){
+  var d={};
+  HALKA_ID.forEach(function(h){
+    var s=sayim(cev,h);
+    d[h]= s.n===0 ? 0 : ((s.w>=1 && s.w>=s.r) ? 1 : 2);
+  });
+  return d;
+}
+/* Kırık halka sırası: önce en çok zayıf halkası olan zincir (A, B, C), zincir içinde önkoşula en yakın halka. */
+function calismaSirasi(durum){
+  var zayif=HALKA_ID.filter(function(h){return durum[h]===1;});
+  var say={}; zayif.forEach(function(h){var z=HALKALAR[h].zincir; say[z]=(say[z]||0)+1;});
+  zayif.sort(function(a,b){
+    var za=HALKALAR[a].zincir, zb=HALKALAR[b].zincir;
+    if(say[za]!==say[zb]) return say[zb]-say[za];
+    if(za!==zb) return za<zb?-1:1;
+    return HALKALAR[a].derinlik-HALKALAR[b].derinlik;
+  });
+  return zayif;
+}
+
+function karistir(dizi,rng){
+  var a=dizi.slice(), i, j, t;
+  for(i=a.length-1;i>0;i--){ j=Math.floor(rng()*(i+1)); t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+
+/**
+ * Uyarlamalı teşhis oturumu.
+ * Kurallar: (1) yanlış yapılan halkanın önkoşulu hiç sorulmadıysa hemen ona inilir;
+ * (2) hiç sorulmamış halkalar GIRIS_SIRASI ile yoklanır; (3) tek yanlış/eşit durumda aynı halkadan
+ * doğrulama sorusu sorulur; (4) hep doğru ama yalnız kolay soruyla sınanan halkaya daha zor soru sorulur.
+ * En çok MAKS_TESHIS soru. Zorluk: son cevaba göre bir basamak yukarı/aşağı (başlangıç 1).
+ */
+function yeniTeshis(rng){
+  rng=rng||Math.random;
+  var cev=[], sorulan={}, seviye=1;
+  function aday(h,hedef,filtre){
+    var l=SORULAR.filter(function(q){return q.h===h && !sorulan[q.id] && (!filtre||filtre(q));});
+    if(!l.length) return null;
+    var en=Math.min.apply(null,l.map(function(q){return Math.abs(q.z-hedef);}));
+    var k=l.filter(function(q){return Math.abs(q.z-hedef)===en;});
+    return k[Math.floor(rng()*k.length)];
+  }
+  function siradaki(){
+    var i,h,q,s;
+    if(cev.length>=MAKS_TESHIS) return null;
+    /* 1) iniş: son yanlıştan geriye, önkoşulu hiç sorulmamış halka */
+    for(i=cev.length-1;i>=0;i--){
+      if(!cev[i].say){
+        var p=HALKALAR[cev[i].halka].onkosul;
+        if(p && sayim(cev,p).n===0){ q=aday(p,Math.max(1,seviye)); if(q) return q; }
+      }
+    }
+    /* 2) kapsama */
+    for(i=0;i<GIRIS_SIRASI.length;i++){
+      h=GIRIS_SIRASI[i];
+      if(sayim(cev,h).n===0){ q=aday(h,seviye); if(q) return q; }
+    }
+    /* 3) doğrulama: köke yakın halka önce */
+    var belirsiz=HALKA_ID.filter(function(x){
+      var c=sayim(cev,x); return c.n<3 && ((c.r===0&&c.w===1)||(c.r===c.w&&c.r>0));
+    }).sort(function(a,b){return HALKALAR[a].derinlik-HALKALAR[b].derinlik||HALKA_ID.indexOf(a)-HALKA_ID.indexOf(b);});
+    for(i=0;i<belirsiz.length;i++){
+      h=belirsiz[i]; s=sayim(cev,h);
+      var sonYanlis=0; cev.forEach(function(c){if(c.halka===h&&!c.say)sonYanlis=c.z;});
+      q=aday(h,s.r===0?Math.max(1,sonYanlis-1):2); if(q) return q;
+    }
+    /* 3b) asgari soru sayısı */
+    for(i=0;i<GIRIS_SIRASI.length;i++){
+      h=GIRIS_SIRASI[i]; s=sayim(cev,h);
+      if(MIN_SORU[h] && s.n>0 && s.n<MIN_SORU[h]){ q=aday(h,Math.max(1,Math.min(3,seviye))); if(q) return q; }
+    }
+    /* 4) yükseltme: yalnız kolay soruyla "sağlam" çıkan halka */
+    for(i=0;i<GIRIS_SIRASI.length;i++){
+      h=GIRIS_SIRASI[i]; s=sayim(cev,h);
+      if(s.r>=1 && s.w===0 && s.mz<2){ q=aday(h,3,function(x){return x.z>s.mz;}); if(q) return q; }
+    }
+    return null;
+  }
+  function cevapla(id,secim,ipucu){
+    var q=soruBul(id); if(!q) throw new Error("bilinmeyen soru: "+id);
+    var dogru=(secim===q.dogru);
+    var rec={id:id,halka:q.h,z:q.z,secim:secim||null,dogru:dogru,ipucu:!!ipucu,say:dogru&&!ipucu};
+    cev.push(rec); sorulan[id]=true;
+    seviye = rec.say ? Math.min(3,seviye+1) : Math.max(1,seviye-1);
+    return rec;
+  }
+  function sonuc(){
+    var durum=durumHesapla(cev), sira=calismaSirasi(durum), ayr={};
+    HALKA_ID.forEach(function(h){
+      var notlar=[];
+      cev.forEach(function(c){
+        if(c.halka!==h||c.say) return;
+        var q=soruBul(c.id), t;
+        if(!c.secim) t="Bir soruda “bilmiyorum” dedin.";
+        else if(c.dogru) t="Bir soruyu ipucuyla doğru buldun; bu halka henüz oturmamış.";
+        else t=q.not[c.secim][1];
+        if(notlar.indexOf(t)<0) notlar.push(t);
+      });
+      ayr[h]={durum:durum[h],notlar:notlar,sayim:sayim(cev,h)};
+    });
+    return {durum:durum,kod:kodUret(durum),sayi:cev.length,kirik:sira.length?sira[0]:null,sira:sira,ayrinti:ayr};
+  }
+  return {cevaplar:cev,siradaki:siradaki,cevapla:cevapla,sonuc:sonuc,
+          get seviye(){return seviye;}, get sayi(){return cev.length;}};
+}
+
+/** Serbest test: her halkadan dengeli 10 soru seçer, zorluğa göre dizer (kolaydan zora). */
+function serbestSorular(rng){
+  rng=rng||Math.random;
+  var grup={}, sira=[], sec=[], i, k;
+  HALKA_ID.forEach(function(h){grup[h]=karistir(SORULAR.filter(function(q){return q.h===h;}),rng);});
+  var haO=karistir(HALKA_ID,rng);
+  k=0;
+  while(sec.length<SERBEST_ADET && k<100){
+    for(i=0;i<haO.length && sec.length<SERBEST_ADET;i++){ if(grup[haO[i]].length) sec.push(grup[haO[i]].shift()); }
+    k++;
+  }
+  sec=karistir(sec,rng);
+  sec.sort(function(a,b){return a.z-b.z;}); /* kararlı olmayabilir; zorluk sırası yeterli */
+  return sec.map(function(q){return q.id;});
+}
+function serbestDegerlendir(cevaplar){ /* cevaplar: [{id, secim}] */
+  var dogru=0, yanlislar=[];
+  cevaplar.forEach(function(c){
+    var q=soruBul(c.id), ok=(c.secim===q.dogru);
+    if(ok) dogru++; else yanlislar.push({id:c.id,secim:c.secim||null,halka:q.h});
+  });
+  return {dogru:dogru,toplam:cevaplar.length,yanlislar:yanlislar};
+}
+
+/* ---------- 5) ÖĞRETMEN KODU ----------
+   Biçim: "F8N" (N = ünite no; Ü2 için F82) + 4 veri karakteri + 1 kontrol karakteri = 8 karakter (gösterimde F8N-XXXX-C).
+   - "F8N": Fen 8. sınıf, N. ünite (sürüm etiketi). Ad, numara, tarih YOKTUR.
+   - Veri: sekiz halkanın (h1…h8) her biri 0 = bakılmadı, 1 = zayıf, 2 = sağlam. Üçlü sayı sistemi:
+           n = Σ durum[hk] · 3^(k-1)   (0 … 6560), 31 karakterli alfabede 4 basamakla yazılır.
+   - Kontrol: ilk 7 karakterin değerlerinin (konum+1) ile ağırlıklı toplamının 31'e göre kalanı.
+     31 asal ve alfabe 31 karakter olduğu için tek karakter hatası ve yan yana iki karakterin yer
+     değiştirmesi her zaman yakalanır.
+   Alfabede 0/O, 1/I/L karışıklığı olmaması için O, I, L, U, Z yoktur; çözerken O→0, I ve L→1 kabul edilir. */
+var KOD_ALFABE="0123456789ABCDEFGHJKMNPQRSTVWXY";
+var KOD_ONEK=UNITE.kod;
+function kodDeger(ch){return KOD_ALFABE.indexOf(ch);}
+function kodKontrol(yedi){
+  var t=0,i;
+  for(i=0;i<yedi.length;i++) t+=(i+1)*kodDeger(yedi.charAt(i));
+  return KOD_ALFABE.charAt(t%31);
+}
+/**
+ * Halka durumlarından öğretmen kodu üretir.
+ * @param {Object} durum  {h1:0|1|2, … h8:0|1|2}; eksik halka 0 (bakılmadı) sayılır.
+ * @returns {string} "F8N-XXXX-C" biçiminde kod (tireler gösterim içindir; çözerken atılır).
+ */
+function kodUret(durum){
+  var n=0, kat=1;
+  HALKA_ID.forEach(function(h){
+    var v=durum && durum[h]!=null ? durum[h] : 0;
+    if(v!==0&&v!==1&&v!==2) throw new Error("geçersiz durum: "+h+"="+v);
+    n+=v*kat; kat*=3;
+  });
+  var veri="",i;
+  for(i=0;i<4;i++){ veri=KOD_ALFABE.charAt(n%31)+veri; n=Math.floor(n/31); }
+  var yedi=KOD_ONEK+veri;
+  return KOD_ONEK+"-"+veri+"-"+kodKontrol(yedi);
+}
+/**
+ * Öğretmen kodunu çözer.
+ * @param {string} girdi  Elle yazılmış kod (küçük harf, boşluk ve tire serbest).
+ * @returns {{gecerli:true, durum:Object}|{gecerli:false, neden:string}}
+ *   neden: "uzunluk" | "onek" | "karakter" | "kontrol" | "aralik"
+ */
+function kodCoz(girdi){
+  var k=String(girdi==null?"":girdi).toUpperCase().replace(/[\s\-_.]/g,"").replace(/O/g,"0").replace(/[IL]/g,"1");
+  if(k.length!==8) return {gecerli:false,neden:"uzunluk"};
+  if(k.indexOf(KOD_ONEK)!==0) return {gecerli:false,neden:"onek"};
+  var i;
+  for(i=0;i<8;i++) if(kodDeger(k.charAt(i))<0) return {gecerli:false,neden:"karakter"};
+  if(kodKontrol(k.substring(0,7))!==k.charAt(7)) return {gecerli:false,neden:"kontrol"};
+  var n=0; for(i=3;i<7;i++) n=n*31+kodDeger(k.charAt(i));
+  if(n>6560) return {gecerli:false,neden:"aralik"};
+  var durum={}, j;
+  for(j=0;j<HALKA_ID.length;j++){ durum[HALKA_ID[j]]=n%3; n=Math.floor(n/3); }
+  return {gecerli:true,durum:durum};
+}
+
+var API={ANAHTAR:ANAHTAR,MAKS_TESHIS:MAKS_TESHIS,SERBEST_ADET:SERBEST_ADET,HALKA_ID:HALKA_ID,HALKALAR:HALKALAR,SORULAR:SORULAR,
+  soruBul:soruBul,yeniTeshis:yeniTeshis,serbestSorular:serbestSorular,serbestDegerlendir:serbestDegerlendir,
+  durumHesapla:durumHesapla,calismaSirasi:calismaSirasi,kodUret:kodUret,kodCoz:kodCoz,SEKIL:SEKIL};
+global.DD_FEN8U1=API;
+
+/* ---------- 6) ARAYÜZ ---------- */
+if(typeof document==="undefined") return;
+
+var kok=document.getElementById("uygulama");
+var duyuruKutu=document.getElementById("duyuru");
+var K=UNITE.kesif;
+var S={mod:null,oturum:null,sorular:null,idx:0,soru:null,secim:null,ipucu:false,baslangic:0,sureAcik:false,sureZ:null,serbestCev:[],gecen:0};
+
+function depo(){try{var x=global.localStorage;x.setItem(ANAHTAR+"t","1");x.removeItem(ANAHTAR+"t");return x;}catch(e){return null;}}
+var DEPO=depo();
+function oku(a){try{return DEPO?JSON.parse(DEPO.getItem(ANAHTAR+a)):null;}catch(e){return null;}}
+function yaz(a,v){try{if(DEPO)DEPO.setItem(ANAHTAR+a,JSON.stringify(v));}catch(e){}}
+function sil(a){try{if(DEPO)DEPO.removeItem(ANAHTAR+a);}catch(e){}}
+function duyur(m){duyuruKutu.textContent="";setTimeout(function(){duyuruKutu.textContent=m;},30);}
+function odak(){var e=kok.querySelector("[data-odak]");if(e){e.setAttribute("tabindex","-1");e.focus({preventScroll:false});}}
+function bas(html){clearInterval(S.sureZ);S.sureZ=null;kok.innerHTML=html;odak();global.scrollTo(0,0);}
+function halkaLink(h){return K+"#"+h;}
+function tarih(ms){try{return new Date(ms).toLocaleDateString("tr-TR");}catch(e){return "";}}
+function sureYaz(sn){var d=Math.floor(sn/60), s=sn%60; return d+" dk "+(s<10?"0":"")+s+" sn";}
+
+var DURUM_ADI={0:"Bakılmadı",1:"Zayıf",2:"Sağlam"};
+var DURUM_SIMGE={0:"–",1:"⚠",2:"✔"};
+var DURUM_SINIF={0:"soluk",1:"uyari",2:"dogru"};
+
+function giris(){
+  S.mod=null;
+  var son=oku("son");
+  var onc="";
+  if(son&&son.durum){
+    var kirikAd=son.kirik?("Kırık halka: "+son.kirik.toUpperCase()+" — "+HALKALAR[son.kirik].ad):"Zayıf halka bulunmadı";
+    onc='<section class="kart" aria-labelledby="oncb"><h2 id="oncb">Son teşhisin</h2>'+
+      '<p>'+esc(tarih(son.t))+' · '+esc(kirikAd)+'<br>Öğretmen kodu: <span class="kod" style="font-size:1.1rem;padding:.1rem .5rem">'+esc(son.kod)+'</span></p>'+
+      '<div class="sira"><button class="btn" id="b-eski">Sonucu göster</button><button class="btn" id="b-sil">Kaydı sil</button></div></section>';
+  }
+  bas('<h1 data-odak id="ana-baslik">'+esc(UNITE.ad)+' · Kırık Halka Testi</h1>'+
+    '<p>8. sınıf Fen Bilimleri, '+UNITE.no+'. ünite. Birkaç soruyla bu konunun hangi basamağında takıldığını bulalım. <b>Adını yazman gerekmez;</b> sonuçların yalnız bu cihazda kalır.</p>'+
+    '<section class="kart" aria-labelledby="t1"><h2 id="t1">Kırık halka teşhisi</h2>'+
+    '<p>En çok '+MAKS_TESHIS+' soru. Bir konuda yanılırsan bir önceki konuya iner, nerede takıldığını bulur. Sonda “önce şunu çalış” önerisi alırsın.</p>'+
+    '<p class="soluk kucuk">İstersen her soruda ipucu alabilirsin; ama ipucuyla bulduğun cevap bu konuyu henüz pekiştirmediğin anlamına gelir. “Bilmiyorum” demekten çekinme: teşhis için en dürüst cevap odur.</p>'+
+    '<div class="sira"><button class="btn dolu" id="b-teshis">Teşhisi başlat</button></div></section>'+
+    '<section class="kart" aria-labelledby="t2"><h2 id="t2">Serbest test</h2>'+
+    '<p>'+SERBEST_ADET+' soruluk deneme. Sonda yanlışların açıklanır.</p>'+
+    '<label class="onay"><input type="checkbox" id="sure-ac"> Süre sayacı göster</label>'+
+    '<div class="sira"><button class="btn dolu" id="b-serbest">Testi başlat</button></div></section>'+
+    onc+
+    '<p class="soluk kucuk">Önce konuyu keşfetmek istersen: <a href="'+K+'">Konu anlatımı</a>. Bu sayfa taslaktır; bilimsel içerik öğretmen kontrolünden geçmeden yayına alınmaz.</p>');
+  document.getElementById("b-teshis").onclick=function(){baslat("teshis");};
+  document.getElementById("b-serbest").onclick=function(){S.sureAcik=document.getElementById("sure-ac").checked;baslat("serbest");};
+  var be=document.getElementById("b-eski");
+  if(be){be.onclick=function(){teshisSonucGoster(son,true);}; document.getElementById("b-sil").onclick=function(){if(global.confirm("Kayıtlı sonucu bu cihazdan silmek istiyor musun?")){sil("son");sil("serbest");giris();}};}
+}
+
+function baslat(mod){
+  S.mod=mod; S.baslangic=Date.now(); S.serbestCev=[]; S.idx=0;
+  if(mod==="teshis"){S.oturum=yeniTeshis(); S.soru=S.oturum.siradaki();}
+  else {S.sorular=serbestSorular(); S.soru=soruBul(S.sorular[0]);}
+  soruGoster();
+}
+
+function sekilHtml(q){return q.sekil?SEKIL[q.sekil]():"";}
+function tabloHtml(t){
+  if(!t) return "";
+  return '<table class="tablo"><thead><tr>'+t.b.map(function(x){return '<th scope="col">'+esc(x)+'</th>';}).join("")+'</tr></thead><tbody>'+
+    t.s.map(function(r){return '<tr>'+r.map(function(x,i){return i===0?'<th scope="row">'+esc(x)+'</th>':'<td>'+esc(x)+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table>';
+}
+var ROMA=["I","II","III"];
+function soruGoster(){
+  var q=S.soru; S.secim=null; S.ipucu=false;
+  var n=(S.mod==="teshis")?S.oturum.sayi+1:S.idx+1;
+  var toplam=(S.mod==="teshis")?("en çok "+MAKS_TESHIS):SERBEST_ADET;
+  var maks=(S.mod==="teshis")?MAKS_TESHIS:SERBEST_ADET;
+  var html='<div class="ust"><p class="soluk" style="margin:0" id="sayac">'+(S.mod==="teshis"?"Teşhis":"Serbest test")+' · Soru '+n+' / '+toplam+'</p>'+
+    (S.mod==="serbest"&&S.sureAcik?'<p class="soluk" style="margin:0" id="sure" aria-hidden="true">Süre: 0 dk 00 sn</p>':'')+'</div>'+
+    '<progress max="'+maks+'" value="'+(n-1)+'" aria-label="İlerleme"></progress>'+
+    '<section class="kart" style="margin-top:.8rem" aria-labelledby="sk">'+
+    '<h2 id="sk" data-odak style="font-size:1.1rem">'+esc(q.kok)+'</h2>'+
+    (q.ifadeler?'<ul class="ifade">'+q.ifadeler.map(function(t,i){return '<li><b>'+ROMA[i]+'.</b> '+esc(t)+'</li>';}).join("")+'</ul>':'')+
+    tabloHtml(q.tablo)+sekilHtml(q)+
+    (q.son?'<p><b>'+esc(q.son)+'</b></p>':'')+
+    '<form id="f" onsubmit="return false"><fieldset><legend class="sr">Cevap şıkları</legend>'+
+    ["A","B","C","D"].map(function(h){return '<label class="secenek" data-h="'+h+'"><input type="radio" name="s" value="'+h+'"><span><b>'+h+')</b> '+esc(q.sec[h])+'</span></label>';}).join("")+
+    '</fieldset></form>'+
+    '<div id="ip-yer"></div>'+
+    '<div class="sira"><button class="btn" id="b-ip" type="button">İpucu al</button><button class="btn" id="b-bil" type="button">Bilmiyorum</button>'+
+    '<button class="btn dolu" id="b-ilerle" type="button" disabled>'+((S.mod==="serbest"&&S.idx===SERBEST_ADET-1)?"Bitir":"Cevabı kaydet ve ilerle")+'</button></div>'+
+    '<p class="soluk kucuk" style="margin-bottom:0">Klavye: A, B, C, D tuşlarıyla şık seçebilirsin. İpucuyla bulunan cevap, konuyu pekiştirmiş saymaz.</p>'+
+    '</section>';
+  bas(html);
+  var secenekler=kok.querySelectorAll(".secenek");
+  Array.prototype.forEach.call(kok.querySelectorAll('input[name="s"]'),function(inp){
+    inp.addEventListener("change",function(){sec(inp.value);});
+  });
+  document.getElementById("b-ip").onclick=function(){
+    S.ipucu=true; document.getElementById("ip-yer").innerHTML='<div class="ipucu" role="note"><b>İpucu:</b> '+esc(q.ip)+'</div>';
+    this.disabled=true; duyur("İpucu gösterildi");
+  };
+  document.getElementById("b-bil").onclick=function(){S.secim=null;bitirSoru(true);};
+  document.getElementById("b-ilerle").onclick=function(){bitirSoru(false);};
+  if(S.mod==="serbest"&&S.sureAcik){
+    var onceki=S.gecen||0;
+    if(n===1){S.serbestBas=Date.now();}
+    S.sureZ=setInterval(function(){var e=document.getElementById("sure");if(e)e.textContent="Süre: "+sureYaz(Math.floor((Date.now()-S.serbestBas)/1000));},1000);
+  }
+  void secenekler;
+}
+function sec(v){
+  S.secim=v;
+  Array.prototype.forEach.call(kok.querySelectorAll(".secenek"),function(l){l.classList.toggle("secili",l.getAttribute("data-h")===v);});
+  document.getElementById("b-ilerle").disabled=false;
+}
+function bitirSoru(bilmiyor){
+  var q=S.soru;
+  if(!bilmiyor&&!S.secim) return;
+  var secim=bilmiyor?null:S.secim;
+  if(S.mod==="teshis"){
+    S.oturum.cevapla(q.id,secim,S.ipucu);
+    var s=S.oturum.siradaki();
+    if(!s){teshisBitir();return;}
+    S.soru=s; soruGoster();
+  } else {
+    S.serbestCev.push({id:q.id,secim:secim,ipucu:S.ipucu});
+    S.idx++;
+    if(S.idx>=S.sorular.length){serbestBitir();return;}
+    S.soru=soruBul(S.sorular[S.idx]); soruGoster();
+  }
+}
+
+function teshisBitir(){
+  var r=S.oturum.sonuc();
+  var kayit={t:Date.now(),durum:r.durum,kod:r.kod,kirik:r.kirik,sira:r.sira,sayi:r.sayi,notlar:{}};
+  HALKA_ID.forEach(function(h){kayit.notlar[h]=r.ayrinti[h].notlar;});
+  yaz("son",kayit);
+  var gecmis=oku("gecmis")||[]; gecmis.unshift({t:kayit.t,kod:kayit.kod,kirik:kayit.kirik}); yaz("gecmis",gecmis.slice(0,10));
+  teshisSonucGoster(kayit,false);
+}
+
+function teshisSonucGoster(r,eski){
+  var ana=r.kirik;
+  var baslik, kutu;
+  if(ana){
+    baslik='Kırık halka: '+ana.toUpperCase()+' — '+esc(HALKALAR[ana].ad);
+    kutu='<section class="kart kirik" aria-labelledby="kb"><h2 id="kb" data-odak>'+baslik+'</h2>'+
+      '<p><b>Önce bunu çalış.</b> '+esc(HALKALAR[ana].yanilgi)+'</p>'+
+      '<div class="sira"><a class="btn dolu" href="'+halkaLink(ana)+'">'+ana.toUpperCase()+' konusuna git</a></div>'+
+      (r.sira&&r.sira.length>1?'<p class="soluk kucuk">Sonra bunlara da bak: '+r.sira.slice(1).map(function(h){return '<a href="'+halkaLink(h)+'">'+h.toUpperCase()+' · '+esc(HALKALAR[h].ad)+'</a>';}).join(", ")+'.</p>':'')+'</section>';
+  } else {
+    var bakilan=HALKA_ID.some(function(h){return r.durum[h]!==0;});
+    kutu='<section class="kart" aria-labelledby="kb"><h2 id="kb" data-odak>'+(bakilan?'Zayıf halka bulunmadı':'Sonuç çıkmadı')+'</h2>'+
+      '<p>'+(bakilan?'Sorulan konularda sağlam görünüyorsun. İstersen serbest testle kendini dene.':'Henüz yeterli soru cevaplanmadı.')+'</p></section>';
+  }
+  var satirlar=HALKA_ID.map(function(h){
+    var d=r.durum[h], n=(r.notlar&&r.notlar[h])||[];
+    return '<div class="halka-satir"><div class="ad"><h3>'+h.toUpperCase()+' · '+esc(HALKALAR[h].ad)+'</h3>'+
+      (d===1?(n.length?'<ul style="margin:.2rem 0;padding-left:1.2rem">'+n.map(function(t){return '<li>'+esc(t)+'</li>';}).join("")+'</ul>':'')+'<a href="'+halkaLink(h)+'">Konuya git</a>':'')+
+      (d===0?'<span class="soluk">Soru sınırı dolduğu için bu halkaya bakılmadı.</span>':'')+
+      '</div><span class="etiket '+DURUM_SINIF[d]+'">'+DURUM_SIMGE[d]+' '+DURUM_ADI[d]+'</span></div>';
+  }).join("");
+  bas('<h1 style="font-size:1.4rem">Teşhis sonucun</h1>'+(eski?'<p class="soluk">Kayıt tarihi: '+esc(tarih(r.t))+'</p>':'')+kutu+
+    '<section class="kart" aria-labelledby="hb"><h2 id="hb" style="font-size:1.15rem">Halka halka durum</h2>'+satirlar+'</section>'+
+    '<section class="kart" aria-labelledby="kod"><h2 id="kod" style="font-size:1.15rem">Öğretmenine gösterilecek kod</h2>'+
+    '<p>Bu kodda adın yok; yalnızca yukarıdaki durumlar var. Öğretmenin isterse kodu açar.</p>'+
+    '<p><span class="kod" id="kodmetin">'+esc(r.kod)+'</span></p>'+
+    '<div class="sira"><button class="btn" id="b-kopya">Kodu kopyala</button></div></section>'+
+    '<div class="sira"><button class="btn dolu" id="b-yeni">Yeniden başla</button><button class="btn" id="b-sb">Serbest teste geç</button><button class="btn" id="b-ana">Ana ekran</button></div>');
+  var kb=document.getElementById("b-kopya");
+  kb.onclick=function(){
+    var m=r.kod;
+    function tamam(){duyur("Kod kopyalandı");kb.textContent="Kopyalandı ✔";}
+    function yedek(){var rg=document.createRange();rg.selectNodeContents(document.getElementById("kodmetin"));var se=global.getSelection();se.removeAllRanges();se.addRange(rg);try{document.execCommand("copy");tamam();}catch(e){duyur("Kodu elle kopyala");}}
+    if(global.navigator&&navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m).then(tamam,yedek);}else yedek();
+  };
+  document.getElementById("b-yeni").onclick=function(){baslat("teshis");};
+  document.getElementById("b-sb").onclick=function(){S.sureAcik=false;baslat("serbest");};
+  document.getElementById("b-ana").onclick=giris;
+  duyur("Teşhis sonucu hazır");
+}
+
+function serbestBitir(){
+  var gecen=Math.floor((Date.now()-S.baslangic)/1000);
+  var d=serbestDegerlendir(S.serbestCev);
+  yaz("serbest",{t:Date.now(),dogru:d.dogru,toplam:d.toplam,sure:S.sureAcik?gecen:null});
+  var yan=d.yanlislar.map(function(y){
+    var q=soruBul(y.id);
+    var cev=y.secim?('<b>'+y.secim+')</b> '+esc(q.sec[y.secim])):'<i>Bilmiyorum dedin</i>';
+    return '<section class="kart yanlis-kutu"><h3>'+esc(q.kok)+'</h3>'+
+      (q.ifadeler?'<ul class="ifade">'+q.ifadeler.map(function(t,i){return '<li><b>'+ROMA[i]+'.</b> '+esc(t)+'</li>';}).join("")+'</ul>':'')+
+      (q.son?'<p><b>'+esc(q.son)+'</b></p>':'')+
+      '<p><span class="yanlis"><b>Senin cevabın:</b></span> '+cev+'</p>'+
+      (y.secim?'<p><b>Neden olmadı?</b> '+esc(q.not[y.secim][1])+'</p>':'')+
+      '<p><span class="dogru"><b>Doğru cevap:</b></span> <b>'+q.dogru+')</b> '+esc(q.sec[q.dogru])+'</p>'+
+      '<p>'+esc(q.ac)+'</p><p><a href="'+halkaLink(q.h)+'">'+q.h.toUpperCase()+' · '+esc(HALKALAR[q.h].ad)+' konusuna git</a></p></section>';
+  }).join("");
+  bas('<h1 data-odak style="font-size:1.4rem">Serbest test sonucu</h1>'+
+    '<section class="kart"><h2 style="font-size:1.15rem" id="skor">'+d.dogru+' / '+d.toplam+' doğru</h2>'+
+    (S.sureAcik?'<p>Süre: '+esc(sureYaz(gecen))+'</p>':'')+
+    '<p>'+(d.yanlislar.length?'Yanlış yaptığın '+d.yanlislar.length+' soru aşağıda açıklandı.':'Hepsini doğru yaptın. Harika!')+'</p></section>'+yan+
+    '<div class="sira"><button class="btn dolu" id="b-yeni">Yeni deneme</button><button class="btn" id="b-teshis">Kırık halka teşhisine geç</button><button class="btn" id="b-ana">Ana ekran</button></div>');
+  document.getElementById("b-yeni").onclick=function(){baslat("serbest");};
+  document.getElementById("b-teshis").onclick=function(){baslat("teshis");};
+  document.getElementById("b-ana").onclick=giris;
+  duyur("Serbest test sonucu hazır");
+}
+
+document.addEventListener("keydown",function(e){
+  if(!S.soru||!document.getElementById("f")) return;
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  var t=e.target&&e.target.tagName;
+  if(t==="BUTTON"||t==="A"||t==="TEXTAREA") return;
+  var k=(e.key||"").toUpperCase();
+  if("ABCD".indexOf(k)>=0&&k.length===1){
+    var inp=kok.querySelector('input[value="'+k+'"]'); if(inp){inp.checked=true;sec(k);inp.focus();}
+  }
+});
+
+giris();
+})(typeof window!=="undefined"?window:globalThis);
+</script>
+</body>
+</html>

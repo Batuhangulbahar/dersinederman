@@ -1,0 +1,183 @@
+<!-- ============ H1 ============ -->
+<section class="halka" id="h1" aria-labelledby="h1b">
+  <h2 id="h1b"><span class="no">H1</span>İş, enerji ve enerjinin korunumu</h2>
+  <p>Bu halka bir <strong>hazırlık halkasıdır</strong>. Basit makineleri anlamak için iki şeyi bilmen gerekir.</p>
+  <p><strong>İş:</strong> Bir cisme kuvvet uygulayıp onu kuvvetin yönünde yer değiştirirsen fiziksel anlamda <em>iş</em> yapmış olursun. Kuvvet de, yer değiştirme de gerekir. Duvarı var gücünle itip duvar kıpırdamıyorsa iş yapılmamıştır.</p>
+  <p><strong>Enerjinin korunumu:</strong> Enerji yok olmaz, yoktan var da olmaz. Yalnızca bir türden başka bir türe dönüşür. Yapılan iş, cisme aktarılan enerjiye eşittir (sürtünme önemsizse).</p>
+  <!-- KONTROL: TYMM'de "iş" ve "enerjinin korunumu" bu ünitenin temel kabulleri (önkoşul). Tanım ders kitabıyla uyumlu mu? Burada iş = kuvvet × yer değiştirme yalnızca fikir düzeyinde anlatıldı. -->
+  <div class="ornek"><strong>Örnek</strong>
+    Bir kutuyu yerden alıp rafa koyuyorsun. Kutuya kuvvet uyguladın ve kutu yükseldi: iş yaptın. Kutunun kazandığı yükseklik enerjisi, senin yaptığın işe eşit. Enerji yoktan var olmadı; senin kas enerjin kutunun enerjisine dönüştü.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Makineler enerji üretir ya da işi azaltır." Hayır. Enerji korunur; makineler yalnızca işi <em>kolaylaştırır</em>.</div>
+  <div class="yokla" data-yokla="h1"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h1" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H2 ============ -->
+<section class="halka" id="h2" aria-labelledby="h2b">
+  <h2 id="h2b"><span class="no">H2</span>Basit makine, giriş ve çıkış kuvveti</h2>
+  <p><strong>Basit makine</strong>, işi kolaylaştırmak için kullandığımız basit araçtır. Kuvvetin büyüklüğünü, yönünü ya da kuvvetin etki ettiği yolu değiştirir.</p>
+  <p>Makineyi çalıştıran, bizim uyguladığımız kuvvete <strong>giriş kuvveti</strong> denir. Makinenin yüke uyguladığı kuvvete <strong>çıkış kuvveti</strong> denir. Giriş kuvveti çıkış kuvvetinden küçükse <em>kuvvetten kazanç</em> vardır.</p>
+  <p><strong>Çok önemli kural:</strong> Kuvvetten kazanırsan yoldan kaybedersin. Kuvvet yarıya inerse yol iki katına çıkar. Böylece yapılan iş aynı kalır.</p>
+  <!-- KONTROL: TYMM sınırlaması: basit makineler formüle girilmeden, yalnızca oran-orantı ile incelenir. Burada hesap formülü yok; "biri yarıya inerse öbürü iki katına çıkar" oran fikri verildi. -->
+  <div class="ornek"><strong>Örnek</strong>
+    100 N'luk kuvvetle 1 m çekmek yerine 50 N'luk kuvvetle 2 m çekebilirsin. Daha az kuvvet uyguladın ama daha uzun yol çektin. Kuvvet yarıya indi, yol iki katına çıktı; yaptığın iş aynı kaldı.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Basit makineyle hem daha az kuvvet uygularım hem de daha kısa yol çekerim." Hayır. İkisini birden kazanamazsın; biri kazanılırsa öteki kaybedilir.</div>
+  <div class="yokla" data-yokla="h2"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h2" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H3 ============ -->
+<section class="halka" id="h3" aria-labelledby="h3b">
+  <h2 id="h3b"><span class="no">H3</span>Kaldıraç</h2>
+  <p><strong>Kaldıraç</strong>, bir <em>destek noktası</em> etrafında dönebilen sert bir çubuktur. Destek noktasından yüke olan uzaklığa <strong>yük kolu</strong>, kuvvetin uygulandığı yere olan uzaklığa <strong>kuvvet kolu</strong> denir.</p>
+  <p>Kuvvet kolu yük kolundan ne kadar uzunsa, yükü dengelemek için gereken kuvvet o kadar küçüktür. Kuvvet kolu yük kolunun 2 katıysa kuvvet yükün yarısı kadar olur. Kuvvet kolu 4 katıysa kuvvet yükün dörtte biri olur.</p>
+  <div class="dene" id="deneKaldirac">
+    <h3>Dokun ve dene: Kaldıraç</h3>
+    <p>Yük hep 60 N ve yük kolu 20 cm. Kaydırıcıyla kuvvet kolunu değiştir ve gereken kuvvete bak.</p>
+    <svg class="cizim" id="kalSvg" viewBox="0 0 520 190" role="img" aria-label="Bir kaldıraç. Sol uçta 60 Newton'luk yük asılı, destek noktası solda. Kuvvet kolunun uzunluğu kaydırıcıyla değişir. Sonuçlar aşağıdaki yazılarda da verilir.">
+      <polygon id="kalDestek" fill="var(--soluk)"/>
+      <rect id="kalCubuk" y="92" height="10" rx="3" fill="var(--metin)"/>
+      <rect id="kalYuk" y="50" width="46" height="42" rx="4" fill="var(--ana-acik)" stroke="var(--ana)" stroke-width="2"/>
+      <text id="kalYukY" y="77" font-size="16" font-weight="700" text-anchor="middle">60 N</text>
+      <line id="kalOk" y1="30" stroke="var(--yanlis)" stroke-width="4" stroke-linecap="round"/>
+      <polygon id="kalOkU" fill="var(--yanlis)"/>
+      <text id="kalFY" y="22" font-size="16" font-weight="700" text-anchor="middle">F</text>
+      <text id="kalKol1" y="150" font-size="14" text-anchor="middle" class="soluk">yük kolu 20 cm</text>
+      <text id="kalKol2" y="174" font-size="14" text-anchor="middle" class="soluk">kuvvet kolu</text>
+    </svg>
+    <div class="kayd">
+      <label for="kalKayd">Kuvvet kolu: <b id="kalKol">20 cm</b></label>
+      <input type="range" id="kalKayd" min="10" max="100" step="10" value="20" aria-describedby="kalOzet">
+    </div>
+    <div class="kutu-grid">
+      <div class="kart"><h4>Kuvvet kolu / yük kolu</h4><div class="buyuk" id="kalOran">1 kat</div></div>
+      <div class="kart"><h4>Gereken kuvvet</h4><div class="buyuk" id="kalKuv">60 N</div></div>
+    </div>
+    <p id="kalOzet" aria-live="polite"></p>
+    <!-- KONTROL: Çubuğun ağırlığı ve sürtünme önemsiz kabul edildi. Kuvvet kolu kaç kat uzarsa kuvvet o kadar kat azalır; ekranda hesap formülü gösterilmedi, oran olarak anlatıldı. -->
+  </div>
+  <div class="ornek"><strong>Örnek</strong>
+    Tahterevallide ağır arkadaşın desteğe yakın, hafif arkadaşın desteğe uzak oturursa denge kurulur. 40 kg'lık biri desteğe 1 m uzaktaysa, 20 kg'lık biri 2 m uzakta oturmalıdır.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Denge için kollar hep eşit uzunlukta olmalı." Hayır. Kollar eşit olursa yalnızca yükler eşitken denge olur. Kollar farklıysa kuvvetler de farklı olur.</div>
+  <div class="yokla" data-yokla="h3"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h3" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H4 ============ -->
+<section class="halka" id="h4" aria-labelledby="h4b">
+  <h2 id="h4b"><span class="no">H4</span>Sabit ve hareketli makara, makara sistemi</h2>
+  <p><strong>Sabit makara</strong> bir yere bağlıdır ve yerinde döner. Kuvvetin yalnızca <em>yönünü</em> değiştirir; kuvvetten de yoldan da kazanç sağlamaz. Bayrağı yukarı çekmek için ipi aşağı çekersin.</p>
+  <p><strong>Hareketli makara</strong> yükle birlikte yukarı çıkar. Yük iki ip parçasına paylaşılır; bu yüzden kuvvet yükün <em>yarısı</em> kadar olur. Karşılığında ipi iki kat uzun çekersin.</p>
+  <p><strong>Makara sistemi</strong>, sabit ve hareketli makaraların birlikte kullanılmasıdır. Sabit makara yönü değiştirir, hareketli makara kuvveti azaltır.</p>
+  <div class="dene" id="deneMakara">
+    <h3>Dokun ve dene: Makaralar</h3>
+    <p>60 N'luk yükü 1 m yukarı çıkarıyorsun. Bir düzenek seç, kuvvete ve çekilen ip uzunluğuna bak.</p>
+    <div class="satir" role="group" aria-label="Makara düzeneği seç">
+      <button type="button" class="btn" data-mak="sabit" aria-pressed="false">Sabit makara</button>
+      <button type="button" class="btn" data-mak="hareketli" aria-pressed="false">Hareketli makara</button>
+      <button type="button" class="btn" data-mak="sistem" aria-pressed="false">Sabit + hareketli</button>
+    </div>
+    <div class="kutu-grid">
+      <div class="kart"><h4>Gereken kuvvet</h4><div class="buyuk" id="makKuv">–</div></div>
+      <div class="kart"><h4>Çekilen ip uzunluğu</h4><div class="buyuk" id="makYol">–</div></div>
+      <div class="kart"><h4>Kuvvetin yönü</h4><div class="buyuk" id="makYon">–</div></div>
+    </div>
+    <p id="makOzet" aria-live="polite">Bir düzenek seç.</p>
+    <!-- KONTROL: Makara ağırlıkları ve sürtünme önemsiz kabul edildi. "Sabit + hareketli" tek sabit ve tek hareketli makaralı sistem (kuvvet yarıya iner, yol iki katına çıkar, yön değişir). Çok makaralı palanga anlatılmadı. -->
+  </div>
+  <div class="ornek"><strong>Örnek</strong>
+    Bayrak direğinde sabit makara vardır: aşağı çekersin, bayrak yukarı çıkar. İnşaatta kullanılan vinçte hareketli makaralar vardır: ağır yükü az kuvvetle kaldırır, ama halatı uzun çekersin.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Sabit makara kuvveti yarıya indirir." Hayır. Kuvveti yarıya indiren hareketli makaradır. Sabit makara yalnızca yönü değiştirir.</div>
+  <div class="yokla" data-yokla="h4"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h4" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H5 ============ -->
+<section class="halka" id="h5" aria-labelledby="h5b">
+  <h2 id="h5b"><span class="no">H5</span>Eğik düzlem ve vida</h2>
+  <p><strong>Eğik düzlem</strong> (rampa), yükü doğrudan yukarı kaldırmak yerine yatık bir yüzeyden çıkarmaktır. Eğim ne kadar azsa (rampa ne kadar uzunsa) gereken kuvvet o kadar küçüktür, ama kat edilen yol uzar.</p>
+  <p><strong>Vida</strong>, bir silindirin etrafına sarılmış eğik düzlemdir. Dişleri ne kadar sıksa vida o kadar az kuvvetle döner, ama o kadar çok dönmek gerekir.</p>
+  <div class="dene" id="deneEgik">
+    <h3>Dokun ve dene: Eğik düzlem</h3>
+    <p>200 N'luk bir yükü 1 m yukarı çıkarıyorsun. Rampanın uzunluğunu değiştir.</p>
+    <svg class="cizim" id="egSvg" viewBox="0 0 520 170" role="img" aria-label="Bir rampa. Yükseklik hep 1 metre. Rampanın uzunluğu kaydırıcıyla değişir; rampa uzadıkça gereken kuvvet azalır. Sonuçlar aşağıdaki yazılarda da verilir.">
+      <line x1="10" y1="140" x2="510" y2="140" stroke="var(--cizgi)" stroke-width="2"/>
+      <polygon id="egUcgen" fill="var(--gunes)" opacity=".35"/>
+      <line id="egEgim" stroke="var(--metin)" stroke-width="4" stroke-linecap="round"/>
+      <rect id="egYuk" width="22" height="22" rx="3" fill="var(--ana-acik)" stroke="var(--ana)" stroke-width="2"/>
+      <text x="14" y="26" font-size="14" class="soluk">Yükseklik hep 1 m</text>
+    </svg>
+    <div class="kayd">
+      <label for="egKayd">Rampanın uzunluğu: <b id="egUz">2 m</b></label>
+      <input type="range" id="egKayd" min="1" max="5" step="0.5" value="2" aria-describedby="egOzet">
+    </div>
+    <div class="kutu-grid">
+      <div class="kart"><h4>Gereken kuvvet</h4><div class="buyuk" id="egKuv">100 N</div></div>
+      <div class="kart"><h4>Kat edilen yol</h4><div class="buyuk" id="egIs">2 m</div></div>
+    </div>
+    <p id="egOzet" aria-live="polite"></p>
+    <!-- KONTROL: Sürtünme önemsiz kabul edildi. Rampa 2 kat uzayınca kuvvet yarıya iner (oran-orantı); iş çarpımı ekranda gösterilmedi (TYMM formüle girmiyor). -->
+  </div>
+  <div class="ornek"><strong>Örnek</strong>
+    Bir dağ yolu dik tırmanmak yerine kıvrılarak uzar. Yol uzar ama yokuş az eğimli olur; araç daha az kuvvetle çıkar. Vida da böyledir: sık dişli vida az kuvvetle ama çok dönüşle girer.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Rampa uzun olunca iş azalır." Hayır. Kuvvet azalır, yol uzar; yapılan iş aynı kalır.</div>
+  <div class="yokla" data-yokla="h5"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h5" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H6 ============ -->
+<section class="halka" id="h6" aria-labelledby="h6b">
+  <h2 id="h6b"><span class="no">H6</span>Çıkrık, çark ve kasnaklar</h2>
+  <p><strong>Çıkrık</strong>, bir silindirin (ipin sarıldığı yer) ve ona bağlı bir kolun birlikte dönmesidir. Kolun yarıçapı silindirin yarıçapından <em>büyükse</em> kuvvetten kazanç vardır. Kol silindirin 3 katıysa kuvvet 3 kat azalır.</p>
+  <p><strong>Çarklar</strong> birbirine geçen dişlilerdir. Hareketi birbirine aktarırlar ve <em>zıt yönde</em> dönerler. <strong>Kasnaklar</strong> bir kayışla birbirine bağlıdır. Büyük kasnak, küçüğe göre daha yavaş (daha az tur) döner.</p>
+  <!-- KONTROL: Çark ve kasnakta dişli sayısı/çevre oranı formülü verilmedi; yalnız "büyük olan daha az döner" ve yarıçap oranı fikri anlatıldı (TYMM: formüle girilmez). -->
+  <div class="ornek"><strong>Örnek</strong>
+    Kuyudan su çeken çıkrığın kolu uzundur, ipin sarıldığı silindir inceydi. Kolu uzun tuttuğun için ağır kovayı az kuvvetle çıkarırsın ama kolu çok çevirmen gerekir. Bisikletin zinciri iki dişliyi bağlar; pedalın dişlisi büyükse tekerlek dişlisi küçük olduğundan tekerlek pedaldan daha çok döner.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Bağlı iki çark hep aynı yönde döner." Hayır. Dişleri birbirine geçen çarklar zıt yönde döner.</div>
+  <div class="yokla" data-yokla="h6"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h6" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H7 ============ -->
+<section class="halka" id="h7" aria-labelledby="h7b">
+  <h2 id="h7b"><span class="no">H7</span>Basit makineleri sınıflandırma ve bileşik makine</h2>
+  <p>Sekiz basit makine var: <strong>kaldıraç, sabit makara, hareketli makara, makara sistemi, eğik düzlem, çıkrık, vida, çark ve kasnaklar</strong>. Bunları kullanım amaçlarına göre gruplayabiliriz:</p>
+  <ul>
+    <li><strong>Kuvvetten kazanç sağlayanlar:</strong> kaldıraç (kuvvet kolu uzunsa), hareketli makara, makara sistemi, eğik düzlem, vida, çıkrık.</li>
+    <li><strong>Yoldan (hızdan) kazanç sağlayanlar:</strong> kuvvet kolu kısa olan kaldıraç, küçük çarkı büyük çarkla döndüren düzenekler.</li>
+    <li><strong>Yönü değiştirenler:</strong> sabit makara, dişlileri geçmiş çarklar.</li>
+  </ul>
+  <p><strong>Bileşik makine</strong>, iki ya da daha çok basit makinenin birlikte çalıştığı araçtır. Bisiklet, makas ve vinç örnektir. Bileşik makinelerde de enerji korunur.</p>
+  <!-- KONTROL: TYMM'de gruplama ölçütleri "kuvvetten veya yoldan kazanç, kuvvetin yönünü değiştirme, enerji türünü başka türe dönüştürme" olarak geçiyor. "Enerji türünü dönüştürme" (ör. çıkrığı çevirerek ip/kuvvet) bu sayfada yalnızca anıldı. Bileşik makinede sadece avantaj/nitelik düzeyi anlatıldı, hesap yok. -->
+  <div class="ornek"><strong>Örnek</strong>
+    Bisiklette pedal kolu (kaldıraç/çıkrık gibi), zincir ve dişli çarklar birlikte çalışır. Makasta iki kaldıraç, tek bir destek noktasında birleşir.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Elektrik motoru ya da kalem bir basit makinedir." Basit makineler sınırlı bir listedir; elektrik motoru basit makine değildir.</div>
+  <div class="yokla" data-yokla="h7"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h7" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H8 ============ -->
+<section class="halka" id="h8" aria-labelledby="h8b">
+  <h2 id="h8b"><span class="no">H8</span>Model tasarlama</h2>
+  <p>İş kolaylığı sağlayacak bir basit makine modeli tasarlarken şu sırayı izle:</p>
+  <ol>
+    <li><strong>Problemi belirle:</strong> Hangi işi kolaylaştırmak istiyorsun? (Ağır yük, yüksek yer, dönme…)</li>
+    <li><strong>Uygun basit makineyi seç:</strong> Kuvvetten kazanç mı, yön değiştirmek mi istiyorsun?</li>
+    <li><strong>Modeli yap ve dene.</strong></li>
+    <li><strong>Sonuçlara göre yenile:</strong> İşe yaramayan yeri düzelt (ör. kuvvet kolunu uzat).</li>
+  </ol>
+  <!-- KONTROL: TYMM FB.8.2.2 bir performans görevidir (model önerir, yeni kanıta göre yeniler). Sayfada yalnızca süreç özetlendi; model yapma etkinliği sınıfta/evde yapılır. -->
+  <div class="ornek"><strong>Örnek</strong>
+    Kardeşinin ağır oyuncak sandığını yüksek bir rafa koymak istiyorsun. Uzun bir rampa yaparsan (eğik düzlem) az kuvvetle çıkarırsın. İlk deneyde rampa çok dikse, eğimi azaltmak için uzatırsın: modeli deneme sonucuna göre yenilemiş olursun.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Bir kere yaptım, bitti." Tasarım denenir ve sonuçlara göre yenilenir; ilk model nadiren kusursuzdur.</div>
+  <div class="yokla" data-yokla="h8"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h8" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>

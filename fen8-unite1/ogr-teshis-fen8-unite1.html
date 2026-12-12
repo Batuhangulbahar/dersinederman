@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Mevsimler ve İklim · Kırık Halka Testi (8. sınıf Fen, 1. ünite)</title>
+<!--
+  Dersime Derman · 8. sınıf Fen Bilimleri · 1. ünite · Test + Kırık Halka teşhisi (TYMM programı)
+  Tek dosya, internetsiz, öğrenci adı yok. Sonuç yalnız localStorage'da ("dd-fen8u1-" önekli anahtarlar).
+  Halka kimlikleri fen8-unite1/README.md ile aynıdır; DEĞİŞTİRMEYİN.
+
+  KONTROL listesi (öğretmen/ekip bilimsel olarak doğrulasın):
+  - h1-3, h1-4 : "yaklaşık 24 saat" (gerçekte 23 s 56 dk) ve "365 gün 6 saat" ders kitabı ifadesiyle uyuşuyor mu?
+  - h2-1       : "dik doğrultudan yaklaşık 23,5°" ifadesi (kitapta "yörünge düzlemiyle 66,5°" olarak da geçebilir).
+  - h3-1, h3-4 : "Temmuz başında Dünya Güneş'ten en uzak, Ocak başında en yakın" bilgisi kitaba uygun mu?
+  - h4         : TYMM terimleri "dönence" ve "ekinoks" (programda "gün dönümü" terimi yok; tarihler 21 Haziran/21 Aralık, 21 Mart/23 Eylül). h4-2: "ekinokslarda gece-gündüz eşit" ifadesi ve Ekvator'a dik gelme; kutuplar için ayrıntı verilmedi.
+  - h4-3       : Şekildeki konumlar (K Haziran, M Aralık) yalnız eksenin yönüne göre yorumlanır; Mart/Eylül konumları sorulmaz.
+  - h6-4       : Grafikteki değerler uydurma örnek veridir (Akdeniz iklimine benzer). Yağış çeşitleri (yağmur, kar, dolu, sis, kırağı) yalnız konu anlatımında örnek olarak geçer.
+  - h7 (YENİ)  : TYMM'deki öğle gölge boyu etkinliği. h7-3 tablosundaki değerler uydurma; h7-4'te 30 cm / 190 cm uydurma örnek. III. ifade (Dünya'nın Aralık'ta Güneş'e yakın olması) bilerek yanlış neden olarak verildi.
+  - h8-2, h8-3 : TYMM'de "iklim bilimi, iklim bilimci, meteoroloji, meteorolog" anahtar kavram; iki dalın iş ayrımı kitaptaki tanımla aynı mı? (modern meteoroloji iklimle de ilgilenir)
+-->
+<style>
+:root{
+  --zemin:#f7f5ef; --yuzey:#ffffff; --metin:#1f2430; --soluk:#5b6270;
+  --ana:#2457c5; --ana-acik:#e6edfb; --dogru:#1f7a4d; --yanlis:#b3261e; --uyari:#a15c00;
+  --yaricap:14px; --golge:0 1px 3px rgba(0,0,0,.08);
+  --cizgi:#d9d6cc; --ana-uzeri:#ffffff;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --zemin:#14161c; --yuzey:#1e222b; --metin:#e8eaf0; --soluk:#a8aebc;
+    --ana:#8fb0ff; --ana-acik:#23304f; --dogru:#5fd29a; --yanlis:#ff8f86; --uyari:#f0b35a;
+    --golge:none; --cizgi:#363b48; --ana-uzeri:#0f1320;
+  }
+}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;background:var(--zemin);color:var(--metin);font-size:1.0625rem;line-height:1.55}
+.sar{max-width:46rem;margin:0 auto;padding:1rem 1rem 3rem}
+h1{font-size:1.6rem;line-height:1.25;margin:.4rem 0 .6rem}
+h2{font-size:1.3rem;line-height:1.3;margin:.2rem 0 .6rem}
+h3{font-size:1.1rem;margin:0 0 .3rem}
+p{margin:.4rem 0 .8rem}
+:focus-visible{outline:3px solid var(--ana);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+a{color:var(--ana)}
+.kart{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:var(--yaricap);box-shadow:var(--golge);padding:1rem 1.1rem;margin:0 0 1rem}
+.soluk{color:var(--soluk)}
+.kucuk{font-size:1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;min-width:44px;padding:.55rem 1.1rem;border-radius:var(--yaricap);border:2px solid var(--ana);background:var(--yuzey);color:var(--ana);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.dolu{background:var(--ana);color:var(--ana-uzeri)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn:hover:not([disabled]){filter:brightness(.96)}
+.sira{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0}
+.etiket{display:inline-block;font-size:1rem;font-weight:600;padding:.1rem .6rem;border-radius:999px;border:1.5px solid currentColor}
+.dogru{color:var(--dogru)} .yanlis{color:var(--yanlis)} .uyari{color:var(--uyari)}
+.onay{display:flex;align-items:center;gap:.6rem;min-height:44px}
+.onay input{width:1.4rem;height:1.4rem;accent-color:var(--ana)}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0;font-weight:600}
+.secenek{display:flex;align-items:flex-start;gap:.7rem;min-height:44px;padding:.65rem .8rem;margin:.5rem 0;border:2px solid var(--cizgi);border-radius:var(--yaricap);background:var(--yuzey);cursor:pointer}
+.secenek:hover{border-color:var(--ana)}
+.secenek input{margin-top:.3rem;width:1.3rem;height:1.3rem;accent-color:var(--ana);flex:none}
+.secenek.secili{border-color:var(--ana);background:var(--ana-acik)}
+.secenek b{flex:none;min-width:1.4rem}
+.ifade{margin:.4rem 0 .8rem;padding-left:0;list-style:none}
+.ifade li{margin:.25rem 0}
+.tablo{border-collapse:collapse;margin:.6rem 0;width:100%;font-size:1rem}
+.tablo th,.tablo td{border:1px solid var(--cizgi);padding:.4rem .6rem;text-align:left}
+.tablo th{background:var(--ana-acik)}
+.sekil{display:block;width:100%;max-width:30rem;height:auto;margin:.6rem auto;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:var(--yaricap)}
+.sv-m{fill:var(--metin);font:14px system-ui,sans-serif}
+.sv-ms{fill:var(--soluk);font:12.5px system-ui,sans-serif}
+.sv-c{stroke:var(--metin);fill:none;stroke-width:1.5}
+.sv-g{stroke:var(--cizgi);fill:none;stroke-width:1}
+.sv-yor{stroke:var(--soluk);fill:none;stroke-width:1.5;stroke-dasharray:5 4}
+.sv-gunes{fill:#f2b01e;stroke:#a96d00;stroke-width:1.5}
+.sv-dunya{fill:#4a90d9;stroke:#1d4f86;stroke-width:1.5}
+.sv-gece{fill:#0b1b33;fill-opacity:.55}
+.sv-eksen{stroke:var(--metin);stroke-width:2.2;stroke-linecap:round}
+.sv-kuzey{fill:#d63a2f}
+.sv-ok{stroke:var(--ana);fill:none;stroke-width:2.5}
+.sv-isin{fill:#f2b01e;fill-opacity:.35;stroke:none}
+.sv-isinc{stroke:#c98500;stroke-width:2}
+.sv-yuz{stroke:var(--metin);stroke-width:3}
+.sv-yuzv{stroke:var(--yanlis);stroke-width:6;stroke-linecap:butt}
+.sv-deniz{fill:#4a90d9;fill-opacity:.55}
+.sv-kara{fill:#c9a66b;fill-opacity:.7}
+.sv-bar{fill:var(--ana);fill-opacity:.55}
+.sv-cizgi2{stroke:var(--yanlis);stroke-width:2.5;fill:none}
+.sv-nokta{fill:var(--yanlis)}
+.sv-pt{fill:var(--ana-acik);stroke:var(--ana);stroke-width:2}
+.ipucu{border-left:5px solid var(--uyari);background:var(--ana-acik);padding:.6rem .8rem;border-radius:0 var(--yaricap) var(--yaricap) 0;margin:.6rem 0}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+progress{width:100%;height:.9rem;accent-color:var(--ana)}
+.halka-satir{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem 0;border-top:1px solid var(--cizgi)}
+.halka-satir:first-child{border-top:0}
+.halka-satir .ad{flex:1}
+.kod{font:700 1.6rem/1.2 ui-monospace,Consolas,monospace;letter-spacing:.08em;padding:.5rem .8rem;border:2px dashed var(--ana);border-radius:var(--yaricap);display:inline-block;background:var(--ana-acik);user-select:all}
+.kirik{border:2px solid var(--uyari)}
+.dogru-kutu{border-left:5px solid var(--dogru);padding-left:.7rem}
+.yanlis-kutu{border-left:5px solid var(--yanlis);padding-left:.7rem}
+.ust{display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap}
+@media (max-width:30rem){ h1{font-size:1.4rem} .btn{width:100%} .sira .btn{flex:1 1 100%} }
+@media (prefers-reduced-motion: no-preference){ .secenek,.btn{transition:background-color .15s,border-color .15s} }
+@media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+</style>
+</head>
+<body>
+<main class="sar" id="uygulama" aria-live="off">
+  <noscript><p class="kart">Bu sayfanın çalışması için tarayıcıda JavaScript açık olmalı.</p></noscript>
+</main>
+<div id="duyuru" class="sr" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   Dersime Derman · 8. sınıf Fen · Kırık Halka teşhisi (ortak şablon; ünite verisi ayrı üretilir)
+   Bölümler: 1) Halka tanımları  2) Soru bankası  3) Şekiller  4) Teşhis motoru
+             5) Öğretmen kodu (kodUret / kodCoz)  6) Arayüz
+   Bölüm 1–5 tarayıcıdan bağımsızdır (DOM kullanmaz); testler Node'da çalıştırır.
+   ===================================================================== */
+(function (global) {
+"use strict";
+
+/* ---------- 1) HALKALAR ---------- */
+var UNITE={no:1,ad:"Mevsimler ve İklim",kod:"F81",anahtar:"dd-fen8u1-",kesif:"ogr-kesif-fen8-unite1.html"};
+var HALKA_ID = ["h1","h2","h3","h4","h5","h6","h7","h8"];
+/* zincir: aynı zincirdeki bir halkanın önkoşulu bir önceki halkadır (h1→h2→h3→h4→h5, h6→h7, h8 tek başına) */
+var HALKALAR = {
+  h1:{ad:"Dönme ve dolanma", zincir:"A", derinlik:1, onkosul:null,
+      yanilgi:"Dönme ile dolanmayı karıştırmak: gece-gündüz dönmeden, yıl dolanmadan gelir."},
+  h2:{ad:"Eksen eğikliği (yaklaşık 23,5°)", zincir:"A", derinlik:2, onkosul:"h1",
+      yanilgi:"Eksenin dik olduğunu ya da yıl içinde eğimin değiştiğini sanmak."},
+  h3:{ad:"Işınların geliş açısı", zincir:"A", derinlik:3, onkosul:"h2",
+      yanilgi:"“Yazın Dünya Güneş’e yaklaşır” demek. Mevsimi uzaklık değil, ışınların geliş açısı belirler."},
+  h4:{ad:"Dönenceler, ekinokslar ve gün uzunluğu", zincir:"A", derinlik:4, onkosul:"h3",
+      yanilgi:"Ekinoksta gece-gündüz eşit diye ışınların her yere dik geldiğini sanmak."},
+  h5:{ad:"Zıt mevsimler (iki yarım küre)", zincir:"A", derinlik:5, onkosul:"h4",
+      yanilgi:"Mevsimin bütün Dünya’da aynı anda yaşandığını sanmak."},
+  h6:{ad:"Hava olayı ve iklim", zincir:"B", derinlik:1, onkosul:null,
+      yanilgi:"Bir günlük havayı iklim saymak."},
+  h7:{ad:"Gölge boyu ve Güneş’in yüksekliği", zincir:"A", derinlik:4, onkosul:"h3",
+      yanilgi:"Gölge boyunun yıl boyu aynı kaldığını ya da yazın gölgenin uzun olduğunu sanmak. Güneş yükseldikçe ışınlar daha dik gelir, gölge kısalır."},
+  h8:{ad:"İklim bilimi ve meteoroloji", zincir:"C", derinlik:1, onkosul:null,
+      yanilgi:"İki bilim dalının işini karıştırmak."}
+};
+/* kapsama sırası: zincirlerin en ileri halkasından başlanır, yanılınca önkoşula inilir */
+/* bazı halkalar en az bu kadar soruyla sınanır (tek doğru cevapla "sağlam" sayılmaz) */
+var MIN_SORU = {h3:2,h4:2,h5:2,h6:2,h7:2};
+var GIRIS_SIRASI = ["h5","h7","h8","h4","h6","h3","h2","h1"];
+
+/* ---------- 2) SORU BANKASI ----------
+   Alanlar: id, h (halka), z (zorluk 1-3), kok, ifadeler (I,II,III), son (soru cümlesi),
+   sekil (şekil anahtarı), tablo {b:[başlıklar], s:[satırlar]}, sec {A..D}, dogru,
+   not {yanlış şık: [yanılgı etiketi, açıklama]}, ac (doğru cevabın gerekçesi), ip (ipucu), kontrol */
+var SORULAR = [
+{"id":"h1-1","h":"h1","z":1,"kok":"Bir günde gece ve gündüzün oluşmasının nedeni aşağıdakilerden hangisidir?","sec":{"A":"Dünya’nın kendi ekseni etrafında dönmesi","B":"Güneş’in Dünya etrafında dönmesi","C":"Ay’ın Dünya etrafında dolanması","D":"Dünya’nın Güneş etrafında dolanması"},"dogru":"A","not":{"B":["gunes-doner","Güneş, Dünya’nın etrafında dönmez. Güneş’in gökyüzünde hareket ediyormuş gibi görünmesi, Dünya’nın dönmesinin sonucudur."],"C":["ay-gece","Ay gece-gündüzü oluşturmaz. Gece ve gündüz, Dünya dönerken Güneş’e bakan yüzün değişmesiyle olur."],"D":["donme-dolanma","Gece-gündüzü dolanma sanıyorsun. Dolanma yılı oluşturur; gece-gündüzü Dünya’nın kendi ekseni etrafındaki dönmesi oluşturur."]},"ac":"Dünya kendi ekseni etrafında yaklaşık 24 saatte bir tur döner. Güneş’e bakan yüz gündüz, bakmayan yüz gece olur.","ip":"Bir günün kaç saat olduğunu düşün. Dünya hangi hareketini yaklaşık 24 saatte tamamlar?"},
+{"id":"h1-2","h":"h1","z":2,"sekil":"donme","kok":"Şekilde Dünya’nın iki hareketi K ve L okları ile gösterilmiştir. Bu hareketlerle ilgili aşağıdakilerden hangisi doğrudur?","sec":{"A":"K dönmeyi gösterir ve gece ile gündüzü oluşturur.","B":"L dönmeyi gösterir ve gece ile gündüzü oluşturur.","C":"K dolanmayı gösterir ve yılı oluşturur.","D":"L dolanmayı gösterir ve gece ile gündüzü oluşturur."},"dogru":"A","not":{"B":["donme-dolanma","L oku Güneş çevresindeki dolanmayı gösterir. Gece-gündüzü oluşturan hareket Dünya’nın kendi çevresindeki dönmesidir (K)."],"C":["donme-dolanma","K oku Dünya’nın kendi çevresindeki dönmesini gösterir. Güneş çevresindeki dolanma L okudur."],"D":["donme-dolanma","L’nin dolanma olduğunu doğru bulmuşsun, ama dolanma gece-gündüzü değil yılı oluşturur."]},"ac":"K oku Dünya’nın kendi ekseni etrafındaki dönmesidir; yaklaşık 24 saat sürer ve gece-gündüzü oluşturur. L oku Güneş çevresindeki dolanmadır.","ip":"Hangi ok Dünya’nın kendi çevresinde, hangisi Güneş’in çevresinde dönüyor?"},
+{"id":"h1-3","h":"h1","z":2,"kok":"Aşağıdakilerden hangisi Dünya’nın Güneş etrafında dolanmasının sonucudur?","sec":{"A":"Gece ve gündüzün oluşması","B":"Bir yılın oluşması","C":"Farklı yerlerde yerel saat farkı olması","D":"Güneş’in doğudan doğup batıdan batıyormuş gibi görünmesi"},"dogru":"B","not":{"A":["donme-dolanma","Gece-gündüz Dünya’nın kendi çevresindeki dönmesinin sonucudur."],"C":["donme-dolanma","Yerel saat farkı da Dünya’nın dönmesinden doğar."],"D":["donme-dolanma","Güneş’in doğup batması, Dünya’nın dönmesinin bize öyle göstermesidir."]},"ac":"Dünya Güneş etrafında yaklaşık 365 gün 6 saatte bir tur atar; bu süre bir yıldır. Diğer üç sonuç dönme hareketinden gelir.","ip":"Dolanma yaklaşık 365 gün sürer. Bu süre hangi zaman birimine denk geliyor?","kontrol":"365 gün 6 saat ve 24 saat ifadelerini ders kitabıyla karşılaştır."},
+{"id":"h1-4","h":"h1","z":3,"kok":"Dünya’nın hareketleriyle ilgili aşağıdaki ifadeler veriliyor.","ifadeler":["Dünya, kendi ekseni etrafında yaklaşık 24 saatte bir tam tur döner.","Dünya, Güneş etrafında yaklaşık 365 gün 6 saatte bir tam tur atar.","Dünya’nın Güneş etrafında dolanması gece ve gündüzün oluşmasına neden olur."],"son":"Bu ifadelerden hangileri doğrudur?","sec":{"A":"Yalnız I","B":"I ve II","C":"II ve III","D":"I, II ve III"},"dogru":"B","not":{"A":["bilgi-eksik","I doğru, ama II de doğru: dolanma yaklaşık 365 gün 6 saat sürer ve yılı oluşturur."],"C":["donme-dolanma","III yanlış: gece-gündüzü dolanma değil, dönme oluşturur. Ayrıca I de doğrudur."],"D":["donme-dolanma","III yanlış: gece-gündüzü dolanma değil, Dünya’nın kendi etrafında dönmesi oluşturur."]},"ac":"I ve II doğrudur. III yanlıştır, çünkü gece ve gündüzü dönme hareketi oluşturur.","ip":"Her ifadede hangi hareketten söz edildiğine ve o hareketin ne kadar sürdüğüne bak."},
+{"id":"h2-1","h":"h2","z":1,"kok":"Dünya’nın dönme ekseniyle ilgili aşağıdakilerden hangisi doğrudur?","sec":{"A":"Her zaman Güneş’e doğru bakar.","B":"Dünya Güneş etrafında dolanırken eğikliği sürekli değişir.","C":"Yörünge düzlemine diktir.","D":"Dik doğrultudan yaklaşık 23,5° eğiktir."},"dogru":"D","not":{"A":["eksen-gunes","Eksen Güneş’i izlemez, sabit bir yöne bakar. Dünya yörüngede yer değiştirdiği için Kuzey Yarım Küre bazen Güneş’e doğru, bazen ters yöne eğik kalır."],"B":["egim-degisir","Eksen yıl boyunca aynı yöne bakacak biçimde eğik kalır; yön değiştirmez."],"C":["eksen-dik","Eksen dik değildir; dik doğrultudan yaklaşık 23,5° eğiktir. Mevsimler bu eğiklik sayesinde oluşur."]},"ac":"Dünya’nın dönme ekseni, yörünge düzleminin dik doğrultusundan yaklaşık 23,5° eğiktir.","ip":"Eksen dik olsaydı mevsim olur muydu? Eğikliğin derecesini hatırla.","kontrol":"Kitapta açı “yörünge düzlemiyle 66,5°” biçiminde de verilebilir; ikisi aynı şeydir. Ders kitabındaki ifadeyi kullan."},
+{"id":"h2-2","h":"h2","z":2,"kok":"Dünya’nın dönme ekseni eğik olmayıp yörünge düzlemine dik olsaydı aşağıdakilerden hangisi gerçekleşirdi?","sec":{"A":"Mevsimler oluşmazdı; bir yere gelen ışınların açısı yıl boyunca hep aynı kalırdı.","B":"Yıl, 365 günden uzun sürerdi.","C":"Gece ile gündüz oluşmazdı.","D":"Mevsimler daha belirgin olurdu."},"dogru":"A","not":{"B":["donme-dolanma","Yılın uzunluğu dolanma hareketine bağlıdır, eksen eğikliğine değil."],"C":["donme-dolanma","Gece-gündüz dönmeden oluşur; eğiklikle ilgisi yoktur."],"D":["eksen-dik","Tam tersi: eğiklik mevsimleri oluşturan etkenlerden biridir. Eğiklik olmasaydı mevsim farkı olmazdı."]},"ac":"Eğiklik, bir yere gelen ışınların açısının ve gündüz süresinin yıl boyunca değişmesini sağlar. Eksen dik olsaydı bunlar değişmez, mevsim oluşmazdı.","ip":"Bir yere gelen ışının açısının yıl içinde değişmesine ne sebep oluyor?"},
+{"id":"h2-3","h":"h2","z":2,"sekil":"yorunge","kok":"Şekilde Dünya’nın Güneş çevresindeki dört konumu (K, L, M, N) gösterilmiştir. Şekle bakarak Dünya’nın dönme ekseniyle ilgili aşağıdakilerden hangisi söylenebilir?","sec":{"A":"Eksen eğikliğinin yönü, Güneş’e doğru olacak biçimde sürekli değişir.","B":"Eksen, dolanma sırasında her konumda aynı yöne bakacak biçimde eğik kalır.","C":"Eksen, L ve N konumlarında yörünge düzlemine diktir.","D":"Eksenin eğiklik açısı K konumunda en fazla, M konumunda en azdır."},"dogru":"B","not":{"A":["eksen-gunes","Şekilde eksen her konumda aynı yöne bakıyor. Yönü değişen eksen değil, Güneş’e göre konumudur."],"C":["eksen-dik","L ve N konumlarında da eksen eğiktir; hiçbir konumda dik değildir."],"D":["egim-degisir","Eğiklik açısı dört konumda da aynıdır; değişen şey Dünya’nın Güneş’e göre konumudur."]},"ac":"Dört konumda da eksen aynı açıyla ve aynı yöne eğiktir. Mevsim farkı, eksenin değişmesinden değil Dünya’nın yörüngede yer değiştirmesinden gelir.","ip":"Dört Dünya’daki eksen çizgilerini yan yana karşılaştır: yönleri aynı mı?"},
+{"id":"h2-4","h":"h2","z":3,"kok":"Dünya’nın eksen eğikliğiyle ilgili aşağıdaki ifadeler veriliyor.","ifadeler":["Eksen eğik olduğu için bir yere gelen Güneş ışınlarının açısı yıl boyunca değişir.","Dünya Güneş etrafında dolanırken eksen hep aynı yöne bakacak biçimde eğik kalır.","Eksen eğikliği gece ve gündüzün oluşmasının nedenidir."],"son":"Bu ifadelerden hangileri doğrudur?","sec":{"A":"Yalnız I","B":"I ve III","C":"I ve II","D":"I, II ve III"},"dogru":"C","not":{"A":["bilgi-eksik","I doğru, ama II de doğru: eksenin yönü yıl boyu değişmez."],"B":["donme-dolanma","III yanlış: gece-gündüzü Dünya’nın dönmesi oluşturur, eğiklik değil. II ise doğrudur."],"D":["donme-dolanma","III yanlış: gece-gündüz, Dünya’nın dönmesinin sonucudur."]},"ac":"I ve II doğrudur. Gece ve gündüz dönmeden oluşur; eksen eğikliği mevsimleri etkiler.","ip":"III’te eksen eğikliği ile dönmeyi karıştırıp karıştırmadığına bak."},
+{"id":"h3-1","h":"h3","z":1,"kok":"Kuzey Yarım Küre’de yaz aylarının daha sıcak olmasının temel nedeni aşağıdakilerden hangisidir?","sec":{"A":"Dünya’nın Güneş’e daha çok yaklaşması","B":"Güneş’in yaz aylarında daha çok enerji yayması","C":"Güneş ışınlarının Kuzey Yarım Küre’ye daha dik açıyla gelmesi","D":"Dünya’nın dönme hızının artması"},"dogru":"C","not":{"A":["mesafe","Mevsimi uzaklık belirlemez. Kuzey Yarım Küre’de yaz yaşanırken Dünya, Güneş’ten uzak bir konumdadır (Temmuz başı). Asıl etken ışınların geliş açısıdır."],"B":["gunes-guc","Güneş’in yaydığı enerji yıl boyunca neredeyse aynıdır. Fark, enerjinin yüzeye geliş açısından doğar."],"D":["hiz","Dönme hızı yıl boyu hemen hemen aynıdır; mevsimlerle ilgisi yoktur."]},"ac":"Yazın Güneş ışınları Kuzey Yarım Küre’ye daha dik gelir. Dik gelen ışınların enerjisi küçük bir alana düşer, o yüzey daha çok ısınır.","ip":"Isınmayı artıran şey Güneş’e uzaklık mı, ışının yüzeye geliş biçimi mi?","kontrol":"“Temmuz başında Dünya Güneş’ten en uzak” bilgisini ders kitabıyla kontrol et."},
+{"id":"h3-2","h":"h3","z":1,"sekil":"isin","kok":"Şekilde eşit genişlikte iki Güneş ışını demeti, K yüzeyine dik, L yüzeyine eğik gelmektedir. K ve L yüzeylerinin ısınmasıyla ilgili aşağıdakilerden hangisi doğrudur?","sec":{"A":"L yüzeyi, ışınlar Güneş’ten daha uzaktan geldiği için daha az ısınır.","B":"L yüzeyinde birim yüzeye düşen enerji daha fazladır; L daha çok ısınır.","C":"Demetlerin genişliği eşit olduğu için iki yüzey de aynı ısınır.","D":"K yüzeyinde birim yüzeye düşen enerji daha fazladır; K daha çok ısınır."},"dogru":"D","not":{"A":["mesafe","Şekilde fark uzaklık değil, ışının geliş açısıdır. Asıl etken açıdır."],"B":["egik-cok","Eğik gelen demet daha geniş bir alana yayılır. Aynı enerji daha büyük alana bölündüğü için birim yüzeye daha az enerji düşer."],"C":["esit","Demet genişlikleri eşit, ama yüzeyde kapladıkları alan eşit değil: eğik demet daha uzun bir alana yayılır."]},"ac":"Dik gelen demet küçük bir alanı aydınlatır, enerji yoğun düşer. Eğik gelen demet aynı enerjiyi daha geniş alana yayar.","ip":"Kırmızı çizgilerin uzunluğunu karşılaştır: aynı enerji hangisinde daha geniş alana yayılmış?"},
+{"id":"h3-3","h":"h3","z":2,"kok":"Aşağıdaki tabloda aynı anda K, L ve M şehirlerine gelen Güneş ışınlarının yatay yüzeyle yaptığı açı verilmiştir. Diğer koşullar aynıdır.","tablo":{"b":["Şehir","Işınların yüzeyle yaptığı açı"],"s":[["K","80°"],["L","60°"],["M","40°"]]},"son":"Buna göre şehirlerin birim yüzeyinin aldığı ısı miktarı arasındaki ilişki nasıldır?","sec":{"A":"K > L > M","B":"K = L = M","C":"L > K > M","D":"M > L > K"},"dogru":"A","not":{"B":["esit","Açılar farklı olduğu için aynı enerji farklı büyüklükte alana yayılır; ısınma eşit olmaz."],"C":["aci-ters","K’nın açısı L’den büyük, yani K’ya ışınlar daha dik geliyor; K daha çok ısınır."],"D":["aci-ters","Sıralamayı ters kurmuşsun. Açı 90°’ye yaklaştıkça ışın daha dik gelir ve birim yüzeye düşen enerji artar."]},"ac":"Açı 90°’ye ne kadar yakınsa ışın o kadar diktir ve birim yüzeye düşen enerji o kadar fazladır. 80° > 60° > 40° olduğundan K > L > M.","ip":"90°, ışının yüzeye tam dik geldiği durumdur. Hangi şehrin açısı 90°’ye en yakın?"},
+{"id":"h3-4","h":"h3","z":3,"kok":"Dünya, Ocak ayının başında Güneş’e yılın en yakın konumundadır. Buna rağmen bu sırada Kuzey Yarım Küre’de kış yaşanır. Bu durum aşağıdakilerden hangisini gösterir?","sec":{"A":"Mevsimleri belirleyen asıl etken Güneş’e olan uzaklık değil, Güneş ışınlarının geliş açısıdır.","B":"Mevsimler uzaklığa göre belirlenir, ama Kuzey Yarım Küre bu kuralın dışındadır.","C":"Güneş’e yaklaşmak, Kuzey Yarım Küre’nin daha az ısınmasına yol açar.","D":"Güneş, Ocak ayında daha az enerji yayar."},"dogru":"A","not":{"B":["mesafe","Böyle bir istisna yoktur. Aynı sırada Güney Yarım Küre’de yaz yaşanır; mevsimi uzaklık değil ışın açısı belirler."],"C":["mesafe-ters","Yaklaşmak ısınmayı azaltmaz. Uzaklık farkı küçüktür ve mevsimi belirlemez; belirleyici olan ışın açısıdır."],"D":["gunes-guc","Güneş’in yaydığı enerji yıl boyunca neredeyse aynıdır. Kış, Kuzey Yarım Küre’ye ışınların eğik gelmesinden olur."]},"ac":"Dünya Güneş’e en yakınken bile Kuzey’de kış olması, mevsimi uzaklığın belirlemediğini gösterir. Belirleyici olan ışınların geliş açısıdır.","ip":"Mesafe mevsimi belirleseydi, Dünya Güneş’e en yakınken Kuzey’de hava nasıl olurdu?","kontrol":"“Ocak başında Dünya Güneş’e en yakın” bilgisi 8. sınıf kitabındaki ifadeyle aynı mı, kontrol et."},
+{"id":"h4-1","h":"h4","z":1,"kok":"Kuzey Yarım Küre’de gündüzün en uzun, gecenin en kısa olduğu tarih aşağıdakilerden hangisidir?","sec":{"A":"23 Eylül","B":"21 Haziran","C":"21 Aralık","D":"21 Mart"},"dogru":"B","not":{"A":["ekinoks-uzun","23 Eylül de ekinokstur; gece ile gündüz yaklaşık eşittir."],"C":["ters","21 Aralık’ta Kuzey Yarım Küre’de gündüz en kısa, gece en uzundur. Yaz ve kış başlangıç tarihlerini karıştırmışsın."],"D":["ekinoks-uzun","21 Mart ekinokstur; gece ile gündüz yaklaşık eşittir, en uzun gündüz değildir."]},"ac":"21 Haziran’da Kuzey Yarım Küre Güneş’e doğru en çok eğiktir; gündüz yılın en uzun, gece en kısa olur.","ip":"Kuzey’de yaz mevsiminin başladığı tarihi düşün."},
+{"id":"h4-2","h":"h4","z":2,"kok":"21 Mart ve 23 Eylül’de Dünya’nın her yerinde gece ve gündüz süreleri eşit olur. Güneş ışınları bu tarihlerde nereye dik gelir?","sec":{"A":"Yengeç Dönencesi’ne","B":"Kutuplara","C":"Ekvator’a","D":"Dünya’nın her yerine"},"dogru":"C","not":{"A":["donence-karisik","Yengeç Dönencesi’ne ışınlar 21 Haziran’da dik gelir."],"B":["kutup","Kutuplara ışınlar hiçbir zaman dik gelmez; en çok dönencelere kadar iner."],"D":["ekinoks-her-yer","Gece-gündüz eşit olması, ışınların her yere dik geldiği anlamına gelmez. Dünya küre biçimindedir; ışınlar aynı anda yalnız bir paralele dik gelir."]},"ac":"Ekinokslarda (21 Mart, 23 Eylül) Güneş ışınları Ekvator’a dik gelir. Gece-gündüz eşitliği ışının dik geldiği yerden ayrı bir olaydır.","ip":"İki ekinokstan birinde Güneş tam tepemizde ise, en sıcak yerde olduğumuzu düşün: Hangi paralel?","kontrol":"“Dünya’nın her yerinde eşit” ifadesi kutup bölgelerinde küçük sapmalar için basitleştirilmiştir; kitabın ifadesine uydur."},
+{"id":"h4-3","h":"h4","z":3,"sekil":"yorunge","kok":"Şekilde Dünya’nın Güneş çevresindeki dört konumu gösterilmiştir. Dünya’nın dönme ekseni her konumda aynı yöne eğiktir; kırmızı nokta Kuzey Kutbu’nu gösterir. Kuzey Yarım Küre’de 21 Haziran’da yaşananlar K konumuna aittir.","son":"Dünya M konumundayken Kuzey Yarım Küre için aşağıdakilerden hangisi doğrudur?","sec":{"A":"Gece ve gündüz süreleri eşittir.","B":"Gündüz süresi yılın en uzun değerindedir.","C":"Güneş ışınları Yengeç Dönencesi’ne diktir.","D":"Gündüz süresi yılın en kısa değerindedir."},"dogru":"D","not":{"A":["ekinoks","Eşitlik için eksenin Güneş’e yan durması gerekir; M’de Kuzey Kutbu Güneş’in tersine eğik."],"B":["ters","Bu K konumunun özelliği. M’de Kuzey Kutbu Güneş’ten uzağa eğik, bu yüzden gündüz kısadır."],"C":["donence-karisik","Yengeç Dönencesi’ne ışınlar 21 Haziran’da (K konumu) dik gelir. M konumunda ışınlar Oğlak Dönencesi’ne dik gelir."]},"ac":"M konumunda Kuzey Kutbu Güneş’ten uzağa eğiktir; Kuzey Yarım Küre’de gündüz en kısa, gece en uzundur (21 Aralık).","ip":"M’de kırmızı nokta Güneş’e mi dönük, uzağa mı? K’yle karşılaştır.","kontrol":"Mart/Eylül konumları (L, N) bilerek sorulmadı. K=Haziran, M=Aralık yalnız eksenin Güneş’e göre yönünden çıkar."},
+{"id":"h4-4","h":"h4","z":2,"kok":"21 Haziran tarihiyle ilgili aşağıdaki ifadeler veriliyor.","ifadeler":["Türkiye’de gündüz, yılın en uzun değerindedir.","Güney Yarım Küre’de kış mevsimi başlar.","Güneş ışınları Ekvator’a dik gelir."],"son":"Bu ifadelerden hangileri doğrudur?","sec":{"A":"Yalnız I","B":"I ve III","C":"I ve II","D":"I, II ve III"},"dogru":"C","not":{"A":["ayni-anda","II de doğru: Kuzey’de yaz başlarken Güney Yarım Küre’de kış başlar."],"B":["donence-karisik","III yanlış: 21 Haziran’da ışınlar Yengeç Dönencesi’ne dik gelir. Ekvator’a ekinokslarda dik gelir."],"D":["donence-karisik","III yanlış: 21 Haziran’da ışınlar Ekvator’a değil, Yengeç Dönencesi’ne dik gelir."]},"ac":"I ve II doğrudur. 21 Haziran’da ışınlar Yengeç Dönencesi’ne dik gelir; Ekvator’a dik gelmesi ekinokslarda olur.","ip":"III’ün hangi tarihlere ait olduğunu hatırla: Ekvator’a ne zaman dik?"},
+{"id":"h5-1","h":"h5","z":1,"kok":"Türkiye’de yaz mevsimi yaşanırken Avustralya’da hangi mevsim yaşanır? (Avustralya Güney Yarım Küre’dedir.)","sec":{"A":"Yaz","B":"Kış","C":"İlkbahar","D":"Avustralya’da mevsim yaşanmaz."},"dogru":"B","not":{"A":["ayni-anda","Mevsimler iki yarım kürede aynı anda aynı olmaz. Kuzey’de yaz iken Güney’de kış yaşanır."],"C":["ayni-anda","Aynı mevsimlere yakın düşünmüşsün; oysa yarım küreler zıt mevsimdedir: Kuzey’de yaz iken Güney’de kış olur."],"D":["mevsim-yok","Avustralya’da da mevsimler yaşanır, yalnız Türkiye’dekinin tersidir."]},"ac":"Kuzey Yarım Küre Güneş’e doğru eğikken Güney Yarım Küre ters yöne eğiktir. Bu yüzden Türkiye’de yaz iken Avustralya’da kış yaşanır.","ip":"Biri Kuzey, biri Güney Yarım Küre’de. İkisi aynı anda Güneş’e doğru eğik olabilir mi?"},
+{"id":"h5-2","h":"h5","z":2,"kok":"Dünya’da mevsimlerle ilgili aşağıdakilerden hangisi doğrudur?","sec":{"A":"Bütün Dünya’da aynı anda aynı mevsim yaşanır.","B":"Hangi yarım kürede hangi mevsimin yaşanacağını Güneş’e uzaklık belirler.","C":"Güney Yarım Küre’de mevsimler hiç yaşanmaz.","D":"Kuzey ve Güney yarım kürelerde aynı anda zıt mevsimler yaşanır."},"dogru":"D","not":{"A":["ayni-anda","Dünya küre biçimli ve eksen eğiktir; iki yarım küre Güneş’ten farklı biçimde ışık alır, bu yüzden mevsimler zıttır."],"B":["mesafe","İki yarım küre Güneş’e hemen hemen aynı uzaklıktadır. Fark, ışınların geliş açısından doğar."],"C":["mevsim-yok","Güney Yarım Küre’de de dört mevsim yaşanır; yalnız Kuzey’in tersidir."]},"ac":"Bir yarım küre Güneş’e doğru eğikken diğeri ters yöne eğiktir. Bu yüzden mevsimler zıt yaşanır.","ip":"Tek bir Dünya, tek bir eğik eksen var. İki yarım küre aynı yöne mi eğik?"},
+{"id":"h5-3","h":"h5","z":2,"kok":"Aşağıdaki tabloda Ankara (Kuzey Yarım Küre) ve Sidney (Güney Yarım Küre) için mevsim başlangıçları gösterilmiştir. I, II ve III ile gösterilen yerler boştur.","tablo":{"b":["Tarih","Ankara","Sidney"],"s":[["21 Mart","İlkbahar başlar","I"],["21 Haziran","Yaz başlar","II"],["21 Aralık","III","Yaz başlar"]]},"son":"I, II ve III yerlerine sırasıyla aşağıdakilerden hangisi yazılmalıdır?","sec":{"A":"Sonbahar başlar – Kış başlar – Kış başlar","B":"İlkbahar başlar – Yaz başlar – Kış başlar","C":"Sonbahar başlar – Yaz başlar – Kış başlar","D":"Sonbahar başlar – Kış başlar – Yaz başlar"},"dogru":"A","not":{"B":["ayni-anda","Sidney’i Ankara ile aynı mevsimde sanmışsın. Güney Yarım Küre’de mevsimler zıttır: Mart’ta sonbahar, Haziran’da kış başlar."],"C":["ayni-anda","I’i doğru bulmuşsun, ama II yanlış: 21 Haziran’da Ankara’da yaz başlarken Sidney’de kış başlar."],"D":["ayni-anda","III yanlış: Sidney’de 21 Aralık’ta yaz başlıyorsa, Ankara’da aynı gün kış başlar."]},"ac":"Güney Yarım Küre Kuzey’in tersidir: 21 Mart’ta Sidney’de sonbahar, 21 Haziran’da kış başlar. 21 Aralık’ta Sidney’de yaz başlıyorsa Ankara’da kış başlar.","ip":"Her satırda Ankara ve Sidney’in mevsimleri birbirinin zıddı olmalı."},
+{"id":"h5-4","h":"h5","z":3,"kok":"21 Haziran’da Dünya’daki durumlarla ilgili aşağıdaki ifadeler veriliyor.","ifadeler":["Türkiye’de yaz başlarken Arjantin’de kış başlar.","İki yarım kürede de gündüz süreleri aynıdır.","Kuzey Yarım Küre’de gündüz uzunken Güney Yarım Küre’de gece daha uzundur."],"son":"Bu ifadelerden hangileri doğrudur?","sec":{"A":"Yalnız I","B":"I ve II","C":"I ve III","D":"II ve III"},"dogru":"C","not":{"A":["bilgi-eksik","I doğru, ama III de doğru: Kuzey’de gündüz uzunken Güney’de gece daha uzundur."],"B":["ayni-anda","II yanlış: iki yarım küre farklı ışık aldığı için gündüz süreleri zıttır, aynı değildir."],"D":["ayni-anda","II yanlış: iki yarım kürede gündüz süreleri aynı değildir. III ise doğrudur."]},"ac":"I ve III doğrudur. Kuzey Yarım Küre Güneş’e doğru eğikken Güney ters yöne eğiktir; orada kış başlar ve gece gündüzden uzundur.","ip":"II’de iki yarım küre aynı mı ışık alıyor? Şekli gözünün önüne getir."},
+{"id":"h6-1","h":"h6","z":1,"kok":"Aşağıdakilerden hangisi bir iklim özelliğine örnektir?","sec":{"A":"Bu sabah hava sisli.","B":"Dün akşam İstanbul’da yağmur yağdı.","C":"Akdeniz kıyılarında yazlar sıcak ve kurak, kışlar ılık ve yağışlıdır.","D":"Bugün rüzgâr kuzeyden esiyor."},"dogru":"C","not":{"A":["gun-iklim","Bir sabahın havası hava olayıdır; iklim değildir."],"B":["gun-iklim","Bir günlük olay hava olayıdır. İklim, uzun yıllar boyunca görülen genel durumdur."],"D":["gun-iklim","Bugünkü rüzgâr hava olayıdır. İklim için uzun yılların ortalaması gerekir."]},"ac":"İklim, geniş bir alanda uzun yıllar boyunca gözlenen hava olaylarının ortalamasıdır. Diğer şıklar kısa süreli hava olaylarıdır.","ip":"Hangi cümle “genelde, her yıl” anlamı taşıyor?"},
+{"id":"h6-2","h":"h6","z":2,"kok":"Aşağıdaki ifadeler veriliyor.","ifadeler":["Dün Rize’de metrekareye 30 kg yağış düştü.","Karadeniz kıyılarında her mevsim yağış görülür.","Bu sabah Ankara’da sıcaklık 5 °C ölçüldü."],"son":"Bu ifadelerden hangileri hava olayına örnektir?","sec":{"A":"Yalnız II","B":"I ve II","C":"II ve III","D":"I ve III"},"dogru":"D","not":{"A":["gun-iklim","II iklim özelliğidir; hava olayı ise I ve III gibi kısa süreli ve dar alandaki durumlardır."],"B":["gun-iklim","II uzun yıllara ait bir genellemedir, yani iklimdir. III ise bir sabahın ölçümüdür, hava olayıdır."],"C":["gun-iklim","II iklimdir; hava olayı değildir. I ise “dün” diyerek tek bir günü anlatır, hava olayıdır."]},"ac":"Hava olayı kısa süreli ve dar alanlıdır: I (dün, Rize) ve III (bu sabah, Ankara). II ise uzun yılların genel durumudur, iklimdir.","ip":"“Dün” ve “bu sabah” gibi kelimeler kısa süreli olayı gösterir."},
+{"id":"h6-3","h":"h6","z":2,"sekil":"hafta","kok":"Grafikte bir şehirde bir haftalık günlük en yüksek sıcaklıklar gösterilmiştir. Bu grafikle ilgili aşağıdakilerden hangisi doğrudur?","sec":{"A":"Şehrin iklimi, bu bir haftalık ölçümle kesin olarak belirlenir.","B":"Haftalık ortalama sıcaklık, o şehrin iklim özelliğidir.","C":"Grafik hava durumunu gösterir; iklim için uzun yıllar boyunca ölçüm gerekir.","D":"Grafik, Türkiye’nin iklimini gösterir."},"dogru":"C","not":{"A":["gun-iklim","Bir hafta çok kısa bir süredir. İklim için uzun yıllar boyunca ölçüm gerekir."],"B":["gun-iklim","Bir haftanın ortalaması iklim özelliği olmaz; yıllarca tekrar eden genel durum iklimdir."],"D":["dar-genis","Tek bir şehir dar bir alandır. İklim geniş bir alan ve uzun yıl ister."]},"ac":"Bir şehirde bir hafta süren ölçüm hem kısa süreli hem dar alanlıdır; bu hava durumudur. İklim için uzun yıllar ve geniş alan gerekir.","ip":"İklim için kaç gün yeter, yoksa yıllar mı gerekir?"},
+{"id":"h6-4","h":"h6","z":3,"sekil":"iklim","kok":"Grafikte bir şehrin uzun yıllar boyunca ölçülen aylık ortalama yağış (çubuk) ve sıcaklık (çizgi) değerleri verilmiştir. Bu grafiğe göre şehrin iklimi aşağıdakilerden hangisi gibidir?","sec":{"A":"Yazları serin ve yağışlı, kışları soğuktur.","B":"Yazları sıcak ve kurak, kışları ılık ve yağışlıdır.","C":"Yağış ve sıcaklık yıl boyunca neredeyse hiç değişmez.","D":"Her mevsim yağışlı ve ılıktır."},"dogru":"B","not":{"A":["grafik-yanlis","Çizgiye bak: yaz aylarında sıcaklık en yüksektir, serin değil."],"C":["grafik-yanlis","Çubukların ve çizginin yüksekliği aydan aya belirgin biçimde değişiyor."],"D":["grafik-yanlis","Çubuklara bak: yaz aylarında yağış çok azdır, yani her mevsim yağışlı değildir."]},"ac":"Temmuz–Ağustos’ta sıcaklık en yüksek, yağış en düşüktür; Aralık–Ocak’ta yağış en yüksek, sıcaklık düşüktür. Bu bir yazı sıcak-kurak, kışı ılık-yağışlı iklimdir.","ip":"Önce yaz aylarındaki (T, A) çubuğa ve çizgiye bak, sonra kış aylarına.","kontrol":"Grafikteki değerler uydurma örnektir; gerçek bir şehrin verisi değildir."},
+{"id":"h7-1","h":"h7","z":1,"sekil":"golge","kok":"Şekilde dik bir çubuğun aynı gün sabah (K) ve öğle (L) saatindeki gölgesi çizilmiştir. Güneş ışınları ok yönünde gelmektedir.","son":"Buna göre aşağıdakilerden hangisi doğrudur?","sec":{"A":"Sabah (K) saatinde Güneş daha yüksektedir.","B":"Öğle gölgesi daha uzundur; çünkü öğle daha sıcaktır.","C":"İki gölge de aynı uzunluktadır.","D":"Öğle (L) gölgesi daha kısadır; çünkü Güneş daha yüksektedir."},"dogru":"D","not":{"A":["golge-ters","Şekilde K’deki gölge daha uzun: Güneş alçaktayken gölge uzar. Güneş yükseldikçe gölge kısalır."],"B":["golge-ters","Sıcaklık gölge boyunu belirlemez. Öğle Güneş en yüksektedir, bu yüzden gölge en kısadır."],"C":["golge-sabit","Gölge boyu Güneş’in yüksekliğine bağlıdır. Güneş yükseldikçe ışınlar daha dik gelir ve gölge kısalır."]},"ac":"Öğle vakti Güneş en yüksekte olduğundan ışınlar yere daha dik gelir ve çubuğun gölgesi en kısa olur.","ip":"Hangi çizimde Güneş yere daha yakın bir açıyla (alçakta) duruyor?"},
+{"id":"h7-2","h":"h7","z":2,"kok":"Kuzey Yarım Küre’de bir yerde, dik duran bir çubuğun öğle vaktindeki gölgesi hangi mevsimde en kısadır?","sec":{"A":"Yazın","B":"Kışın","C":"Gölge boyu mevsimlere göre değişmez.","D":"Yalnız ekinokslarda"},"dogru":"A","not":{"B":["golge-ters","Kışın öğle Güneşi alçaktır, ışınlar daha eğik gelir ve gölge uzundur. Yazın ise ışınlar daha diktir, gölge kısadır."],"C":["golge-sabit","Öğle Güneşi’nin yüksekliği mevsimlere göre değişir; bu yüzden gölge boyu da değişir."],"D":["golge-ters","Ekinokslarda gölge ne en kısa ne en uzundur; yaz başında en kısadır."]},"ac":"Yazın öğle Güneşi daha yüksekte olduğu için ışınlar daha dik gelir ve gölge kısalır.","ip":"Yaz mı kış mı ışınlar yere daha dik gelir?"},
+{"id":"h7-3","h":"h7","z":2,"kok":"Bir öğrenci, 100 cm boyundaki dik bir çubuğun öğle vaktindeki gölgesini bir hafta boyunca her gün ölçüp tabloya yazmıştır.","tablo":{"b":["Gün","Pzt","Sal","Çar","Per","Cum","Cmt","Paz"],"s":[["Gölge boyu (cm)","140","136","131","127","122","118","113"]]},"son":"Bu ölçümlere göre aşağıdakilerden hangisi söylenebilir?","sec":{"A":"Öğle Güneşi her gün biraz daha yükselmiştir; ışınlar yere daha dik gelmeye başlamıştır.","B":"Dünya, Güneş’ten uzaklaşmıştır.","C":"Öğle Güneşi her gün biraz daha alçalmıştır.","D":"Çubuk her gün biraz kısalmıştır."},"dogru":"A","not":{"B":["mesafe","Gölgenin kısalması uzaklıkla ilgili değildir; Güneş’in yüksekliği ve ışınların geliş açısıyla ilgilidir."],"C":["golge-ters","Gölge kısaldıkça Güneş yükselir. Gölge boyu azalıyorsa Güneş alçalmıyor, yükseliyor."],"D":["golge-cubuk","Çubuğun boyu hep 100 cm’dir; kısalan gölgedir."]},"ac":"Gölge boyu 140 cm’den 113 cm’ye azalıyor: öğle Güneşi yükseliyor, ışınlar yere daha dik geliyor.","ip":"Gölge kısalırsa Güneş yükselmiş mi alçalmış mı?"},
+{"id":"h7-4","h":"h7","z":3,"kok":"Kuzey Yarım Küre’de bir yerde, 100 cm’lik dik bir çubuğun öğle gölgesi Haziran’da 30 cm, Aralık’ta 190 cm ölçülmüştür.","ifadeler":["Haziran’da Güneş ışınları yere Aralık’takinden daha dik gelir.","Haziran’da öğle Güneşi, Aralık’takinden daha yüksektedir.","Aralık’ta Dünya Güneş’e daha yakın olduğu için gölge uzundur."],"son":"Bu ifadelerden hangileri doğrudur?","sec":{"A":"Yalnız I","B":"I ve II","C":"II ve III","D":"I, II ve III"},"dogru":"B","not":{"A":["bilgi-eksik","I doğru, ama II de doğru: ışınlar daha dikse Güneş de daha yüksektedir."],"C":["mesafe","III yanlış: gölgenin uzun olmasının nedeni Güneş’e uzaklık değil, Güneş’in alçakta olması (ışınların eğik gelmesi)dir. I de doğrudur."],"D":["mesafe","III yanlış: gölge boyunu uzaklık değil, Güneş’in yüksekliği belirler."]},"ac":"I ve II doğrudur. Haziran’da Güneş yüksektir, ışınlar daha diktir, gölge kısadır. III yanlıştır, çünkü gölge boyunu uzaklık değil ışınların geliş açısı belirler.","ip":"Gölgeyi belirleyen şey Güneş’e uzaklık mı, Güneş’in yüksekliği mi?","kontrol":"III’teki “Aralık’ta Dünya Güneş’e daha yakın” bilgisi (Ocak başı günberi) doğru, ama gölgenin nedeni değildir. Ders kitabı anlatımıyla çelişmiyor mu kontrol et."},
+{"id":"h8-1","h":"h8","z":1,"kok":"Bir bölgenin sıcaklık ve yağış değerlerini uzun yıllar boyunca inceleyerek iklim tipini belirleyen bilim insanı aşağıdakilerden hangisidir?","sec":{"A":"Meteorolog","B":"Jeolog","C":"İklim bilimci (klimatolog)","D":"Astronom"},"dogru":"C","not":{"A":["meteo-iklim","Meteorolog kısa süreli hava olaylarını izler ve hava tahmini yapar. Uzun yıllık iklim incelemesi iklim biliminin işidir."],"B":["meslek","Jeolog yer kabuğunu ve kayaçları inceler; iklimi değil."],"D":["meslek","Astronom gök cisimlerini inceler; yeryüzünün iklimini değil."]},"ac":"İklim bilimi uzun yıllara ait hava olaylarının ortalamasını inceler; bu işi yapan kişiye iklim bilimci denir.","ip":"“Uzun yıllar boyunca” ifadesi iklimi mi, günlük havayı mı anlatır?"},
+{"id":"h8-2","h":"h8","z":2,"kok":"Aşağıdaki çalışmalardan hangisi bir meteorologun görevidir?","sec":{"A":"Binlerce yıl önceki iklimleri buzul örneklerinden incelemek","B":"Önümüzdeki günler için yağış ve sıcaklık tahmini hazırlamak","C":"Yüzyıllar boyunca değişen iklim kuşaklarını haritalamak","D":"Bir bölgenin son 40 yıllık sıcaklık ortalamalarına bakarak iklim tipini belirlemek"},"dogru":"B","not":{"A":["meteo-iklim","Geçmiş iklimleri incelemek iklim biliminin işidir; meteorolog kısa süreli hava olayları ve tahmin üzerinde çalışır."],"C":["meteo-iklim","Uzun yıllar boyunca değişen iklimleri haritalamak iklim bilimcinin işidir."],"D":["meteo-iklim","Uzun yıllık ortalamalarla iklim tipi belirlemek iklim biliminin işidir."]},"ac":"Meteoroloji atmosferdeki kısa süreli hava olaylarını izler ve hava tahmini yapar. Diğer çalışmalar uzun yıllara ait iklim incelemeleridir.","ip":"Meteorolog “yarın hava nasıl olacak?” sorusuna mı bakar, “yüzyıllık iklim”e mi?","kontrol":"Modern meteoroloji iklimle de ilgilenir; ders kitabındaki ayrım basitleştirilmiş olabilir. Kitabın tanımına uydur."},
+{"id":"h8-3","h":"h8","z":3,"kok":"İklim bilimi ve meteorolojiyle ilgili aşağıdaki ifadeler veriliyor.","ifadeler":["İklim bilimi, geniş alanlarda uzun yıllar boyunca görülen hava olaylarının ortalamasını inceler.","Meteoroloji, kısa süreli hava olaylarını izler ve hava tahmini yapar.","Meteorologlar bir bölgenin iklim tipini yalnız bir günlük ölçümle belirler."],"son":"Bu ifadelerden hangileri doğrudur?","sec":{"A":"Yalnız I","B":"I ve III","C":"II ve III","D":"I ve II"},"dogru":"D","not":{"A":["bilgi-eksik","I doğru, ama II de doğru: meteoroloji kısa süreli olayları ve hava tahminini ele alır."],"B":["meteo-iklim","III yanlış: iklim tipi bir günlük ölçümle değil, uzun yıllık verilerle belirlenir."],"C":["meteo-iklim","III yanlış: bir günlük ölçüm hava durumudur, iklim değildir. I de doğrudur."]},"ac":"I ve II doğrudur. III yanlıştır, çünkü bir günlük ölçüm iklim tipini belirlemeye yetmez.","ip":"III’te “bir günlük” ifadesi iklim için yeterli mi?"},
+{"id":"h8-4","h":"h8","z":2,"kok":"Ayşe, bir şehrin son 40 yılın Temmuz ayı sıcaklık ortalamasını (27 °C) inceliyor. Can ise aynı şehir için yarınki sıcaklığı (36 °C) ve sağanak ihtimalini hesaplıyor.","son":"Ayşe ve Can’ın meslekleri aşağıdakilerden hangisinde doğru eşleştirilmiştir?","sec":{"A":"Ayşe: meteorolog – Can: iklim bilimci","B":"İkisi de meteorolog","C":"İkisi de iklim bilimci","D":"Ayşe: iklim bilimci – Can: meteorolog"},"dogru":"D","not":{"A":["meteo-iklim","Meslekleri ters eşleştirmişsin. Uzun yılların ortalamasını inceleyen iklim bilimci, yarınki durumu tahmin eden meteorologdur."],"B":["meteo-iklim","Ayşe uzun yılların ortalamasına bakıyor; bu iklim biliminin işidir."],"C":["meteo-iklim","Can yarın için hava tahmini yapıyor; bu meteorolojinin işidir."]},"ac":"Ayşe uzun yıllık ortalamayı inceliyor (iklim bilimci), Can kısa süreli hava tahmini yapıyor (meteorolog).","ip":"Hangisi “40 yıl”a, hangisi “yarın”a bakıyor?"}
+];
+
+var ANAHTAR = UNITE.anahtar;
+var MAKS_TESHIS = 15;
+var SERBEST_ADET = 10;
+
+/* ---------- 3) ŞEKİLLER (inline SVG, internetsiz) ---------- */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function f1(n){return Math.round(n*10)/10;}
+function svgSar(vb,aria,ic){return '<svg class="sekil" viewBox="'+vb+'" role="img" aria-label="'+esc(aria)+'" xmlns="http://www.w3.org/2000/svg">'+ic+'</svg>';}
+function okTanim(id){return '<defs><marker id="'+id+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ana)"/></marker></defs>';}
+function yay(cx,cy,r,a0,a1){ /* derece cinsinden, ekran koordinatı */
+  var p0=[cx+r*Math.cos(a0*Math.PI/180),cy+r*Math.sin(a0*Math.PI/180)];
+  var p1=[cx+r*Math.cos(a1*Math.PI/180),cy+r*Math.sin(a1*Math.PI/180)];
+  var buyuk=Math.abs(a1-a0)>180?1:0, yon=a1>a0?1:0;
+  return 'M'+f1(p0[0])+','+f1(p0[1])+' A'+r+','+r+' 0 '+buyuk+' '+yon+' '+f1(p1[0])+','+f1(p1[1]);
+}
+/* Dünya: gx,gy Güneş'in yönü (birim vektör). Gece yarısı Güneş'in tersindedir. Eksen yıl boyu aynı (sağa eğik). */
+function dunyaSvg(cx,cy,r,gx,gy){
+  var aci=Math.atan2(-gy,-gx)*180/Math.PI-180;
+  var dx=11.5, dy=26;
+  return '<circle class="sv-dunya" cx="'+cx+'" cy="'+cy+'" r="'+r+'"/>'+
+    '<path class="sv-gece" d="M0,'+(-r)+' A'+r+','+r+' 0 0 0 0,'+r+' Z" transform="translate('+cx+','+cy+') rotate('+f1(aci)+')"/>'+
+    '<line class="sv-eksen" x1="'+(cx-dx)+'" y1="'+(cy+dy)+'" x2="'+(cx+dx)+'" y2="'+(cy-dy)+'"/>'+
+    '<circle class="sv-kuzey" cx="'+(cx+dx)+'" cy="'+(cy-dy)+'" r="3.6"/>';
+}
+var SEKIL = {
+  donme:function(){
+    var ic=okTanim("ok1")+
+      '<ellipse class="sv-yor" cx="150" cy="100" rx="120" ry="60"/>'+
+      '<circle class="sv-gunes" cx="150" cy="100" r="24"/>'+
+      dunyaSvg(270,100,13,-1,0)+
+      '<path class="sv-ok" d="'+yay(270,100,30,-130,130)+'" marker-end="url(#ok1)"/>'+
+      '<text class="sv-m" x="306" y="62" font-weight="700">K</text>'+
+      '<path class="sv-ok" d="M240,45 C225,38 200,38 175,42" marker-end="url(#ok1)"/>'+
+      '<text class="sv-m" x="205" y="28" font-weight="700">L</text>'+
+      '<text class="sv-ms" x="12" y="188">● Kuzey Kutbu</text>';
+    return svgSar("0 0 360 200","Güneş’in çevresinde dönen bir yörünge üzerinde Dünya. Dünya’nın çevresinde K oku, yörünge üzerinde L oku var.",ic);
+  },
+  yorunge:function(){
+    var ic='<ellipse class="sv-yor" cx="180" cy="100" rx="130" ry="62"/>'+
+      '<circle class="sv-gunes" cx="180" cy="100" r="20"/>'+
+      dunyaSvg(50,100,13,1,0)+
+      dunyaSvg(180,162,13,0,-1)+
+      dunyaSvg(310,100,13,-1,0)+
+      dunyaSvg(180,40,13,0,1)+
+      '<text class="sv-m" x="14" y="104" font-weight="700">K</text>'+
+      '<text class="sv-m" x="196" y="184" font-weight="700">L</text>'+
+      '<text class="sv-m" x="336" y="104" font-weight="700">M</text>'+
+      '<text class="sv-m" x="196" y="36" font-weight="700">N</text>'+
+      '<text class="sv-ms" x="12" y="212">● Kuzey Kutbu (koyu yarı: gece)</text>';
+    return svgSar("0 0 360 220","Güneş ortada. Çevresinde yörüngede dört Dünya: solda K, altta L, sağda M, üstte N. Her Dünya’nın ekseni aynı yöne eğik çizilmiş; kırmızı nokta Kuzey Kutbu.",ic);
+  },
+  isin:function(){
+    /* K: dik gelen demet (genişlik 60 -> yüzeyde 60); L: yüzeyle 45° yapan demet (yüzeyde ~85) */
+    var ic='<line class="sv-g" x1="10" y1="150" x2="150" y2="150"/>'+
+      '<polygon class="sv-isin" points="50,20 110,20 110,150 50,150"/>'+
+      '<line class="sv-isinc" x1="50" y1="20" x2="50" y2="150"/><line class="sv-isinc" x1="110" y1="20" x2="110" y2="150"/>'+
+      '<line class="sv-yuz" x1="10" y1="150" x2="150" y2="150"/>'+
+      '<line class="sv-yuzv" x1="50" y1="150" x2="110" y2="150"/>'+
+      '<text class="sv-m" x="72" y="176" font-weight="700">K</text>'+
+      '<line class="sv-g" x1="180" y1="150" x2="410" y2="150"/>'+
+      '<polygon class="sv-isin" points="170,20 255,20 345,150 260,150"/>'.replace("170,20 255,20 345,150 260,150","205,20 290,20 380,150 295,150")+
+      '<line class="sv-isinc" x1="205" y1="20" x2="295" y2="150"/><line class="sv-isinc" x1="290" y1="20" x2="380" y2="150"/>'+
+      '<line class="sv-yuz" x1="180" y1="150" x2="410" y2="150"/>'+
+      '<line class="sv-yuzv" x1="295" y1="150" x2="380" y2="150"/>'+
+      '<text class="sv-m" x="332" y="176" font-weight="700">L</text>';
+    return svgSar("0 0 420 190","İki yüzey. K yüzeyine Güneş ışınları dik geliyor, aydınlanan kısım kısa. L yüzeyine ışınlar eğik geliyor, aydınlanan kısım daha uzun. İki ışın demetinin genişliği eşit.",ic);
+  },
+  hafta:function(){
+    var g=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"], t=[12,15,9,7,11,16,14], s='';
+    for(var k=0;k<=20;k+=5){var y=170-k/20*140; s+='<line class="sv-g" x1="40" y1="'+y+'" x2="340" y2="'+y+'"/><text class="sv-ms" x="8" y="'+(y+4)+'">'+k+'</text>';}
+    var pts=[];
+    for(var i=0;i<7;i++){var x=62+i*43, yy=170-t[i]/20*140; pts.push(x+","+yy); s+='<circle class="sv-nokta" cx="'+x+'" cy="'+yy+'" r="4"/><text class="sv-ms" x="'+(x-12)+'" y="192">'+g[i]+'</text><text class="sv-m" x="'+(x-9)+'" y="'+(yy-9)+'">'+t[i]+'</text>';}
+    s+='<polyline class="sv-cizgi2" points="'+pts.join(" ")+'"/><text class="sv-ms" x="8" y="18">Sıcaklık (°C)</text>';
+    return svgSar("0 0 360 205","Bir haftalık günlük en yüksek sıcaklık grafiği: Pazartesi 12, Salı 15, Çarşamba 9, Perşembe 7, Cuma 11, Cumartesi 16, Pazar 14 derece.",s);
+  },
+  iklim:function(){
+    var ay=["O","Ş","M","N","M","H","T","A","E","E","K","A"];
+    var yag=[110,95,80,55,35,15,5,5,25,65,95,120], sic=[9,10,12,16,21,25,28,28,24,19,14,10], s='', pts=[];
+    var taban=180;
+    for(var k=0;k<=150;k+=50){var y=taban-k;s+='<line class="sv-g" x1="46" y1="'+y+'" x2="340" y2="'+y+'"/><text class="sv-ms" x="6" y="'+(y+4)+'">'+k+'</text>';}
+    for(var k2=0;k2<=30;k2+=10){var y2=taban-k2/30*150;s+='<text class="sv-ms" x="346" y="'+(y2+4)+'">'+k2+'</text>';}
+    for(var i=0;i<12;i++){var x=52+i*24;
+      s+='<rect class="sv-bar" x="'+x+'" y="'+(taban-yag[i])+'" width="16" height="'+yag[i]+'"/><text class="sv-ms" x="'+(x+3)+'" y="198">'+ay[i]+'</text>';
+      pts.push((x+8)+","+(taban-sic[i]/30*150));}
+    s+='<polyline class="sv-cizgi2" points="'+pts.join(" ")+'"/>';
+    s+='<text class="sv-ms" x="6" y="12">Yağış (mm) ▮</text><text class="sv-ms" x="226" y="12" style="fill:var(--yanlis)">— Sıcaklık (°C)</text>';
+    return svgSar("0 0 380 210","Aylık grafik, Ocak’tan Aralık’a. Çubuklar yağış: Ocak 110 mm, Şubat 95, Mart 80, Nisan 55, Mayıs 35, Haziran 15, Temmuz 5, Ağustos 5, Eylül 25, Ekim 65, Kasım 95, Aralık 120. Çizgi sıcaklık: Ocak 9 derece, Temmuz 28 derece, Aralık 10 derece.",s);
+  },
+  golge:function(){
+    function panel(yb,xs,ys,etiket,al){
+      var top=yb-80, a=al*Math.PI/180, uz=80/Math.tan(a), sx=100-90*Math.cos(a), sy=top-90*Math.sin(a);
+      return '<line class="sv-g" x1="10" y1="'+yb+'" x2="350" y2="'+yb+'"/>'+
+        '<line class="sv-yuz" x1="100" y1="'+yb+'" x2="100" y2="'+top+'"/>'+
+        '<line class="sv-isinc" x1="'+f1(sx)+'" y1="'+f1(sy)+'" x2="'+f1(100+uz)+'" y2="'+yb+'" marker-end="url(#okg)"/>'+
+        '<circle class="sv-gunes" cx="'+f1(sx)+'" cy="'+f1(sy)+'" r="14"/>'+
+        '<line class="sv-yuzv" x1="100" y1="'+yb+'" x2="'+f1(100+uz)+'" y2="'+yb+'"/>'+
+        '<text class="sv-m" x="250" y="'+(yb+22)+'" font-weight="700">'+etiket+'</text>';
+    }
+    var ic=okTanim("okg")+panel(170,0,0,"K · sabah",30)+panel(360,0,0,"L · öğle",70);
+    return svgSar("0 0 360 390","İki çizim. Üstte K, sabah: Güneş alçakta, dik çubuğun gölgesi uzun. Altta L, öğle: Güneş yüksekte, aynı çubuğun gölgesi kısa. Kırmızı çizgi gölgeyi gösteriyor.",ic);
+  }
+};
+
+
+/* ---------- 4) TEŞHİS MOTORU ---------- */
+var SORU_ID = {}; SORULAR.forEach(function(q){SORU_ID[q.id]=q;});
+function soruBul(id){return SORU_ID[id]||null;}
+
+/* Bir halkanın sayımı: say=true olan cevaplar "doğru" (ipucusuz doğru), diğerleri "yanlış". */
+function sayim(cev,h){
+  var r=0,w=0,mz=0;
+  cev.forEach(function(c){ if(c.halka!==h)return; if(c.say){r++; if(c.z>mz)mz=c.z;} else w++; });
+  return {r:r,w:w,n:r+w,mz:mz};
+}
+/* Durum kodu: 0 = bakılmadı, 1 = zayıf, 2 = sağlam. En az bir yanlış var ve yanlış >= doğru ise zayıf. */
+function durumHesapla(cev){
+  var d={};
+  HALKA_ID.forEach(function(h){
+    var s=sayim(cev,h);
+    d[h]= s.n===0 ? 0 : ((s.w>=1 && s.w>=s.r) ? 1 : 2);
+  });
+  return d;
+}
+/* Kırık halka sırası: önce en çok zayıf halkası olan zincir (A, B, C), zincir içinde önkoşula en yakın halka. */
+function calismaSirasi(durum){
+  var zayif=HALKA_ID.filter(function(h){return durum[h]===1;});
+  var say={}; zayif.forEach(function(h){var z=HALKALAR[h].zincir; say[z]=(say[z]||0)+1;});
+  zayif.sort(function(a,b){
+    var za=HALKALAR[a].zincir, zb=HALKALAR[b].zincir;
+    if(say[za]!==say[zb]) return say[zb]-say[za];
+    if(za!==zb) return za<zb?-1:1;
+    return HALKALAR[a].derinlik-HALKALAR[b].derinlik;
+  });
+  return zayif;
+}
+
+function karistir(dizi,rng){
+  var a=dizi.slice(), i, j, t;
+  for(i=a.length-1;i>0;i--){ j=Math.floor(rng()*(i+1)); t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+
+/**
+ * Uyarlamalı teşhis oturumu.
+ * Kurallar: (1) yanlış yapılan halkanın önkoşulu hiç sorulmadıysa hemen ona inilir;
+ * (2) hiç sorulmamış halkalar GIRIS_SIRASI ile yoklanır; (3) tek yanlış/eşit durumda aynı halkadan
+ * doğrulama sorusu sorulur; (4) hep doğru ama yalnız kolay soruyla sınanan halkaya daha zor soru sorulur.
+ * En çok MAKS_TESHIS soru. Zorluk: son cevaba göre bir basamak yukarı/aşağı (başlangıç 1).
+ */
+function yeniTeshis(rng){
+  rng=rng||Math.random;
+  var cev=[], sorulan={}, seviye=1;
+  function aday(h,hedef,filtre){
+    var l=SORULAR.filter(function(q){return q.h===h && !sorulan[q.id] && (!filtre||filtre(q));});
+    if(!l.length) return null;
+    var en=Math.min.apply(null,l.map(function(q){return Math.abs(q.z-hedef);}));
+    var k=l.filter(function(q){return Math.abs(q.z-hedef)===en;});
+    return k[Math.floor(rng()*k.length)];
+  }
+  function siradaki(){
+    var i,h,q,s;
+    if(cev.length>=MAKS_TESHIS) return null;
+    /* 1) iniş: son yanlıştan geriye, önkoşulu hiç sorulmamış halka */
+    for(i=cev.length-1;i>=0;i--){
+      if(!cev[i].say){
+        var p=HALKALAR[cev[i].halka].onkosul;
+        if(p && sayim(cev,p).n===0){ q=aday(p,Math.max(1,seviye)); if(q) return q; }
+      }
+    }
+    /* 2) kapsama */
+    for(i=0;i<GIRIS_SIRASI.length;i++){
+      h=GIRIS_SIRASI[i];
+      if(sayim(cev,h).n===0){ q=aday(h,seviye); if(q) return q; }
+    }
+    /* 3) doğrulama: köke yakın halka önce */
+    var belirsiz=HALKA_ID.filter(function(x){
+      var c=sayim(cev,x); return c.n<3 && ((c.r===0&&c.w===1)||(c.r===c.w&&c.r>0));
+    }).sort(function(a,b){return HALKALAR[a].derinlik-HALKALAR[b].derinlik||HALKA_ID.indexOf(a)-HALKA_ID.indexOf(b);});
+    for(i=0;i<belirsiz.length;i++){
+      h=belirsiz[i]; s=sayim(cev,h);
+      var sonYanlis=0; cev.forEach(function(c){if(c.halka===h&&!c.say)sonYanlis=c.z;});
+      q=aday(h,s.r===0?Math.max(1,sonYanlis-1):2); if(q) return q;
+    }
+    /* 3b) asgari soru sayısı */
+    for(i=0;i<GIRIS_SIRASI.length;i++){
+      h=GIRIS_SIRASI[i]; s=sayim(cev,h);
+      if(MIN_SORU[h] && s.n>0 && s.n<MIN_SORU[h]){ q=aday(h,Math.max(1,Math.min(3,seviye))); if(q) return q; }
+    }
+    /* 4) yükseltme: yalnız kolay soruyla "sağlam" çıkan halka */
+    for(i=0;i<GIRIS_SIRASI.length;i++){
+      h=GIRIS_SIRASI[i]; s=sayim(cev,h);
+      if(s.r>=1 && s.w===0 && s.mz<2){ q=aday(h,3,function(x){return x.z>s.mz;}); if(q) return q; }
+    }
+    return null;
+  }
+  function cevapla(id,secim,ipucu){
+    var q=soruBul(id); if(!q) throw new Error("bilinmeyen soru: "+id);
+    var dogru=(secim===q.dogru);
+    var rec={id:id,halka:q.h,z:q.z,secim:secim||null,dogru:dogru,ipucu:!!ipucu,say:dogru&&!ipucu};
+    cev.push(rec); sorulan[id]=true;
+    seviye = rec.say ? Math.min(3,seviye+1) : Math.max(1,seviye-1);
+    return rec;
+  }
+  function sonuc(){
+    var durum=durumHesapla(cev), sira=calismaSirasi(durum), ayr={};
+    HALKA_ID.forEach(function(h){
+      var notlar=[];
+      cev.forEach(function(c){
+        if(c.halka!==h||c.say) return;
+        var q=soruBul(c.id), t;
+        if(!c.secim) t="Bir soruda “bilmiyorum” dedin.";
+        else if(c.dogru) t="Bir soruyu ipucuyla doğru buldun; bu halka henüz oturmamış.";
+        else t=q.not[c.secim][1];
+        if(notlar.indexOf(t)<0) notlar.push(t);
+      });
+      ayr[h]={durum:durum[h],notlar:notlar,sayim:sayim(cev,h)};
+    });
+    return {durum:durum,kod:kodUret(durum),sayi:cev.length,kirik:sira.length?sira[0]:null,sira:sira,ayrinti:ayr};
+  }
+  return {cevaplar:cev,siradaki:siradaki,cevapla:cevapla,sonuc:sonuc,
+          get seviye(){return seviye;}, get sayi(){return cev.length;}};
+}
+
+/** Serbest test: her halkadan dengeli 10 soru seçer, zorluğa göre dizer (kolaydan zora). */
+function serbestSorular(rng){
+  rng=rng||Math.random;
+  var grup={}, sira=[], sec=[], i, k;
+  HALKA_ID.forEach(function(h){grup[h]=karistir(SORULAR.filter(function(q){return q.h===h;}),rng);});
+  var haO=karistir(HALKA_ID,rng);
+  k=0;
+  while(sec.length<SERBEST_ADET && k<100){
+    for(i=0;i<haO.length && sec.length<SERBEST_ADET;i++){ if(grup[haO[i]].length) sec.push(grup[haO[i]].shift()); }
+    k++;
+  }
+  sec=karistir(sec,rng);
+  sec.sort(function(a,b){return a.z-b.z;}); /* kararlı olmayabilir; zorluk sırası yeterli */
+  return sec.map(function(q){return q.id;});
+}
+function serbestDegerlendir(cevaplar){ /* cevaplar: [{id, secim}] */
+  var dogru=0, yanlislar=[];
+  cevaplar.forEach(function(c){
+    var q=soruBul(c.id), ok=(c.secim===q.dogru);
+    if(ok) dogru++; else yanlislar.push({id:c.id,secim:c.secim||null,halka:q.h});
+  });
+  return {dogru:dogru,toplam:cevaplar.length,yanlislar:yanlislar};
+}
+
+/* ---------- 5) ÖĞRETMEN KODU ----------
+   Biçim: "F8N" (N = ünite no; Ü2 için F82) + 4 veri karakteri + 1 kontrol karakteri = 8 karakter (gösterimde F8N-XXXX-C).
+   - "F8N": Fen 8. sınıf, N. ünite (sürüm etiketi). Ad, numara, tarih YOKTUR.
+   - Veri: sekiz halkanın (h1…h8) her biri 0 = bakılmadı, 1 = zayıf, 2 = sağlam. Üçlü sayı sistemi:
+           n = Σ durum[hk] · 3^(k-1)   (0 … 6560), 31 karakterli alfabede 4 basamakla yazılır.
+   - Kontrol: ilk 7 karakterin değerlerinin (konum+1) ile ağırlıklı toplamının 31'e göre kalanı.
+     31 asal ve alfabe 31 karakter olduğu için tek karakter hatası ve yan yana iki karakterin yer
+     değiştirmesi her zaman yakalanır.
+   Alfabede 0/O, 1/I/L karışıklığı olmaması için O, I, L, U, Z yoktur; çözerken O→0, I ve L→1 kabul edilir. */
+var KOD_ALFABE="0123456789ABCDEFGHJKMNPQRSTVWXY";
+var KOD_ONEK=UNITE.kod;
+function kodDeger(ch){return KOD_ALFABE.indexOf(ch);}
+function kodKontrol(yedi){
+  var t=0,i;
+  for(i=0;i<yedi.length;i++) t+=(i+1)*kodDeger(yedi.charAt(i));
+  return KOD_ALFABE.charAt(t%31);
+}
+/**
+ * Halka durumlarından öğretmen kodu üretir.
+ * @param {Object} durum  {h1:0|1|2, … h8:0|1|2}; eksik halka 0 (bakılmadı) sayılır.
+ * @returns {string} "F8N-XXXX-C" biçiminde kod (tireler gösterim içindir; çözerken atılır).
+ */
+function kodUret(durum){
+  var n=0, kat=1;
+  HALKA_ID.forEach(function(h){
+    var v=durum && durum[h]!=null ? durum[h] : 0;
+    if(v!==0&&v!==1&&v!==2) throw new Error("geçersiz durum: "+h+"="+v);
+    n+=v*kat; kat*=3;
+  });
+  var veri="",i;
+  for(i=0;i<4;i++){ veri=KOD_ALFABE.charAt(n%31)+veri; n=Math.floor(n/31); }
+  var yedi=KOD_ONEK+veri;
+  return KOD_ONEK+"-"+veri+"-"+kodKontrol(yedi);
+}
+/**
+ * Öğretmen kodunu çözer.
+ * @param {string} girdi  Elle yazılmış kod (küçük harf, boşluk ve tire serbest).
+ * @returns {{gecerli:true, durum:Object}|{gecerli:false, neden:string}}
+ *   neden: "uzunluk" | "onek" | "karakter" | "kontrol" | "aralik"
+ */
+function kodCoz(girdi){
+  var k=String(girdi==null?"":girdi).toUpperCase().replace(/[\s\-_.]/g,"").replace(/O/g,"0").replace(/[IL]/g,"1");
+  if(k.length!==8) return {gecerli:false,neden:"uzunluk"};
+  if(k.indexOf(KOD_ONEK)!==0) return {gecerli:false,neden:"onek"};
+  var i;
+  for(i=0;i<8;i++) if(kodDeger(k.charAt(i))<0) return {gecerli:false,neden:"karakter"};
+  if(kodKontrol(k.substring(0,7))!==k.charAt(7)) return {gecerli:false,neden:"kontrol"};
+  var n=0; for(i=3;i<7;i++) n=n*31+kodDeger(k.charAt(i));
+  if(n>6560) return {gecerli:false,neden:"aralik"};
+  var durum={}, j;
+  for(j=0;j<HALKA_ID.length;j++){ durum[HALKA_ID[j]]=n%3; n=Math.floor(n/3); }
+  return {gecerli:true,durum:durum};
+}
+
+var API={ANAHTAR:ANAHTAR,MAKS_TESHIS:MAKS_TESHIS,SERBEST_ADET:SERBEST_ADET,HALKA_ID:HALKA_ID,HALKALAR:HALKALAR,SORULAR:SORULAR,
+  soruBul:soruBul,yeniTeshis:yeniTeshis,serbestSorular:serbestSorular,serbestDegerlendir:serbestDegerlendir,
+  durumHesapla:durumHesapla,calismaSirasi:calismaSirasi,kodUret:kodUret,kodCoz:kodCoz,SEKIL:SEKIL};
+global.DD_FEN8U1=API;
+
+/* ---------- 6) ARAYÜZ ---------- */
+if(typeof document==="undefined") return;
+
+var kok=document.getElementById("uygulama");
+var duyuruKutu=document.getElementById("duyuru");
+var K=UNITE.kesif;
+var S={mod:null,oturum:null,sorular:null,idx:0,soru:null,secim:null,ipucu:false,baslangic:0,sureAcik:false,sureZ:null,serbestCev:[],gecen:0};
+
+function depo(){try{var x=global.localStorage;x.setItem(ANAHTAR+"t","1");x.removeItem(ANAHTAR+"t");return x;}catch(e){return null;}}
+var DEPO=depo();
+function oku(a){try{return DEPO?JSON.parse(DEPO.getItem(ANAHTAR+a)):null;}catch(e){return null;}}
+function yaz(a,v){try{if(DEPO)DEPO.setItem(ANAHTAR+a,JSON.stringify(v));}catch(e){}}
+function sil(a){try{if(DEPO)DEPO.removeItem(ANAHTAR+a);}catch(e){}}
+function duyur(m){duyuruKutu.textContent="";setTimeout(function(){duyuruKutu.textContent=m;},30);}
+function odak(){var e=kok.querySelector("[data-odak]");if(e){e.setAttribute("tabindex","-1");e.focus({preventScroll:false});}}
+function bas(html){clearInterval(S.sureZ);S.sureZ=null;kok.innerHTML=html;odak();global.scrollTo(0,0);}
+function halkaLink(h){return K+"#"+h;}
+function tarih(ms){try{return new Date(ms).toLocaleDateString("tr-TR");}catch(e){return "";}}
+function sureYaz(sn){var d=Math.floor(sn/60), s=sn%60; return d+" dk "+(s<10?"0":"")+s+" sn";}
+
+var DURUM_ADI={0:"Bakılmadı",1:"Zayıf",2:"Sağlam"};
+var DURUM_SIMGE={0:"–",1:"⚠",2:"✔"};
+var DURUM_SINIF={0:"soluk",1:"uyari",2:"dogru"};
+
+function giris(){
+  S.mod=null;
+  var son=oku("son");
+  var onc="";
+  if(son&&son.durum){
+    var kirikAd=son.kirik?("Kırık halka: "+son.kirik.toUpperCase()+" — "+HALKALAR[son.kirik].ad):"Zayıf halka bulunmadı";
+    onc='<section class="kart" aria-labelledby="oncb"><h2 id="oncb">Son teşhisin</h2>'+
+      '<p>'+esc(tarih(son.t))+' · '+esc(kirikAd)+'<br>Öğretmen kodu: <span class="kod" style="font-size:1.1rem;padding:.1rem .5rem">'+esc(son.kod)+'</span></p>'+
+      '<div class="sira"><button class="btn" id="b-eski">Sonucu göster</button><button class="btn" id="b-sil">Kaydı sil</button></div></section>';
+  }
+  bas('<h1 data-odak id="ana-baslik">'+esc(UNITE.ad)+' · Kırık Halka Testi</h1>'+
+    '<p>8. sınıf Fen Bilimleri, '+UNITE.no+'. ünite. Birkaç soruyla bu konunun hangi basamağında takıldığını bulalım. <b>Adını yazman gerekmez;</b> sonuçların yalnız bu cihazda kalır.</p>'+
+    '<section class="kart" aria-labelledby="t1"><h2 id="t1">Kırık halka teşhisi</h2>'+
+    '<p>En çok '+MAKS_TESHIS+' soru. Bir konuda yanılırsan bir önceki konuya iner, nerede takıldığını bulur. Sonda “önce şunu çalış” önerisi alırsın.</p>'+
+    '<p class="soluk kucuk">İstersen her soruda ipucu alabilirsin; ama ipucuyla bulduğun cevap bu konuyu henüz pekiştirmediğin anlamına gelir. “Bilmiyorum” demekten çekinme: teşhis için en dürüst cevap odur.</p>'+
+    '<div class="sira"><button class="btn dolu" id="b-teshis">Teşhisi başlat</button></div></section>'+
+    '<section class="kart" aria-labelledby="t2"><h2 id="t2">Serbest test</h2>'+
+    '<p>'+SERBEST_ADET+' soruluk deneme. Sonda yanlışların açıklanır.</p>'+
+    '<label class="onay"><input type="checkbox" id="sure-ac"> Süre sayacı göster</label>'+
+    '<div class="sira"><button class="btn dolu" id="b-serbest">Testi başlat</button></div></section>'+
+    onc+
+    '<p class="soluk kucuk">Önce konuyu keşfetmek istersen: <a href="'+K+'">Konu anlatımı</a>. Bu sayfa taslaktır; bilimsel içerik öğretmen kontrolünden geçmeden yayına alınmaz.</p>');
+  document.getElementById("b-teshis").onclick=function(){baslat("teshis");};
+  document.getElementById("b-serbest").onclick=function(){S.sureAcik=document.getElementById("sure-ac").checked;baslat("serbest");};
+  var be=document.getElementById("b-eski");
+  if(be){be.onclick=function(){teshisSonucGoster(son,true);}; document.getElementById("b-sil").onclick=function(){if(global.confirm("Kayıtlı sonucu bu cihazdan silmek istiyor musun?")){sil("son");sil("serbest");giris();}};}
+}
+
+function baslat(mod){
+  S.mod=mod; S.baslangic=Date.now(); S.serbestCev=[]; S.idx=0;
+  if(mod==="teshis"){S.oturum=yeniTeshis(); S.soru=S.oturum.siradaki();}
+  else {S.sorular=serbestSorular(); S.soru=soruBul(S.sorular[0]);}
+  soruGoster();
+}
+
+function sekilHtml(q){return q.sekil?SEKIL[q.sekil]():"";}
+function tabloHtml(t){
+  if(!t) return "";
+  return '<table class="tablo"><thead><tr>'+t.b.map(function(x){return '<th scope="col">'+esc(x)+'</th>';}).join("")+'</tr></thead><tbody>'+
+    t.s.map(function(r){return '<tr>'+r.map(function(x,i){return i===0?'<th scope="row">'+esc(x)+'</th>':'<td>'+esc(x)+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table>';
+}
+var ROMA=["I","II","III"];
+function soruGoster(){
+  var q=S.soru; S.secim=null; S.ipucu=false;
+  var n=(S.mod==="teshis")?S.oturum.sayi+1:S.idx+1;
+  var toplam=(S.mod==="teshis")?("en çok "+MAKS_TESHIS):SERBEST_ADET;
+  var maks=(S.mod==="teshis")?MAKS_TESHIS:SERBEST_ADET;
+  var html='<div class="ust"><p class="soluk" style="margin:0" id="sayac">'+(S.mod==="teshis"?"Teşhis":"Serbest test")+' · Soru '+n+' / '+toplam+'</p>'+
+    (S.mod==="serbest"&&S.sureAcik?'<p class="soluk" style="margin:0" id="sure" aria-hidden="true">Süre: 0 dk 00 sn</p>':'')+'</div>'+
+    '<progress max="'+maks+'" value="'+(n-1)+'" aria-label="İlerleme"></progress>'+
+    '<section class="kart" style="margin-top:.8rem" aria-labelledby="sk">'+
+    '<h2 id="sk" data-odak style="font-size:1.1rem">'+esc(q.kok)+'</h2>'+
+    (q.ifadeler?'<ul class="ifade">'+q.ifadeler.map(function(t,i){return '<li><b>'+ROMA[i]+'.</b> '+esc(t)+'</li>';}).join("")+'</ul>':'')+
+    tabloHtml(q.tablo)+sekilHtml(q)+
+    (q.son?'<p><b>'+esc(q.son)+'</b></p>':'')+
+    '<form id="f" onsubmit="return false"><fieldset><legend class="sr">Cevap şıkları</legend>'+
+    ["A","B","C","D"].map(function(h){return '<label class="secenek" data-h="'+h+'"><input type="radio" name="s" value="'+h+'"><span><b>'+h+')</b> '+esc(q.sec[h])+'</span></label>';}).join("")+
+    '</fieldset></form>'+
+    '<div id="ip-yer"></div>'+
+    '<div class="sira"><button class="btn" id="b-ip" type="button">İpucu al</button><button class="btn" id="b-bil" type="button">Bilmiyorum</button>'+
+    '<button class="btn dolu" id="b-ilerle" type="button" disabled>'+((S.mod==="serbest"&&S.idx===SERBEST_ADET-1)?"Bitir":"Cevabı kaydet ve ilerle")+'</button></div>'+
+    '<p class="soluk kucuk" style="margin-bottom:0">Klavye: A, B, C, D tuşlarıyla şık seçebilirsin. İpucuyla bulunan cevap, konuyu pekiştirmiş saymaz.</p>'+
+    '</section>';
+  bas(html);
+  var secenekler=kok.querySelectorAll(".secenek");
+  Array.prototype.forEach.call(kok.querySelectorAll('input[name="s"]'),function(inp){
+    inp.addEventListener("change",function(){sec(inp.value);});
+  });
+  document.getElementById("b-ip").onclick=function(){
+    S.ipucu=true; document.getElementById("ip-yer").innerHTML='<div class="ipucu" role="note"><b>İpucu:</b> '+esc(q.ip)+'</div>';
+    this.disabled=true; duyur("İpucu gösterildi");
+  };
+  document.getElementById("b-bil").onclick=function(){S.secim=null;bitirSoru(true);};
+  document.getElementById("b-ilerle").onclick=function(){bitirSoru(false);};
+  if(S.mod==="serbest"&&S.sureAcik){
+    var onceki=S.gecen||0;
+    if(n===1){S.serbestBas=Date.now();}
+    S.sureZ=setInterval(function(){var e=document.getElementById("sure");if(e)e.textContent="Süre: "+sureYaz(Math.floor((Date.now()-S.serbestBas)/1000));},1000);
+  }
+  void secenekler;
+}
+function sec(v){
+  S.secim=v;
+  Array.prototype.forEach.call(kok.querySelectorAll(".secenek"),function(l){l.classList.toggle("secili",l.getAttribute("data-h")===v);});
+  document.getElementById("b-ilerle").disabled=false;
+}
+function bitirSoru(bilmiyor){
+  var q=S.soru;
+  if(!bilmiyor&&!S.secim) return;
+  var secim=bilmiyor?null:S.secim;
+  if(S.mod==="teshis"){
+    S.oturum.cevapla(q.id,secim,S.ipucu);
+    var s=S.oturum.siradaki();
+    if(!s){teshisBitir();return;}
+    S.soru=s; soruGoster();
+  } else {
+    S.serbestCev.push({id:q.id,secim:secim,ipucu:S.ipucu});
+    S.idx++;
+    if(S.idx>=S.sorular.length){serbestBitir();return;}
+    S.soru=soruBul(S.sorular[S.idx]); soruGoster();
+  }
+}
+
+function teshisBitir(){
+  var r=S.oturum.sonuc();
+  var kayit={t:Date.now(),durum:r.durum,kod:r.kod,kirik:r.kirik,sira:r.sira,sayi:r.sayi,notlar:{}};
+  HALKA_ID.forEach(function(h){kayit.notlar[h]=r.ayrinti[h].notlar;});
+  yaz("son",kayit);
+  var gecmis=oku("gecmis")||[]; gecmis.unshift({t:kayit.t,kod:kayit.kod,kirik:kayit.kirik}); yaz("gecmis",gecmis.slice(0,10));
+  teshisSonucGoster(kayit,false);
+}
+
+function teshisSonucGoster(r,eski){
+  var ana=r.kirik;
+  var baslik, kutu;
+  if(ana){
+    baslik='Kırık halka: '+ana.toUpperCase()+' — '+esc(HALKALAR[ana].ad);
+    kutu='<section class="kart kirik" aria-labelledby="kb"><h2 id="kb" data-odak>'+baslik+'</h2>'+
+      '<p><b>Önce bunu çalış.</b> '+esc(HALKALAR[ana].yanilgi)+'</p>'+
+      '<div class="sira"><a class="btn dolu" href="'+halkaLink(ana)+'">'+ana.toUpperCase()+' konusuna git</a></div>'+
+      (r.sira&&r.sira.length>1?'<p class="soluk kucuk">Sonra bunlara da bak: '+r.sira.slice(1).map(function(h){return '<a href="'+halkaLink(h)+'">'+h.toUpperCase()+' · '+esc(HALKALAR[h].ad)+'</a>';}).join(", ")+'.</p>':'')+'</section>';
+  } else {
+    var bakilan=HALKA_ID.some(function(h){return r.durum[h]!==0;});
+    kutu='<section class="kart" aria-labelledby="kb"><h2 id="kb" data-odak>'+(bakilan?'Zayıf halka bulunmadı':'Sonuç çıkmadı')+'</h2>'+
+      '<p>'+(bakilan?'Sorulan konularda sağlam görünüyorsun. İstersen serbest testle kendini dene.':'Henüz yeterli soru cevaplanmadı.')+'</p></section>';
+  }
+  var satirlar=HALKA_ID.map(function(h){
+    var d=r.durum[h], n=(r.notlar&&r.notlar[h])||[];
+    return '<div class="halka-satir"><div class="ad"><h3>'+h.toUpperCase()+' · '+esc(HALKALAR[h].ad)+'</h3>'+
+      (d===1?(n.length?'<ul style="margin:.2rem 0;padding-left:1.2rem">'+n.map(function(t){return '<li>'+esc(t)+'</li>';}).join("")+'</ul>':'')+'<a href="'+halkaLink(h)+'">Konuya git</a>':'')+
+      (d===0?'<span class="soluk">Soru sınırı dolduğu için bu halkaya bakılmadı.</span>':'')+
+      '</div><span class="etiket '+DURUM_SINIF[d]+'">'+DURUM_SIMGE[d]+' '+DURUM_ADI[d]+'</span></div>';
+  }).join("");
+  bas('<h1 style="font-size:1.4rem">Teşhis sonucun</h1>'+(eski?'<p class="soluk">Kayıt tarihi: '+esc(tarih(r.t))+'</p>':'')+kutu+
+    '<section class="kart" aria-labelledby="hb"><h2 id="hb" style="font-size:1.15rem">Halka halka durum</h2>'+satirlar+'</section>'+
+    '<section class="kart" aria-labelledby="kod"><h2 id="kod" style="font-size:1.15rem">Öğretmenine gösterilecek kod</h2>'+
+    '<p>Bu kodda adın yok; yalnızca yukarıdaki durumlar var. Öğretmenin isterse kodu açar.</p>'+
+    '<p><span class="kod" id="kodmetin">'+esc(r.kod)+'</span></p>'+
+    '<div class="sira"><button class="btn" id="b-kopya">Kodu kopyala</button></div></section>'+
+    '<div class="sira"><button class="btn dolu" id="b-yeni">Yeniden başla</button><button class="btn" id="b-sb">Serbest teste geç</button><button class="btn" id="b-ana">Ana ekran</button></div>');
+  var kb=document.getElementById("b-kopya");
+  kb.onclick=function(){
+    var m=r.kod;
+    function tamam(){duyur("Kod kopyalandı");kb.textContent="Kopyalandı ✔";}
+    function yedek(){var rg=document.createRange();rg.selectNodeContents(document.getElementById("kodmetin"));var se=global.getSelection();se.removeAllRanges();se.addRange(rg);try{document.execCommand("copy");tamam();}catch(e){duyur("Kodu elle kopyala");}}
+    if(global.navigator&&navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m).then(tamam,yedek);}else yedek();
+  };
+  document.getElementById("b-yeni").onclick=function(){baslat("teshis");};
+  document.getElementById("b-sb").onclick=function(){S.sureAcik=false;baslat("serbest");};
+  document.getElementById("b-ana").onclick=giris;
+  duyur("Teşhis sonucu hazır");
+}
+
+function serbestBitir(){
+  var gecen=Math.floor((Date.now()-S.baslangic)/1000);
+  var d=serbestDegerlendir(S.serbestCev);
+  yaz("serbest",{t:Date.now(),dogru:d.dogru,toplam:d.toplam,sure:S.sureAcik?gecen:null});
+  var yan=d.yanlislar.map(function(y){
+    var q=soruBul(y.id);
+    var cev=y.secim?('<b>'+y.secim+')</b> '+esc(q.sec[y.secim])):'<i>Bilmiyorum dedin</i>';
+    return '<section class="kart yanlis-kutu"><h3>'+esc(q.kok)+'</h3>'+
+      (q.ifadeler?'<ul class="ifade">'+q.ifadeler.map(function(t,i){return '<li><b>'+ROMA[i]+'.</b> '+esc(t)+'</li>';}).join("")+'</ul>':'')+
+      (q.son?'<p><b>'+esc(q.son)+'</b></p>':'')+
+      '<p><span class="yanlis"><b>Senin cevabın:</b></span> '+cev+'</p>'+
+      (y.secim?'<p><b>Neden olmadı?</b> '+esc(q.not[y.secim][1])+'</p>':'')+
+      '<p><span class="dogru"><b>Doğru cevap:</b></span> <b>'+q.dogru+')</b> '+esc(q.sec[q.dogru])+'</p>'+
+      '<p>'+esc(q.ac)+'</p><p><a href="'+halkaLink(q.h)+'">'+q.h.toUpperCase()+' · '+esc(HALKALAR[q.h].ad)+' konusuna git</a></p></section>';
+  }).join("");
+  bas('<h1 data-odak style="font-size:1.4rem">Serbest test sonucu</h1>'+
+    '<section class="kart"><h2 style="font-size:1.15rem" id="skor">'+d.dogru+' / '+d.toplam+' doğru</h2>'+
+    (S.sureAcik?'<p>Süre: '+esc(sureYaz(gecen))+'</p>':'')+
+    '<p>'+(d.yanlislar.length?'Yanlış yaptığın '+d.yanlislar.length+' soru aşağıda açıklandı.':'Hepsini doğru yaptın. Harika!')+'</p></section>'+yan+
+    '<div class="sira"><button class="btn dolu" id="b-yeni">Yeni deneme</button><button class="btn" id="b-teshis">Kırık halka teşhisine geç</button><button class="btn" id="b-ana">Ana ekran</button></div>');
+  document.getElementById("b-yeni").onclick=function(){baslat("serbest");};
+  document.getElementById("b-teshis").onclick=function(){baslat("teshis");};
+  document.getElementById("b-ana").onclick=giris;
+  duyur("Serbest test sonucu hazır");
+}
+
+document.addEventListener("keydown",function(e){
+  if(!S.soru||!document.getElementById("f")) return;
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  var t=e.target&&e.target.tagName;
+  if(t==="BUTTON"||t==="A"||t==="TEXTAREA") return;
+  var k=(e.key||"").toUpperCase();
+  if("ABCD".indexOf(k)>=0&&k.length===1){
+    var inp=kok.querySelector('input[value="'+k+'"]'); if(inp){inp.checked=true;sec(k);inp.focus();}
+  }
+});
+
+giris();
+})(typeof window!=="undefined"?window:globalThis);
+</script>
+</body>
+</html>
