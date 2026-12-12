@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>8. Sınıf Fen · Yaşamın Gizemi · Keşfet</title>
+<!-- Taslak: bilimsel içerik öğretmen kontrolünden geçmeden yayına alınmaz. İnternetsiz çalışır; dış kaynak yok. Program: TYMM 8. sınıf Fen Bilimleri, 3. ünite (tymm.meb.gov.tr/fen-bilimleri-dersi/unite/437). -->
+<style>
+:root{
+  --zemin:#f7f5ef; --yuzey:#ffffff; --metin:#1f2430; --soluk:#5b6270;
+  --ana:#2457c5; --ana-acik:#e6edfb; --dogru:#1f7a4d; --yanlis:#b3261e; --uyari:#a15c00;
+  --yaricap:14px; --golge:0 1px 3px rgba(0,0,0,.08);
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  /* bu sayfaya özel */
+  --ana-metin:#ffffff; --cizgi:#d9d6cb; --gunes:#f2a900; --sicak:#e8742c; --soguk:#2f7fd6;
+  --yanlis-acik:#fbe9e7; --dogru-acik:#e3f4ea; --uyari-acik:#fdf0dc;
+  --dunya-gece:#2b3a55; --dunya-gunduz:#5fa8e8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --zemin:#14171f; --yuzey:#1e222d; --metin:#e8eaf0; --soluk:#a3a9b7;
+    --ana:#8fb0f5; --ana-acik:#25304a; --dogru:#58c58a; --yanlis:#ff8a80; --uyari:#f0b35a;
+    --golge:0 1px 3px rgba(0,0,0,.5);
+    --ana-metin:#0d1220; --cizgi:#363b49; --gunes:#ffc933; --sicak:#f08a4b; --soguk:#6aa8f0;
+    --yanlis-acik:#3a2220; --dogru-acik:#1d3328; --uyari-acik:#3a2d17;
+    --dunya-gece:#1a2438; --dunya-gunduz:#5fa8e8;
+  }
+}
+*{box-sizing:border-box}
+html{font-size:106.25%; scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+body{margin:0; background:var(--zemin); color:var(--metin); line-height:1.6; font-size:1rem}
+a{color:var(--ana)}
+.atla{position:absolute; left:-999px; top:0; background:var(--ana); color:var(--ana-metin); padding:.75rem 1rem; z-index:20}
+.atla:focus{left:8px; top:8px}
+:focus-visible{outline:3px solid var(--ana); outline-offset:2px}
+header.ust{padding:1.25rem 1rem .5rem; max-width:820px; margin:0 auto}
+h1{font-size:1.6rem; line-height:1.25; margin:.2rem 0 .4rem}
+.rozet{display:inline-block; font-size:1rem; padding:.1rem .6rem; border-radius:999px; background:var(--uyari-acik); color:var(--uyari); border:1px solid var(--uyari)}
+.giris{color:var(--soluk); margin:.25rem 0 .75rem}
+
+/* içindekiler + ilerleme */
+.menu{position:sticky; top:0; z-index:10; background:var(--zemin); border-bottom:1px solid var(--cizgi); padding:.5rem 0}
+.menu-ic{max-width:820px; margin:0 auto; padding:0 1rem}
+.ilerleme{display:flex; align-items:center; gap:.6rem; margin-bottom:.4rem}
+.ilerleme .cubuk{flex:1 1 50px; height:10px; background:var(--cizgi); border-radius:999px; overflow:hidden}
+.ilerleme .cubuk i{display:block; height:100%; width:0; background:var(--dogru); transition:width .3s}
+.ilerleme b{font-variant-numeric:tabular-nums}
+.chips{display:flex; gap:.4rem; overflow-x:auto; padding-bottom:.25rem; -webkit-overflow-scrolling:touch; scrollbar-width:thin}
+.chips a{flex:0 0 auto; min-height:44px; display:inline-flex; align-items:center; gap:.35rem; padding:.2rem .8rem; border:1px solid var(--cizgi); background:var(--yuzey); border-radius:999px; text-decoration:none; color:var(--metin); font-size:1rem; white-space:nowrap}
+.chips a[aria-current="true"]{border-color:var(--ana); background:var(--ana-acik)}
+.chips a .no{font-weight:700; color:var(--ana)}
+.chips a .ok{display:none; color:var(--dogru); font-weight:700}
+.chips a.okundu .ok{display:inline}
+
+main{max-width:820px; margin:0 auto; padding:0 1rem 3rem}
+section.halka{background:var(--yuzey); border-radius:var(--yaricap); box-shadow:var(--golge); padding:1rem 1.1rem 1.2rem; margin:1.1rem 0; scroll-margin-top:130px; border:1px solid var(--cizgi)}
+section.halka h2{font-size:1.3rem; line-height:1.3; margin:.1rem 0 .6rem}
+section.halka h2 .no{display:inline-block; min-width:2.2rem; text-align:center; background:var(--ana); color:var(--ana-metin); border-radius:8px; padding:0 .4rem; margin-right:.45rem; font-size:1rem}
+h3{font-size:1.05rem; margin:1rem 0 .3rem}
+p{margin:.5rem 0}
+.ornek,.yanilgi,.dene,.yokla{border-radius:12px; padding:.75rem .9rem; margin:.9rem 0}
+.ornek{background:var(--ana-acik); border-left:5px solid var(--ana)}
+.yanilgi{background:var(--uyari-acik); border-left:5px solid var(--uyari)}
+.yanilgi strong:first-child,.ornek strong:first-child{display:block}
+.dene{background:var(--zemin); border:2px dashed var(--ana)}
+.dene h3{margin-top:0}
+.yokla{background:var(--zemin); border:1px solid var(--cizgi)}
+.etiket{font-weight:700}
+.not{color:var(--soluk)}
+
+button,select,input[type=range]{font:inherit}
+.btn{min-height:44px; min-width:44px; padding:.35rem .9rem; border-radius:10px; border:1px solid var(--ana); background:var(--yuzey); color:var(--metin); cursor:pointer}
+.btn:hover{background:var(--ana-acik)}
+.btn[aria-pressed="true"]{background:var(--ana); color:var(--ana-metin)}
+.btn.birincil{background:var(--ana); color:var(--ana-metin)}
+.btn.okundu-btn[aria-pressed="true"]{background:var(--dogru); border-color:var(--dogru); color:#fff}
+@media (prefers-color-scheme: dark){ .btn.okundu-btn[aria-pressed="true"]{color:#0d1220} }
+.satir{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.5rem 0}
+.sag-alt{margin-top:.8rem}
+
+/* yoklama */
+.soru{border:0; padding:0; margin:.2rem 0 1rem}
+.soru legend{font-weight:600; padding:0; margin-bottom:.4rem}
+.sik{display:block; width:100%; text-align:left; min-height:44px; margin:.3rem 0; padding:.4rem .8rem; border-radius:10px; border:1px solid var(--cizgi); background:var(--yuzey); color:var(--metin); cursor:pointer}
+.sik:hover:not(:disabled){border-color:var(--ana)}
+.sik.yanlis{border-color:var(--yanlis); background:var(--yanlis-acik)}
+.sik.dogru{border-color:var(--dogru); background:var(--dogru-acik)}
+.sik:disabled{cursor:default}
+.geri{margin:.4rem 0 0; min-height:1.5rem}
+.geri.d{color:var(--dogru)} .geri.y{color:var(--yanlis)} .geri.i{color:var(--uyari)}
+
+/* etkileşim çizimleri */
+svg.cizim{width:100%; height:auto; display:block; background:var(--yuzey); border:1px solid var(--cizgi); border-radius:12px}
+svg text{fill:var(--metin); font-family:inherit}
+svg .soluk{fill:var(--soluk)}
+.kutu-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.6rem; margin:.7rem 0}
+.kart{background:var(--yuzey); border:1px solid var(--cizgi); border-radius:12px; padding:.6rem .8rem}
+.kart h4{margin:0 0 .2rem; font-size:1rem}
+.kart .buyuk{font-size:1.25rem; font-weight:700}
+.kayd{display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; margin:.6rem 0}
+.kayd label{font-weight:600}
+input[type=range]{flex:1 1 220px; min-height:44px; accent-color:var(--ana)}
+select{min-height:44px; padding:.2rem .5rem; border-radius:10px; border:1px solid var(--ana); background:var(--yuzey); color:var(--metin)}
+.olcu{height:14px; background:var(--cizgi); border-radius:999px; overflow:hidden}
+.olcu i{display:block; height:100%; background:var(--gunes); width:100%}
+
+footer{max-width:820px; margin:0 auto; padding:1rem 1rem 3rem; color:var(--soluk)}
+@keyframes akis{to{stroke-dashoffset:-24}}
+.akim{stroke-dasharray:8 8; animation:akis 1s linear infinite}
+@media (max-width:520px){
+  h1{font-size:1.4rem}
+  section.halka{padding:.8rem .8rem 1rem}
+}
+</style>
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<header class="ust">
+  <span class="rozet">Taslak · öğretmen kontrolü bekliyor</span>
+  <h1>Yaşamın Gizemi · Keşfet</h1>
+  <p class="giris">8. sınıf Fen Bilimleri, 3. ünite. Sekiz küçük halkayı sırayla oku, dokun ve dene, kendini yokla. Hiçbir yere ad yazman gerekmez; ilerlemen yalnız bu cihazda kalır.</p>
+</header>
+
+<nav class="menu" aria-label="Halka içindekiler">
+  <div class="menu-ic">
+    <div class="ilerleme">
+      <span>Okunan: <b id="ilerSayi">0/8</b></span>
+      <div class="cubuk" role="progressbar" aria-label="Okunan halka sayısı" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="ilerCubuk"><i></i></div>
+      <button type="button" class="btn" id="sifirla">Sıfırla</button>
+    </div>
+    <div class="chips" id="chips">
+      <a href="#h1"><span class="no">H1</span> Hücre ve üreme <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h2"><span class="no">H2</span> Nükleotid, gen, DNA <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h3"><span class="no">H3</span> DNA yapısı <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h4"><span class="no">H4</span> Mitoz ve mayoz <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h5"><span class="no">H5</span> Kalıtım kavramları <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h6"><span class="no">H6</span> Çaprazlama <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h7"><span class="no">H7</span> Akraba evliliği <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h8"><span class="no">H8</span> Mutasyon, adaptasyon <span class="ok" aria-hidden="true">✓</span></a>
+    </div>
+  </div>
+</nav>
+
+<main id="icerik">
+
+<!-- ============ H1 ============ -->
+<section class="halka" id="h1" aria-labelledby="h1b">
+  <h2 id="h1b"><span class="no">H1</span>Çekirdek, kalıtım maddesi, hücre bölünmesi ve üreme</h2>
+  <p>Hücrenin <strong>yönetim merkezi çekirdektir</strong>. Canlının kalıtsal bilgisi, yani <strong>kalıtım maddesi</strong>, çekirdekte bulunur.</p>
+  <p>Canlılar <strong>hücre bölünmesiyle</strong> büyür, gelişir ve yıpranan dokularını onarır. Yavru canlılar ise üremeyle oluşur. <strong>Eşeysiz üremede</strong> tek ebeveyn vardır; yavru ona benzer. <strong>Eşeyli üremede</strong> iki üreme hücresi birleşir (döllenme) ve yavru iki ebeveynden de özellik alır.</p>
+  <!-- KONTROL: TYMM'de çekirdek-kalıtım materyali, hücre bölünmesi-büyüme/gelişme ve eşeyli/eşeysiz üreme bu ünitenin temel kabulleridir (önkoşul). Bu halka yalnız hatırlatma amaçlı. -->
+  <div class="ornek"><strong>Örnek</strong>
+    Dizin yaran iyileşirken yeni hücreler hücre bölünmesiyle oluşur. Bir bitkinin dalından yeni bitki yetiştirmek eşeysiz üremedir; iki ebeveynden doğan bir kedi yavrusu ise eşeyli üremenin sonucudur.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    “Eşeysiz üremede yavru iki ebeveynin genlerini taşır.” Hayır. Eşeysiz üremede tek ebeveyn vardır.</div>
+  <div class="yokla" data-yokla="h1"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h1" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H2 ============ -->
+<section class="halka" id="h2" aria-labelledby="h2b">
+  <h2 id="h2b"><span class="no">H2</span>Nükleotid, gen, DNA ve kromozom</h2>
+  <p><strong>Nükleotid</strong> DNA'nın yapı birimidir. Nükleotidler birbirine bağlanıp <strong>DNA</strong>'yı oluşturur. DNA'nın üzerinde kalıtsal bir özelliği belirleyen bölgelere <strong>gen</strong> denir. DNA, çekirdekte <strong>kromozom</strong> hâlinde paketlenmiş olarak bulunur.</p>
+  <p>Hepsi uyumlu bir bütündür: nükleotidler → DNA (üzerinde genler) → kromozom.</p>
+  <!-- KONTROL: TYMM sınırlaması: bu kavramların büyüklük sıralamasına girilmez, yalnız hiyerarşik ilişki kurulur. "Kromozom = DNA + protein" ayrıntısı verilmedi. -->
+  <div class="ornek"><strong>Örnek</strong>
+    Bir kitap düşün: harfler nükleotid, cümleler gen, kitabın tamamı DNA, ciltlenmiş kitap takımı kromozom gibidir. Her harf (nükleotid) tek başına özellik belirlemez; dizilişleri belirler.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    “Genler birleşerek nükleotidi oluşturur.” Tersi doğrudur: nükleotidler DNA'yı, DNA da genleri (ve kromozomu) oluşturur.</div>
+  <div class="yokla" data-yokla="h2"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h2" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H3 ============ -->
+<section class="halka" id="h3" aria-labelledby="h3b">
+  <h2 id="h3b"><span class="no">H3</span>DNA'nın yapısı</h2>
+  <p>DNA <strong>çift zincirli</strong> bir moleküldür; burgulu bir merdivene benzer. Yan kolları <strong>şeker ve fosfat</strong>, basamakları ise <strong>azotlu organik bazlar</strong> oluşturur. Dört baz vardır: <strong>A (adenin), T (timin), G (guanin), C (sitozin)</strong>.</p>
+  <p>Bazlar basamakta eşleşir: <strong>A ile T</strong>, <strong>G ile C</strong>. Bu yüzden bir zincirin dizisi bilinirse karşı zincirin dizisi bulunur. DNA kendini eşlerken zincirler ayrılır, her biri bu kuralla yeni bir karşı zincir oluşturur; böylece ilk DNA ile aynı iki yeni DNA olur.</p>
+  <div class="dene" id="deneDna">
+    <h3>Dokun ve dene: Baz eşleştirme</h3>
+    <p>Üst zincirdeki her bazın karşısına doğru eşi seç. Bitirince “Yeni dizi” ile başka bir dizi dene.</p>
+    <div id="dnaOyun" class="kutu-grid" role="group" aria-label="DNA baz eşleştirme oyunu"></div>
+    <p id="dnaOzet" aria-live="polite">Doğru eşleşme: 0/6</p>
+    <div class="satir"><button type="button" class="btn" id="dnaYeni">Yeni dizi</button></div>
+    <!-- KONTROL: Yalnız azotlu organik bazların isimleri ve eşleşmesi öğretilir (TYMM sınırlaması); pürin/pirimidin ayrımı ve bağ adları yok. Rastgele dizi: Math.random. -->
+  </div>
+“DNA tek zincirli bir çubuktur” ya da “A ile G eşleşir.” Hayır: DNA çift zincirlidir ve A–T, G–C eşleşir.  <div class="ornek"><strong>Örnek</strong>
+    </div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    Bir DNA zincirinin bir kısmı A T G C ise karşı zincir T A C G olur. A ile T'nin; G ile C'nin eşleşmesi sabittir.</div>
+  <div class="yokla" data-yokla="h3"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h3" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H4 ============ -->
+<section class="halka" id="h4" aria-labelledby="h4b">
+  <h2 id="h4b"><span class="no">H4</span>Mitoz ve mayoz bölünme</h2>
+  <p><strong>Mitoz</strong> vücut hücrelerinde olur. Bir ana hücreden <strong>aynı kromozom sayısında 2 hücre</strong> oluşur. Büyüme, gelişme ve onarımı sağlar.</p>
+  <p><strong>Mayoz</strong> üreme ana hücrelerinde olur ve iki aşamadan oluşur. Bir ana hücreden <strong>kromozom sayısı yarıya inmiş 4 hücre</strong> (gamet) oluşur. Döllenmede iki gamet birleşince kromozom sayısı yeniden tamamlanır.</p>
+  <!-- KONTROL: TYMM sınırlaması: mitoz ve mayozun evreleri anlatılmaz; yalnız mayozun iki aşamadan oluştuğuna değinilir. "Mitozda 2, mayozda 4 hücre" bilgisi ders kitabıyla doğrulanmalı. -->
+  <table class="tablo" style="border-collapse:collapse;width:100%;margin:.6rem 0">
+    <caption class="not" style="text-align:left">Mitoz ve mayoz karşılaştırması</caption>
+    <thead><tr><th style="text-align:left;border:1px solid var(--cizgi);padding:.3rem">Özellik</th><th style="text-align:left;border:1px solid var(--cizgi);padding:.3rem">Mitoz</th><th style="text-align:left;border:1px solid var(--cizgi);padding:.3rem">Mayoz</th></tr></thead>
+    <tbody>
+      <tr><td style="border:1px solid var(--cizgi);padding:.3rem">Hücre türü</td><td style="border:1px solid var(--cizgi);padding:.3rem">Vücut hücresi</td><td style="border:1px solid var(--cizgi);padding:.3rem">Üreme ana hücresi</td></tr>
+      <tr><td style="border:1px solid var(--cizgi);padding:.3rem">Oluşan hücre sayısı</td><td style="border:1px solid var(--cizgi);padding:.3rem">2</td><td style="border:1px solid var(--cizgi);padding:.3rem">4</td></tr>
+      <tr><td style="border:1px solid var(--cizgi);padding:.3rem">Kromozom sayısı</td><td style="border:1px solid var(--cizgi);padding:.3rem">Ana hücreyle aynı</td><td style="border:1px solid var(--cizgi);padding:.3rem">Yarıya iner</td></tr>
+      <tr><td style="border:1px solid var(--cizgi);padding:.3rem">Görev</td><td style="border:1px solid var(--cizgi);padding:.3rem">Büyüme, gelişme, onarım</td><td style="border:1px solid var(--cizgi);padding:.3rem">Gamet oluşturma</td></tr>
+    </tbody>
+  </table>
+  <div class="ornek"><strong>Örnek</strong>
+    Çocuğun boyunun uzaması ve yaranın kapanması mitozla olur. Çocuğun ileride sahip olacağı çocuğa verecek üreme hücrelerinin oluşması mayozla olur.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    “Mayozda kromozom sayısı artar.” Hayır, yarıya iner.</div>
+  <div class="yokla" data-yokla="h4"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h4" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H5 ============ -->
+<section class="halka" id="h5" aria-labelledby="h5b">
+  <h2 id="h5b"><span class="no">H5</span>Kalıtım kavramları</h2>
+  <p>Bir canlının bir <strong>karakter</strong> (ör. tohum şekli) için gen çiftinde her gene <strong>alel</strong> denir. İki alel aynıysa <strong>saf döl</strong> (AA ya da aa), farklıysa <strong>melez döl</strong> (Aa) olur. Fenotipte görünen alele <strong>baskın</strong>, melez dölde gizli kalan alele <strong>çekinik</strong> denir.</p>
+  <p><strong>Genotip</strong> canlının gen çiftidir (ör. Aa). <strong>Fenotip</strong> dışarıdan görünen özelliktir (ör. yuvarlak tohum). AA ve Aa'nın genotipi farklıdır ama baskın alel yüzünden fenotipi aynıdır.</p>
+  <!-- KONTROL: TYMM anahtar kavramları: karakter, gen, alel, baskın, çekinik, saf döl, melez döl, genotip, fenotip. "Homozigot/heterozigot" terimleri kullanılmadı. -->
+  <div class="ornek"><strong>Örnek</strong>
+    Bezelyede yuvarlak tohum (A) baskın, kırışık tohum (a) çekiniktir. AA ve Aa genotipli bitkilerin tohumu yuvarlaktır; yalnız aa genotipli bitkinin tohumu kırışıktır.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    “Fenotipi aynı olanların genotipi de aynıdır.” Hayır: AA ve Aa'nın fenotipi aynı, genotipi farklıdır.</div>
+  <div class="yokla" data-yokla="h5"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h5" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H6 ============ -->
+<section class="halka" id="h6" aria-labelledby="h6b">
+  <h2 id="h6b"><span class="no">H6</span>Tek karakter çaprazlama</h2>
+  <p>Mendel, <strong>bezelye</strong> bitkileriyle yaptığı çaprazlamalarda kalıtımın kurallarını buldu. <strong>Tek karakter çaprazlamada</strong> iki ebeveynin tek bir özelliğine (ör. tohum şekli) bakılır. Her ebeveyn bir gametine bir alel verir; gametler <strong>çaprazlama karesinde</strong> birleştirilir.</p>
+  <p>İki melez (Aa × Aa) bezelye çaprazlanırsa yavrularda AA, Aa, Aa, aa oluşur. <strong>Genotip oranı 1 : 2 : 1</strong>, <strong>fenotip oranı 3 : 1</strong> olur (3 yuvarlak, 1 kırışık).</p>
+  <p>İnsanda <strong>cinsiyeti babadan gelen eşey kromozomu belirler</strong>: anne hep X verir; baba X ya da Y verir.</p>
+  <div class="dene" id="deneCapraz">
+    <h3>Dokun ve dene: Çaprazlama karesi (bezelye)</h3>
+    <p>Tohum şekli: yuvarlak (A) baskın, kırışık (a) çekinik. İki ebeveynin genotipini seç.</p>
+    <div class="satir">
+      <label for="cpAnne">Anne bitki:</label>
+      <select id="cpAnne"><option value="AA">AA</option><option value="Aa" selected>Aa</option><option value="aa">aa</option></select>
+      <label for="cpBaba">Baba bitki:</label>
+      <select id="cpBaba"><option value="AA">AA</option><option value="Aa" selected>Aa</option><option value="aa">aa</option></select>
+    </div>
+    <table class="tablo" id="cpKare" style="border-collapse:collapse;margin:.6rem 0"><caption class="not" style="text-align:left">Çaprazlama karesi</caption></table>
+    <div class="kutu-grid">
+      <div class="kart"><h4>Genotip oranı</h4><div class="buyuk" id="cpGeno">–</div></div>
+      <div class="kart"><h4>Fenotip oranı</h4><div class="buyuk" id="cpFeno">–</div></div>
+    </div>
+    <p id="cpOzet" aria-live="polite"></p>
+    <!-- KONTROL: TYMM: yalnız bezelye ve baskın/çekinik alel (diğer canlılarda benzer aktarım vurgulanır, çaprazlamalara girilmez). Karedeki kutular tek bir kutuya göre %25 olasılıktır. -->
+  </div>
+“Aa × Aa çaprazlamasının fenotip oranı 1:2:1’dir.” Hayır: 1:2:1 genotip oranıdır. Fenotip oranı 3 : 1’dir.  <div class="ornek"><strong>Örnek</strong>
+    </div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    Rr (yuvarlak, melez) × rr (kırışık): yavrular Rr, Rr, rr, rr olur. Yarısı yuvarlak, yarısı kırışıktır.</div>
+  <div class="yokla" data-yokla="h6"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h6" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H7 ============ -->
+<section class="halka" id="h7" aria-labelledby="h7b">
+  <h2 id="h7b"><span class="no">H7</span>Akraba evliliklerinin genetik sonuçları</h2>
+  <p>Akrabalar ortak atalardan aynı genleri taşıyor olabilir. Anne ve baba <strong>aynı çekinik hastalık aleli</strong> (a) taşıyorsa çocuğa iki a gelme olasılığı vardır. Bu yüzden akraba evliliklerinde kalıtsal hastalık riski <strong>artar</strong>.</p>
+  <p>Ama sonuç <strong>kesin değildir</strong>: hastalığın görülme olasılığı yükselir, her çocukta görülmez. Akraba olmayan evliliklerde de daha düşük olasılıkla benzer sonuçlar olabilir. Örneğin her iki ebeveyn Aa ise çocukların <strong>%25</strong>'i aa (hasta) olur.</p>
+  <!-- KONTROL: Hassas konu: ifade “risk artar, kesin değil” düzeyinde tutuldu (TYMM FB.8.3.6: mantıksal temellendirme ve tutarsızlık tespiti). Ülke verileri (genetik hastalık, ölü/engelli doğum sıklığı) sayfada yok; sınıfta veri analiziyle yapılır. Metni öğretmen gözden geçirsin. -->
+  <div class="ornek"><strong>Örnek</strong>
+    İki ebeveynin ikisi de Aa ise dört çocuktan biri aa olabilir. Ama aynı ailede bir çocuk aa, diğerleri AA ya da Aa olabilir; yani sonuç her çocukta aynı değildir.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    “Akraba evliliğinden doğan her çocuk hasta olur.” Hayır; olasılık artar ama kesin değildir.</div>
+  <div class="yokla" data-yokla="h7"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h7" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H8 ============ -->
+<section class="halka" id="h8" aria-labelledby="h8b">
+  <h2 id="h8b"><span class="no">H8</span>Mutasyon, varyasyon ve adaptasyon</h2>
+  <p><strong>Mutasyon</strong>, DNA'daki kalıtsal bilgide oluşan değişikliktir. Üreme hücrelerinde oluşan mutasyon yavruya aktarılabilir. Mutasyonlar canlı için olumlu, olumsuz ya da etkisiz olabilir.</p>
+  <p>Aynı türün bireyleri arasındaki kalıtsal farklara <strong>varyasyon</strong> denir. Çevre koşullarına uygun kalıtsal özelliğe sahip canlılar daha çok hayatta kalır ve üreyip bu özelliği sonraki nesillere aktarır. Buna <strong>doğal seçilim</strong>, sonuçta canlının çevresine uyum sağlamasına <strong>adaptasyon</strong> denir.</p>
+  <!-- KONTROL: TYMM'de mutasyon (FB.8.3.7, bilgi toplama etkinliği) ve adaptasyon (FB.8.3.8, çöl tilkisi, boz ayı, kutup tilkisi örnekleri) ayrı kazanımlar; bu sayfada tek halkada özetlendi. Mutajenler (radyasyon, kimyasallar) yalnız anıldı. -->
+  <div class="ornek"><strong>Örnek</strong>
+    Kutup tilkisinin kalın ve beyaz kürkü karda saklanmasını ve soğuğa dayanmasını sağlar. Daha uygun kürklü tilkiler daha çok yaşar ve yavrularına bu özelliği aktarır.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    “Canlılar çevreye uyum için özelliklerini isteyerek değiştirir.” Hayır: çevreye uygun kalıtsal özelliği taşıyanlar daha çok yaşar ve üreyerek özelliği yayar.</div>
+  <div class="yokla" data-yokla="h8"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h8" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+
+</main>
+<footer>
+  <p>Sekiz halkayı da okuduktan sonra teşhis testine geçebilirsin: <a href="ogr-teshis-fen8-unite3.html">Teşhis testi</a>.</p>
+  <p class="not">Bu sayfa taslaktır; içerik öğretmen kontrolünden geçmeden yayına alınmaz.</p>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var ON='dd-fen8u3-';
+var $=function(s,k){return (k||document).querySelector(s)};
+var $$=function(s,k){return Array.prototype.slice.call((k||document).querySelectorAll(s))};
+var NS='http://www.w3.org/2000/svg';
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function sayi(x,o){return x.toFixed(o===undefined?1:o).replace('.',',')}
+function ls(f){try{return f()}catch(e){return null}}
+
+/* ---------- ilerleme ---------- */
+var H=['h1','h2','h3','h4','h5','h6','h7','h8'];
+var okunan={};
+function oku(){H.forEach(function(h){okunan[h]=ls(function(){return localStorage.getItem(ON+'okundu-'+h)})==='1'})}
+function ciz(){
+  var n=0;
+  H.forEach(function(h){
+    if(okunan[h])n++;
+    var b=$('[data-okundu="'+h+'"]');
+    b.setAttribute('aria-pressed',okunan[h]?'true':'false');
+    b.textContent=okunan[h]?'✓ Okudum (geri almak için dokun)':'Bu halkayı okudum';
+    $('#chips a[href="#'+h+'"]').classList.toggle('okundu',okunan[h]);
+  });
+  $('#ilerSayi').textContent=n+'/8';
+  var c=$('#ilerCubuk');c.setAttribute('aria-valuenow',n);c.firstElementChild.style.width=(n/8*100)+'%';
+}
+$$('[data-okundu]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var h=b.getAttribute('data-okundu');okunan[h]=!okunan[h];
+    ls(function(){localStorage.setItem(ON+'okundu-'+h,okunan[h]?'1':'0')});ciz();
+  });
+});
+$('#sifirla').addEventListener('click',function(){
+  if(!window.confirm('Okundu işaretlerinin hepsi silinsin mi?'))return;
+  H.forEach(function(h){okunan[h]=false;ls(function(){localStorage.removeItem(ON+'okundu-'+h)})});ciz();
+});
+oku();ciz();
+
+/* menüde bulunulan bölümü işaretle */
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        $$('#chips a').forEach(function(a){a.removeAttribute('aria-current')});
+        var a=$('#chips a[href="#'+e.target.id+'"]');
+        a.setAttribute('aria-current','true');
+        var ch=$('#chips');
+        if(ch.scrollWidth>ch.clientWidth){ch.scrollLeft=a.offsetLeft-ch.clientWidth/2+a.offsetWidth/2}
+      }
+    });
+  },{rootMargin:'-30% 0px -60% 0px'});
+  $$('section.halka').forEach(function(s){io.observe(s)});
+}
+
+/* ---------- kendini yokla ---------- */
+var SORU={
+ h1:[
+  {q:'Kalıtım maddesi hücrenin neresinde bulunur?',
+   s:['Hücre zarında','Çekirdekte','Kofulda'],d:1,
+   i:'Hücrenin yönetim merkezi neresi?',
+   a:'Kalıtım maddesi (DNA) çekirdektedir.'},
+  {q:'Eşeysiz üremede yavru kaç ebeveynden özellik alır?',
+   s:['Bir','İki','Üç'],d:0,
+   i:'"Eşeysiz" ifadesi eşeyin (ayrı cinsiyetin) olmadığını söyler.',
+   a:'Eşeysiz üremede tek ebeveyn vardır.'}],
+ h2:[
+  {q:'DNA\'nın yapı birimi hangisidir?',
+   s:['Kromozom','Nükleotid','Gen'],d:1,
+   i:'Zinciri oluşturan tek tek halkalar.',
+   a:'DNA, nükleotidlerin birbirine bağlanmasıyla oluşur.'},
+  {q:'Hangi sıralama doğrudur?',
+   s:['Gen → nükleotid → DNA','Nükleotid → DNA (üzerinde genler) → kromozom','Kromozom → gen → nükleotid → DNA'],d:1,
+   i:'En küçük yapı birimi hangisi? Ondan başla.',
+   a:'Nükleotidler DNA\'yı oluşturur; DNA üzerinde genler bulunur ve DNA kromozomu oluşturur.'}],
+ h3:[
+  {q:'Bir DNA zincirinde A T G C dizisi varsa karşı zincir nasıl olur?',
+   s:['A T G C','T A C G','C G A T'],d:1,
+   i:'Yukarıdaki oyunda eşleşmeleri dene: A ile T, G ile C.',
+   a:'A–T ve G–C eşleşir; dizinin karşısı T A C G olur.'},
+  {q:'DNA\'nın yan kolları neden oluşur?',
+   s:['Azotlu organik bazlardan','Şeker ve fosfattan','Proteinden'],d:1,
+   i:'Basamakları bazlar oluşturuyor; yan kollar?',
+   a:'Yan kollar şeker ve fosfattan oluşur.'}],
+ h4:[
+  {q:'Kromozom sayısını yarıya indiren bölünme hangisidir?',
+   s:['Mitoz','Mayoz','İkisi de'],d:1,
+   i:'Gamet oluşturan bölünme.',
+   a:'Mayoz kromozom sayısını yarıya indirir.'},
+  {q:'Yaranın iyileşmesini hangi bölünme sağlar?',
+   s:['Mitoz','Mayoz','Hiçbiri'],d:0,
+   i:'Vücut hücrelerinin sayısı artmalı.',
+   a:'Mitoz vücut hücrelerinde olur; büyüme ve onarım sağlar.'}],
+ h5:[
+  {q:'Aa genotipli bezelyenin fenotipi nedir? (A: yuvarlak, baskın)',
+   s:['Kırışık','Yuvarlak','Yarı yuvarlak yarı kırışık'],d:1,
+   i:'Baskın alel melez dölde de görünür.',
+   a:'A baskın olduğu için Aa genotipli bezelye yuvarlak tohumludur.'},
+  {q:'Aşağıdakilerden hangisi melez dölü gösterir?',
+   s:['AA','aa','Aa'],d:2,
+   i:'Melez: iki farklı alel.',
+   a:'Aa iki farklı alel taşır; AA ve aa saf dölleri gösterir.'}],
+ h6:[
+  {q:'Aa × Aa çaprazlamasının fenotip oranı nedir?',
+   s:['1 : 1','3 : 1','1 : 2 : 1'],d:1,
+   i:'Yukarıdaki çaprazlama karesinde iki Aa\'yı seç. Kaç tanesi yuvarlak?',
+   a:'AA, Aa, Aa yuvarlak, aa kırışık: fenotip oranı 3 : 1.'},
+  {q:'İnsanda cinsiyeti hangi ebeveynden gelen eşey kromozomu belirler?',
+   s:['Anneden','Babadan','Eşit olarak ikisinden'],d:1,
+   i:'Anne hep X verir. Baba kaç çeşit verebilir?',
+   a:'Babadan gelen X ya da Y kromozomu cinsiyeti belirler.'}],
+ h7:[
+  {q:'Akraba evliliklerinde riskin artmasının nedeni nedir?',
+   s:['Aynı çekinik aleli taşıma olasılığının artması','Hastalıkların bulaşması','Mutasyonların kesin olarak artması'],d:0,
+   i:'Akrabalar ortak atalardan neyi paylaşır?',
+   a:'Anne ve babanın aynı çekinik aleli taşıma olasılığı artar.'},
+  {q:'Aa × Aa ebeveynlerin çocuklarının yüzde kaçının aa olması beklenir?',
+   s:['%25','%50','%100'],d:0,
+   i:'Dört kutulu çaprazlama karesinde kaç kutu aa?',
+   a:'Dört kutudan biri aa: %25.'}],
+ h8:[
+  {q:'Mutasyon nedir?',
+   s:['Hücrenin ikiye bölünmesi','DNA\'daki kalıtsal bilgide oluşan değişiklik','Canlının çevreye alışması'],d:1,
+   i:'Mutant: değişmiş.',
+   a:'Mutasyon DNA\'daki değişikliktir.'},
+  {q:'Çevreye uygun özelliği taşıyan canlılara ne olur?',
+   s:['Daha çok yaşar ve üreyerek özelliği aktarır','Özelliklerini hemen değiştirir','Hiçbir fark olmaz'],d:0,
+   i:'Doğal seçilimi düşün.',
+   a:'Çevreye uygun özelliğe sahip canlılar daha çok yaşar ve üreyerek bu özelliği yayar.'}]
+};
+$$('[data-yokla]').forEach(function(kutu){
+  var h=kutu.getAttribute('data-yokla');
+  SORU[h].forEach(function(q,qi){
+    var fs=document.createElement('fieldset');fs.className='soru';
+    var lg=document.createElement('legend');lg.textContent=(qi+1)+'. '+q.q;fs.appendChild(lg);
+    var ipB=document.createElement('button');ipB.type='button';ipB.className='btn';ipB.textContent='İpucu';
+    var gec=document.createElement('p');gec.className='geri';gec.setAttribute('aria-live','polite');
+    var yanlisSay=0,bitti=false;
+    var ipuT=document.createElement('p');ipuT.className='geri i';ipuT.hidden=true;ipuT.textContent='İpucu: '+q.i;
+    var btns=q.s.map(function(t,i){
+      var b=document.createElement('button');b.type='button';b.className='sik';b.textContent=t;
+      b.addEventListener('click',function(){
+        if(bitti)return;
+        if(i===q.d){
+          bitti=true;b.classList.add('dogru');b.setAttribute('aria-label',t+' (doğru)');
+          gec.className='geri d';gec.textContent='Doğru. '+q.a;
+          btns.forEach(function(x){x.disabled=true});ipB.hidden=true;ipuT.hidden=true;
+          if(gosB.parentNode)gosB.parentNode.removeChild(gosB);
+        }else{
+          yanlisSay++;b.classList.add('yanlis');b.disabled=true;b.setAttribute('aria-label',t+' (yanlış)');
+          gec.className='geri y';
+          gec.textContent='Henüz değil. Bir kez daha düşün; ipucuna bakabilirsin.';
+          ipuT.hidden=false;
+          if(yanlisSay>=2&&!gosB.parentNode){fs.appendChild(gosB)}
+        }
+      });
+      fs.appendChild(b);return b;
+    });
+    var gosB=document.createElement('button');gosB.type='button';gosB.className='btn';gosB.textContent='Cevabı göster';
+    gosB.addEventListener('click',function(){
+      bitti=true;btns.forEach(function(x,i){x.disabled=true;if(i===q.d)x.classList.add('dogru')});
+      gec.className='geri i';gec.textContent='Cevap: '+q.s[q.d]+'. '+q.a;ipB.hidden=true;ipuT.hidden=true;
+      if(gosB.parentNode)gosB.parentNode.removeChild(gosB);
+    });
+    ipB.addEventListener('click',function(){ipuT.hidden=!ipuT.hidden});
+    fs.appendChild(ipB);fs.appendChild(ipuT);fs.appendChild(gec);
+    kutu.appendChild(fs);
+  });
+});
+
+
+/* ---------- (2) DNA baz eşleştirme ---------- */
+(function(){
+  var kap=$('#dnaOyun'); if(!kap) return;
+  var ES={A:'T',T:'A',G:'C',C:'G'}, B=['A','T','G','C'], dizi=[], dogru=0;
+  function yeni(){
+    dizi=[];for(var i=0;i<6;i++)dizi.push(B[Math.floor(Math.random()*4)]);
+    dogru=0;kap.innerHTML='';
+    dizi.forEach(function(b,i){
+      var k=document.createElement('div');k.className='kart';
+      var h=document.createElement('h4');h.textContent='Üst zincir: '+b;k.appendChild(h);
+      var g=document.createElement('div');g.className='satir';g.setAttribute('role','group');g.setAttribute('aria-label',(i+1)+'. baz '+b+' için eş');
+      var msg=document.createElement('p');msg.className='geri';msg.setAttribute('aria-live','polite');
+      var tamam=false;
+      B.forEach(function(x){
+        var bt=document.createElement('button');bt.type='button';bt.className='btn';bt.textContent=x;
+        bt.addEventListener('click',function(){
+          if(tamam)return;
+          if(x===ES[b]){tamam=true;bt.classList.add('birincil');msg.className='geri d';msg.textContent='Doğru: '+b+' ile '+x+' eşleşir.';dogru++;
+            Array.prototype.forEach.call(g.children,function(c){c.disabled=true});updateOzet();}
+          else{bt.disabled=true;msg.className='geri y';msg.textContent='Olmadı. A ile T, G ile C eşleşir.';}
+        });
+        g.appendChild(bt);
+      });
+      k.appendChild(g);k.appendChild(msg);kap.appendChild(k);
+    });
+    updateOzet();
+  }
+  function updateOzet(){$('#dnaOzet').textContent='Doğru eşleşme: '+dogru+'/6'+(dogru===6?' — hepsini buldun!':'')}
+  $('#dnaYeni').addEventListener('click',yeni);yeni();
+})();
+/* ---------- (3) çaprazlama karesi ---------- */
+(function(){
+  var sa=$('#cpAnne'),sb=$('#cpBaba'),tb=$('#cpKare'); if(!sa||!sb||!tb) return;
+  function sirala(g){return g.charAt(0)===g.charAt(1)?g:'Aa'}
+  function ciz(){
+    var a=sa.value,b=sb.value, ga=[a.charAt(0),a.charAt(1)], gb=[b.charAt(0),b.charAt(1)];
+    var cell=function(x,y){var s=[x,y].sort();return s[0]+s[1]}; /* 'A' < 'a' */
+    var sonuc=[], say={AA:0,Aa:0,aa:0};
+    var h='<thead><tr><th style="border:1px solid var(--cizgi);padding:.4rem" scope="col"></th>';
+    gb.forEach(function(x){h+='<th scope="col" style="border:1px solid var(--cizgi);padding:.4rem;text-align:center">'+x+' (baba)</th>'});
+    h+='</tr></thead><tbody>';
+    ga.forEach(function(x){
+      h+='<tr><th scope="row" style="border:1px solid var(--cizgi);padding:.4rem">'+x+' (anne)</th>';
+      gb.forEach(function(y){var c=cell(x,y);say[c]++;h+='<td style="border:1px solid var(--cizgi);padding:.4rem;text-align:center;font-size:1.2rem;font-weight:700">'+c+'<br><span style="font-size:.9rem;font-weight:400">'+(c==='aa'?'kırışık':'yuvarlak')+'</span></td>'});
+      h+='</tr>';
+    });
+    h+='</tbody>';
+    tb.innerHTML='<caption class="not" style="text-align:left">Çaprazlama karesi (A: yuvarlak, baskın; a: kırışık, çekinik)</caption>'+h;
+    var g=[];['AA','Aa','aa'].forEach(function(k){if(say[k])g.push(say[k]+' '+k)});
+    $('#cpGeno').textContent=g.join(' : ');
+    var yu=say.AA+say.Aa,kr=say.aa;
+    $('#cpFeno').textContent=kr===0?'4 yuvarlak : 0 kırışık':yu===0?'0 yuvarlak : 4 kırışık':yu+' yuvarlak : '+kr+' kırışık';
+    $('#cpOzet').textContent= a+' × '+b+': her kutu yavruların %25\'idir. '+(kr===0?'Hiç kırışık tohum beklenmez.':yu===0?'Bütün yavrular kırışık olur.':'Kırışık tohumlu yavru olasılığı %'+(kr*25)+'.');
+  }
+  sa.addEventListener('change',ciz);sb.addEventListener('change',ciz);ciz();
+})();
+
+})();
+</script>
+</body>
+</html>
