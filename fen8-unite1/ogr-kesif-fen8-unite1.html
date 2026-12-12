@@ -135,10 +135,10 @@ footer{max-width:820px; margin:0 auto; padding:1rem 1rem 3rem; color:var(--soluk
       <a href="#h1"><span class="no">H1</span> Dönme ve dolanma <span class="ok" aria-hidden="true">✓</span></a>
       <a href="#h2"><span class="no">H2</span> Eksen eğikliği <span class="ok" aria-hidden="true">✓</span></a>
       <a href="#h3"><span class="no">H3</span> Işın açısı <span class="ok" aria-hidden="true">✓</span></a>
-      <a href="#h4"><span class="no">H4</span> Gün dönümleri <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h4"><span class="no">H4</span> Dönence ve ekinoks <span class="ok" aria-hidden="true">✓</span></a>
       <a href="#h5"><span class="no">H5</span> Zıt mevsimler <span class="ok" aria-hidden="true">✓</span></a>
       <a href="#h6"><span class="no">H6</span> Hava ve iklim <span class="ok" aria-hidden="true">✓</span></a>
-      <a href="#h7"><span class="no">H7</span> Basınç ve rüzgâr <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h7"><span class="no">H7</span> Gölge boyu <span class="ok" aria-hidden="true">✓</span></a>
       <a href="#h8"><span class="no">H8</span> Bilim dalları <span class="ok" aria-hidden="true">✓</span></a>
     </div>
   </div>
@@ -221,8 +221,10 @@ footer{max-width:820px; margin:0 auto; padding:1rem 1rem 3rem; color:var(--soluk
 
 <!-- ============ H4 ============ -->
 <section class="halka" id="h4" aria-labelledby="h4b">
-  <h2 id="h4b"><span class="no">H4</span>Gün dönümleri, ekinokslar ve gün uzunluğu</h2>
+  <h2 id="h4b"><span class="no">H4</span>Dönenceler, ekinokslar ve gün uzunluğu</h2>
   <p>Eksen eğik ve hep aynı yöne baktığı için, Dünya yörüngede dolanırken Güneş ışınlarının en dik geldiği yer (öğle vaktinde) Kuzey ile Güney arasında kayar gider.</p>
+  <p>Işınların dik gelebildiği en kuzey ve en güney paraleller <strong>dönencelerdir</strong>: <strong>Yengeç Dönencesi</strong> (yaklaşık 23,5° K) ve <strong>Oğlak Dönencesi</strong> (yaklaşık 23,5° G). Işınlar yıl boyunca bu ikisi arasında gidip gelir. Işınların bir dönenceye dik geldiği iki tarih (21 Haziran ve 21 Aralık; bazı kaynaklarda <em>gün dönümü</em> da denir) ile Ekvator'a dik geldiği iki tarih (21 Mart ve 23 Eylül, yani <strong>ekinoks</strong>) önemlidir.</p>
+  <!-- KONTROL: TYMM anahtar kavramları "dönence" ve "ekinoks" (programda "gün dönümü" terimi yok; yalnızca bu ilk geçişte açıklama olarak anıldı). -->
   <ul>
     <li><strong>21 Haziran:</strong> Işınlar Kuzey Yarım Küre'de Yengeç Dönencesi'ne (yaklaşık 23,5° K) dik gelir. Kuzey Yarım Küre'de gündüz en uzun, yaz başlar.</li>
     <li><strong>21 Aralık:</strong> Işınlar Güney Yarım Küre'de Oğlak Dönencesi'ne (yaklaşık 23,5° G) dik gelir. Kuzey Yarım Küre'de gündüz en kısa, kış başlar.</li>
@@ -311,7 +313,9 @@ footer{max-width:820px; margin:0 auto; padding:1rem 1rem 3rem; color:var(--soluk
 <!-- ============ H6 ============ -->
 <section class="halka" id="h6" aria-labelledby="h6b">
   <h2 id="h6b"><span class="no">H6</span>Hava olayları ve iklim</h2>
-  <p><strong>Hava olayı</strong>, bir yerde kısa süre içinde görülen durumdur: sıcaklık, yağış, rüzgâr, bulutluluk. Dar bir bölgeyi anlatır ve her gün değişebilir.</p>
+  <p><strong>Hava olayı</strong>, bir yerde kısa süre içinde görülen durumdur: sıcaklık, yağış, rüzgâr, bulutluluk. Dar bir bölgeyi anlatır ve her gün değişebilir. <em>Yağmur, kar, dolu, sis, kırağı ve çiy</em> birer hava olayıdır: hava küredeki su buharının yoğuşması, donması ya da süblimleşmesiyle oluşurlar.</p>
+  <p>Örneğin “dün sabah sis vardı” ya da “bu gece kırağı düştü” hava olayıdır; çünkü kısa süre için ve dar bir yer için geçerlidir. Bir bölgede kışın hep kar yağıyorsa, bu uzun yıllara dayanan bir iklim bilgisidir.</p>
+  <!-- KONTROL: TYMM FB.8.1.2 uygulamalarında yağmur, kar, dolu, kırağı, çiy, sis oluşumları ve hâl değişimleri (donma, yoğuşma, süblimleşme, kırağılaşma) geçiyor; bu ünite temel kabul olarak hâl değişimlerini varsayar. Ayrı halka açılmadı, h6 içinde örnek olarak verildi. -->
   <p><strong>İklim</strong>, geniş bir bölgede <em>uzun yıllar</em> boyunca görülen hava olaylarının ortalama durumudur. Kolay değişmez.</p>
   <!-- KONTROL: İklim için "uzun yıllar" denildi (meteorolojide yaygın ölçüt 30 yıl ve üzeri gözlem). MEB kitabındaki süre ifadesiyle eşleştir. -->
   <div class="ornek"><strong>Örnek</strong>
@@ -324,46 +328,48 @@ footer{max-width:820px; margin:0 auto; padding:1rem 1rem 3rem; color:var(--soluk
 
 <!-- ============ H7 ============ -->
 <section class="halka" id="h7" aria-labelledby="h7b">
-  <h2 id="h7b"><span class="no">H7</span>Sıcaklık, basınç ve rüzgâr</h2>
-  <p>Güneş her yeri aynı kadar ısıtmaz. Isınan hava <strong>genleşir, hafifler ve yükselir</strong>; yer yüzeyine daha az hava ağırlığı biner, yani orada <strong>alçak basınç</strong> olur. Soğuyan hava <strong>sıkışır, ağırlaşır ve alçalır</strong>; yer yüzeyinde <strong>yüksek basınç</strong> olur.</p>
-  <p>Hava hareketi doğada hep dengelenmeye çalışır: hava <strong>yüksek basınçtan alçak basınca</strong> doğru akar. Bu akışa <strong>rüzgâr</strong> denir. Basınç farkı ne kadar büyükse rüzgâr o kadar güçlü eser.</p>
-  <div class="dene" id="deneRuzgar">
-    <h3>Dokun ve dene: Rüzgâr nasıl doğar?</h3>
-    <p>İki bölgenin sıcaklığını seç. Okun hangi yöne gittiğine bak.</p>
-    <svg class="cizim" id="ruzSvg" viewBox="0 0 560 300" role="img" aria-label="İki bölge ve aralarındaki hava akışı. Sıcak bölgede hava yükselir ve alçak basınç olur, soğuk bölgede hava alçalır ve yüksek basınç olur. Yer yüzeyinde rüzgâr yüksek basınçtan alçak basınca eser. Sonuç aşağıda yazıyla da verilir.">
-      <defs>
-        <marker id="ok1" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
-      </defs>
-      <rect id="ruzS" x="20" y="30" width="240" height="190" rx="10"/>
-      <rect id="ruzR" x="300" y="30" width="240" height="190" rx="10"/>
-      <rect x="0" y="220" width="560" height="80" fill="#7a6a4f" opacity=".35"/>
-      <line x1="0" y1="220" x2="560" y2="220" stroke="var(--metin)" stroke-width="2"/>
-      <g id="ruzDikS"></g><g id="ruzDikR"></g>
-      <line id="ruzUst" stroke="var(--soluk)" stroke-width="3" marker-end="url(#ok1)" opacity="0"/>
-      <line id="ruzYer" stroke="var(--ana)" stroke-width="7" marker-end="url(#ok1)" opacity="0"/>
-      <text id="ruzEtS" x="140" y="258" text-anchor="middle" font-size="20" font-weight="700"></text>
-      <text id="ruzEtR" x="420" y="258" text-anchor="middle" font-size="20" font-weight="700"></text>
-      <text id="ruzUstEt" x="280" y="22" text-anchor="middle" font-size="16" class="soluk"></text>
+  <h2 id="h7b"><span class="no">H7</span>Gölge boyu ve Güneş'in yüksekliği</h2>
+  <p>Güneş ışınları bir cisme çarpınca cismin arkasında <strong>gölge</strong> oluşur. Gölgenin boyu, Güneş'in gökyüzündeki yüksekliğine, yani ışınların yere düşme açısına bağlıdır.</p>
+  <ul>
+    <li>Güneş <strong>alçaktayken</strong> (sabah, akşam, kışın öğle) ışınlar yere eğik gelir ve gölge <strong>uzundur</strong>.</li>
+    <li>Güneş <strong>yüksekteyken</strong> (öğle, yazın öğle) ışınlar yere daha dik gelir ve gölge <strong>kısadır</strong>.</li>
+  </ul>
+  <p>Gün içinde gölge öğle vakti en kısadır. Yıl içinde de aynı çubuğun öğle gölgesi yazın kısa, kışın uzundur. Bu, <a href="#h3">H3</a>'te gördüğün ışın açısıyla aynı olaydır: yazın ışınlar daha dik gelir.</p>
+  <p>Bir hafta boyunca her gün öğle vakti aynı çubuğun gölgesini ölçersen, gölgenin kısaldığını ya da uzadığını görürsün. Gölge kısalıyorsa öğle Güneşi her gün biraz daha yükseliyor demektir.</p>
+  <div class="dene" id="deneGolge">
+    <h3>Dokun ve dene: Gölge boyu</h3>
+    <p>Boyu 100 cm olan bir çubuk var. Güneş'in yüksekliğini (ışının yerle yaptığı açıyı) değiştir; gölgenin boyuna bak.</p>
+    <svg class="cizim" id="golSvg" viewBox="0 0 560 250" role="img" aria-label="Dik bir çubuk ve gölgesi. Güneş'in yüksekliği kaydırıcıyla değişir; Güneş yükseldikçe gölge kısalır. Sonuçlar aşağıdaki yazılarda da verilir.">
+      <rect x="0" y="200" width="560" height="50" fill="#7a6a4f" opacity=".35"/>
+      <line x1="0" y1="200" x2="560" y2="200" stroke="var(--metin)" stroke-width="2"/>
+      <line id="golCubuk" x1="470" y1="200" x2="470" y2="100" stroke="var(--metin)" stroke-width="6" stroke-linecap="round"/>
+      <line id="golIsin" stroke="var(--gunes)" stroke-width="3"/>
+      <line id="golGolge" y1="200" y2="200" stroke="var(--yanlis)" stroke-width="8" stroke-linecap="butt"/>
+      <circle id="golGunes" r="18" fill="var(--gunes)"/>
+      <text x="14" y="24" font-size="16" class="soluk">Çubuk 100 cm · kırmızı çizgi: gölge</text>
     </svg>
-    <div class="satir" role="group" aria-label="Sol bölgenin sıcaklığı">
-      <span class="etiket">Sol bölge:</span>
-      <button type="button" class="btn" data-bolge="S" data-sic="0" aria-pressed="true">Soğuk</button>
-      <button type="button" class="btn" data-bolge="S" data-sic="1" aria-pressed="false">Ilık</button>
-      <button type="button" class="btn" data-bolge="S" data-sic="2" aria-pressed="false">Sıcak</button>
+    <div class="kayd">
+      <label for="golKayd">Güneş'in yüksekliği: <b id="golAci">50°</b></label>
+      <input type="range" id="golKayd" min="15" max="90" step="1" value="50" aria-describedby="golOzet">
     </div>
-    <div class="satir" role="group" aria-label="Sağ bölgenin sıcaklığı">
-      <span class="etiket">Sağ bölge:</span>
-      <button type="button" class="btn" data-bolge="R" data-sic="0" aria-pressed="false">Soğuk</button>
-      <button type="button" class="btn" data-bolge="R" data-sic="1" aria-pressed="false">Ilık</button>
-      <button type="button" class="btn" data-bolge="R" data-sic="2" aria-pressed="true">Sıcak</button>
+    <div class="satir" role="group" aria-label="Hazır durumlar (yaklaşık 39° kuzey enlemi için öğle vakti)">
+      <button type="button" class="btn" data-golge="74">Yaz öğle (≈74°)</button>
+      <button type="button" class="btn" data-golge="51">İlkbahar/sonbahar öğle (≈51°)</button>
+      <button type="button" class="btn" data-golge="27">Kış öğle (≈27°)</button>
+      <button type="button" class="btn" id="golH4">H4 oyuncağındaki öğle Güneşi</button>
     </div>
-    <p id="ruzOzet" aria-live="polite"></p>
-    <!-- KONTROL: Çizimde yer yüzeyi dışında yukarıda ters yönlü ince bir ok da gösterildi (konveksiyon halkası). Kitapta yalnız yer yüzeyi oku varsa sade bırakılabilir. -->
+    <div class="kutu-grid">
+      <div class="kart"><h4>Gölge boyu</h4><div class="buyuk" id="golUz">84 cm</div></div>
+      <div class="kart"><h4>Çubuğa göre</h4><div class="buyuk" id="golKat">0,8 katı</div></div>
+    </div>
+    <p id="golOzet" aria-live="polite"></p>
+    <!-- KONTROL: Gölge boyu = çubuk boyu ÷ tan(Güneş yüksekliği) basitleştirmesidir (düz zemin, nokta Güneş). Öğle Güneşi yükseklikleri ≈39° K enlemi için 90° − |enlem − Güneş'in meyli| ile hesaplandı (Haziran ≈74°, ekinoks ≈51°, Aralık ≈27°); ders kitabındaki örnek enlemle eşleştir. -->
+    <!-- KONTROL: Düğmeler ekranda hesap formülü göstermez; TYMM bu ünitede formüle girmeyi değil, gölge boyunu ışının yüzeye düşme açısıyla ilişkilendirmeyi hedefliyor. -->
   </div>
   <div class="ornek"><strong>Örnek</strong>
-    Yaz günü sahilde gündüz kara, deniz suyundan daha çabuk ısınır. Karanın üstünde hava yükselir, kara üzerinde alçak basınç olur. Deniz üzerinde basınç daha yüksektir. Rüzgâr denizden karaya eser; serinleten esinti budur (deniz meltemi). Geceleri kara çabuk soğur ve yön tersine döner.</div>
+    Bahçede bir çubuk dik. Sabah gölge uzun, öğleye doğru kısalır, öğleden sonra yine uzar. Yazın öğle gölgesi kışın öğle gölgesinden kısadır; bu yüzden Haziran'daki gölgeyi Aralık'taki gölgeyle karşılaştırırsan Güneş'in yaz ve kışın nasıl farklı yükseklikte olduğunu görürsün.</div>
   <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
-    "Rüzgâr alçak basınçtan yüksek basınca eser." Yanlış. Rüzgâr her zaman <em>yüksek basınçtan alçak basınca</em> eser. Sıcak bölgede hava yükselir ve orası alçak basınç olur; rüzgâr oraya doğru eser.</div>
+    "Yazın Güneş daha sıcak olduğu için gölge daha uzundur" ya da "gölge boyu hep aynıdır." İkisi de yanlış: yazın öğle Güneşi daha yüksektir, ışınlar daha dik gelir ve gölge <em>kısadır</em>.</div>
   <div class="yokla" data-yokla="h7"><h3>Kendini yokla</h3></div>
   <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h7" aria-pressed="false">Bu halkayı okudum</button></div>
 </section>
@@ -371,9 +377,9 @@ footer{max-width:820px; margin:0 auto; padding:1rem 1rem 3rem; color:var(--soluk
 <!-- ============ H8 ============ -->
 <section class="halka" id="h8" aria-labelledby="h8b">
   <h2 id="h8b"><span class="no">H8</span>İklim bilimi ve meteoroloji</h2>
-  <p><strong>İklim bilimi (klimatoloji)</strong> iklimi inceler: yıllar boyunca toplanan verilerle bir yerin iklim özelliklerini ve iklimin zamanla nasıl değiştiğini araştırır. Bu işi yapan kişiye <strong>iklim bilimci</strong> denir.</p>
+  <p><strong>İklim bilimi</strong> iklimi inceler: yıllar boyunca toplanan verilerle bir yerin iklim özelliklerini ve iklimin zamanla nasıl değiştiğini araştırır. Bu işi yapan kişiye <strong>iklim bilimci</strong> denir.</p>
   <p><strong>Meteoroloji</strong> atmosferdeki olayları (sıcaklık, yağış, rüzgâr, basınç) gözler, ölçer ve yakın gelecek için <strong>hava tahmini</strong> yapar. Bu işi yapan kişiye <strong>meteorolog</strong> denir.</p>
-  <!-- KONTROL: Kitabın iki bilim dalını nasıl ayırdığına bak (bazı kaynaklarda klimatoloji meteorolojinin bir dalı sayılır). Burada 8. sınıf düzeyinde "iklim = uzun dönem, hava tahmini = kısa dönem" ayrımı kullanıldı. -->
+  <!-- KONTROL: Kitabın iki bilim dalını nasıl ayırdığına bak (bazı kaynaklarda iklim bilimi meteorolojinin bir dalı sayılır; TYMM anahtar kavramları: iklim bilimi, iklim bilimci, meteoroloji, meteorolog). Burada 8. sınıf düzeyinde "iklim = uzun dönem, hava tahmini = kısa dönem" ayrımı kullanıldı. -->
   <div class="ornek"><strong>Örnek</strong>
     "Yarın Ankara'da yağmur bekleniyor" cümlesini hava tahmini yapan bir meteorolog söyler. "Son 50 yılda Ankara'nın yıllık ortalama sıcaklığı yükseldi" cümlesi ise iklim bilimcinin incelediği bir sonuçtur.</div>
   <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
@@ -500,14 +506,14 @@ var SORU={
    i:'Hangisi kısa süreli ve dar alanlı bir durum?',
    a:'Bugünkü sağanak kısa süreli bir hava olayıdır; diğerleri uzun yılların genel durumudur.'}],
  h7:[
-  {q:'Rüzgâr hangi yönde eser?',
-   s:['Alçak basınçtan yüksek basınca','Yüksek basınçtan alçak basınca','Sıcak bölgeden soğuk bölgeye, yer yüzeyinde'],d:1,
-   i:'Yukarıdaki oyuncakta yer yüzeyindeki kalın oku izle: Y harfinden A harfine mi, tersine mi?',
-   a:'Rüzgâr yüksek basınçtan alçak basınca eser.'},
-  {q:'Isınan havaya ne olur?',
-   s:['Ağırlaşır, alçalır','Hafifler, yükselir','Hiç değişmez'],d:1,
-   i:'Isınan hava genleşir. Genleşince yoğunluğu artar mı azalır mı?',
-   a:'Isınan hava genleşip hafifler, yükselir; yer yüzeyinde alçak basınç oluşur.'}],
+  {q:'Öğle vakti Güneş gökyüzünde en yüksekteyken dik bir çubuğun gölgesi nasıl olur?',
+   s:['En uzun','En kısa','Hiç oluşmaz'],d:1,
+   i:'Yukarıdaki kaydırıcıyı 90°\'ye doğru götür. Gölgeye bak.',
+   a:'Güneş yükseldikçe ışınlar daha dik gelir ve gölge kısalır; öğle gölgesi gün içinde en kısadır.'},
+  {q:'Kuzey Yarım Küre\'de aynı çubuğun öğle gölgesi hangi mevsimde daha kısadır?',
+   s:['Yazın','Kışın','İkisinde de aynıdır'],d:0,
+   i:'"Yaz öğle" ve "Kış öğle" düğmelerini dene.',
+   a:'Yazın öğle Güneşi daha yüksektedir; ışınlar daha dik gelir ve gölge kısadır.'}],
  h8:[
   {q:'Yarın için yağış tahmini yapan kişi hangisidir?',
    s:['Meteorolog','İklim bilimci','Haritacı'],d:0,
@@ -663,6 +669,7 @@ $$('[data-yokla]').forEach(function(kutu){
     var mk=mevsimK(di);
     var uzK=gunUz(fi,dlr),uzG=gunUz(-fi,dlr);
     var yukK=90-Math.abs(fi*180/Math.PI-dl),yukG=90-Math.abs(-fi*180/Math.PI-dl);
+    window.__ddOgle=yukK;
     $('#yorK1').textContent=mk;
     $('#yorK2').textContent='Gün: '+saatYaz(uzK)+' · öğle Güneşi '+Math.round(yukK)+'° yüksekte';
     $('#yorG1').textContent=ZIT[mk];
@@ -698,54 +705,30 @@ $$('[data-yokla]').forEach(function(kutu){
   set(172);
 })();
 
-/* ---------- (3) basınç ve rüzgâr ---------- */
+/* ---------- (3) gölge boyu ---------- */
 (function(){
-  var sic={S:0,R:2};
-  var RENK=['var(--soguk)','var(--dunya-gunduz)','var(--sicak)'];
-  var AD=['soğuk','ılık','sıcak'];
-  var bolgeX={S:140,R:420};
-  function dikOk(g,x,yukari,renk,say){
-    g.innerHTML='';
-    if(say===null)return;
-    [x-60,x,x+60].forEach(function(xx){
-      var y1=yukari?200:60,y2=yukari?60:200;
-      el('line',{x1:xx,y1:y1,x2:xx,y2:y2,stroke:renk,'stroke-width':4,'marker-end':'url(#ok1)',opacity:.9},g);
-    });
-  }
+  var kayd=$('#golKayd'); if(!kayd) return;
+  var CX=470, YER=200, H=100; /* çubuk 100 cm = 100 birim */
+  function say(x){return (Math.round(x*10)/10).toString().replace('.',',')}
   function ciz(){
-    $('#ruzS').setAttribute('fill',RENK[sic.S]);$('#ruzS').setAttribute('fill-opacity',.28);
-    $('#ruzR').setAttribute('fill',RENK[sic.R]);$('#ruzR').setAttribute('fill-opacity',.28);
-    var fark=sic.S-sic.R;
-    var ust=$('#ruzUst'),yer=$('#ruzYer'),eS=$('#ruzEtS'),eR=$('#ruzEtR'),ue=$('#ruzUstEt');
-    var oz;
-    if(fark===0){
-      $('#ruzDikS').innerHTML='';$('#ruzDikR').innerHTML='';
-      ust.setAttribute('opacity',0);yer.setAttribute('opacity',0);
-      eS.textContent='Basınç aynı';eR.textContent='Basınç aynı';ue.textContent='';
-      yer.classList.remove('akim');
-      oz='İki bölgenin sıcaklığı aynı olduğu için basınç farkı yok. Basınç farkı olmayınca rüzgâr da oluşmaz.';
-    }else{
-      var sicakTaraf=fark>0?'S':'R',soguk=fark>0?'R':'S';
-      dikOk($('#ruzDik'+sicakTaraf),bolgeX[sicakTaraf],true,'var(--sicak)',1);
-      dikOk($('#ruzDik'+soguk),bolgeX[soguk],false,'var(--soguk)',1);
-      $('#ruzEt'+sicakTaraf).textContent='Alçak basınç (A)';
-      $('#ruzEt'+soguk).textContent='Yüksek basınç (Y)';
-      var yonSag=soguk==='S'; /* yüksekten (soğuk) alçağa (sıcak) */
-      var y1=bolgeX[soguk],y2=bolgeX[sicakTaraf];
-      var ofs=yonSag?-70:70;
-      yer.setAttribute('x1',y1+(yonSag?60:-60));yer.setAttribute('x2',y2+(yonSag?-60:60));yer.setAttribute('y1',196);yer.setAttribute('y2',196);
-      yer.setAttribute('opacity',1);yer.setAttribute('stroke-width',Math.abs(fark)===2?9:5);
-      yer.classList.add('akim');
-      ust.setAttribute('x1',y2+(yonSag?-40:40));ust.setAttribute('x2',y1+(yonSag?40:-40));ust.setAttribute('y1',44);ust.setAttribute('y2',44);
-      ust.setAttribute('opacity',.8);ue.textContent='Yukarıda hava ters yönde akar';
-      var sol=sic.S>sic.R?'Sol':'Sağ',sg=sic.S>sic.R?'Sağ':'Sol';
-      oz=sol+' bölge daha sıcak: hava ısınıp hafifler, yükselir; yer yüzeyinde alçak basınç (A) oluşur. '+sg+' bölge daha soğuk: hava çöker; yer yüzeyinde yüksek basınç (Y) olur. Rüzgâr yüksek basınçtan alçak basınca doğru, yani '+(yonSag?'soldan sağa':'sağdan sola')+' eser.'+(Math.abs(fark)===2?' Sıcaklık farkı büyük olduğu için rüzgâr güçlü (kalın ok).':' Sıcaklık farkı küçük olduğu için rüzgâr daha zayıf (ince ok).');
-    }
-    $('#ruzOzet').textContent=oz;
-    $$('[data-bolge]').forEach(function(b){b.setAttribute('aria-pressed',sic[b.getAttribute('data-bolge')]===+b.getAttribute('data-sic')?'true':'false')});
+    var a=+kayd.value, r=a*Math.PI/180, uz=H/Math.tan(r), ls=Math.min(uz,400);
+    var gx=CX-ls, ux=CX-90*Math.cos(r), uy=(YER-H)-90*Math.sin(r);
+    var g=$('#golGolge');g.setAttribute('x1',CX);g.setAttribute('x2',gx);
+    var i=$('#golIsin');i.setAttribute('x1',ux);i.setAttribute('y1',uy);i.setAttribute('x2',gx);i.setAttribute('y2',YER);
+    var gn=$('#golGunes');gn.setAttribute('cx',ux);gn.setAttribute('cy',uy);
+    $('#golAci').textContent=a+'°';
+    $('#golUz').textContent=say(uz)+' cm';
+    $('#golKat').textContent=say(uz/H)+' katı';
+    $('#golOzet').textContent= a>=70 ? 'Güneş yüksekte: ışınlar yere dik gibi geliyor, gölge kısa.' : a>=40 ? 'Güneş orta yükseklikte: gölge çubuktan biraz kısa ya da ona yakın.' : 'Güneş alçakta: ışınlar yere eğik geliyor, gölge uzun.';
   }
-  $$('[data-bolge]').forEach(function(b){b.addEventListener('click',function(){sic[b.getAttribute('data-bolge')]=+b.getAttribute('data-sic');ciz()})});
-  ciz();
+  kayd.addEventListener('input',ciz);ciz();
+  $$('[data-golge]').forEach(function(b){b.addEventListener('click',function(){kayd.value=b.getAttribute('data-golge');ciz()})});
+  var h4b=$('#golH4');
+  if(h4b)h4b.addEventListener('click',function(){
+    var y=window.__ddOgle; if(typeof y!=='number'){$('#golOzet').textContent='Önce H4\'teki yörünge oyuncağında bir tarih seç; sonra bu düğmeye dokun.';return}
+    kayd.value=Math.max(15,Math.min(90,Math.round(y)));ciz();
+    $('#golOzet').textContent='H4 oyuncağındaki öğle Güneşi ('+Math.round(y)+'°) alındı. '+$('#golOzet').textContent;
+  });
 })();
 })();
 </script>

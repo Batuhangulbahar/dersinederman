@@ -6,19 +6,19 @@
 <meta name="color-scheme" content="light dark">
 <title>Mevsimler ve İklim · Kırık Halka Testi (8. sınıf Fen, 1. ünite)</title>
 <!--
-  Dersime Derman · 8. sınıf Fen Bilimleri · 1. ünite · Test + Kırık Halka teşhisi
+  Dersime Derman · 8. sınıf Fen Bilimleri · 1. ünite · Test + Kırık Halka teşhisi (TYMM programı)
   Tek dosya, internetsiz, öğrenci adı yok. Sonuç yalnız localStorage'da ("dd-fen8u1-" önekli anahtarlar).
-  Halka kimlikleri (h1…h8) fen8-unite1/README.md ile aynıdır; DEĞİŞTİRMEYİN.
+  Halka kimlikleri fen8-unite1/README.md ile aynıdır; DEĞİŞTİRMEYİN.
 
   KONTROL listesi (öğretmen/ekip bilimsel olarak doğrulasın):
   - h1-3, h1-4 : "yaklaşık 24 saat" (gerçekte 23 s 56 dk) ve "365 gün 6 saat" ders kitabı ifadesiyle uyuşuyor mu?
   - h2-1       : "dik doğrultudan yaklaşık 23,5°" ifadesi (kitapta "yörünge düzlemiyle 66,5°" olarak da geçebilir).
   - h3-1, h3-4 : "Temmuz başında Dünya Güneş'ten en uzak, Ocak başında en yakın" bilgisi kitaba uygun mu?
-  - h4-2       : "ekinokslarda gece-gündüz eşit" ifadesi ve Ekvator'a dik gelme. Kutuplar için ayrıntı verilmedi.
+  - h4         : TYMM terimleri "dönence" ve "ekinoks" (programda "gün dönümü" terimi yok; tarihler 21 Haziran/21 Aralık, 21 Mart/23 Eylül). h4-2: "ekinokslarda gece-gündüz eşit" ifadesi ve Ekvator'a dik gelme; kutuplar için ayrıntı verilmedi.
   - h4-3       : Şekildeki konumlar (K Haziran, M Aralık) yalnız eksenin yönüne göre yorumlanır; Mart/Eylül konumları sorulmaz.
-  - h7-4       : "basınç farkı arttıkça rüzgâr hızı artar" ifadesi 8. sınıf kazanımına uygun mu?
-  - h6-4       : Grafikteki değerler uydurma örnek veridir (Akdeniz iklimine benzer).
-  - h8-2, h8-3 : Meteoroloji / iklim bilimi iş ayrımı MEB ders kitabındaki tanımla aynı mı? (modern meteoroloji iklimle de ilgilenir)
+  - h6-4       : Grafikteki değerler uydurma örnek veridir (Akdeniz iklimine benzer). Yağış çeşitleri (yağmur, kar, dolu, sis, kırağı) yalnız konu anlatımında örnek olarak geçer.
+  - h7 (YENİ)  : TYMM'deki öğle gölge boyu etkinliği. h7-3 tablosundaki değerler uydurma; h7-4'te 30 cm / 190 cm uydurma örnek. III. ifade (Dünya'nın Aralık'ta Güneş'e yakın olması) bilerek yanlış neden olarak verildi.
+  - h8-2, h8-3 : TYMM'de "iklim bilimi, iklim bilimci, meteoroloji, meteorolog" anahtar kavram; iki dalın iş ayrımı kitaptaki tanımla aynı mı? (modern meteoroloji iklimle de ilgilenir)
 -->
 <style>
 :root{
@@ -117,7 +117,7 @@ progress{width:100%;height:.9rem;accent-color:var(--ana)}
 
 <script>
 /* =====================================================================
-   Dersime Derman · 8. sınıf Fen · Ü1 Mevsimler ve İklim · Kırık Halka teşhisi
+   Dersime Derman · 8. sınıf Fen · Kırık Halka teşhisi (ortak şablon; ünite verisi ayrı üretilir)
    Bölümler: 1) Halka tanımları  2) Soru bankası  3) Şekiller  4) Teşhis motoru
              5) Öğretmen kodu (kodUret / kodCoz)  6) Arayüz
    Bölüm 1–5 tarayıcıdan bağımsızdır (DOM kullanmaz); testler Node'da çalıştırır.
@@ -126,9 +126,7 @@ progress{width:100%;height:.9rem;accent-color:var(--ana)}
 "use strict";
 
 /* ---------- 1) HALKALAR ---------- */
-var ANAHTAR = "dd-fen8u1-";
-var MAKS_TESHIS = 15;
-var SERBEST_ADET = 10;
+var UNITE={no:1,ad:"Mevsimler ve İklim",kod:"F81",anahtar:"dd-fen8u1-",kesif:"ogr-kesif-fen8-unite1.html"};
 var HALKA_ID = ["h1","h2","h3","h4","h5","h6","h7","h8"];
 /* zincir: aynı zincirdeki bir halkanın önkoşulu bir önceki halkadır (h1→h2→h3→h4→h5, h6→h7, h8 tek başına) */
 var HALKALAR = {
@@ -138,20 +136,20 @@ var HALKALAR = {
       yanilgi:"Eksenin dik olduğunu ya da yıl içinde eğimin değiştiğini sanmak."},
   h3:{ad:"Işınların geliş açısı", zincir:"A", derinlik:3, onkosul:"h2",
       yanilgi:"“Yazın Dünya Güneş’e yaklaşır” demek. Mevsimi uzaklık değil, ışınların geliş açısı belirler."},
-  h4:{ad:"Gün dönümleri ve ekinokslar", zincir:"A", derinlik:4, onkosul:"h3",
+  h4:{ad:"Dönenceler, ekinokslar ve gün uzunluğu", zincir:"A", derinlik:4, onkosul:"h3",
       yanilgi:"Ekinoksta gece-gündüz eşit diye ışınların her yere dik geldiğini sanmak."},
   h5:{ad:"Zıt mevsimler (iki yarım küre)", zincir:"A", derinlik:5, onkosul:"h4",
       yanilgi:"Mevsimin bütün Dünya’da aynı anda yaşandığını sanmak."},
   h6:{ad:"Hava olayı ve iklim", zincir:"B", derinlik:1, onkosul:null,
       yanilgi:"Bir günlük havayı iklim saymak."},
-  h7:{ad:"Sıcaklık, basınç ve rüzgâr", zincir:"B", derinlik:2, onkosul:"h6",
-      yanilgi:"Rüzgârın alçak basınçtan yüksek basınca estiğini sanmak."},
+  h7:{ad:"Gölge boyu ve Güneş’in yüksekliği", zincir:"A", derinlik:4, onkosul:"h3",
+      yanilgi:"Gölge boyunun yıl boyu aynı kaldığını ya da yazın gölgenin uzun olduğunu sanmak. Güneş yükseldikçe ışınlar daha dik gelir, gölge kısalır."},
   h8:{ad:"İklim bilimi ve meteoroloji", zincir:"C", derinlik:1, onkosul:null,
       yanilgi:"İki bilim dalının işini karıştırmak."}
 };
 /* kapsama sırası: zincirlerin en ileri halkasından başlanır, yanılınca önkoşula inilir */
 /* bazı halkalar en az bu kadar soruyla sınanır (tek doğru cevapla "sağlam" sayılmaz) */
-var MIN_SORU = {h7:2};
+var MIN_SORU = {h3:2,h4:2,h5:2,h6:2,h7:2};
 var GIRIS_SIRASI = ["h5","h7","h8","h4","h6","h3","h2","h1"];
 
 /* ---------- 2) SORU BANKASI ----------
@@ -159,331 +157,43 @@ var GIRIS_SIRASI = ["h5","h7","h8","h4","h6","h3","h2","h1"];
    sekil (şekil anahtarı), tablo {b:[başlıklar], s:[satırlar]}, sec {A..D}, dogru,
    not {yanlış şık: [yanılgı etiketi, açıklama]}, ac (doğru cevabın gerekçesi), ip (ipucu), kontrol */
 var SORULAR = [
-/* ---- h1 ---- */
-{id:"h1-1",h:"h1",z:1,
- kok:"Bir günde gece ve gündüzün oluşmasının nedeni aşağıdakilerden hangisidir?",
- sec:{A:"Dünya’nın Güneş etrafında dolanması",B:"Dünya’nın kendi ekseni etrafında dönmesi",C:"Ay’ın Dünya etrafında dolanması",D:"Güneş’in Dünya etrafında dönmesi"},
- dogru:"B",
- not:{A:["donme-dolanma","Gece-gündüzü dolanma sanıyorsun. Dolanma yılı oluşturur; gece-gündüzü Dünya’nın kendi ekseni etrafındaki dönmesi oluşturur."],
-      C:["ay-gece","Ay gece-gündüzü oluşturmaz. Gece ve gündüz, Dünya dönerken Güneş’e bakan yüzün değişmesiyle olur."],
-      D:["gunes-doner","Güneş, Dünya’nın etrafında dönmez. Güneş’in gökyüzünde hareket ediyormuş gibi görünmesi, Dünya’nın dönmesinin sonucudur."]},
- ac:"Dünya kendi ekseni etrafında yaklaşık 24 saatte bir tur döner. Güneş’e bakan yüz gündüz, bakmayan yüz gece olur.",
- ip:"Bir günün kaç saat olduğunu düşün. Dünya hangi hareketini yaklaşık 24 saatte tamamlar?"},
-{id:"h1-2",h:"h1",z:2,sekil:"donme",
- kok:"Şekilde Dünya’nın iki hareketi K ve L okları ile gösterilmiştir. Bu hareketlerle ilgili aşağıdakilerden hangisi doğrudur?",
- sec:{A:"K dolanmayı gösterir ve yılı oluşturur.",B:"L dönmeyi gösterir ve gece ile gündüzü oluşturur.",C:"K dönmeyi gösterir ve gece ile gündüzü oluşturur.",D:"L dolanmayı gösterir ve gece ile gündüzü oluşturur."},
- dogru:"C",
- not:{A:["donme-dolanma","K oku Dünya’nın kendi çevresindeki dönmesini gösterir. Güneş çevresindeki dolanma L okudur."],
-      B:["donme-dolanma","L oku Güneş çevresindeki dolanmayı gösterir. Gece-gündüzü oluşturan hareket Dünya’nın kendi çevresindeki dönmesidir (K)."],
-      D:["donme-dolanma","L’nin dolanma olduğunu doğru bulmuşsun, ama dolanma gece-gündüzü değil yılı oluşturur."]},
- ac:"K oku Dünya’nın kendi ekseni etrafındaki dönmesidir; yaklaşık 24 saat sürer ve gece-gündüzü oluşturur. L oku Güneş çevresindeki dolanmadır.",
- ip:"Hangi ok Dünya’nın kendi çevresinde, hangisi Güneş’in çevresinde dönüyor?"},
-{id:"h1-3",h:"h1",z:2,
- kok:"Aşağıdakilerden hangisi Dünya’nın Güneş etrafında dolanmasının sonucudur?",
- sec:{A:"Bir yılın oluşması",B:"Gece ve gündüzün oluşması",C:"Güneş’in doğudan doğup batıdan batıyormuş gibi görünmesi",D:"Farklı yerlerde yerel saat farkı olması"},
- dogru:"A",
- not:{B:["donme-dolanma","Gece-gündüz Dünya’nın kendi çevresindeki dönmesinin sonucudur."],
-      C:["donme-dolanma","Güneş’in doğup batması, Dünya’nın dönmesinin bize öyle göstermesidir."],
-      D:["donme-dolanma","Yerel saat farkı da Dünya’nın dönmesinden doğar."]},
- ac:"Dünya Güneş etrafında yaklaşık 365 gün 6 saatte bir tur atar; bu süre bir yıldır. Diğer üç sonuç dönme hareketinden gelir.",
- ip:"Dolanma yaklaşık 365 gün sürer. Bu süre hangi zaman birimine denk geliyor?",
- kontrol:"365 gün 6 saat ve 24 saat ifadelerini ders kitabıyla karşılaştır."},
-{id:"h1-4",h:"h1",z:3,
- kok:"Dünya’nın hareketleriyle ilgili aşağıdaki ifadeler veriliyor.",
- ifadeler:["Dünya, kendi ekseni etrafında yaklaşık 24 saatte bir tam tur döner.","Dünya, Güneş etrafında yaklaşık 365 gün 6 saatte bir tam tur atar.","Dünya’nın Güneş etrafında dolanması gece ve gündüzün oluşmasına neden olur."],
- son:"Bu ifadelerden hangileri doğrudur?",
- sec:{A:"Yalnız I",B:"I ve II",C:"II ve III",D:"I, II ve III"},
- dogru:"B",
- not:{A:["bilgi-eksik","I doğru, ama II de doğru: dolanma yaklaşık 365 gün 6 saat sürer ve yılı oluşturur."],
-      C:["donme-dolanma","III yanlış: gece-gündüzü dolanma değil, dönme oluşturur. Ayrıca I de doğrudur."],
-      D:["donme-dolanma","III yanlış: gece-gündüzü dolanma değil, Dünya’nın kendi etrafında dönmesi oluşturur."]},
- ac:"I ve II doğrudur. III yanlıştır, çünkü gece ve gündüzü dönme hareketi oluşturur.",
- ip:"Her ifadede hangi hareketten söz edildiğine ve o hareketin ne kadar sürdüğüne bak."},
-/* ---- h2 ---- */
-{id:"h2-1",h:"h2",z:1,
- kok:"Dünya’nın dönme ekseniyle ilgili aşağıdakilerden hangisi doğrudur?",
- sec:{A:"Yörünge düzlemine diktir.",B:"Dik doğrultudan yaklaşık 23,5° eğiktir.",C:"Dünya Güneş etrafında dolanırken eğikliği sürekli değişir.",D:"Her zaman Güneş’e doğru bakar."},
- dogru:"B",
- not:{A:["eksen-dik","Eksen dik değildir; dik doğrultudan yaklaşık 23,5° eğiktir. Mevsimler bu eğiklik sayesinde oluşur."],
-      C:["egim-degisir","Eksen yıl boyunca aynı yöne bakacak biçimde eğik kalır; yön değiştirmez."],
-      D:["eksen-gunes","Eksen Güneş’i izlemez, sabit bir yöne bakar. Dünya yörüngede yer değiştirdiği için Kuzey Yarım Küre bazen Güneş’e doğru, bazen ters yöne eğik kalır."]},
- ac:"Dünya’nın dönme ekseni, yörünge düzleminin dik doğrultusundan yaklaşık 23,5° eğiktir.",
- ip:"Eksen dik olsaydı mevsim olur muydu? Eğikliğin derecesini hatırla.",
- kontrol:"Kitapta açı “yörünge düzlemiyle 66,5°” biçiminde de verilebilir; ikisi aynı şeydir. Ders kitabındaki ifadeyi kullan."},
-{id:"h2-2",h:"h2",z:2,
- kok:"Dünya’nın dönme ekseni eğik olmayıp yörünge düzlemine dik olsaydı aşağıdakilerden hangisi gerçekleşirdi?",
- sec:{A:"Mevsimler daha belirgin olurdu.",B:"Gece ile gündüz oluşmazdı.",C:"Yıl, 365 günden uzun sürerdi.",D:"Mevsimler oluşmazdı; bir yere gelen ışınların açısı yıl boyunca hep aynı kalırdı."},
- dogru:"D",
- not:{A:["eksen-dik","Tam tersi: eğiklik mevsimleri oluşturan etkenlerden biridir. Eğiklik olmasaydı mevsim farkı olmazdı."],
-      B:["donme-dolanma","Gece-gündüz dönmeden oluşur; eğiklikle ilgisi yoktur."],
-      C:["donme-dolanma","Yılın uzunluğu dolanma hareketine bağlıdır, eksen eğikliğine değil."]},
- ac:"Eğiklik, bir yere gelen ışınların açısının ve gündüz süresinin yıl boyunca değişmesini sağlar. Eksen dik olsaydı bunlar değişmez, mevsim oluşmazdı.",
- ip:"Bir yere gelen ışının açısının yıl içinde değişmesine ne sebep oluyor?"},
-{id:"h2-3",h:"h2",z:2,sekil:"yorunge",
- kok:"Şekilde Dünya’nın Güneş çevresindeki dört konumu (K, L, M, N) gösterilmiştir. Şekle bakarak Dünya’nın dönme ekseniyle ilgili aşağıdakilerden hangisi söylenebilir?",
- sec:{A:"Eksen, dolanma sırasında her konumda aynı yöne bakacak biçimde eğik kalır.",B:"Eksen eğikliğinin yönü, Güneş’e doğru olacak biçimde sürekli değişir.",C:"Eksenin eğiklik açısı K konumunda en fazla, M konumunda en azdır.",D:"Eksen, L ve N konumlarında yörünge düzlemine diktir."},
- dogru:"A",
- not:{B:["eksen-gunes","Şekilde eksen her konumda aynı yöne bakıyor. Yönü değişen eksen değil, Güneş’e göre konumudur."],
-      C:["egim-degisir","Eğiklik açısı dört konumda da aynıdır; değişen şey Dünya’nın Güneş’e göre konumudur."],
-      D:["eksen-dik","L ve N konumlarında da eksen eğiktir; hiçbir konumda dik değildir."]},
- ac:"Dört konumda da eksen aynı açıyla ve aynı yöne eğiktir. Mevsim farkı, eksenin değişmesinden değil Dünya’nın yörüngede yer değiştirmesinden gelir.",
- ip:"Dört Dünya’daki eksen çizgilerini yan yana karşılaştır: yönleri aynı mı?"},
-{id:"h2-4",h:"h2",z:3,
- kok:"Dünya’nın eksen eğikliğiyle ilgili aşağıdaki ifadeler veriliyor.",
- ifadeler:["Eksen eğik olduğu için bir yere gelen Güneş ışınlarının açısı yıl boyunca değişir.","Dünya Güneş etrafında dolanırken eksen hep aynı yöne bakacak biçimde eğik kalır.","Eksen eğikliği gece ve gündüzün oluşmasının nedenidir."],
- son:"Bu ifadelerden hangileri doğrudur?",
- sec:{A:"Yalnız I",B:"I ve III",C:"I ve II",D:"I, II ve III"},
- dogru:"C",
- not:{A:["bilgi-eksik","I doğru, ama II de doğru: eksenin yönü yıl boyu değişmez."],
-      B:["donme-dolanma","III yanlış: gece-gündüzü Dünya’nın dönmesi oluşturur, eğiklik değil. II ise doğrudur."],
-      D:["donme-dolanma","III yanlış: gece-gündüz, Dünya’nın dönmesinin sonucudur."]},
- ac:"I ve II doğrudur. Gece ve gündüz dönmeden oluşur; eksen eğikliği mevsimleri etkiler.",
- ip:"III’te eksen eğikliği ile dönmeyi karıştırıp karıştırmadığına bak."},
-/* ---- h3 ---- */
-{id:"h3-1",h:"h3",z:1,
- kok:"Kuzey Yarım Küre’de yaz aylarının daha sıcak olmasının temel nedeni aşağıdakilerden hangisidir?",
- sec:{A:"Dünya’nın Güneş’e daha çok yaklaşması",B:"Güneş’in yaz aylarında daha çok enerji yayması",C:"Güneş ışınlarının Kuzey Yarım Küre’ye daha dik açıyla gelmesi",D:"Dünya’nın dönme hızının artması"},
- dogru:"C",
- not:{A:["mesafe","Mevsimi uzaklık belirlemez. Kuzey Yarım Küre’de yaz yaşanırken Dünya, Güneş’ten uzak bir konumdadır (Temmuz başı). Asıl etken ışınların geliş açısıdır."],
-      B:["gunes-guc","Güneş’in yaydığı enerji yıl boyunca neredeyse aynıdır. Fark, enerjinin yüzeye geliş açısından doğar."],
-      D:["hiz","Dönme hızı yıl boyu hemen hemen aynıdır; mevsimlerle ilgisi yoktur."]},
- ac:"Yazın Güneş ışınları Kuzey Yarım Küre’ye daha dik gelir. Dik gelen ışınların enerjisi küçük bir alana düşer, o yüzey daha çok ısınır.",
- ip:"Isınmayı artıran şey Güneş’e uzaklık mı, ışının yüzeye geliş biçimi mi?",
- kontrol:"“Temmuz başında Dünya Güneş’ten en uzak” bilgisini ders kitabıyla kontrol et."},
-{id:"h3-2",h:"h3",z:1,sekil:"isin",
- kok:"Şekilde eşit genişlikte iki Güneş ışını demeti, K yüzeyine dik, L yüzeyine eğik gelmektedir. K ve L yüzeylerinin ısınmasıyla ilgili aşağıdakilerden hangisi doğrudur?",
- sec:{A:"K yüzeyinde birim yüzeye düşen enerji daha fazladır; K daha çok ısınır.",B:"L yüzeyinde birim yüzeye düşen enerji daha fazladır; L daha çok ısınır.",C:"Demetlerin genişliği eşit olduğu için iki yüzey de aynı ısınır.",D:"L yüzeyi, ışınlar Güneş’ten daha uzaktan geldiği için daha az ısınır."},
- dogru:"A",
- not:{B:["egik-cok","Eğik gelen demet daha geniş bir alana yayılır. Aynı enerji daha büyük alana bölündüğü için birim yüzeye daha az enerji düşer."],
-      C:["esit","Demet genişlikleri eşit, ama yüzeyde kapladıkları alan eşit değil: eğik demet daha uzun bir alana yayılır."],
-      D:["mesafe","Şekilde fark uzaklık değil, ışının geliş açısıdır. Asıl etken açıdır."]},
- ac:"Dik gelen demet küçük bir alanı aydınlatır, enerji yoğun düşer. Eğik gelen demet aynı enerjiyi daha geniş alana yayar.",
- ip:"Kırmızı çizgilerin uzunluğunu karşılaştır: aynı enerji hangisinde daha geniş alana yayılmış?"},
-{id:"h3-3",h:"h3",z:2,
- kok:"Aşağıdaki tabloda aynı anda K, L ve M şehirlerine gelen Güneş ışınlarının yatay yüzeyle yaptığı açı verilmiştir. Diğer koşullar aynıdır.",
- tablo:{b:["Şehir","Işınların yüzeyle yaptığı açı"],s:[["K","80°"],["L","60°"],["M","40°"]]},
- son:"Buna göre şehirlerin birim yüzeyinin aldığı ısı miktarı arasındaki ilişki nasıldır?",
- sec:{A:"K = L = M",B:"M > L > K",C:"L > K > M",D:"K > L > M"},
- dogru:"D",
- not:{A:["esit","Açılar farklı olduğu için aynı enerji farklı büyüklükte alana yayılır; ısınma eşit olmaz."],
-      B:["aci-ters","Sıralamayı ters kurmuşsun. Açı 90°’ye yaklaştıkça ışın daha dik gelir ve birim yüzeye düşen enerji artar."],
-      C:["aci-ters","K’nın açısı L’den büyük, yani K’ya ışınlar daha dik geliyor; K daha çok ısınır."]},
- ac:"Açı 90°’ye ne kadar yakınsa ışın o kadar diktir ve birim yüzeye düşen enerji o kadar fazladır. 80° > 60° > 40° olduğundan K > L > M.",
- ip:"90°, ışının yüzeye tam dik geldiği durumdur. Hangi şehrin açısı 90°’ye en yakın?"},
-{id:"h3-4",h:"h3",z:3,
- kok:"Dünya, Ocak ayının başında Güneş’e yılın en yakın konumundadır. Buna rağmen bu sırada Kuzey Yarım Küre’de kış yaşanır. Bu durum aşağıdakilerden hangisini gösterir?",
- sec:{A:"Güneş, Ocak ayında daha az enerji yayar.",B:"Mevsimleri belirleyen asıl etken Güneş’e olan uzaklık değil, Güneş ışınlarının geliş açısıdır.",C:"Güneş’e yaklaşmak, Kuzey Yarım Küre’nin daha az ısınmasına yol açar.",D:"Mevsimler uzaklığa göre belirlenir, ama Kuzey Yarım Küre bu kuralın dışındadır."},
- dogru:"B",
- not:{A:["gunes-guc","Güneş’in yaydığı enerji yıl boyunca neredeyse aynıdır. Kış, Kuzey Yarım Küre’ye ışınların eğik gelmesinden olur."],
-      C:["mesafe-ters","Yaklaşmak ısınmayı azaltmaz. Uzaklık farkı küçüktür ve mevsimi belirlemez; belirleyici olan ışın açısıdır."],
-      D:["mesafe","Böyle bir istisna yoktur. Aynı sırada Güney Yarım Küre’de yaz yaşanır; mevsimi uzaklık değil ışın açısı belirler."]},
- ac:"Dünya Güneş’e en yakınken bile Kuzey’de kış olması, mevsimi uzaklığın belirlemediğini gösterir. Belirleyici olan ışınların geliş açısıdır.",
- ip:"Mesafe mevsimi belirleseydi, Dünya Güneş’e en yakınken Kuzey’de hava nasıl olurdu?",
- kontrol:"“Ocak başında Dünya Güneş’e en yakın” bilgisi 8. sınıf kitabındaki ifadeyle aynı mı, kontrol et."},
-/* ---- h4 ---- */
-{id:"h4-1",h:"h4",z:1,
- kok:"Kuzey Yarım Küre’de gündüzün en uzun, gecenin en kısa olduğu tarih aşağıdakilerden hangisidir?",
- sec:{A:"21 Mart",B:"21 Haziran",C:"23 Eylül",D:"21 Aralık"},
- dogru:"B",
- not:{A:["ekinoks-uzun","21 Mart ekinokstur; gece ile gündüz yaklaşık eşittir, en uzun gündüz değildir."],
-      C:["ekinoks-uzun","23 Eylül de ekinokstur; gece ile gündüz yaklaşık eşittir."],
-      D:["ters","21 Aralık’ta Kuzey Yarım Küre’de gündüz en kısa, gece en uzundur. Yaz ve kış gün dönümlerini karıştırmışsın."]},
- ac:"21 Haziran’da Kuzey Yarım Küre Güneş’e doğru en çok eğiktir; gündüz yılın en uzun, gece en kısa olur.",
- ip:"Kuzey’de yaz mevsiminin başladığı tarihi düşün."},
-{id:"h4-2",h:"h4",z:2,
- kok:"21 Mart ve 23 Eylül’de Dünya’nın her yerinde gece ve gündüz süreleri eşit olur. Güneş ışınları bu tarihlerde nereye dik gelir?",
- sec:{A:"Yengeç Dönencesi’ne",B:"Dünya’nın her yerine",C:"Kutuplara",D:"Ekvator’a"},
- dogru:"D",
- not:{A:["donence-karisik","Yengeç Dönencesi’ne ışınlar 21 Haziran’da dik gelir."],
-      B:["ekinoks-her-yer","Gece-gündüz eşit olması, ışınların her yere dik geldiği anlamına gelmez. Dünya küre biçimindedir; ışınlar aynı anda yalnız bir paralele dik gelir."],
-      C:["kutup","Kutuplara ışınlar hiçbir zaman dik gelmez; en çok dönencelere kadar iner."]},
- ac:"Ekinokslarda (21 Mart, 23 Eylül) Güneş ışınları Ekvator’a dik gelir. Gece-gündüz eşitliği ışının dik geldiği yerden ayrı bir olaydır.",
- ip:"İki ekinokstan birinde Güneş tam tepemizde ise, en sıcak yerde olduğumuzu düşün: Hangi paralel?",
- kontrol:"“Dünya’nın her yerinde eşit” ifadesi kutup bölgelerinde küçük sapmalar için basitleştirilmiştir; kitabın ifadesine uydur."},
-{id:"h4-3",h:"h4",z:3,sekil:"yorunge",
- kok:"Şekilde Dünya’nın Güneş çevresindeki dört konumu gösterilmiştir. Dünya’nın dönme ekseni her konumda aynı yöne eğiktir; kırmızı nokta Kuzey Kutbu’nu gösterir. Kuzey Yarım Küre’de 21 Haziran’da yaşananlar K konumuna aittir.",
- son:"Dünya M konumundayken Kuzey Yarım Küre için aşağıdakilerden hangisi doğrudur?",
- sec:{A:"Gündüz süresi yılın en kısa değerindedir.",B:"Gündüz süresi yılın en uzun değerindedir.",C:"Gece ve gündüz süreleri eşittir.",D:"Güneş ışınları Yengeç Dönencesi’ne diktir."},
- dogru:"A",
- not:{B:["ters","Bu K konumunun özelliği. M’de Kuzey Kutbu Güneş’ten uzağa eğik, bu yüzden gündüz kısadır."],
-      C:["ekinoks","Eşitlik için eksenin Güneş’e yan durması gerekir; M’de Kuzey Kutbu Güneş’in tersine eğik."],
-      D:["donence-karisik","Yengeç Dönencesi’ne ışınlar 21 Haziran’da (K konumu) dik gelir. M konumunda ışınlar Oğlak Dönencesi’ne dik gelir."]},
- ac:"M konumunda Kuzey Kutbu Güneş’ten uzağa eğiktir; Kuzey Yarım Küre’de gündüz en kısa, gece en uzundur (21 Aralık).",
- ip:"M’de kırmızı nokta Güneş’e mi dönük, uzağa mı? K’yle karşılaştır.",
- kontrol:"Mart/Eylül konumları (L, N) bilerek sorulmadı. K=Haziran, M=Aralık yalnız eksenin Güneş’e göre yönünden çıkar."},
-{id:"h4-4",h:"h4",z:2,
- kok:"21 Haziran tarihiyle ilgili aşağıdaki ifadeler veriliyor.",
- ifadeler:["Türkiye’de gündüz, yılın en uzun değerindedir.","Güney Yarım Küre’de kış mevsimi başlar.","Güneş ışınları Ekvator’a dik gelir."],
- son:"Bu ifadelerden hangileri doğrudur?",
- sec:{A:"Yalnız I",B:"I ve III",C:"I ve II",D:"I, II ve III"},
- dogru:"C",
- not:{A:["ayni-anda","II de doğru: Kuzey’de yaz başlarken Güney Yarım Küre’de kış başlar."],
-      B:["donence-karisik","III yanlış: 21 Haziran’da ışınlar Yengeç Dönencesi’ne dik gelir. Ekvator’a ekinokslarda dik gelir."],
-      D:["donence-karisik","III yanlış: 21 Haziran’da ışınlar Ekvator’a değil, Yengeç Dönencesi’ne dik gelir."]},
- ac:"I ve II doğrudur. 21 Haziran’da ışınlar Yengeç Dönencesi’ne dik gelir; Ekvator’a dik gelmesi ekinokslarda olur.",
- ip:"III’ün hangi tarihlere ait olduğunu hatırla: Ekvator’a ne zaman dik?"},
-/* ---- h5 ---- */
-{id:"h5-1",h:"h5",z:1,
- kok:"Türkiye’de yaz mevsimi yaşanırken Avustralya’da hangi mevsim yaşanır? (Avustralya Güney Yarım Küre’dedir.)",
- sec:{A:"Yaz",B:"İlkbahar",C:"Kış",D:"Avustralya’da mevsim yaşanmaz."},
- dogru:"C",
- not:{A:["ayni-anda","Mevsimler iki yarım kürede aynı anda aynı olmaz. Kuzey’de yaz iken Güney’de kış yaşanır."],
-      B:["ayni-anda","Aynı mevsimlere yakın düşünmüşsün; oysa yarım küreler zıt mevsimdedir: Kuzey’de yaz iken Güney’de kış olur."],
-      D:["mevsim-yok","Avustralya’da da mevsimler yaşanır, yalnız Türkiye’dekinin tersidir."]},
- ac:"Kuzey Yarım Küre Güneş’e doğru eğikken Güney Yarım Küre ters yöne eğiktir. Bu yüzden Türkiye’de yaz iken Avustralya’da kış yaşanır.",
- ip:"Biri Kuzey, biri Güney Yarım Küre’de. İkisi aynı anda Güneş’e doğru eğik olabilir mi?"},
-{id:"h5-2",h:"h5",z:2,
- kok:"Dünya’da mevsimlerle ilgili aşağıdakilerden hangisi doğrudur?",
- sec:{A:"Bütün Dünya’da aynı anda aynı mevsim yaşanır.",B:"Kuzey ve Güney yarım kürelerde aynı anda zıt mevsimler yaşanır.",C:"Güney Yarım Küre’de mevsimler hiç yaşanmaz.",D:"Hangi yarım kürede hangi mevsimin yaşanacağını Güneş’e uzaklık belirler."},
- dogru:"B",
- not:{A:["ayni-anda","Dünya küre biçimli ve eksen eğiktir; iki yarım küre Güneş’ten farklı biçimde ışık alır, bu yüzden mevsimler zıttır."],
-      C:["mevsim-yok","Güney Yarım Küre’de de dört mevsim yaşanır; yalnız Kuzey’in tersidir."],
-      D:["mesafe","İki yarım küre Güneş’e hemen hemen aynı uzaklıktadır. Fark, ışınların geliş açısından doğar."]},
- ac:"Bir yarım küre Güneş’e doğru eğikken diğeri ters yöne eğiktir. Bu yüzden mevsimler zıt yaşanır.",
- ip:"Tek bir Dünya, tek bir eğik eksen var. İki yarım küre aynı yöne mi eğik?"},
-{id:"h5-3",h:"h5",z:2,
- kok:"Aşağıdaki tabloda Ankara (Kuzey Yarım Küre) ve Sidney (Güney Yarım Küre) için mevsim başlangıçları gösterilmiştir. I, II ve III ile gösterilen yerler boştur.",
- tablo:{b:["Tarih","Ankara","Sidney"],s:[["21 Mart","İlkbahar başlar","I"],["21 Haziran","Yaz başlar","II"],["21 Aralık","III","Yaz başlar"]]},
- son:"I, II ve III yerlerine sırasıyla aşağıdakilerden hangisi yazılmalıdır?",
- sec:{A:"Sonbahar başlar – Kış başlar – Kış başlar",B:"İlkbahar başlar – Yaz başlar – Kış başlar",C:"Sonbahar başlar – Yaz başlar – Kış başlar",D:"Sonbahar başlar – Kış başlar – Yaz başlar"},
- dogru:"A",
- not:{B:["ayni-anda","Sidney’i Ankara ile aynı mevsimde sanmışsın. Güney Yarım Küre’de mevsimler zıttır: Mart’ta sonbahar, Haziran’da kış başlar."],
-      C:["ayni-anda","I’i doğru bulmuşsun, ama II yanlış: 21 Haziran’da Ankara’da yaz başlarken Sidney’de kış başlar."],
-      D:["ayni-anda","III yanlış: Sidney’de 21 Aralık’ta yaz başlıyorsa, Ankara’da aynı gün kış başlar."]},
- ac:"Güney Yarım Küre Kuzey’in tersidir: 21 Mart’ta Sidney’de sonbahar, 21 Haziran’da kış başlar. 21 Aralık’ta Sidney’de yaz başlıyorsa Ankara’da kış başlar.",
- ip:"Her satırda Ankara ve Sidney’in mevsimleri birbirinin zıddı olmalı."},
-{id:"h5-4",h:"h5",z:3,
- kok:"21 Haziran’da Dünya’daki durumlarla ilgili aşağıdaki ifadeler veriliyor.",
- ifadeler:["Türkiye’de yaz başlarken Arjantin’de kış başlar.","İki yarım kürede de gündüz süreleri aynıdır.","Kuzey Yarım Küre’de gündüz uzunken Güney Yarım Küre’de gece daha uzundur."],
- son:"Bu ifadelerden hangileri doğrudur?",
- sec:{A:"Yalnız I",B:"I ve II",C:"I ve III",D:"II ve III"},
- dogru:"C",
- not:{A:["bilgi-eksik","I doğru, ama III de doğru: Kuzey’de gündüz uzunken Güney’de gece daha uzundur."],
-      B:["ayni-anda","II yanlış: iki yarım küre farklı ışık aldığı için gündüz süreleri zıttır, aynı değildir."],
-      D:["ayni-anda","II yanlış: iki yarım kürede gündüz süreleri aynı değildir. III ise doğrudur."]},
- ac:"I ve III doğrudur. Kuzey Yarım Küre Güneş’e doğru eğikken Güney ters yöne eğiktir; orada kış başlar ve gece gündüzden uzundur.",
- ip:"II’de iki yarım küre aynı mı ışık alıyor? Şekli gözünün önüne getir."},
-/* ---- h6 ---- */
-{id:"h6-1",h:"h6",z:1,
- kok:"Aşağıdakilerden hangisi bir iklim özelliğine örnektir?",
- sec:{A:"Dün akşam İstanbul’da yağmur yağdı.",B:"Bu sabah hava sisli.",C:"Akdeniz kıyılarında yazlar sıcak ve kurak, kışlar ılık ve yağışlıdır.",D:"Bugün rüzgâr kuzeyden esiyor."},
- dogru:"C",
- not:{A:["gun-iklim","Bir günlük olay hava olayıdır. İklim, uzun yıllar boyunca görülen genel durumdur."],
-      B:["gun-iklim","Bir sabahın havası hava olayıdır; iklim değildir."],
-      D:["gun-iklim","Bugünkü rüzgâr hava olayıdır. İklim için uzun yılların ortalaması gerekir."]},
- ac:"İklim, geniş bir alanda uzun yıllar boyunca gözlenen hava olaylarının ortalamasıdır. Diğer şıklar kısa süreli hava olaylarıdır.",
- ip:"Hangi cümle “genelde, her yıl” anlamı taşıyor?"},
-{id:"h6-2",h:"h6",z:2,
- kok:"Aşağıdaki ifadeler veriliyor.",
- ifadeler:["Dün Rize’de metrekareye 30 kg yağış düştü.","Karadeniz kıyılarında her mevsim yağış görülür.","Bu sabah Ankara’da sıcaklık 5 °C ölçüldü."],
- son:"Bu ifadelerden hangileri hava olayına örnektir?",
- sec:{A:"Yalnız II",B:"I ve II",C:"II ve III",D:"I ve III"},
- dogru:"D",
- not:{A:["gun-iklim","II iklim özelliğidir; hava olayı ise I ve III gibi kısa süreli ve dar alandaki durumlardır."],
-      B:["gun-iklim","II uzun yıllara ait bir genellemedir, yani iklimdir. III ise bir sabahın ölçümüdür, hava olayıdır."],
-      C:["gun-iklim","II iklimdir; hava olayı değildir. I ise “dün” diyerek tek bir günü anlatır, hava olayıdır."]},
- ac:"Hava olayı kısa süreli ve dar alanlıdır: I (dün, Rize) ve III (bu sabah, Ankara). II ise uzun yılların genel durumudur, iklimdir.",
- ip:"“Dün” ve “bu sabah” gibi kelimeler kısa süreli olayı gösterir."},
-{id:"h6-3",h:"h6",z:2,sekil:"hafta",
- kok:"Grafikte bir şehirde bir haftalık günlük en yüksek sıcaklıklar gösterilmiştir. Bu grafikle ilgili aşağıdakilerden hangisi doğrudur?",
- sec:{A:"Şehrin iklimi, bu bir haftalık ölçümle kesin olarak belirlenir.",B:"Grafik hava durumunu gösterir; iklim için uzun yıllar boyunca ölçüm gerekir.",C:"Grafik, Türkiye’nin iklimini gösterir.",D:"Haftalık ortalama sıcaklık, o şehrin iklim özelliğidir."},
- dogru:"B",
- not:{A:["gun-iklim","Bir hafta çok kısa bir süredir. İklim için uzun yıllar boyunca ölçüm gerekir."],
-      C:["dar-genis","Tek bir şehir dar bir alandır. İklim geniş bir alan ve uzun yıl ister."],
-      D:["gun-iklim","Bir haftanın ortalaması iklim özelliği olmaz; yıllarca tekrar eden genel durum iklimdir."]},
- ac:"Bir şehirde bir hafta süren ölçüm hem kısa süreli hem dar alanlıdır; bu hava durumudur. İklim için uzun yıllar ve geniş alan gerekir.",
- ip:"İklim için kaç gün yeter, yoksa yıllar mı gerekir?"},
-{id:"h6-4",h:"h6",z:3,sekil:"iklim",
- kok:"Grafikte bir şehrin uzun yıllar boyunca ölçülen aylık ortalama yağış (çubuk) ve sıcaklık (çizgi) değerleri verilmiştir. Bu grafiğe göre şehrin iklimi aşağıdakilerden hangisi gibidir?",
- sec:{A:"Yazları sıcak ve kurak, kışları ılık ve yağışlıdır.",B:"Her mevsim yağışlı ve ılıktır.",C:"Yazları serin ve yağışlı, kışları soğuktur.",D:"Yağış ve sıcaklık yıl boyunca neredeyse hiç değişmez."},
- dogru:"A",
- not:{B:["grafik-yanlis","Çubuklara bak: yaz aylarında yağış çok azdır, yani her mevsim yağışlı değildir."],
-      C:["grafik-yanlis","Çizgiye bak: yaz aylarında sıcaklık en yüksektir, serin değil."],
-      D:["grafik-yanlis","Çubukların ve çizginin yüksekliği aydan aya belirgin biçimde değişiyor."]},
- ac:"Temmuz–Ağustos’ta sıcaklık en yüksek, yağış en düşüktür; Aralık–Ocak’ta yağış en yüksek, sıcaklık düşüktür. Bu bir yazı sıcak-kurak, kışı ılık-yağışlı iklimdir.",
- ip:"Önce yaz aylarındaki (T, A) çubuğa ve çizgiye bak, sonra kış aylarına.",
- kontrol:"Grafikteki değerler uydurma örnektir; gerçek bir şehrin verisi değildir."},
-/* ---- h7 ---- */
-{id:"h7-1",h:"h7",z:1,
- kok:"Rüzgâr hangi yönde eser?",
- sec:{A:"Alçak basınç alanından yüksek basınç alanına",B:"Yüksek basınç alanından alçak basınç alanına",C:"Her zaman denizden karaya doğru",D:"Basınçları eşit olan iki bölge arasında"},
- dogru:"B",
- not:{A:["ruzgar-ters","Yönü ters kurmuşsun. Hava, basıncın yüksek olduğu yerden alçak olduğu yere akar."],
-      C:["deniz-kara-sabit","Yön basınç farkına göre değişir. Gündüz denizden karaya, gece karadan denize esebilir."],
-      D:["esit-basinc","Basınç farkı yoksa hava hareket etmez; rüzgâr basınç farkından doğar."]},
- ac:"Rüzgâr, havanın yüksek basınçtan alçak basınca doğru hareketidir.",
- ip:"Sıkıştırılmış bir balonu açınca hava nereye doğru çıkar?"},
-{id:"h7-2",h:"h7",z:2,
- kok:"Aşağıdakilerden hangisi rüzgârın oluşumunu doğru anlatır?",
- sec:{A:"Sıcaklık farkı basınç farkını doğurur; hava alçak basınçtan yüksek basınca akar ve rüzgâr oluşur.",B:"Basınç farkı sıcaklık farkını doğurur; hava yüksek basınçtan alçak basınca akar ve rüzgâr oluşur.",C:"Rüzgâr esince sıcaklık farkı ve basınç farkı oluşur; hava yüksek basınçtan alçak basınca akar.",D:"Sıcaklık farkı basınç farkını doğurur; hava yüksek basınçtan alçak basınca akar ve rüzgâr oluşur."},
- dogru:"D",
- not:{A:["ruzgar-ters","Sıralama doğru, ama yön ters: hava yüksek basınçtan alçak basınca akar."],
-      B:["sira","Yön doğru, ama sıra ters: önce sıcaklık farkı olur, ısınan hava yükselip basınç farkını doğurur."],
-      C:["sira","Rüzgâr sebep değil sonuçtur; sıcaklık ve basınç farkı rüzgârdan önce gelir."]},
- ac:"Yeryüzü eşit ısınmaz (sıcaklık farkı) → basınç farkı oluşur → hava yüksek basınçtan alçak basınca akar (rüzgâr).",
- ip:"İki şeye bak: sıra (rüzgâr en sonda mı?) ve yön (hava nereden nereye akar?)."},
-{id:"h7-3",h:"h7",z:2,sekil:"meltem",
- kok:"Yaz günü öğleden sonra bir kıyıda deniz yüzeyi 22 °C, kara yüzeyi 32 °C ölçülmüştür (şekil). Bu sırada rüzgâr hangi yönde eser?",
- sec:{A:"L’den K’ye (karadan denize)",B:"Rüzgâr oluşmaz; kıyıda hava hareketsiz kalır.",C:"K’den L’ye (denizden karaya)",D:"Yalnız yukarı yönde eser; yatay rüzgâr oluşmaz."},
- dogru:"C",
- not:{A:["ruzgar-ters","Kara daha çok ısındı; havası yükselir ve orada basınç düşer (alçak basınç). Rüzgâr yüksek basınçtan (deniz) alçak basınca (kara) eser."],
-      B:["ruzgar-yok","İki yer arasında sıcaklık farkı var, bu da basınç farkı doğurur; basınç farkı rüzgâr demektir."],
-      D:["ruzgar-yok","Basınç farkı yatay rüzgâr oluşturur; bu yüzden denizden karaya doğru yatay rüzgâr eser."]},
- ac:"Kara daha çok ısınır; havası yükselir, kara üzerinde alçak basınç oluşur. Denizin üstündeki yüksek basınçtan karadaki alçak basınca doğru rüzgâr eser (deniz meltemi).",
- ip:"Hangi yer daha sıcak? Sıcak yerde basınç yüksek mi alçak mı olur?"},
-{id:"h7-4",h:"h7",z:3,sekil:"basinc",
- kok:"Şekilde eşit aralıklarla yerleştirilmiş K, L ve M noktalarında ölçülen basınç değerleri verilmiştir.",
- son:"Buna göre aşağıdakilerden hangisi doğrudur?",
- sec:{A:"Rüzgâr M’den K’ye doğru eser.",B:"L ile M arasındaki rüzgâr, K ile L arasındakinden daha hızlıdır.",C:"K ile L arasındaki rüzgâr daha hızlıdır, çünkü basınç orada daha yüksektir.",D:"K–L ve L–M arasında rüzgâr hızı eşittir."},
- dogru:"B",
- not:{A:["ruzgar-ters","M’nin basıncı en düşük; rüzgâr yüksek basınçtan (K) alçak basınca (M) eser, yani K’den M’ye."],
-      C:["fark-karisik","Hızı basıncın kendisi değil, iki nokta arasındaki basınç farkı belirler. K–L farkı 8, L–M farkı 16 hPa’dır."],
-      D:["esit","K–L arası fark 8, L–M arası fark 16 hPa. Farklar eşit olmadığı için hızlar da eşit olmaz."]},
- ac:"K–L farkı 1024−1016 = 8 hPa, L–M farkı 1016−1000 = 16 hPa. Aralıklar eşit olduğundan, basınç farkı büyük olan L–M arasında rüzgâr daha hızlıdır.",
- ip:"İki nokta arasındaki farkı bul (büyük sayıdan küçüğü çıkar). Fark büyüdükçe rüzgâr nasıl olur?",
- kontrol:"“Basınç farkı arttıkça rüzgâr hızı artar” 8. sınıf kazanımı kapsamında mı, kontrol et."},
-/* ---- h8 ---- */
-{id:"h8-1",h:"h8",z:1,
- kok:"Bir bölgenin sıcaklık ve yağış değerlerini uzun yıllar boyunca inceleyerek iklim tipini belirleyen bilim insanı aşağıdakilerden hangisidir?",
- sec:{A:"Meteorolog",B:"İklim bilimci (klimatolog)",C:"Jeolog",D:"Astronom"},
- dogru:"B",
- not:{A:["meteo-iklim","Meteorolog kısa süreli hava olaylarını izler ve hava tahmini yapar. Uzun yıllık iklim incelemesi iklim biliminin işidir."],
-      C:["meslek","Jeolog yer kabuğunu ve kayaçları inceler; iklimi değil."],
-      D:["meslek","Astronom gök cisimlerini inceler; yeryüzünün iklimini değil."]},
- ac:"İklim bilimi (klimatoloji) uzun yıllara ait hava olaylarının ortalamasını inceler; bu işi yapan kişiye iklim bilimci denir.",
- ip:"“Uzun yıllar boyunca” ifadesi iklimi mi, günlük havayı mı anlatır?"},
-{id:"h8-2",h:"h8",z:2,
- kok:"Aşağıdaki çalışmalardan hangisi bir meteorologun görevidir?",
- sec:{A:"Bir bölgenin son 40 yıllık sıcaklık ortalamalarına bakarak iklim tipini belirlemek",B:"Binlerce yıl önceki iklimleri buzul örneklerinden incelemek",C:"Önümüzdeki günler için yağış ve sıcaklık tahmini hazırlamak",D:"Yüzyıllar boyunca değişen iklim kuşaklarını haritalamak"},
- dogru:"C",
- not:{A:["meteo-iklim","Uzun yıllık ortalamalarla iklim tipi belirlemek iklim biliminin (klimatoloji) işidir."],
-      B:["meteo-iklim","Geçmiş iklimleri incelemek iklim biliminin işidir; meteorolog kısa süreli hava olayları ve tahmin üzerinde çalışır."],
-      D:["meteo-iklim","Uzun yıllar boyunca değişen iklimleri haritalamak iklim bilimcinin işidir."]},
- ac:"Meteoroloji atmosferdeki kısa süreli hava olaylarını izler ve hava tahmini yapar. Diğer çalışmalar uzun yıllara ait iklim incelemeleridir.",
- ip:"Meteorolog “yarın hava nasıl olacak?” sorusuna mı bakar, “yüzyıllık iklim”e mi?",
- kontrol:"Modern meteoroloji iklimle de ilgilenir; ders kitabındaki ayrım basitleştirilmiş olabilir. Kitabın tanımına uydur."},
-{id:"h8-3",h:"h8",z:3,
- kok:"İklim bilimi ve meteorolojiyle ilgili aşağıdaki ifadeler veriliyor.",
- ifadeler:["İklim bilimi, geniş alanlarda uzun yıllar boyunca görülen hava olaylarının ortalamasını inceler.","Meteoroloji, kısa süreli hava olaylarını izler ve hava tahmini yapar.","Meteorologlar bir bölgenin iklim tipini yalnız bir günlük ölçümle belirler."],
- son:"Bu ifadelerden hangileri doğrudur?",
- sec:{A:"Yalnız I",B:"I ve III",C:"II ve III",D:"I ve II"},
- dogru:"D",
- not:{A:["bilgi-eksik","I doğru, ama II de doğru: meteoroloji kısa süreli olayları ve hava tahminini ele alır."],
-      B:["meteo-iklim","III yanlış: iklim tipi bir günlük ölçümle değil, uzun yıllık verilerle belirlenir."],
-      C:["meteo-iklim","III yanlış: bir günlük ölçüm hava durumudur, iklim değildir. I de doğrudur."]},
- ac:"I ve II doğrudur. III yanlıştır, çünkü bir günlük ölçüm iklim tipini belirlemeye yetmez.",
- ip:"III’te “bir günlük” ifadesi iklim için yeterli mi?"},
-{id:"h8-4",h:"h8",z:2,
- kok:"Ayşe, bir şehrin son 40 yılın Temmuz ayı sıcaklık ortalamasını (27 °C) inceliyor. Can ise aynı şehir için yarınki sıcaklığı (36 °C) ve sağanak ihtimalini hesaplıyor.",
- son:"Ayşe ve Can’ın meslekleri aşağıdakilerden hangisinde doğru eşleştirilmiştir?",
- sec:{A:"Ayşe: iklim bilimci – Can: meteorolog",B:"Ayşe: meteorolog – Can: iklim bilimci",C:"İkisi de meteorolog",D:"İkisi de iklim bilimci"},
- dogru:"A",
- not:{B:["meteo-iklim","Meslekleri ters eşleştirmişsin. Uzun yılların ortalamasını inceleyen iklim bilimci, yarınki durumu tahmin eden meteorologdur."],
-      C:["meteo-iklim","Ayşe uzun yılların ortalamasına bakıyor; bu iklim biliminin işidir."],
-      D:["meteo-iklim","Can yarın için hava tahmini yapıyor; bu meteorolojinin işidir."]},
- ac:"Ayşe uzun yıllık ortalamayı inceliyor (iklim bilimci), Can kısa süreli hava tahmini yapıyor (meteorolog).",
- ip:"Hangisi “40 yıl”a, hangisi “yarın”a bakıyor?"}
+{"id":"h1-1","h":"h1","z":1,"kok":"Bir günde gece ve gündüzün oluşmasının nedeni aşağıdakilerden hangisidir?","sec":{"A":"Dünya’nın kendi ekseni etrafında dönmesi","B":"Güneş’in Dünya etrafında dönmesi","C":"Ay’ın Dünya etrafında dolanması","D":"Dünya’nın Güneş etrafında dolanması"},"dogru":"A","not":{"B":["gunes-doner","Güneş, Dünya’nın etrafında dönmez. Güneş’in gökyüzünde hareket ediyormuş gibi görünmesi, Dünya’nın dönmesinin sonucudur."],"C":["ay-gece","Ay gece-gündüzü oluşturmaz. Gece ve gündüz, Dünya dönerken Güneş’e bakan yüzün değişmesiyle olur."],"D":["donme-dolanma","Gece-gündüzü dolanma sanıyorsun. Dolanma yılı oluşturur; gece-gündüzü Dünya’nın kendi ekseni etrafındaki dönmesi oluşturur."]},"ac":"Dünya kendi ekseni etrafında yaklaşık 24 saatte bir tur döner. Güneş’e bakan yüz gündüz, bakmayan yüz gece olur.","ip":"Bir günün kaç saat olduğunu düşün. Dünya hangi hareketini yaklaşık 24 saatte tamamlar?"},
+{"id":"h1-2","h":"h1","z":2,"sekil":"donme","kok":"Şekilde Dünya’nın iki hareketi K ve L okları ile gösterilmiştir. Bu hareketlerle ilgili aşağıdakilerden hangisi doğrudur?","sec":{"A":"K dönmeyi gösterir ve gece ile gündüzü oluşturur.","B":"L dönmeyi gösterir ve gece ile gündüzü oluşturur.","C":"K dolanmayı gösterir ve yılı oluşturur.","D":"L dolanmayı gösterir ve gece ile gündüzü oluşturur."},"dogru":"A","not":{"B":["donme-dolanma","L oku Güneş çevresindeki dolanmayı gösterir. Gece-gündüzü oluşturan hareket Dünya’nın kendi çevresindeki dönmesidir (K)."],"C":["donme-dolanma","K oku Dünya’nın kendi çevresindeki dönmesini gösterir. Güneş çevresindeki dolanma L okudur."],"D":["donme-dolanma","L’nin dolanma olduğunu doğru bulmuşsun, ama dolanma gece-gündüzü değil yılı oluşturur."]},"ac":"K oku Dünya’nın kendi ekseni etrafındaki dönmesidir; yaklaşık 24 saat sürer ve gece-gündüzü oluşturur. L oku Güneş çevresindeki dolanmadır.","ip":"Hangi ok Dünya’nın kendi çevresinde, hangisi Güneş’in çevresinde dönüyor?"},
+{"id":"h1-3","h":"h1","z":2,"kok":"Aşağıdakilerden hangisi Dünya’nın Güneş etrafında dolanmasının sonucudur?","sec":{"A":"Gece ve gündüzün oluşması","B":"Bir yılın oluşması","C":"Farklı yerlerde yerel saat farkı olması","D":"Güneş’in doğudan doğup batıdan batıyormuş gibi görünmesi"},"dogru":"B","not":{"A":["donme-dolanma","Gece-gündüz Dünya’nın kendi çevresindeki dönmesinin sonucudur."],"C":["donme-dolanma","Yerel saat farkı da Dünya’nın dönmesinden doğar."],"D":["donme-dolanma","Güneş’in doğup batması, Dünya’nın dönmesinin bize öyle göstermesidir."]},"ac":"Dünya Güneş etrafında yaklaşık 365 gün 6 saatte bir tur atar; bu süre bir yıldır. Diğer üç sonuç dönme hareketinden gelir.","ip":"Dolanma yaklaşık 365 gün sürer. Bu süre hangi zaman birimine denk geliyor?","kontrol":"365 gün 6 saat ve 24 saat ifadelerini ders kitabıyla karşılaştır."},
+{"id":"h1-4","h":"h1","z":3,"kok":"Dünya’nın hareketleriyle ilgili aşağıdaki ifadeler veriliyor.","ifadeler":["Dünya, kendi ekseni etrafında yaklaşık 24 saatte bir tam tur döner.","Dünya, Güneş etrafında yaklaşık 365 gün 6 saatte bir tam tur atar.","Dünya’nın Güneş etrafında dolanması gece ve gündüzün oluşmasına neden olur."],"son":"Bu ifadelerden hangileri doğrudur?","sec":{"A":"Yalnız I","B":"I ve II","C":"II ve III","D":"I, II ve III"},"dogru":"B","not":{"A":["bilgi-eksik","I doğru, ama II de doğru: dolanma yaklaşık 365 gün 6 saat sürer ve yılı oluşturur."],"C":["donme-dolanma","III yanlış: gece-gündüzü dolanma değil, dönme oluşturur. Ayrıca I de doğrudur."],"D":["donme-dolanma","III yanlış: gece-gündüzü dolanma değil, Dünya’nın kendi etrafında dönmesi oluşturur."]},"ac":"I ve II doğrudur. III yanlıştır, çünkü gece ve gündüzü dönme hareketi oluşturur.","ip":"Her ifadede hangi hareketten söz edildiğine ve o hareketin ne kadar sürdüğüne bak."},
+{"id":"h2-1","h":"h2","z":1,"kok":"Dünya’nın dönme ekseniyle ilgili aşağıdakilerden hangisi doğrudur?","sec":{"A":"Her zaman Güneş’e doğru bakar.","B":"Dünya Güneş etrafında dolanırken eğikliği sürekli değişir.","C":"Yörünge düzlemine diktir.","D":"Dik doğrultudan yaklaşık 23,5° eğiktir."},"dogru":"D","not":{"A":["eksen-gunes","Eksen Güneş’i izlemez, sabit bir yöne bakar. Dünya yörüngede yer değiştirdiği için Kuzey Yarım Küre bazen Güneş’e doğru, bazen ters yöne eğik kalır."],"B":["egim-degisir","Eksen yıl boyunca aynı yöne bakacak biçimde eğik kalır; yön değiştirmez."],"C":["eksen-dik","Eksen dik değildir; dik doğrultudan yaklaşık 23,5° eğiktir. Mevsimler bu eğiklik sayesinde oluşur."]},"ac":"Dünya’nın dönme ekseni, yörünge düzleminin dik doğrultusundan yaklaşık 23,5° eğiktir.","ip":"Eksen dik olsaydı mevsim olur muydu? Eğikliğin derecesini hatırla.","kontrol":"Kitapta açı “yörünge düzlemiyle 66,5°” biçiminde de verilebilir; ikisi aynı şeydir. Ders kitabındaki ifadeyi kullan."},
+{"id":"h2-2","h":"h2","z":2,"kok":"Dünya’nın dönme ekseni eğik olmayıp yörünge düzlemine dik olsaydı aşağıdakilerden hangisi gerçekleşirdi?","sec":{"A":"Mevsimler oluşmazdı; bir yere gelen ışınların açısı yıl boyunca hep aynı kalırdı.","B":"Yıl, 365 günden uzun sürerdi.","C":"Gece ile gündüz oluşmazdı.","D":"Mevsimler daha belirgin olurdu."},"dogru":"A","not":{"B":["donme-dolanma","Yılın uzunluğu dolanma hareketine bağlıdır, eksen eğikliğine değil."],"C":["donme-dolanma","Gece-gündüz dönmeden oluşur; eğiklikle ilgisi yoktur."],"D":["eksen-dik","Tam tersi: eğiklik mevsimleri oluşturan etkenlerden biridir. Eğiklik olmasaydı mevsim farkı olmazdı."]},"ac":"Eğiklik, bir yere gelen ışınların açısının ve gündüz süresinin yıl boyunca değişmesini sağlar. Eksen dik olsaydı bunlar değişmez, mevsim oluşmazdı.","ip":"Bir yere gelen ışının açısının yıl içinde değişmesine ne sebep oluyor?"},
+{"id":"h2-3","h":"h2","z":2,"sekil":"yorunge","kok":"Şekilde Dünya’nın Güneş çevresindeki dört konumu (K, L, M, N) gösterilmiştir. Şekle bakarak Dünya’nın dönme ekseniyle ilgili aşağıdakilerden hangisi söylenebilir?","sec":{"A":"Eksen eğikliğinin yönü, Güneş’e doğru olacak biçimde sürekli değişir.","B":"Eksen, dolanma sırasında her konumda aynı yöne bakacak biçimde eğik kalır.","C":"Eksen, L ve N konumlarında yörünge düzlemine diktir.","D":"Eksenin eğiklik açısı K konumunda en fazla, M konumunda en azdır."},"dogru":"B","not":{"A":["eksen-gunes","Şekilde eksen her konumda aynı yöne bakıyor. Yönü değişen eksen değil, Güneş’e göre konumudur."],"C":["eksen-dik","L ve N konumlarında da eksen eğiktir; hiçbir konumda dik değildir."],"D":["egim-degisir","Eğiklik açısı dört konumda da aynıdır; değişen şey Dünya’nın Güneş’e göre konumudur."]},"ac":"Dört konumda da eksen aynı açıyla ve aynı yöne eğiktir. Mevsim farkı, eksenin değişmesinden değil Dünya’nın yörüngede yer değiştirmesinden gelir.","ip":"Dört Dünya’daki eksen çizgilerini yan yana karşılaştır: yönleri aynı mı?"},
+{"id":"h2-4","h":"h2","z":3,"kok":"Dünya’nın eksen eğikliğiyle ilgili aşağıdaki ifadeler veriliyor.","ifadeler":["Eksen eğik olduğu için bir yere gelen Güneş ışınlarının açısı yıl boyunca değişir.","Dünya Güneş etrafında dolanırken eksen hep aynı yöne bakacak biçimde eğik kalır.","Eksen eğikliği gece ve gündüzün oluşmasının nedenidir."],"son":"Bu ifadelerden hangileri doğrudur?","sec":{"A":"Yalnız I","B":"I ve III","C":"I ve II","D":"I, II ve III"},"dogru":"C","not":{"A":["bilgi-eksik","I doğru, ama II de doğru: eksenin yönü yıl boyu değişmez."],"B":["donme-dolanma","III yanlış: gece-gündüzü Dünya’nın dönmesi oluşturur, eğiklik değil. II ise doğrudur."],"D":["donme-dolanma","III yanlış: gece-gündüz, Dünya’nın dönmesinin sonucudur."]},"ac":"I ve II doğrudur. Gece ve gündüz dönmeden oluşur; eksen eğikliği mevsimleri etkiler.","ip":"III’te eksen eğikliği ile dönmeyi karıştırıp karıştırmadığına bak."},
+{"id":"h3-1","h":"h3","z":1,"kok":"Kuzey Yarım Küre’de yaz aylarının daha sıcak olmasının temel nedeni aşağıdakilerden hangisidir?","sec":{"A":"Dünya’nın Güneş’e daha çok yaklaşması","B":"Güneş’in yaz aylarında daha çok enerji yayması","C":"Güneş ışınlarının Kuzey Yarım Küre’ye daha dik açıyla gelmesi","D":"Dünya’nın dönme hızının artması"},"dogru":"C","not":{"A":["mesafe","Mevsimi uzaklık belirlemez. Kuzey Yarım Küre’de yaz yaşanırken Dünya, Güneş’ten uzak bir konumdadır (Temmuz başı). Asıl etken ışınların geliş açısıdır."],"B":["gunes-guc","Güneş’in yaydığı enerji yıl boyunca neredeyse aynıdır. Fark, enerjinin yüzeye geliş açısından doğar."],"D":["hiz","Dönme hızı yıl boyu hemen hemen aynıdır; mevsimlerle ilgisi yoktur."]},"ac":"Yazın Güneş ışınları Kuzey Yarım Küre’ye daha dik gelir. Dik gelen ışınların enerjisi küçük bir alana düşer, o yüzey daha çok ısınır.","ip":"Isınmayı artıran şey Güneş’e uzaklık mı, ışının yüzeye geliş biçimi mi?","kontrol":"“Temmuz başında Dünya Güneş’ten en uzak” bilgisini ders kitabıyla kontrol et."},
+{"id":"h3-2","h":"h3","z":1,"sekil":"isin","kok":"Şekilde eşit genişlikte iki Güneş ışını demeti, K yüzeyine dik, L yüzeyine eğik gelmektedir. K ve L yüzeylerinin ısınmasıyla ilgili aşağıdakilerden hangisi doğrudur?","sec":{"A":"L yüzeyi, ışınlar Güneş’ten daha uzaktan geldiği için daha az ısınır.","B":"L yüzeyinde birim yüzeye düşen enerji daha fazladır; L daha çok ısınır.","C":"Demetlerin genişliği eşit olduğu için iki yüzey de aynı ısınır.","D":"K yüzeyinde birim yüzeye düşen enerji daha fazladır; K daha çok ısınır."},"dogru":"D","not":{"A":["mesafe","Şekilde fark uzaklık değil, ışının geliş açısıdır. Asıl etken açıdır."],"B":["egik-cok","Eğik gelen demet daha geniş bir alana yayılır. Aynı enerji daha büyük alana bölündüğü için birim yüzeye daha az enerji düşer."],"C":["esit","Demet genişlikleri eşit, ama yüzeyde kapladıkları alan eşit değil: eğik demet daha uzun bir alana yayılır."]},"ac":"Dik gelen demet küçük bir alanı aydınlatır, enerji yoğun düşer. Eğik gelen demet aynı enerjiyi daha geniş alana yayar.","ip":"Kırmızı çizgilerin uzunluğunu karşılaştır: aynı enerji hangisinde daha geniş alana yayılmış?"},
+{"id":"h3-3","h":"h3","z":2,"kok":"Aşağıdaki tabloda aynı anda K, L ve M şehirlerine gelen Güneş ışınlarının yatay yüzeyle yaptığı açı verilmiştir. Diğer koşullar aynıdır.","tablo":{"b":["Şehir","Işınların yüzeyle yaptığı açı"],"s":[["K","80°"],["L","60°"],["M","40°"]]},"son":"Buna göre şehirlerin birim yüzeyinin aldığı ısı miktarı arasındaki ilişki nasıldır?","sec":{"A":"K > L > M","B":"K = L = M","C":"L > K > M","D":"M > L > K"},"dogru":"A","not":{"B":["esit","Açılar farklı olduğu için aynı enerji farklı büyüklükte alana yayılır; ısınma eşit olmaz."],"C":["aci-ters","K’nın açısı L’den büyük, yani K’ya ışınlar daha dik geliyor; K daha çok ısınır."],"D":["aci-ters","Sıralamayı ters kurmuşsun. Açı 90°’ye yaklaştıkça ışın daha dik gelir ve birim yüzeye düşen enerji artar."]},"ac":"Açı 90°’ye ne kadar yakınsa ışın o kadar diktir ve birim yüzeye düşen enerji o kadar fazladır. 80° > 60° > 40° olduğundan K > L > M.","ip":"90°, ışının yüzeye tam dik geldiği durumdur. Hangi şehrin açısı 90°’ye en yakın?"},
+{"id":"h3-4","h":"h3","z":3,"kok":"Dünya, Ocak ayının başında Güneş’e yılın en yakın konumundadır. Buna rağmen bu sırada Kuzey Yarım Küre’de kış yaşanır. Bu durum aşağıdakilerden hangisini gösterir?","sec":{"A":"Mevsimleri belirleyen asıl etken Güneş’e olan uzaklık değil, Güneş ışınlarının geliş açısıdır.","B":"Mevsimler uzaklığa göre belirlenir, ama Kuzey Yarım Küre bu kuralın dışındadır.","C":"Güneş’e yaklaşmak, Kuzey Yarım Küre’nin daha az ısınmasına yol açar.","D":"Güneş, Ocak ayında daha az enerji yayar."},"dogru":"A","not":{"B":["mesafe","Böyle bir istisna yoktur. Aynı sırada Güney Yarım Küre’de yaz yaşanır; mevsimi uzaklık değil ışın açısı belirler."],"C":["mesafe-ters","Yaklaşmak ısınmayı azaltmaz. Uzaklık farkı küçüktür ve mevsimi belirlemez; belirleyici olan ışın açısıdır."],"D":["gunes-guc","Güneş’in yaydığı enerji yıl boyunca neredeyse aynıdır. Kış, Kuzey Yarım Küre’ye ışınların eğik gelmesinden olur."]},"ac":"Dünya Güneş’e en yakınken bile Kuzey’de kış olması, mevsimi uzaklığın belirlemediğini gösterir. Belirleyici olan ışınların geliş açısıdır.","ip":"Mesafe mevsimi belirleseydi, Dünya Güneş’e en yakınken Kuzey’de hava nasıl olurdu?","kontrol":"“Ocak başında Dünya Güneş’e en yakın” bilgisi 8. sınıf kitabındaki ifadeyle aynı mı, kontrol et."},
+{"id":"h4-1","h":"h4","z":1,"kok":"Kuzey Yarım Küre’de gündüzün en uzun, gecenin en kısa olduğu tarih aşağıdakilerden hangisidir?","sec":{"A":"23 Eylül","B":"21 Haziran","C":"21 Aralık","D":"21 Mart"},"dogru":"B","not":{"A":["ekinoks-uzun","23 Eylül de ekinokstur; gece ile gündüz yaklaşık eşittir."],"C":["ters","21 Aralık’ta Kuzey Yarım Küre’de gündüz en kısa, gece en uzundur. Yaz ve kış başlangıç tarihlerini karıştırmışsın."],"D":["ekinoks-uzun","21 Mart ekinokstur; gece ile gündüz yaklaşık eşittir, en uzun gündüz değildir."]},"ac":"21 Haziran’da Kuzey Yarım Küre Güneş’e doğru en çok eğiktir; gündüz yılın en uzun, gece en kısa olur.","ip":"Kuzey’de yaz mevsiminin başladığı tarihi düşün."},
+{"id":"h4-2","h":"h4","z":2,"kok":"21 Mart ve 23 Eylül’de Dünya’nın her yerinde gece ve gündüz süreleri eşit olur. Güneş ışınları bu tarihlerde nereye dik gelir?","sec":{"A":"Yengeç Dönencesi’ne","B":"Kutuplara","C":"Ekvator’a","D":"Dünya’nın her yerine"},"dogru":"C","not":{"A":["donence-karisik","Yengeç Dönencesi’ne ışınlar 21 Haziran’da dik gelir."],"B":["kutup","Kutuplara ışınlar hiçbir zaman dik gelmez; en çok dönencelere kadar iner."],"D":["ekinoks-her-yer","Gece-gündüz eşit olması, ışınların her yere dik geldiği anlamına gelmez. Dünya küre biçimindedir; ışınlar aynı anda yalnız bir paralele dik gelir."]},"ac":"Ekinokslarda (21 Mart, 23 Eylül) Güneş ışınları Ekvator’a dik gelir. Gece-gündüz eşitliği ışının dik geldiği yerden ayrı bir olaydır.","ip":"İki ekinokstan birinde Güneş tam tepemizde ise, en sıcak yerde olduğumuzu düşün: Hangi paralel?","kontrol":"“Dünya’nın her yerinde eşit” ifadesi kutup bölgelerinde küçük sapmalar için basitleştirilmiştir; kitabın ifadesine uydur."},
+{"id":"h4-3","h":"h4","z":3,"sekil":"yorunge","kok":"Şekilde Dünya’nın Güneş çevresindeki dört konumu gösterilmiştir. Dünya’nın dönme ekseni her konumda aynı yöne eğiktir; kırmızı nokta Kuzey Kutbu’nu gösterir. Kuzey Yarım Küre’de 21 Haziran’da yaşananlar K konumuna aittir.","son":"Dünya M konumundayken Kuzey Yarım Küre için aşağıdakilerden hangisi doğrudur?","sec":{"A":"Gece ve gündüz süreleri eşittir.","B":"Gündüz süresi yılın en uzun değerindedir.","C":"Güneş ışınları Yengeç Dönencesi’ne diktir.","D":"Gündüz süresi yılın en kısa değerindedir."},"dogru":"D","not":{"A":["ekinoks","Eşitlik için eksenin Güneş’e yan durması gerekir; M’de Kuzey Kutbu Güneş’in tersine eğik."],"B":["ters","Bu K konumunun özelliği. M’de Kuzey Kutbu Güneş’ten uzağa eğik, bu yüzden gündüz kısadır."],"C":["donence-karisik","Yengeç Dönencesi’ne ışınlar 21 Haziran’da (K konumu) dik gelir. M konumunda ışınlar Oğlak Dönencesi’ne dik gelir."]},"ac":"M konumunda Kuzey Kutbu Güneş’ten uzağa eğiktir; Kuzey Yarım Küre’de gündüz en kısa, gece en uzundur (21 Aralık).","ip":"M’de kırmızı nokta Güneş’e mi dönük, uzağa mı? K’yle karşılaştır.","kontrol":"Mart/Eylül konumları (L, N) bilerek sorulmadı. K=Haziran, M=Aralık yalnız eksenin Güneş’e göre yönünden çıkar."},
+{"id":"h4-4","h":"h4","z":2,"kok":"21 Haziran tarihiyle ilgili aşağıdaki ifadeler veriliyor.","ifadeler":["Türkiye’de gündüz, yılın en uzun değerindedir.","Güney Yarım Küre’de kış mevsimi başlar.","Güneş ışınları Ekvator’a dik gelir."],"son":"Bu ifadelerden hangileri doğrudur?","sec":{"A":"Yalnız I","B":"I ve III","C":"I ve II","D":"I, II ve III"},"dogru":"C","not":{"A":["ayni-anda","II de doğru: Kuzey’de yaz başlarken Güney Yarım Küre’de kış başlar."],"B":["donence-karisik","III yanlış: 21 Haziran’da ışınlar Yengeç Dönencesi’ne dik gelir. Ekvator’a ekinokslarda dik gelir."],"D":["donence-karisik","III yanlış: 21 Haziran’da ışınlar Ekvator’a değil, Yengeç Dönencesi’ne dik gelir."]},"ac":"I ve II doğrudur. 21 Haziran’da ışınlar Yengeç Dönencesi’ne dik gelir; Ekvator’a dik gelmesi ekinokslarda olur.","ip":"III’ün hangi tarihlere ait olduğunu hatırla: Ekvator’a ne zaman dik?"},
+{"id":"h5-1","h":"h5","z":1,"kok":"Türkiye’de yaz mevsimi yaşanırken Avustralya’da hangi mevsim yaşanır? (Avustralya Güney Yarım Küre’dedir.)","sec":{"A":"Yaz","B":"Kış","C":"İlkbahar","D":"Avustralya’da mevsim yaşanmaz."},"dogru":"B","not":{"A":["ayni-anda","Mevsimler iki yarım kürede aynı anda aynı olmaz. Kuzey’de yaz iken Güney’de kış yaşanır."],"C":["ayni-anda","Aynı mevsimlere yakın düşünmüşsün; oysa yarım küreler zıt mevsimdedir: Kuzey’de yaz iken Güney’de kış olur."],"D":["mevsim-yok","Avustralya’da da mevsimler yaşanır, yalnız Türkiye’dekinin tersidir."]},"ac":"Kuzey Yarım Küre Güneş’e doğru eğikken Güney Yarım Küre ters yöne eğiktir. Bu yüzden Türkiye’de yaz iken Avustralya’da kış yaşanır.","ip":"Biri Kuzey, biri Güney Yarım Küre’de. İkisi aynı anda Güneş’e doğru eğik olabilir mi?"},
+{"id":"h5-2","h":"h5","z":2,"kok":"Dünya’da mevsimlerle ilgili aşağıdakilerden hangisi doğrudur?","sec":{"A":"Bütün Dünya’da aynı anda aynı mevsim yaşanır.","B":"Hangi yarım kürede hangi mevsimin yaşanacağını Güneş’e uzaklık belirler.","C":"Güney Yarım Küre’de mevsimler hiç yaşanmaz.","D":"Kuzey ve Güney yarım kürelerde aynı anda zıt mevsimler yaşanır."},"dogru":"D","not":{"A":["ayni-anda","Dünya küre biçimli ve eksen eğiktir; iki yarım küre Güneş’ten farklı biçimde ışık alır, bu yüzden mevsimler zıttır."],"B":["mesafe","İki yarım küre Güneş’e hemen hemen aynı uzaklıktadır. Fark, ışınların geliş açısından doğar."],"C":["mevsim-yok","Güney Yarım Küre’de de dört mevsim yaşanır; yalnız Kuzey’in tersidir."]},"ac":"Bir yarım küre Güneş’e doğru eğikken diğeri ters yöne eğiktir. Bu yüzden mevsimler zıt yaşanır.","ip":"Tek bir Dünya, tek bir eğik eksen var. İki yarım küre aynı yöne mi eğik?"},
+{"id":"h5-3","h":"h5","z":2,"kok":"Aşağıdaki tabloda Ankara (Kuzey Yarım Küre) ve Sidney (Güney Yarım Küre) için mevsim başlangıçları gösterilmiştir. I, II ve III ile gösterilen yerler boştur.","tablo":{"b":["Tarih","Ankara","Sidney"],"s":[["21 Mart","İlkbahar başlar","I"],["21 Haziran","Yaz başlar","II"],["21 Aralık","III","Yaz başlar"]]},"son":"I, II ve III yerlerine sırasıyla aşağıdakilerden hangisi yazılmalıdır?","sec":{"A":"Sonbahar başlar – Kış başlar – Kış başlar","B":"İlkbahar başlar – Yaz başlar – Kış başlar","C":"Sonbahar başlar – Yaz başlar – Kış başlar","D":"Sonbahar başlar – Kış başlar – Yaz başlar"},"dogru":"A","not":{"B":["ayni-anda","Sidney’i Ankara ile aynı mevsimde sanmışsın. Güney Yarım Küre’de mevsimler zıttır: Mart’ta sonbahar, Haziran’da kış başlar."],"C":["ayni-anda","I’i doğru bulmuşsun, ama II yanlış: 21 Haziran’da Ankara’da yaz başlarken Sidney’de kış başlar."],"D":["ayni-anda","III yanlış: Sidney’de 21 Aralık’ta yaz başlıyorsa, Ankara’da aynı gün kış başlar."]},"ac":"Güney Yarım Küre Kuzey’in tersidir: 21 Mart’ta Sidney’de sonbahar, 21 Haziran’da kış başlar. 21 Aralık’ta Sidney’de yaz başlıyorsa Ankara’da kış başlar.","ip":"Her satırda Ankara ve Sidney’in mevsimleri birbirinin zıddı olmalı."},
+{"id":"h5-4","h":"h5","z":3,"kok":"21 Haziran’da Dünya’daki durumlarla ilgili aşağıdaki ifadeler veriliyor.","ifadeler":["Türkiye’de yaz başlarken Arjantin’de kış başlar.","İki yarım kürede de gündüz süreleri aynıdır.","Kuzey Yarım Küre’de gündüz uzunken Güney Yarım Küre’de gece daha uzundur."],"son":"Bu ifadelerden hangileri doğrudur?","sec":{"A":"Yalnız I","B":"I ve II","C":"I ve III","D":"II ve III"},"dogru":"C","not":{"A":["bilgi-eksik","I doğru, ama III de doğru: Kuzey’de gündüz uzunken Güney’de gece daha uzundur."],"B":["ayni-anda","II yanlış: iki yarım küre farklı ışık aldığı için gündüz süreleri zıttır, aynı değildir."],"D":["ayni-anda","II yanlış: iki yarım kürede gündüz süreleri aynı değildir. III ise doğrudur."]},"ac":"I ve III doğrudur. Kuzey Yarım Küre Güneş’e doğru eğikken Güney ters yöne eğiktir; orada kış başlar ve gece gündüzden uzundur.","ip":"II’de iki yarım küre aynı mı ışık alıyor? Şekli gözünün önüne getir."},
+{"id":"h6-1","h":"h6","z":1,"kok":"Aşağıdakilerden hangisi bir iklim özelliğine örnektir?","sec":{"A":"Bu sabah hava sisli.","B":"Dün akşam İstanbul’da yağmur yağdı.","C":"Akdeniz kıyılarında yazlar sıcak ve kurak, kışlar ılık ve yağışlıdır.","D":"Bugün rüzgâr kuzeyden esiyor."},"dogru":"C","not":{"A":["gun-iklim","Bir sabahın havası hava olayıdır; iklim değildir."],"B":["gun-iklim","Bir günlük olay hava olayıdır. İklim, uzun yıllar boyunca görülen genel durumdur."],"D":["gun-iklim","Bugünkü rüzgâr hava olayıdır. İklim için uzun yılların ortalaması gerekir."]},"ac":"İklim, geniş bir alanda uzun yıllar boyunca gözlenen hava olaylarının ortalamasıdır. Diğer şıklar kısa süreli hava olaylarıdır.","ip":"Hangi cümle “genelde, her yıl” anlamı taşıyor?"},
+{"id":"h6-2","h":"h6","z":2,"kok":"Aşağıdaki ifadeler veriliyor.","ifadeler":["Dün Rize’de metrekareye 30 kg yağış düştü.","Karadeniz kıyılarında her mevsim yağış görülür.","Bu sabah Ankara’da sıcaklık 5 °C ölçüldü."],"son":"Bu ifadelerden hangileri hava olayına örnektir?","sec":{"A":"Yalnız II","B":"I ve II","C":"II ve III","D":"I ve III"},"dogru":"D","not":{"A":["gun-iklim","II iklim özelliğidir; hava olayı ise I ve III gibi kısa süreli ve dar alandaki durumlardır."],"B":["gun-iklim","II uzun yıllara ait bir genellemedir, yani iklimdir. III ise bir sabahın ölçümüdür, hava olayıdır."],"C":["gun-iklim","II iklimdir; hava olayı değildir. I ise “dün” diyerek tek bir günü anlatır, hava olayıdır."]},"ac":"Hava olayı kısa süreli ve dar alanlıdır: I (dün, Rize) ve III (bu sabah, Ankara). II ise uzun yılların genel durumudur, iklimdir.","ip":"“Dün” ve “bu sabah” gibi kelimeler kısa süreli olayı gösterir."},
+{"id":"h6-3","h":"h6","z":2,"sekil":"hafta","kok":"Grafikte bir şehirde bir haftalık günlük en yüksek sıcaklıklar gösterilmiştir. Bu grafikle ilgili aşağıdakilerden hangisi doğrudur?","sec":{"A":"Şehrin iklimi, bu bir haftalık ölçümle kesin olarak belirlenir.","B":"Haftalık ortalama sıcaklık, o şehrin iklim özelliğidir.","C":"Grafik hava durumunu gösterir; iklim için uzun yıllar boyunca ölçüm gerekir.","D":"Grafik, Türkiye’nin iklimini gösterir."},"dogru":"C","not":{"A":["gun-iklim","Bir hafta çok kısa bir süredir. İklim için uzun yıllar boyunca ölçüm gerekir."],"B":["gun-iklim","Bir haftanın ortalaması iklim özelliği olmaz; yıllarca tekrar eden genel durum iklimdir."],"D":["dar-genis","Tek bir şehir dar bir alandır. İklim geniş bir alan ve uzun yıl ister."]},"ac":"Bir şehirde bir hafta süren ölçüm hem kısa süreli hem dar alanlıdır; bu hava durumudur. İklim için uzun yıllar ve geniş alan gerekir.","ip":"İklim için kaç gün yeter, yoksa yıllar mı gerekir?"},
+{"id":"h6-4","h":"h6","z":3,"sekil":"iklim","kok":"Grafikte bir şehrin uzun yıllar boyunca ölçülen aylık ortalama yağış (çubuk) ve sıcaklık (çizgi) değerleri verilmiştir. Bu grafiğe göre şehrin iklimi aşağıdakilerden hangisi gibidir?","sec":{"A":"Yazları serin ve yağışlı, kışları soğuktur.","B":"Yazları sıcak ve kurak, kışları ılık ve yağışlıdır.","C":"Yağış ve sıcaklık yıl boyunca neredeyse hiç değişmez.","D":"Her mevsim yağışlı ve ılıktır."},"dogru":"B","not":{"A":["grafik-yanlis","Çizgiye bak: yaz aylarında sıcaklık en yüksektir, serin değil."],"C":["grafik-yanlis","Çubukların ve çizginin yüksekliği aydan aya belirgin biçimde değişiyor."],"D":["grafik-yanlis","Çubuklara bak: yaz aylarında yağış çok azdır, yani her mevsim yağışlı değildir."]},"ac":"Temmuz–Ağustos’ta sıcaklık en yüksek, yağış en düşüktür; Aralık–Ocak’ta yağış en yüksek, sıcaklık düşüktür. Bu bir yazı sıcak-kurak, kışı ılık-yağışlı iklimdir.","ip":"Önce yaz aylarındaki (T, A) çubuğa ve çizgiye bak, sonra kış aylarına.","kontrol":"Grafikteki değerler uydurma örnektir; gerçek bir şehrin verisi değildir."},
+{"id":"h7-1","h":"h7","z":1,"sekil":"golge","kok":"Şekilde dik bir çubuğun aynı gün sabah (K) ve öğle (L) saatindeki gölgesi çizilmiştir. Güneş ışınları ok yönünde gelmektedir.","son":"Buna göre aşağıdakilerden hangisi doğrudur?","sec":{"A":"Sabah (K) saatinde Güneş daha yüksektedir.","B":"Öğle gölgesi daha uzundur; çünkü öğle daha sıcaktır.","C":"İki gölge de aynı uzunluktadır.","D":"Öğle (L) gölgesi daha kısadır; çünkü Güneş daha yüksektedir."},"dogru":"D","not":{"A":["golge-ters","Şekilde K’deki gölge daha uzun: Güneş alçaktayken gölge uzar. Güneş yükseldikçe gölge kısalır."],"B":["golge-ters","Sıcaklık gölge boyunu belirlemez. Öğle Güneş en yüksektedir, bu yüzden gölge en kısadır."],"C":["golge-sabit","Gölge boyu Güneş’in yüksekliğine bağlıdır. Güneş yükseldikçe ışınlar daha dik gelir ve gölge kısalır."]},"ac":"Öğle vakti Güneş en yüksekte olduğundan ışınlar yere daha dik gelir ve çubuğun gölgesi en kısa olur.","ip":"Hangi çizimde Güneş yere daha yakın bir açıyla (alçakta) duruyor?"},
+{"id":"h7-2","h":"h7","z":2,"kok":"Kuzey Yarım Küre’de bir yerde, dik duran bir çubuğun öğle vaktindeki gölgesi hangi mevsimde en kısadır?","sec":{"A":"Yazın","B":"Kışın","C":"Gölge boyu mevsimlere göre değişmez.","D":"Yalnız ekinokslarda"},"dogru":"A","not":{"B":["golge-ters","Kışın öğle Güneşi alçaktır, ışınlar daha eğik gelir ve gölge uzundur. Yazın ise ışınlar daha diktir, gölge kısadır."],"C":["golge-sabit","Öğle Güneşi’nin yüksekliği mevsimlere göre değişir; bu yüzden gölge boyu da değişir."],"D":["golge-ters","Ekinokslarda gölge ne en kısa ne en uzundur; yaz başında en kısadır."]},"ac":"Yazın öğle Güneşi daha yüksekte olduğu için ışınlar daha dik gelir ve gölge kısalır.","ip":"Yaz mı kış mı ışınlar yere daha dik gelir?"},
+{"id":"h7-3","h":"h7","z":2,"kok":"Bir öğrenci, 100 cm boyundaki dik bir çubuğun öğle vaktindeki gölgesini bir hafta boyunca her gün ölçüp tabloya yazmıştır.","tablo":{"b":["Gün","Pzt","Sal","Çar","Per","Cum","Cmt","Paz"],"s":[["Gölge boyu (cm)","140","136","131","127","122","118","113"]]},"son":"Bu ölçümlere göre aşağıdakilerden hangisi söylenebilir?","sec":{"A":"Öğle Güneşi her gün biraz daha yükselmiştir; ışınlar yere daha dik gelmeye başlamıştır.","B":"Dünya, Güneş’ten uzaklaşmıştır.","C":"Öğle Güneşi her gün biraz daha alçalmıştır.","D":"Çubuk her gün biraz kısalmıştır."},"dogru":"A","not":{"B":["mesafe","Gölgenin kısalması uzaklıkla ilgili değildir; Güneş’in yüksekliği ve ışınların geliş açısıyla ilgilidir."],"C":["golge-ters","Gölge kısaldıkça Güneş yükselir. Gölge boyu azalıyorsa Güneş alçalmıyor, yükseliyor."],"D":["golge-cubuk","Çubuğun boyu hep 100 cm’dir; kısalan gölgedir."]},"ac":"Gölge boyu 140 cm’den 113 cm’ye azalıyor: öğle Güneşi yükseliyor, ışınlar yere daha dik geliyor.","ip":"Gölge kısalırsa Güneş yükselmiş mi alçalmış mı?"},
+{"id":"h7-4","h":"h7","z":3,"kok":"Kuzey Yarım Küre’de bir yerde, 100 cm’lik dik bir çubuğun öğle gölgesi Haziran’da 30 cm, Aralık’ta 190 cm ölçülmüştür.","ifadeler":["Haziran’da Güneş ışınları yere Aralık’takinden daha dik gelir.","Haziran’da öğle Güneşi, Aralık’takinden daha yüksektedir.","Aralık’ta Dünya Güneş’e daha yakın olduğu için gölge uzundur."],"son":"Bu ifadelerden hangileri doğrudur?","sec":{"A":"Yalnız I","B":"I ve II","C":"II ve III","D":"I, II ve III"},"dogru":"B","not":{"A":["bilgi-eksik","I doğru, ama II de doğru: ışınlar daha dikse Güneş de daha yüksektedir."],"C":["mesafe","III yanlış: gölgenin uzun olmasının nedeni Güneş’e uzaklık değil, Güneş’in alçakta olması (ışınların eğik gelmesi)dir. I de doğrudur."],"D":["mesafe","III yanlış: gölge boyunu uzaklık değil, Güneş’in yüksekliği belirler."]},"ac":"I ve II doğrudur. Haziran’da Güneş yüksektir, ışınlar daha diktir, gölge kısadır. III yanlıştır, çünkü gölge boyunu uzaklık değil ışınların geliş açısı belirler.","ip":"Gölgeyi belirleyen şey Güneş’e uzaklık mı, Güneş’in yüksekliği mi?","kontrol":"III’teki “Aralık’ta Dünya Güneş’e daha yakın” bilgisi (Ocak başı günberi) doğru, ama gölgenin nedeni değildir. Ders kitabı anlatımıyla çelişmiyor mu kontrol et."},
+{"id":"h8-1","h":"h8","z":1,"kok":"Bir bölgenin sıcaklık ve yağış değerlerini uzun yıllar boyunca inceleyerek iklim tipini belirleyen bilim insanı aşağıdakilerden hangisidir?","sec":{"A":"Meteorolog","B":"Jeolog","C":"İklim bilimci (klimatolog)","D":"Astronom"},"dogru":"C","not":{"A":["meteo-iklim","Meteorolog kısa süreli hava olaylarını izler ve hava tahmini yapar. Uzun yıllık iklim incelemesi iklim biliminin işidir."],"B":["meslek","Jeolog yer kabuğunu ve kayaçları inceler; iklimi değil."],"D":["meslek","Astronom gök cisimlerini inceler; yeryüzünün iklimini değil."]},"ac":"İklim bilimi uzun yıllara ait hava olaylarının ortalamasını inceler; bu işi yapan kişiye iklim bilimci denir.","ip":"“Uzun yıllar boyunca” ifadesi iklimi mi, günlük havayı mı anlatır?"},
+{"id":"h8-2","h":"h8","z":2,"kok":"Aşağıdaki çalışmalardan hangisi bir meteorologun görevidir?","sec":{"A":"Binlerce yıl önceki iklimleri buzul örneklerinden incelemek","B":"Önümüzdeki günler için yağış ve sıcaklık tahmini hazırlamak","C":"Yüzyıllar boyunca değişen iklim kuşaklarını haritalamak","D":"Bir bölgenin son 40 yıllık sıcaklık ortalamalarına bakarak iklim tipini belirlemek"},"dogru":"B","not":{"A":["meteo-iklim","Geçmiş iklimleri incelemek iklim biliminin işidir; meteorolog kısa süreli hava olayları ve tahmin üzerinde çalışır."],"C":["meteo-iklim","Uzun yıllar boyunca değişen iklimleri haritalamak iklim bilimcinin işidir."],"D":["meteo-iklim","Uzun yıllık ortalamalarla iklim tipi belirlemek iklim biliminin işidir."]},"ac":"Meteoroloji atmosferdeki kısa süreli hava olaylarını izler ve hava tahmini yapar. Diğer çalışmalar uzun yıllara ait iklim incelemeleridir.","ip":"Meteorolog “yarın hava nasıl olacak?” sorusuna mı bakar, “yüzyıllık iklim”e mi?","kontrol":"Modern meteoroloji iklimle de ilgilenir; ders kitabındaki ayrım basitleştirilmiş olabilir. Kitabın tanımına uydur."},
+{"id":"h8-3","h":"h8","z":3,"kok":"İklim bilimi ve meteorolojiyle ilgili aşağıdaki ifadeler veriliyor.","ifadeler":["İklim bilimi, geniş alanlarda uzun yıllar boyunca görülen hava olaylarının ortalamasını inceler.","Meteoroloji, kısa süreli hava olaylarını izler ve hava tahmini yapar.","Meteorologlar bir bölgenin iklim tipini yalnız bir günlük ölçümle belirler."],"son":"Bu ifadelerden hangileri doğrudur?","sec":{"A":"Yalnız I","B":"I ve III","C":"II ve III","D":"I ve II"},"dogru":"D","not":{"A":["bilgi-eksik","I doğru, ama II de doğru: meteoroloji kısa süreli olayları ve hava tahminini ele alır."],"B":["meteo-iklim","III yanlış: iklim tipi bir günlük ölçümle değil, uzun yıllık verilerle belirlenir."],"C":["meteo-iklim","III yanlış: bir günlük ölçüm hava durumudur, iklim değildir. I de doğrudur."]},"ac":"I ve II doğrudur. III yanlıştır, çünkü bir günlük ölçüm iklim tipini belirlemeye yetmez.","ip":"III’te “bir günlük” ifadesi iklim için yeterli mi?"},
+{"id":"h8-4","h":"h8","z":2,"kok":"Ayşe, bir şehrin son 40 yılın Temmuz ayı sıcaklık ortalamasını (27 °C) inceliyor. Can ise aynı şehir için yarınki sıcaklığı (36 °C) ve sağanak ihtimalini hesaplıyor.","son":"Ayşe ve Can’ın meslekleri aşağıdakilerden hangisinde doğru eşleştirilmiştir?","sec":{"A":"Ayşe: meteorolog – Can: iklim bilimci","B":"İkisi de meteorolog","C":"İkisi de iklim bilimci","D":"Ayşe: iklim bilimci – Can: meteorolog"},"dogru":"D","not":{"A":["meteo-iklim","Meslekleri ters eşleştirmişsin. Uzun yılların ortalamasını inceleyen iklim bilimci, yarınki durumu tahmin eden meteorologdur."],"B":["meteo-iklim","Ayşe uzun yılların ortalamasına bakıyor; bu iklim biliminin işidir."],"C":["meteo-iklim","Can yarın için hava tahmini yapıyor; bu meteorolojinin işidir."]},"ac":"Ayşe uzun yıllık ortalamayı inceliyor (iklim bilimci), Can kısa süreli hava tahmini yapıyor (meteorolog).","ip":"Hangisi “40 yıl”a, hangisi “yarın”a bakıyor?"}
 ];
+
+var ANAHTAR = UNITE.anahtar;
+var MAKS_TESHIS = 15;
+var SERBEST_ADET = 10;
 
 /* ---------- 3) ŞEKİLLER (inline SVG, internetsiz) ---------- */
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
@@ -569,22 +279,21 @@ var SEKIL = {
     s+='<text class="sv-ms" x="6" y="12">Yağış (mm) ▮</text><text class="sv-ms" x="226" y="12" style="fill:var(--yanlis)">— Sıcaklık (°C)</text>';
     return svgSar("0 0 380 210","Aylık grafik, Ocak’tan Aralık’a. Çubuklar yağış: Ocak 110 mm, Şubat 95, Mart 80, Nisan 55, Mayıs 35, Haziran 15, Temmuz 5, Ağustos 5, Eylül 25, Ekim 65, Kasım 95, Aralık 120. Çizgi sıcaklık: Ocak 9 derece, Temmuz 28 derece, Aralık 10 derece.",s);
   },
-  meltem:function(){
-    var ic='<circle class="sv-gunes" cx="300" cy="32" r="16"/>'+
-      '<rect class="sv-deniz" x="10" y="90" width="170" height="60"/><rect class="sv-kara" x="180" y="90" width="170" height="60"/>'+
-      '<path class="sv-c" d="M24,108 q8,-6 16,0 t16,0 t16,0 M70,128 q8,-6 16,0 t16,0 t16,0"/>'+
-      '<text class="sv-m" x="62" y="76" font-weight="700">K · Deniz</text><text class="sv-m" x="62" y="168">22 °C</text>'+
-      '<text class="sv-m" x="228" y="76" font-weight="700">L · Kara</text><text class="sv-m" x="228" y="168">32 °C</text>';
-    return svgSar("0 0 360 180","Bir kıyı. Solda K deniz, yüzey sıcaklığı 22 derece. Sağda L kara, yüzey sıcaklığı 32 derece. Güneş yukarıda.",ic);
-  },
-  basinc:function(){
-    var ic='<line class="sv-g" x1="40" y1="62" x2="320" y2="62"/>';
-    var n=[["K","1024 hPa",60],["L","1016 hPa",180],["M","1000 hPa",300]];
-    n.forEach(function(p){ic+='<circle class="sv-pt" cx="'+p[2]+'" cy="62" r="13"/><text class="sv-m" x="'+(p[2]-5)+'" y="67" font-weight="700">'+p[0]+'</text><text class="sv-m" x="'+(p[2]-33)+'" y="34">'+p[1]+'</text>';});
-    ic+='<text class="sv-ms" x="76" y="98">eşit aralık</text><text class="sv-ms" x="196" y="98">eşit aralık</text>';
-    return svgSar("0 0 360 112","K, L ve M noktaları eşit aralıklarla yan yana. Basınçlar: K 1024 hPa, L 1016 hPa, M 1000 hPa.",ic);
+  golge:function(){
+    function panel(yb,xs,ys,etiket,al){
+      var top=yb-80, a=al*Math.PI/180, uz=80/Math.tan(a), sx=100-90*Math.cos(a), sy=top-90*Math.sin(a);
+      return '<line class="sv-g" x1="10" y1="'+yb+'" x2="350" y2="'+yb+'"/>'+
+        '<line class="sv-yuz" x1="100" y1="'+yb+'" x2="100" y2="'+top+'"/>'+
+        '<line class="sv-isinc" x1="'+f1(sx)+'" y1="'+f1(sy)+'" x2="'+f1(100+uz)+'" y2="'+yb+'" marker-end="url(#okg)"/>'+
+        '<circle class="sv-gunes" cx="'+f1(sx)+'" cy="'+f1(sy)+'" r="14"/>'+
+        '<line class="sv-yuzv" x1="100" y1="'+yb+'" x2="'+f1(100+uz)+'" y2="'+yb+'"/>'+
+        '<text class="sv-m" x="250" y="'+(yb+22)+'" font-weight="700">'+etiket+'</text>';
+    }
+    var ic=okTanim("okg")+panel(170,0,0,"K · sabah",30)+panel(360,0,0,"L · öğle",70);
+    return svgSar("0 0 360 390","İki çizim. Üstte K, sabah: Güneş alçakta, dik çubuğun gölgesi uzun. Altta L, öğle: Güneş yüksekte, aynı çubuğun gölgesi kısa. Kırmızı çizgi gölgeyi gösteriyor.",ic);
   }
 };
+
 
 /* ---------- 4) TEŞHİS MOTORU ---------- */
 var SORU_ID = {}; SORULAR.forEach(function(q){SORU_ID[q.id]=q;});
@@ -730,8 +439,8 @@ function serbestDegerlendir(cevaplar){ /* cevaplar: [{id, secim}] */
 }
 
 /* ---------- 5) ÖĞRETMEN KODU ----------
-   Biçim: "F81" + 4 veri karakteri + 1 kontrol karakteri = 8 karakter (gösterimde F81-XXXX-C).
-   - "F81": Fen 8. sınıf, 1. ünite (sürüm etiketi). Ad, numara, tarih YOKTUR.
+   Biçim: "F8N" (N = ünite no; Ü2 için F82) + 4 veri karakteri + 1 kontrol karakteri = 8 karakter (gösterimde F8N-XXXX-C).
+   - "F8N": Fen 8. sınıf, N. ünite (sürüm etiketi). Ad, numara, tarih YOKTUR.
    - Veri: sekiz halkanın (h1…h8) her biri 0 = bakılmadı, 1 = zayıf, 2 = sağlam. Üçlü sayı sistemi:
            n = Σ durum[hk] · 3^(k-1)   (0 … 6560), 31 karakterli alfabede 4 basamakla yazılır.
    - Kontrol: ilk 7 karakterin değerlerinin (konum+1) ile ağırlıklı toplamının 31'e göre kalanı.
@@ -739,7 +448,7 @@ function serbestDegerlendir(cevaplar){ /* cevaplar: [{id, secim}] */
      değiştirmesi her zaman yakalanır.
    Alfabede 0/O, 1/I/L karışıklığı olmaması için O, I, L, U, Z yoktur; çözerken O→0, I ve L→1 kabul edilir. */
 var KOD_ALFABE="0123456789ABCDEFGHJKMNPQRSTVWXY";
-var KOD_ONEK="F81";
+var KOD_ONEK=UNITE.kod;
 function kodDeger(ch){return KOD_ALFABE.indexOf(ch);}
 function kodKontrol(yedi){
   var t=0,i;
@@ -749,7 +458,7 @@ function kodKontrol(yedi){
 /**
  * Halka durumlarından öğretmen kodu üretir.
  * @param {Object} durum  {h1:0|1|2, … h8:0|1|2}; eksik halka 0 (bakılmadı) sayılır.
- * @returns {string} "F81-XXXX-C" biçiminde kod (tireler gösterim içindir; çözerken atılır).
+ * @returns {string} "F8N-XXXX-C" biçiminde kod (tireler gösterim içindir; çözerken atılır).
  */
 function kodUret(durum){
   var n=0, kat=1;
@@ -793,7 +502,7 @@ if(typeof document==="undefined") return;
 
 var kok=document.getElementById("uygulama");
 var duyuruKutu=document.getElementById("duyuru");
-var K="ogr-kesif-fen8-unite1.html";
+var K=UNITE.kesif;
 var S={mod:null,oturum:null,sorular:null,idx:0,soru:null,secim:null,ipucu:false,baslangic:0,sureAcik:false,sureZ:null,serbestCev:[],gecen:0};
 
 function depo(){try{var x=global.localStorage;x.setItem(ANAHTAR+"t","1");x.removeItem(ANAHTAR+"t");return x;}catch(e){return null;}}
@@ -822,8 +531,8 @@ function giris(){
       '<p>'+esc(tarih(son.t))+' · '+esc(kirikAd)+'<br>Öğretmen kodu: <span class="kod" style="font-size:1.1rem;padding:.1rem .5rem">'+esc(son.kod)+'</span></p>'+
       '<div class="sira"><button class="btn" id="b-eski">Sonucu göster</button><button class="btn" id="b-sil">Kaydı sil</button></div></section>';
   }
-  bas('<h1 data-odak id="ana-baslik">Mevsimler ve İklim · Kırık Halka Testi</h1>'+
-    '<p>8. sınıf Fen Bilimleri, 1. ünite. Birkaç soruyla bu konunun hangi basamağında takıldığını bulalım. <b>Adını yazman gerekmez;</b> sonuçların yalnız bu cihazda kalır.</p>'+
+  bas('<h1 data-odak id="ana-baslik">'+esc(UNITE.ad)+' · Kırık Halka Testi</h1>'+
+    '<p>8. sınıf Fen Bilimleri, '+UNITE.no+'. ünite. Birkaç soruyla bu konunun hangi basamağında takıldığını bulalım. <b>Adını yazman gerekmez;</b> sonuçların yalnız bu cihazda kalır.</p>'+
     '<section class="kart" aria-labelledby="t1"><h2 id="t1">Kırık halka teşhisi</h2>'+
     '<p>En çok '+MAKS_TESHIS+' soru. Bir konuda yanılırsan bir önceki konuya iner, nerede takıldığını bulur. Sonda “önce şunu çalış” önerisi alırsın.</p>'+
     '<p class="soluk kucuk">İstersen her soruda ipucu alabilirsin; ama ipucuyla bulduğun cevap bu konuyu henüz pekiştirmediğin anlamına gelir. “Bilmiyorum” demekten çekinme: teşhis için en dürüst cevap odur.</p>'+
