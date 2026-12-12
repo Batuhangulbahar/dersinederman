@@ -166,10 +166,10 @@ footer{max-width:820px; margin:0 auto; padding:1rem 1rem 3rem; color:var(--soluk
   <h2 id="h2b"><span class="no">H2</span>Basit makine, giriş ve çıkış kuvveti</h2>
   <p><strong>Basit makine</strong>, işi kolaylaştırmak için kullandığımız basit araçtır. Kuvvetin büyüklüğünü, yönünü ya da kuvvetin etki ettiği yolu değiştirir.</p>
   <p>Makineyi çalıştıran, bizim uyguladığımız kuvvete <strong>giriş kuvveti</strong> denir. Makinenin yüke uyguladığı kuvvete <strong>çıkış kuvveti</strong> denir. Giriş kuvveti çıkış kuvvetinden küçükse <em>kuvvetten kazanç</em> vardır.</p>
-  <p><strong>Çok önemli kural:</strong> Kuvvetten kazanırsan yoldan kaybedersin. Kuvvet yarıya inerse yol iki katına çıkar. Böylece kuvvet × yol (yani iş) aynı kalır.</p>
-  <!-- KONTROL: TYMM sınırlaması: basit makineler formüle girilmeden, yalnızca oran-orantı ile incelenir. Burada "kuvvet × yol" bir hesap formülü olarak değil, "biri yarıya inerse öbürü iki katına çıkar" oran fikri olarak verildi. -->
+  <p><strong>Çok önemli kural:</strong> Kuvvetten kazanırsan yoldan kaybedersin. Kuvvet yarıya inerse yol iki katına çıkar. Böylece yapılan iş aynı kalır.</p>
+  <!-- KONTROL: TYMM sınırlaması: basit makineler formüle girilmeden, yalnızca oran-orantı ile incelenir. Burada hesap formülü yok; "biri yarıya inerse öbürü iki katına çıkar" oran fikri verildi. -->
   <div class="ornek"><strong>Örnek</strong>
-    100 N'luk kuvvetle 1 m çekmek yerine 50 N'luk kuvvetle 2 m çekebilirsin. Daha az kuvvet uyguladın ama daha uzun yol çektin. Yaptığın iş aynı kaldı: 100 × 1 = 50 × 2.</div>
+    100 N'luk kuvvetle 1 m çekmek yerine 50 N'luk kuvvetle 2 m çekebilirsin. Daha az kuvvet uyguladın ama daha uzun yol çektin. Kuvvet yarıya indi, yol iki katına çıktı; yaptığın iş aynı kaldı.</div>
   <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
     "Basit makineyle hem daha az kuvvet uygularım hem de daha kısa yol çekerim." Hayır. İkisini birden kazanamazsın; biri kazanılırsa öteki kaybedilir.</div>
   <div class="yokla" data-yokla="h2"><h3>Kendini yokla</h3></div>
@@ -204,7 +204,7 @@ footer{max-width:820px; margin:0 auto; padding:1rem 1rem 3rem; color:var(--soluk
       <div class="kart"><h4>Gereken kuvvet</h4><div class="buyuk" id="kalKuv">60 N</div></div>
     </div>
     <p id="kalOzet" aria-live="polite"></p>
-    <!-- KONTROL: Çubuğun ağırlığı ve sürtünme önemsiz kabul edildi. Kuvvet = 60 × 20 ÷ kuvvet kolu; ekranda bir hesap formülü olarak gösterilmedi, oran olarak anlatıldı. -->
+    <!-- KONTROL: Çubuğun ağırlığı ve sürtünme önemsiz kabul edildi. Kuvvet kolu kaç kat uzarsa kuvvet o kadar kat azalır; ekranda hesap formülü gösterilmedi, oran olarak anlatıldı. -->
   </div>
   <div class="ornek"><strong>Örnek</strong>
     Tahterevallide ağır arkadaşın desteğe yakın, hafif arkadaşın desteğe uzak oturursa denge kurulur. 40 kg'lık biri desteğe 1 m uzaktaysa, 20 kg'lık biri 2 m uzakta oturmalıdır.</div>
@@ -265,10 +265,10 @@ footer{max-width:820px; margin:0 auto; padding:1rem 1rem 3rem; color:var(--soluk
     </div>
     <div class="kutu-grid">
       <div class="kart"><h4>Gereken kuvvet</h4><div class="buyuk" id="egKuv">100 N</div></div>
-      <div class="kart"><h4>Yapılan iş</h4><div class="buyuk" id="egIs">200 birim</div></div>
+      <div class="kart"><h4>Kat edilen yol</h4><div class="buyuk" id="egIs">2 m</div></div>
     </div>
     <p id="egOzet" aria-live="polite"></p>
-    <!-- KONTROL: Sürtünme önemsiz kabul edildi. Yapılan iş = kuvvet × rampa uzunluğu = 200 (J) hep aynı; birim "J" yazılmadı, "birim" denildi (TYMM formüle girmiyor). -->
+    <!-- KONTROL: Sürtünme önemsiz kabul edildi. Rampa 2 kat uzayınca kuvvet yarıya iner (oran-orantı); iş çarpımı ekranda gösterilmedi (TYMM formüle girmiyor). -->
   </div>
   <div class="ornek"><strong>Örnek</strong>
     Bir dağ yolu dik tırmanmak yerine kıvrılarak uzar. Yol uzar ama yokuş az eğimli olur; araç daha az kuvvetle çıkar. Vida da böyledir: sık dişli vida az kuvvetle ama çok dönüşle girer.</div>
@@ -553,8 +553,8 @@ function say(x){return (Math.round(x*10)/10).toString().replace('.',',')}
     var e=$('#egEgim');e.setAttribute('x1',x0);e.setAttribute('y1',140);e.setAttribute('x2',x0+h);e.setAttribute('y2',80);
     var t=0.6, cx=x0+h*t, cy=140-60*t;
     var y=$('#egYuk');y.setAttribute('x',cx-11);y.setAttribute('y',cy-24);
-    $('#egUz').textContent=say(L)+' m';$('#egKuv').textContent=say(F)+' N';$('#egIs').textContent='200 birim';
-    $('#egOzet').textContent='Rampa '+say(L)+' m: kuvvet '+say(F)+' N, yol '+say(L)+' m. Kuvvet × yol her zaman 200 kalır; rampa uzadıkça kuvvet azalır ama iş azalmaz.';
+    $('#egUz').textContent=say(L)+' m';$('#egKuv').textContent=say(F)+' N';$('#egIs').textContent=say(L)+' m';
+    $('#egOzet').textContent='Rampa '+say(L)+' m: kuvvet '+say(F)+' N, yol '+say(L)+' m. Rampa uzadıkça kuvvet aynı oranda azalır, yol aynı oranda uzar; ikisi birbirini dengeler, iş azalmaz.';
   }
   kayd.addEventListener('input',ciz);ciz();
 })();
