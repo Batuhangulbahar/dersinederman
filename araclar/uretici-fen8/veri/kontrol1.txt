@@ -1,0 +1,8 @@
+  - h1-3, h1-4 : "yaklaşık 24 saat" (gerçekte 23 s 56 dk) ve "365 gün 6 saat" ders kitabı ifadesiyle uyuşuyor mu?
+  - h2-1       : "dik doğrultudan yaklaşık 23,5°" ifadesi (kitapta "yörünge düzlemiyle 66,5°" olarak da geçebilir).
+  - h3-1, h3-4 : "Temmuz başında Dünya Güneş'ten en uzak, Ocak başında en yakın" bilgisi kitaba uygun mu?
+  - h4         : TYMM terimleri "dönence" ve "ekinoks" (programda "gün dönümü" terimi yok; tarihler 21 Haziran/21 Aralık, 21 Mart/23 Eylül). h4-2: "ekinokslarda gece-gündüz eşit" ifadesi ve Ekvator'a dik gelme; kutuplar için ayrıntı verilmedi.
+  - h4-3       : Şekildeki konumlar (K Haziran, M Aralık) yalnız eksenin yönüne göre yorumlanır; Mart/Eylül konumları sorulmaz.
+  - h6-4       : Grafikteki değerler uydurma örnek veridir (Akdeniz iklimine benzer). Yağış çeşitleri (yağmur, kar, dolu, sis, kırağı) yalnız konu anlatımında örnek olarak geçer.
+  - h7 (YENİ)  : TYMM'deki öğle gölge boyu etkinliği. h7-3 tablosundaki değerler uydurma; h7-4'te 30 cm / 190 cm uydurma örnek. III. ifade (Dünya'nın Aralık'ta Güneş'e yakın olması) bilerek yanlış neden olarak verildi.
+  - h8-2, h8-3 : TYMM'de "iklim bilimi, iklim bilimci, meteoroloji, meteorolog" anahtar kavram; iki dalın iş ayrımı kitaptaki tanımla aynı mı? (modern meteoroloji iklimle de ilgilenir)
