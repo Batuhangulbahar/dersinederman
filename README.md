@@ -38,7 +38,11 @@ Aşamalar ve geçiş ölçütleri: [`docs/YOL-HARITASI.md`](docs/YOL-HARITASI.md
 dersinederman/
 ├── README.md
 ├── CONTRIBUTING.md          # Ekip çalışma kuralları
+├── index.html               # 8. sınıf giriş sayfası (GitHub Pages ana sayfası)
 ├── fen5-unite1/             # Ünite klasörü (yeni üniteler aynı düzende eklenir)
+├── fen8-unite1..3/          # 8. sınıf Fen: Mevsimler ve İklim · Yaşamı Kolaylaştıran Kuvvet · Yaşamın Gizemi
+├── mat8-unite1..3/          # 8. sınıf Matematik: Sayılar ve Nicelikler · Cebirsel Düşünme ve Değişimler · Geometrik Şekiller
+├── araclar/                 # Sayfa üreticileri (ör. uretici-mat8/: mat8 sayfalarını verilerden yeniden üretir)
 ├── testler/                 # Rol yapma test senaryoları ve sonuçları
 ├── docs/                    # Kararlar, notlar
 └── .github/                 # Pull request ve sorun şablonları

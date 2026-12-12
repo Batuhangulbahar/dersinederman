@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Dersime Derman · 8. sınıf (LGS)</title>
+<meta name="description" content="8. sınıf Fen Bilimleri ve Matematik: konu anlatımı ve Kırık Halka teşhisi. Öğrenci adı toplanmaz.">
+<!-- Taslak içerik. Tek dosya, internetsiz (5. sınıf bağlantısı hariç, o yalnızca bir bağlantıdır). Aynı klasördeki ünite sayfalarına bağlanır. -->
+<style>
+:root{
+  --zemin:#f7f5ef; --yuzey:#ffffff; --metin:#1f2430; --soluk:#5b6270;
+  --ana:#2457c5; --ana-acik:#e6edfb; --dogru:#1f7a4d; --yanlis:#b3261e; --uyari:#a15c00;
+  --yaricap:14px; --golge:0 1px 3px rgba(0,0,0,.08);
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  /* bu sayfaya özel */
+  --ana-metin:#ffffff; --cizgi:#d9d6cb; --dogru-acik:#e3f4ea; --uyari-acik:#fdf0dc;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --zemin:#14171f; --yuzey:#1e222d; --metin:#e8eaf0; --soluk:#a3a9b7;
+    --ana:#8fb0f5; --ana-acik:#25304a; --dogru:#58c58a; --yanlis:#ff8a80; --uyari:#f0b35a;
+    --golge:0 1px 3px rgba(0,0,0,.5);
+    --ana-metin:#0d1220; --cizgi:#363b49; --dogru-acik:#1d3328; --uyari-acik:#3a2d17;
+  }
+}
+*{box-sizing:border-box}
+html{font-size:106.25%}
+@media (prefers-reduced-motion: no-preference){ html{scroll-behavior:smooth} }
+body{margin:0; background:var(--zemin); color:var(--metin); line-height:1.6; font-size:1rem}
+a{color:var(--ana)}
+:focus-visible{outline:3px solid var(--ana); outline-offset:2px}
+.atla{position:absolute; left:-999px; top:0; background:var(--ana); color:var(--ana-metin); padding:.75rem 1rem; z-index:20}
+.atla:focus{left:8px; top:8px}
+.kap{max-width:880px; margin:0 auto; padding:0 1rem}
+header{padding:1.5rem 0 .5rem}
+.rozet{display:inline-block; padding:.1rem .6rem; border-radius:999px; background:var(--uyari-acik); color:var(--uyari); border:1px solid var(--uyari)}
+h1{font-size:1.75rem; line-height:1.25; margin:.4rem 0 .5rem}
+.giris{margin:.3rem 0 1rem; max-width:62ch}
+/* ders seçimi */
+.sekmeler{display:flex; gap:.5rem; margin:1rem 0 .5rem; flex-wrap:wrap}
+.sekme{min-height:44px; min-width:44px; padding:.4rem 1.2rem; border-radius:999px; border:2px solid var(--ana); background:var(--yuzey); color:var(--metin); font:inherit; font-weight:600; cursor:pointer}
+.sekme[aria-selected="true"]{background:var(--ana); color:var(--ana-metin)}
+.sekme:hover{background:var(--ana-acik)}
+.sekme[aria-selected="true"]:hover{background:var(--ana)}
+.panel h2{font-size:1.25rem; margin:1rem 0 .2rem}
+.panel .alt{color:var(--soluk); margin:0 0 .8rem}
+.kartlar{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:.9rem}
+.kart{background:var(--yuzey); border:1px solid var(--cizgi); border-radius:var(--yaricap); box-shadow:var(--golge); padding:1rem; display:flex; flex-direction:column}
+.kart .no{display:inline-block; align-self:flex-start; background:var(--ana); color:var(--ana-metin); border-radius:8px; padding:0 .5rem; font-size:1rem; font-weight:700}
+.kart h3{font-size:1.1rem; line-height:1.3; margin:.4rem 0 .4rem}
+.kart ul{margin:.2rem 0 .8rem; padding-left:1.2rem; flex:1}
+.kart li{margin:.1rem 0}
+.rozetler{display:flex; flex-wrap:wrap; gap:.4rem; margin:0 0 .7rem; min-height:0}
+.rz{display:inline-flex; align-items:center; min-height:32px; padding:0 .6rem; border-radius:999px; border:1px solid var(--cizgi); font-size:1rem; text-decoration:none; color:var(--metin)}
+.rz.ok{background:var(--dogru-acik); color:var(--dogru); border-color:var(--dogru)}
+.rz.uyari{background:var(--uyari-acik); color:var(--uyari); border-color:var(--uyari)}
+.dugmeler{display:flex; flex-wrap:wrap; gap:.5rem}
+.btn{display:inline-flex; align-items:center; justify-content:center; min-height:44px; min-width:44px; padding:.35rem 1rem; border-radius:10px; border:2px solid var(--ana); background:var(--yuzey); color:var(--metin); text-decoration:none; font-weight:600; text-align:center}
+.btn:hover{background:var(--ana-acik)}
+.btn.birincil{background:var(--ana); color:var(--ana-metin)}
+.btn.birincil:hover{filter:brightness(1.08)}
+footer{margin-top:2rem; padding:1rem 0 2.5rem; border-top:1px solid var(--cizgi); color:var(--soluk)}
+footer p{margin:.4rem 0}
+@media (max-width:520px){ h1{font-size:1.45rem} .kart{padding:.85rem} }
+</style>
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<div class="kap">
+<header>
+  <span class="rozet">Taslak içerik</span>
+  <h1>Dersime Derman · 8. sınıf (LGS)</h1>
+  <p class="giris">Dersime Derman bir dedektif gibi çalışır: zincirin hangi halkasının kırık olduğunu bulur; sonra bir öğretmen gibi cevabı söylemeden ipucu verir ve o halkayı onarmana yardım eder.</p>
+</header>
+
+<main id="icerik">
+  <div class="sekmeler" role="tablist" aria-label="Ders seçimi">
+    <button type="button" class="sekme" role="tab" id="sekme-fen" aria-controls="panel-fen" aria-selected="true">Fen Bilimleri</button>
+    <button type="button" class="sekme" role="tab" id="sekme-mat" aria-controls="panel-mat" aria-selected="false" tabindex="-1">Matematik</button>
+  </div>
+
+  <section class="panel" id="panel-fen" role="tabpanel" aria-labelledby="sekme-fen">
+    <h2>Fen Bilimleri · 8. sınıf</h2>
+    <p class="alt">Üç ünite. Önce konu anlatımı, sonra teşhis testi.</p>
+    <div class="kartlar">
+      <article class="kart" data-klasor="fen8-unite1">
+        <span class="no">1. ünite</span>
+        <h3>Mevsimler ve İklim</h3>
+        <ul><li>Dünya'nın dönmesi ve dolanması</li><li>Eksen eğikliği, ışınların geliş açısı</li><li>Dönenceler, ekinokslar, zıt mevsimler</li><li>Hava olayları ve iklim, gölge boyu</li></ul>
+        <div class="rozetler" data-rozet></div>
+        <div class="dugmeler"><a class="btn birincil" href="fen8-unite1/ogr-kesif-fen8-unite1.html">Konu anlatımı</a><a class="btn" href="fen8-unite1/ogr-teshis-fen8-unite1.html">Test ve teşhis</a></div>
+      </article>
+      <article class="kart" data-klasor="fen8-unite2">
+        <span class="no">2. ünite</span>
+        <h3>Yaşamı Kolaylaştıran Kuvvet</h3>
+        <ul><li>İş, enerji ve basit makineler</li><li>Kaldıraç, makara</li><li>Eğik düzlem, vida, çıkrık, çark ve kasnaklar</li><li>Günlük hayattan makine modelleri</li></ul>
+        <div class="rozetler" data-rozet></div>
+        <div class="dugmeler"><a class="btn birincil" href="fen8-unite2/ogr-kesif-fen8-unite2.html">Konu anlatımı</a><a class="btn" href="fen8-unite2/ogr-teshis-fen8-unite2.html">Test ve teşhis</a></div>
+      </article>
+      <article class="kart" data-klasor="fen8-unite3">
+        <span class="no">3. ünite</span>
+        <h3>Yaşamın Gizemi</h3>
+        <ul><li>DNA, gen ve kromozom</li><li>Mitoz ve mayoz</li><li>Kalıtım ve çaprazlama</li><li>Mutasyon ve adaptasyon</li></ul>
+        <div class="rozetler" data-rozet></div>
+        <div class="dugmeler"><a class="btn birincil" href="fen8-unite3/ogr-kesif-fen8-unite3.html">Konu anlatımı</a><a class="btn" href="fen8-unite3/ogr-teshis-fen8-unite3.html">Test ve teşhis</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-mat" role="tabpanel" aria-labelledby="sekme-mat">
+    <h2>Matematik · 8. sınıf</h2>
+    <p class="alt">Üç ünite (tema). Önce konu anlatımı, sonra teşhis testi.</p>
+    <div class="kartlar">
+      <article class="kart" data-klasor="mat8-unite1">
+        <span class="no">1. ünite</span>
+        <h3>Sayılar ve Nicelikler</h3>
+        <ul><li>Üslü ifadeler</li><li>Kareköklü ifadeler</li><li>Rasyonel ve irrasyonel sayılar</li><li>Gerçek sayılar ve sayı aralıkları</li></ul>
+        <div class="rozetler" data-rozet></div>
+        <div class="dugmeler"><a class="btn birincil" href="mat8-unite1/ogr-kesif-mat8-unite1.html">Konu anlatımı</a><a class="btn" href="mat8-unite1/ogr-teshis-mat8-unite1.html">Test ve teşhis</a></div>
+      </article>
+      <article class="kart" data-klasor="mat8-unite2">
+        <span class="no">2. ünite</span>
+        <h3>Cebirsel Düşünme ve Değişimler</h3>
+        <ul><li>Dik koordinat sistemi</li><li>Doğrusal ilişki ve doğrusal fonksiyon</li><li>Grafik, eğim, iki doğrunun durumu</li><li>Algoritma</li></ul>
+        <div class="rozetler" data-rozet></div>
+        <div class="dugmeler"><a class="btn birincil" href="mat8-unite2/ogr-kesif-mat8-unite2.html">Konu anlatımı</a><a class="btn" href="mat8-unite2/ogr-teshis-mat8-unite2.html">Test ve teşhis</a></div>
+      </article>
+      <article class="kart" data-klasor="mat8-unite3">
+        <span class="no">3. ünite</span>
+        <h3>Geometrik Şekiller</h3>
+        <ul><li>Üçgende açı-kenar ilişkisi ve üçgen eşitsizliği</li><li>Üçgenlerde eşlik ve benzerlik</li><li>Pisagor bağıntısı</li><li>Üçgen problemleri</li></ul>
+        <div class="rozetler" data-rozet></div>
+        <div class="dugmeler"><a class="btn birincil" href="mat8-unite3/ogr-kesif-mat8-unite3.html">Konu anlatımı</a><a class="btn" href="mat8-unite3/ogr-teshis-mat8-unite3.html">Test ve teşhis</a></div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Taslak içerik; öğretmen kontrolünden geçmektedir. Öğrenci adı toplanmaz, sonuçlar yalnız bu cihazda kalır.</p>
+  <p>5. sınıftaki Fen denemesine bakmak istersen: <a href="https://ozgur79.github.io/dersime-derman-pages/fen5-unite1/ogr-kesif-fen5-unite1.html" rel="noopener noreferrer">5. sınıf denemesi</a> (bu bağlantı internet ister).</p>
+</footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+var $$=function(s,k){return Array.prototype.slice.call((k||document).querySelectorAll(s))};
+function ls(f){try{return f()}catch(e){return null}}
+function al(a){return ls(function(){return localStorage.getItem(a)})}
+
+/* ---------- ders seçimi (sekmeler) ---------- */
+var sekmeler=$$('.sekme'),paneller={'sekme-fen':document.getElementById('panel-fen'),'sekme-mat':document.getElementById('panel-mat')};
+function sec(id,odakla){
+  sekmeler.forEach(function(s){
+    var a=s.id===id;s.setAttribute('aria-selected',a?'true':'false');s.tabIndex=a?0:-1;
+    paneller[s.id].hidden=!a;
+    if(a&&odakla)s.focus();
+  });
+  ls(function(){localStorage.setItem('dd-8-ders',id)});
+}
+sekmeler.forEach(function(s,i){
+  s.addEventListener('click',function(){sec(s.id)});
+  s.addEventListener('keydown',function(e){
+    var k=e.key,j=-1;
+    if(k==='ArrowRight'||k==='ArrowDown')j=(i+1)%sekmeler.length;
+    else if(k==='ArrowLeft'||k==='ArrowUp')j=(i-1+sekmeler.length)%sekmeler.length;
+    else if(k==='Home')j=0;else if(k==='End')j=sekmeler.length-1;
+    if(j>=0){e.preventDefault();sec(sekmeler[j].id,true)}
+  });
+});
+var son=al('dd-8-ders');
+sec(son==='sekme-mat'?'sekme-mat':'sekme-fen',false);
+/* adres #mat ya da #fen ile doğrudan açılabilir */
+if(location.hash==='#mat')sec('sekme-mat',false);else if(location.hash==='#fen')sec('sekme-fen',false);
+
+/* ---------- öğretmen kodu çözümü (mat8 teşhis sayfalarıyla aynı biçim) ----------
+   Bit düzeni: ünite(2) | 8 halka x 2 bit (0 sorulmadı, 1 tamam, 2 kırık) | doğru(6) | soru(6) | mod(1) | ipucu(4); sonda kontrol karakteri. */
+var ALF='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+function matKodCoz(kod){
+  var s=String(kod||'').toUpperCase().replace(/[\s-]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');
+  if(s.length!==8)return null;
+  var v=[],i,t=0;
+  for(i=0;i<8;i++){var p=ALF.indexOf(s[i]);if(p<0)return null;v.push(p)}
+  for(i=0;i<7;i++)t+=v[i]*(2*i+1);
+  if(t%32!==v[7])return null;
+  var x=0;for(i=0;i<7;i++)x=x*32+v[i];
+  function bit(b){var q=Math.pow(2,b),r=x%q;x=Math.floor(x/q);return r}
+  bit(4);bit(1);bit(6);bit(6);
+  var st=[];for(var j=7;j>=0;j--)st[j]=bit(2);
+  return st;
+}
+
+/* ---------- ilerleme rozetleri (hata verirse rozet yok) ---------- */
+function rozet(kart,metin,sinif,href){
+  var kutu=kart.querySelector('[data-rozet]');
+  var e=document.createElement(href?'a':'span');
+  e.className='rz'+(sinif?' '+sinif:'');e.textContent=metin;
+  if(href)e.href=href;
+  kutu.appendChild(e);
+}
+$$('.kart[data-klasor]').forEach(function(kart){
+  try{
+    var kl=kart.getAttribute('data-klasor');           /* fen8-unite1 ya da mat8-unite1 */
+    var m=/^(fen|mat)8-unite(\d)$/.exec(kl);if(!m)return;
+    var on='dd-'+m[1]+'8u'+m[2]+'-';
+    var kesif=kl+'/ogr-kesif-'+kl+'.html';
+    /* konu anlatımı: okundu işaretli halka sayısı */
+    var okunan=0;
+    for(var h=1;h<=12;h++){if(al(on+'okundu-h'+h)==='1')okunan++}
+    if(okunan)rozet(kart,okunan+' halka okundu','ok');
+    /* teşhis */
+    var ham=al(on+'son');if(!ham)return;
+    var d=JSON.parse(ham),kirik=null,var_=false;
+    if(m[1]==='fen'){
+      if(typeof d.kirik==='string'&&/^h\d+$/.test(d.kirik)){var_=true;kirik=d.kirik}else if(d.kirik===null){var_=true}
+    }else{
+      var st=matKodCoz(d.kod);
+      if(st){var_=true;var i2=st.indexOf(2);kirik=i2>=0?'h'+(i2+1):null}
+    }
+    if(!var_)return;
+    if(kirik)rozet(kart,'Teşhis yapıldı · önce '+kirik.toUpperCase(),'uyari',kesif+'#'+kirik);
+    else rozet(kart,'Teşhis yapıldı · zayıf halka yok','ok');
+  }catch(e){/* okunamıyorsa rozet gösterme */}
+});
+})();
+</script>
+</body>
+</html>
