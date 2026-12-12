@@ -443,7 +443,7 @@ $$('[data-yokla]').forEach(function(kutu){
       acil=A+'<sup>'+k+'</sup> = 1 / '+A+'<sup>'+p+'</sup> = 1 / '+pv+(pv<0?' = −1/'+(-pv):'');
       deg='Negatif üs: sonuç, pozitif üslünün <strong>tersidir</strong>.';
     }
-    $('#usAcil').innerHTML=acil;$('#usDeger').innerHTML=deg;
+    $('#usAcil').innerHTML=acil.replace(/-(\d)/g,'−$1');$('#usDeger').innerHTML=deg;
   }
   t.addEventListener('input',ciz);n.addEventListener('input',ciz);ciz();
 })();
