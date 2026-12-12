@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>8. Sınıf Matematik · Geometrik Şekiller · Keşfet</title>
+<!-- Taslak: içerik öğretmen kontrolünden geçmeden yayına alınmaz. Tek dosya, internetsiz; dış kaynak yok. -->
+<style>
+:root{
+  --zemin:#f7f5ef; --yuzey:#ffffff; --metin:#1f2430; --soluk:#5b6270;
+  --ana:#2457c5; --ana-acik:#e6edfb; --dogru:#1f7a4d; --yanlis:#b3261e; --uyari:#a15c00;
+  --yaricap:14px; --golge:0 1px 3px rgba(0,0,0,.08);
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  /* bu sayfaya özel */
+  --ana-metin:#ffffff; --cizgi:#d9d6cb; --gunes:#f2a900; --sicak:#e8742c; --soguk:#2f7fd6;
+  --yanlis-acik:#fbe9e7; --dogru-acik:#e3f4ea; --uyari-acik:#fdf0dc;
+  --dunya-gece:#2b3a55; --dunya-gunduz:#5fa8e8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --zemin:#14171f; --yuzey:#1e222d; --metin:#e8eaf0; --soluk:#a3a9b7;
+    --ana:#8fb0f5; --ana-acik:#25304a; --dogru:#58c58a; --yanlis:#ff8a80; --uyari:#f0b35a;
+    --golge:0 1px 3px rgba(0,0,0,.5);
+    --ana-metin:#0d1220; --cizgi:#363b49; --gunes:#ffc933; --sicak:#f08a4b; --soguk:#6aa8f0;
+    --yanlis-acik:#3a2220; --dogru-acik:#1d3328; --uyari-acik:#3a2d17;
+    --dunya-gece:#1a2438; --dunya-gunduz:#5fa8e8;
+  }
+}
+*{box-sizing:border-box}
+html{font-size:106.25%; scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+body{margin:0; background:var(--zemin); color:var(--metin); line-height:1.6; font-size:1rem}
+a{color:var(--ana)}
+.atla{position:absolute; left:-999px; top:0; background:var(--ana); color:var(--ana-metin); padding:.75rem 1rem; z-index:20}
+.atla:focus{left:8px; top:8px}
+:focus-visible{outline:3px solid var(--ana); outline-offset:2px}
+header.ust{padding:1.25rem 1rem .5rem; max-width:820px; margin:0 auto}
+h1{font-size:1.6rem; line-height:1.25; margin:.2rem 0 .4rem}
+.rozet{display:inline-block; font-size:1rem; padding:.1rem .6rem; border-radius:999px; background:var(--uyari-acik); color:var(--uyari); border:1px solid var(--uyari)}
+.giris{color:var(--soluk); margin:.25rem 0 .75rem}
+
+/* içindekiler + ilerleme */
+.menu{position:sticky; top:0; z-index:10; background:var(--zemin); border-bottom:1px solid var(--cizgi); padding:.5rem 0}
+.menu-ic{max-width:820px; margin:0 auto; padding:0 1rem}
+.ilerleme{display:flex; align-items:center; gap:.6rem; margin-bottom:.4rem}
+.ilerleme .cubuk{flex:1 1 50px; height:10px; background:var(--cizgi); border-radius:999px; overflow:hidden}
+.ilerleme .cubuk i{display:block; height:100%; width:0; background:var(--dogru); transition:width .3s}
+.ilerleme b{font-variant-numeric:tabular-nums}
+.chips{display:flex; gap:.4rem; overflow-x:auto; padding-bottom:.25rem; -webkit-overflow-scrolling:touch; scrollbar-width:thin}
+.chips a{flex:0 0 auto; min-height:44px; display:inline-flex; align-items:center; gap:.35rem; padding:.2rem .8rem; border:1px solid var(--cizgi); background:var(--yuzey); border-radius:999px; text-decoration:none; color:var(--metin); font-size:1rem; white-space:nowrap}
+.chips a[aria-current="true"]{border-color:var(--ana); background:var(--ana-acik)}
+.chips a .no{font-weight:700; color:var(--ana)}
+.chips a .ok{display:none; color:var(--dogru); font-weight:700}
+.chips a.okundu .ok{display:inline}
+
+main{max-width:820px; margin:0 auto; padding:0 1rem 3rem}
+section.halka{background:var(--yuzey); border-radius:var(--yaricap); box-shadow:var(--golge); padding:1rem 1.1rem 1.2rem; margin:1.1rem 0; scroll-margin-top:130px; border:1px solid var(--cizgi)}
+section.halka h2{font-size:1.3rem; line-height:1.3; margin:.1rem 0 .6rem}
+section.halka h2 .no{display:inline-block; min-width:2.2rem; text-align:center; background:var(--ana); color:var(--ana-metin); border-radius:8px; padding:0 .4rem; margin-right:.45rem; font-size:1rem}
+h3{font-size:1.05rem; margin:1rem 0 .3rem}
+p{margin:.5rem 0}
+.ornek,.yanilgi,.dene,.yokla{border-radius:12px; padding:.75rem .9rem; margin:.9rem 0}
+.ornek{background:var(--ana-acik); border-left:5px solid var(--ana)}
+.yanilgi{background:var(--uyari-acik); border-left:5px solid var(--uyari)}
+.yanilgi strong:first-child,.ornek strong:first-child{display:block}
+.dene{background:var(--zemin); border:2px dashed var(--ana)}
+.dene h3{margin-top:0}
+.yokla{background:var(--zemin); border:1px solid var(--cizgi)}
+.etiket{font-weight:700}
+.not{color:var(--soluk)}
+
+button,select,input[type=range]{font:inherit}
+.btn{min-height:44px; min-width:44px; padding:.35rem .9rem; border-radius:10px; border:1px solid var(--ana); background:var(--yuzey); color:var(--metin); cursor:pointer}
+.btn:hover{background:var(--ana-acik)}
+.btn[aria-pressed="true"]{background:var(--ana); color:var(--ana-metin)}
+.btn.birincil{background:var(--ana); color:var(--ana-metin)}
+.btn.okundu-btn[aria-pressed="true"]{background:var(--dogru); border-color:var(--dogru); color:#fff}
+@media (prefers-color-scheme: dark){ .btn.okundu-btn[aria-pressed="true"]{color:#0d1220} }
+.satir{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.5rem 0}
+.sag-alt{margin-top:.8rem}
+
+/* yoklama */
+.soru{border:0; padding:0; margin:.2rem 0 1rem}
+.soru legend{font-weight:600; padding:0; margin-bottom:.4rem}
+.sik{display:block; width:100%; text-align:left; min-height:44px; margin:.3rem 0; padding:.4rem .8rem; border-radius:10px; border:1px solid var(--cizgi); background:var(--yuzey); color:var(--metin); cursor:pointer}
+.sik:hover:not(:disabled){border-color:var(--ana)}
+.sik.yanlis{border-color:var(--yanlis); background:var(--yanlis-acik)}
+.sik.dogru{border-color:var(--dogru); background:var(--dogru-acik)}
+.sik:disabled{cursor:default}
+.geri{margin:.4rem 0 0; min-height:1.5rem}
+.geri.d{color:var(--dogru)} .geri.y{color:var(--yanlis)} .geri.i{color:var(--uyari)}
+
+/* etkileşim çizimleri */
+svg.cizim{width:100%; height:auto; display:block; background:var(--yuzey); border:1px solid var(--cizgi); border-radius:12px}
+svg text{fill:var(--metin); font-family:inherit}
+svg .soluk{fill:var(--soluk)}
+.kutu-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.6rem; margin:.7rem 0}
+.kart{background:var(--yuzey); border:1px solid var(--cizgi); border-radius:12px; padding:.6rem .8rem}
+.kart h4{margin:0 0 .2rem; font-size:1rem}
+.kart .buyuk{font-size:1.25rem; font-weight:700}
+.kayd{display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; margin:.6rem 0}
+.kayd label{font-weight:600}
+input[type=range]{flex:1 1 220px; min-height:44px; accent-color:var(--ana)}
+select{min-height:44px; padding:.2rem .5rem; border-radius:10px; border:1px solid var(--ana); background:var(--yuzey); color:var(--metin)}
+.olcu{height:14px; background:var(--cizgi); border-radius:999px; overflow:hidden}
+.olcu i{display:block; height:100%; background:var(--gunes); width:100%}
+
+footer{max-width:820px; margin:0 auto; padding:1rem 1rem 3rem; color:var(--soluk)}
+@keyframes akis{to{stroke-dashoffset:-24}}
+.akim{stroke-dasharray:8 8; animation:akis 1s linear infinite}
+@media (max-width:520px){
+  h1{font-size:1.4rem}
+  section.halka{padding:.8rem .8rem 1rem}
+}
+
+sup,sub{font-size:.95em; line-height:0}
+sup{position:relative; top:-.45em; vertical-align:baseline}
+sub{position:relative; top:.3em; vertical-align:baseline}
+.fr{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; font-size:1em; line-height:1.25; margin:0 .15em}
+.fr .u{border-bottom:1.5px solid currentColor; padding:0 .25em}
+.fr .a{padding:0 .25em}
+.kok{white-space:nowrap}
+.kok .ic{border-top:1.5px solid currentColor; padding:0 .12em}
+.m{white-space:nowrap}
+.cozum{background:var(--dogru-acik); border-left:5px solid var(--dogru); border-radius:12px; padding:.75rem .9rem; margin:.9rem 0}
+.cozum strong:first-child{display:block}
+.sayidog{display:block; width:100%; height:auto}
+.sonuc-kutu{border:2px solid var(--ana); border-radius:var(--yaricap); padding:1rem; background:var(--yuzey); margin:1rem 0}
+.durum{display:inline-block; min-width:5.5rem; text-align:center; border-radius:999px; padding:0 .6rem; font-size:1rem; border:1px solid var(--cizgi)}
+.durum.ok{background:var(--dogru-acik); color:var(--dogru); border-color:var(--dogru)}
+.durum.kirik{background:var(--yanlis-acik); color:var(--yanlis); border-color:var(--yanlis)}
+.durum.yok{color:var(--soluk)}
+.liste{list-style:none; padding:0; margin:.5rem 0}
+.liste li{display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; padding:.35rem 0; border-bottom:1px solid var(--cizgi)}
+.kod{font-family:ui-monospace,Consolas,monospace; font-size:1.4rem; letter-spacing:.12em; font-weight:700; background:var(--ana-acik); border-radius:10px; padding:.3rem .8rem; display:inline-block}
+input[type=text]{font:inherit; min-height:44px; padding:.2rem .6rem; border-radius:10px; border:1px solid var(--ana); background:var(--yuzey); color:var(--metin); width:12rem; text-transform:uppercase}
+.sik .harf{display:inline-block; min-width:1.6rem; font-weight:700; color:var(--ana)}
+.ilerleme-soru{color:var(--soluk)}
+.gizli{display:none}
+
+</style>
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<header class="ust">
+  <span class="rozet">Taslak · öğretmen kontrolü bekliyor</span>
+  <h1>Geometrik Şekiller · Keşfet</h1>
+  <p class="giris">8. sınıf Matematik, 3. ünite (MAT.8.3.1–MAT.8.3.6). Halkaları sırayla oku, dokun ve dene, kendini yokla. Hiçbir yere ad yazman gerekmez; ilerlemen yalnız bu cihazda kalır.</p>
+</header>
+
+<nav class="menu" aria-label="Halka içindekiler">
+  <div class="menu-ic">
+    <div class="ilerleme">
+      <span>Okunan: <b id="ilerSayi">0/8</b></span>
+      <div class="cubuk" role="progressbar" aria-label="Okunan halka sayısı" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="ilerCubuk"><i></i></div>
+      <button type="button" class="btn" id="sifirla">Sıfırla</button>
+    </div>
+    <div class="chips" id="chips">
+      <a href="#h1"><span class="no">H1</span> Üçgenin elemanları <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h2"><span class="no">H2</span> Açı-kenar ilişkisi <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h3"><span class="no">H3</span> Üçgen eşitsizliği <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h4"><span class="no">H4</span> Eşlik <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h5"><span class="no">H5</span> Benzerlik <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h6"><span class="no">H6</span> Pisagor <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h7"><span class="no">H7</span> Pisagor ve üçgen türü <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h8"><span class="no">H8</span> Problem çözme <span class="ok" aria-hidden="true">✓</span></a>
+      
+    </div>
+  </div>
+</nav>
+
+<main id="icerik">
+
+<!-- ============ H1 ============ -->
+<section class="halka" id="h1" aria-labelledby="h1b">
+  <h2 id="h1b"><span class="no">H1</span>Üçgenin elemanları ve iç açıları toplamı</h2>
+  <p>Üçgenin 3 <strong>kenarı</strong>, 3 <strong>köşesi</strong> ve 3 <strong>iç açısı</strong> vardır. Bir üçgenin iç açılarının ölçüleri toplamı her zaman <strong>180°</strong>'dir.</p>
+<p>Açılarına göre: <strong>dar açılı</strong> (üç açı da 90°'den küçük), <strong>dik açılı</strong> (bir açısı 90°), <strong>geniş açılı</strong> (bir açısı 90°'den büyük). Kenarlarına göre: <strong>eşkenar</strong> (3 kenar eşit), <strong>ikizkenar</strong> (2 kenar eşit), <strong>çeşitkenar</strong> (hiçbiri eşit değil).</p>
+<p>Bir üçgende en fazla bir dik ya da bir geniş açı olabilir (aksi hâlde toplam 180°'yi aşardı).</p>
+  <div class="ornek"><strong>Örnek</strong>Bir üçgenin iki açısı 60° ve 70° ise üçüncü açısı 180° − (60° + 70°) = 50°'dir.</div>
+  <div class="cozum"><strong>Çözümlü örnek</strong><p><strong>Soru:</strong> Bir üçgenin açıları x, 2x ve 3x ise x kaç derecedir?</p><p>x + 2x + 3x = 180° → 6x = 180° → x = 30°. Açılar 30°, 60° ve 90°; üçgen dik üçgendir. <strong>Cevap: 30°.</strong></p></div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>"Üçgenin iç açıları toplamı 360°'dir." Hayır; 360°, dörtgenin iç açıları toplamıdır. Üçgende 180°'dir. Bir de "geniş açılı üçgenin iki geniş açısı olabilir" yanlıştır; iki geniş açının toplamı zaten 180°'den büyük olur.</div>
+  <div class="yokla" data-yokla="h1"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h1" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H2 ============ -->
+<section class="halka" id="h2" aria-labelledby="h2b">
+  <h2 id="h2b"><span class="no">H2</span>Üçgende açı-kenar ilişkisi</h2>
+  <p>Bir üçgende <strong>büyük açının karşısındaki kenar daha uzundur</strong>. Tersi de doğrudur: <strong>uzun kenarın karşısındaki açı daha büyüktür</strong>. En büyük açının karşısında en uzun kenar, en küçük açının karşısında en kısa kenar bulunur.</p>
+<p>"Karşısındaki" önemlidir: A açısının karşısındaki kenar |BC|, B açısının karşısındaki kenar |AC|, C açısının karşısındaki kenar |AB|'dir.</p>
+<p>İki kenar eşitse karşılarındaki açılar da eşittir (ikizkenar üçgen).</p>
+  <div class="ornek"><strong>Örnek</strong>m(A) = 80°, m(B) = 60°, m(C) = 40° ise en uzun kenar A'nın karşısındaki |BC|, en kısa kenar C'nin karşısındaki |AB|'dir: |AB| &lt; |AC| &lt; |BC|.</div>
+  <div class="cozum"><strong>Çözümlü örnek</strong><p><strong>Soru:</strong> ABC üçgeninde |AB| = 5, |BC| = 8, |AC| = 7 ise açıları büyükten küçüğe sıralayın.</p><p>|BC| = 8 en uzun, karşısında A açısı var. |AC| = 7, karşısında B. |AB| = 5, karşısında C. <strong>Cevap: m(A) &gt; m(B) &gt; m(C).</strong></p></div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>"A açısının yanındaki kenarlar uzunsa A açısı büyüktür." Hayır; kenarı değil, açının <em>karşısındaki</em> kenarı karşılaştır. Bir de "açı büyüdükçe karşısındaki kenar kısalır" yanlıştır; açı büyüdükçe karşısındaki kenar uzar.</div>
+  <div class="yokla" data-yokla="h2"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h2" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H3 ============ -->
+<section class="halka" id="h3" aria-labelledby="h3b">
+  <h2 id="h3b"><span class="no">H3</span>Üçgen eşitsizliği</h2>
+  <p>Her üç doğru parçası bir üçgen oluşturmaz. Üçgen kurulabilmesi için <strong>iki kenarın toplamı üçüncü kenardan büyük</strong> olmalıdır. Kenarlar a, b, c ise:</p>
+<p><strong>|b − c| &lt; a &lt; b + c</strong></p>
+<p>Kısaca: en uzun kenar, diğer ikisinin toplamından küçük olmalıdır. Toplam eşit çıkarsa parçalar bir doğru üzerine yatar, üçgen oluşmaz.</p>
+  <div class="dene" id="deneE">
+    <h3>Dokun ve dene: Üçgen kurulur mu?</h3>
+    <p>Üç kenar uzunluğu seç. İki kısa kenar buluşabiliyorsa üçgen çizilir. Kesikli yaylar, A ve B köşelerinden b ve a yarıçaplı çemberlerdir; kesiştikleri yer C köşesidir.</p>
+    <svg class="cizim" id="eSvg" viewBox="0 0 400 290" role="img" aria-label="Kenar uzunlukları kaydırıcılarla seçilen üçgen. Üçgen kurulabiliyorsa çizilir. Sonuç aşağıda yazıyla da verilir."></svg>
+    <div class="kayd"><label for="eA">a = |BC|: <b id="eAv">5</b> cm</label><input type="range" id="eA" min="1" max="10" step="1" value="5"></div>
+    <div class="kayd"><label for="eB">b = |AC|: <b id="eBv">6</b> cm</label><input type="range" id="eB" min="1" max="10" step="1" value="6"></div>
+    <div class="kayd"><label for="eC">c = |AB|: <b id="eCv">7</b> cm</label><input type="range" id="eC" min="1" max="10" step="1" value="7"></div>
+    <p id="eOz" aria-live="polite"></p>
+    <p class="not">Eşitlik durumunda (toplam = en uzun kenar) yaylar birbirine teğet olur ve üçgen yassılaşıp bir doğru parçasına dönüşür.</p>
+  </div>
+  <div class="ornek"><strong>Örnek</strong>3, 4 ve 6 cm ile üçgen kurulur: 3 + 4 = 7 &gt; 6. 3, 4 ve 8 cm ile kurulamaz: 3 + 4 = 7 &lt; 8.</div>
+  <div class="cozum"><strong>Çözümlü örnek</strong><p><strong>Soru:</strong> Bir üçgenin iki kenarı 7 cm ve 12 cm'dir. Üçüncü kenar tam sayı ise en çok kaç cm olabilir?</p><p>|12 − 7| &lt; x &lt; 12 + 7 → 5 &lt; x &lt; 19. x tam sayı, en büyüğü 18. <strong>Cevap: 18 cm.</strong></p></div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>"Toplam eşit olsa da üçgen oluşur." Hayır; 3, 4, 7 cm ile üçgen kurulmaz (parçalar tek doğrunun üstüne yatar). Eşitlik değil, <em>kesin büyüklük</em> gerekir. Bir de yalnız iki kenara bakıp üçüncüyü denemeden "olur" demek yanlıştır; en uzun kenar kontrol edilmelidir.</div>
+  <div class="yokla" data-yokla="h3"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h3" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H4 ============ -->
+<section class="halka" id="h4" aria-labelledby="h4b">
+  <h2 id="h4b"><span class="no">H4</span>Üçgenlerde eşlik</h2>
+  <p>Biri diğerinin üzerine tam olarak oturan iki üçgene <strong>eş üçgenler</strong> denir (sembol: ≅). Eş üçgenlerde karşılık gelen kenarlar ve açılar eşittir.</p>
+<p>İki üçgenin eş olduğunu anlamak için bütün elemanları (3 kenar + 3 açı) ölçmek gerekmez. Şu bilgiler <strong>yeterlidir</strong>:</p>
+<ul>
+<li><strong>KKK:</strong> Üç kenar sırasıyla eşit.</li>
+<li><strong>KAK:</strong> İki kenar ve <em>aralarındaki</em> açı sırasıyla eşit.</li>
+<li><strong>AKA:</strong> İki açı ve bu açıların <em>arasındaki</em> kenar sırasıyla eşit.</li>
+</ul>
+<p>Üç açının eşit olması yetmez (AAA): aynı açılara sahip farklı büyüklükte üçgenler çizebilirsin; bunlar <em>benzer</em> olur, eş olmaz.</p>
+  <div class="ornek"><strong>Örnek</strong>ABC ve DEF üçgenlerinde |AB| = |DE| = 5, |BC| = |EF| = 7, |AC| = |DF| = 6 ise üç kenar eşit olduğundan (KKK) üçgenler eştir.</div>
+  <div class="cozum"><strong>Çözümlü örnek</strong><p><strong>Soru:</strong> ABC ≅ DEF, m(A) = 40°, m(B) = 60° ise m(F) kaçtır?</p><p>Köşeler sırasıyla karşılık gelir: A ↔ D, B ↔ E, C ↔ F. m(C) = 180° − 40° − 60° = 80°. Eş olduğundan m(F) = m(C) = 80°. <strong>Cevap: 80°.</strong></p></div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>"Üç açısı eşit olan iki üçgen eştir." Hayır; küçük ve büyük bir eşkenar üçgenin açıları da eşittir ama üçgenler eş değildir. Bir de "iki kenar ve bir açı eşitse eştir" tam doğru değildir: açı <em>iki kenarın arasındaki</em> açı olmalıdır (KAK).</div>
+  <!-- KONTROL: Eşlik koşullarının adları (KKK, KAK, AKA) ve "KKA/AAK" durumunun ele alınma biçimi; TYMM metni yalnız "bilinmesi yeterli elemanlar" diyor, ders kitabındaki koşul listesiyle eşleştirilmeli (AAK koşulu bu taslakta yer almadı). -->
+  <div class="yokla" data-yokla="h4"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h4" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H5 ============ -->
+<section class="halka" id="h5" aria-labelledby="h5b">
+  <h2 id="h5b"><span class="no">H5</span>Üçgenlerde benzerlik</h2>
+  <p>Şekilleri aynı ama boyutları farklı olabilen üçgenlere <strong>benzer üçgenler</strong> denir (sembol: ∼). Benzer üçgenlerde karşılık gelen açılar eşittir ve karşılık gelen kenarların oranı sabittir (<strong>benzerlik oranı</strong>).</p>
+<p>Benzer olduklarını anlamak için şunlar yeterlidir:</p>
+<ul>
+<li><strong>AA:</strong> İki açı sırasıyla eşit (üçüncü açı da otomatik eşit olur).</li>
+<li><strong>KKK:</strong> Üç kenarın oranları eşit.</li>
+<li><strong>KAK:</strong> İki kenarın oranı eşit ve aralarındaki açı eşit.</li>
+</ul>
+<p>Benzerlik oranı k ise çevreler de k oranında olur.</p>
+  <div class="ornek"><strong>Örnek</strong>ABC ∼ DEF, |AB| = 6, |DE| = 9 ise benzerlik oranı <span class="fr"><span class="u">9</span><span class="a">6</span></span> = 1,5. |BC| = 8 ise |EF| = 8 · 1,5 = 12.</div>
+  <div class="cozum"><strong>Çözümlü örnek</strong><p><strong>Soru:</strong> ABC ∼ DEF; |AB| = 6, |DE| = 9, |BC| = 8 ise |EF| kaçtır?</p><p>Benzerlik oranı <span class="fr"><span class="u">9</span><span class="a">6</span></span> = <span class="fr"><span class="u">3</span><span class="a">2</span></span>. Karşılık gelen kenarlar da aynı oranda olduğundan |EF| = 8 · <span class="fr"><span class="u">3</span><span class="a">2</span></span> = 12. <strong>Cevap: 12.</strong></p></div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>"Benzer üçgenlerde kenarlar arasındaki fark sabittir (9 − 6 = 3, o hâlde |EF| = 8 + 3)." Hayır; sabit olan <em>oran</em>dır, fark değil. Bir de "benzer üçgenler eştir" yanlıştır; eş üçgenler benzerdir (oran 1) ama benzer üçgenlerin eş olması gerekmez.</div>
+  <!-- KONTROL: "Çevrelerin oranı benzerlik oranına eşittir" bilgisi programın bu ünitesinde var mı kontrol et (alan oranı bu taslakta yok). Benzerlik koşulları AA, KKK, KAK olarak yazıldı. -->
+  <div class="yokla" data-yokla="h5"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h5" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H6 ============ -->
+<section class="halka" id="h6" aria-labelledby="h6b">
+  <h2 id="h6b"><span class="no">H6</span>Pisagor bağıntısı</h2>
+  <p>Dik üçgende dik açının karşısındaki en uzun kenara <strong>hipotenüs</strong>, diğer ikisine <strong>dik kenar</strong> denir. Dik kenarlar a ve b, hipotenüs c ise:</p>
+<p><strong>a² + b² = c²</strong> (Pisagor bağıntısı).</p>
+<p>Tersi de doğrudur: kenarları a² + b² = c² eşitliğini sağlayan bir üçgen <strong>dik üçgendir</strong>. Bilinen sayı üçlüleri: (3, 4, 5), (5, 12, 13), (6, 8, 10), (8, 15, 17).</p>
+  <div class="ornek"><strong>Örnek</strong>Dik kenarları 3 ve 4 olan üçgenin hipotenüsü: 3² + 4² = 9 + 16 = 25 → c = 5.</div>
+  <div class="cozum"><strong>Çözümlü örnek</strong><p><strong>Soru:</strong> Hipotenüsü 13 cm, bir dik kenarı 5 cm olan dik üçgenin diğer dik kenarı kaç cm'dir?</p><p>5² + b² = 13² → 25 + b² = 169 → b² = 144 → b = 12. <strong>Cevap: 12 cm.</strong></p></div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>"Hipotenüs, dik kenarların toplamıdır (c = a + b)." Hayır; kareler toplanır, sonra karekök alınır. Bir de "Pisagor bağıntısı her üçgende geçerlidir" yanlıştır; yalnızca dik üçgende a² + b² = c² olur.</div>
+  <div class="yokla" data-yokla="h6"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h6" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H7 ============ -->
+<section class="halka" id="h7" aria-labelledby="h7b">
+  <h2 id="h7b"><span class="no">H7</span>Pisagor bağıntısı ile üçgenin türü</h2>
+  <p>Bir üçgenin <strong>en uzun kenarı c</strong>, diğer kenarları a ve b olsun (üçgen eşitsizliği sağlansın). c², a² + b² ile karşılaştırılır:</p>
+<ul>
+<li>c² = a² + b² → <strong>dik açılı</strong> üçgen</li>
+<li>c² &lt; a² + b² → <strong>dar açılı</strong> üçgen</li>
+<li>c² &gt; a² + b² → <strong>geniş açılı</strong> üçgen</li>
+</ul>
+<p>Bu karşılaştırma, en uzun kenarın karşısındaki (en büyük) açının 90°'den büyük mü küçük mü olduğunu söyler.</p>
+  <div class="dene" id="deneT">
+    <h3>Dokun ve dene: Üçgen dar mı, dik mi, geniş mi?</h3>
+    <p>Kenarları seç. En uzun kenarın karesini diğer ikisinin kareleri toplamıyla karşılaştır.</p>
+    <svg class="cizim" id="tSvg" viewBox="0 0 400 290" role="img" aria-label="Kenar uzunlukları kaydırıcılarla seçilen üçgen. Üçgen kurulabiliyorsa çizilir. Sonuç aşağıda yazıyla da verilir."></svg>
+    <div class="kayd"><label for="tA">a = |BC|: <b id="tAv">5</b> cm</label><input type="range" id="tA" min="1" max="10" step="1" value="5"></div>
+    <div class="kayd"><label for="tB">b = |AC|: <b id="tBv">6</b> cm</label><input type="range" id="tB" min="1" max="10" step="1" value="6"></div>
+    <div class="kayd"><label for="tC">c = |AB|: <b id="tCv">7</b> cm</label><input type="range" id="tC" min="1" max="10" step="1" value="7"></div>
+    <p id="tOz" aria-live="polite"></p>
+    <p class="not">Önce üçgen kurulabilmeli. Kurulamıyorsa tür sorusu anlamını yitirir.</p>
+  </div>
+  <div class="ornek"><strong>Örnek</strong>5, 12, 13: 5² + 12² = 169 = 13² → dik. 6, 7, 9: 6² + 7² = 85 &gt; 81 = 9² → dar açılı. 4, 5, 8: 4² + 5² = 41 &lt; 64 = 8² → geniş açılı.</div>
+  <div class="cozum"><strong>Çözümlü örnek</strong><p><strong>Soru:</strong> Kenarları 6, 8 ve 9 cm olan üçgen nasıl bir üçgendir?</p><p>En uzun kenar 9. 6² + 8² = 36 + 64 = 100; 9² = 81. 81 &lt; 100 olduğundan c² &lt; a² + b²: <strong>dar açılı</strong> üçgen.</p></div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>"En uzun kenarı 9 olduğu için üçgen geniş açılıdır." Hayır; uzunluğun kendisi değil, kareler arasındaki karşılaştırma belirler. Bir de "c² ≠ a² + b² ise üçgen çizilemez" yanlıştır; yalnızca dik üçgen olmaz, dar ya da geniş açılı üçgen çizilebilir.</div>
+  <!-- KONTROL: Dar/geniş açılı üçgen için a² + b² &gt; c² / &lt; c² kuralı TYMM açıklamalarında (MAT.8.3.5) geçtiği rapor edildi; kitabın ifade biçimiyle eşleştirilmeli. -->
+  <div class="yokla" data-yokla="h7"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h7" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H8 ============ -->
+<section class="halka" id="h8" aria-labelledby="h8b">
+  <h2 id="h8b"><span class="no">H8</span>Açı-kenar, üçgen eşitsizliği ve Pisagor problemleri</h2>
+  <p>Problem çözerken şu adımları izle:</p>
+<ol>
+<li>Şekli çiz, verilenleri yaz.</li>
+<li>Hangi bağıntı gerekli: iç açı toplamı, açı-kenar, üçgen eşitsizliği, Pisagor?</li>
+<li>Bağıntıyı yaz ve çöz.</li>
+<li>Sonucu kontrol et (uzunluk pozitif mi, üçgen eşitsizliğini sağlıyor mu?).</li>
+</ol>
+<p>Pisagor bağıntısı yalnızca <strong>dik</strong> üçgenlerde "eşitlik" verir. Merdiven, çatı, kare/dikdörtgenin köşegeni gibi gerçek durumlarda dik üçgen aramak çoğu zaman çözümü açar.</p>
+  <div class="ornek"><strong>Örnek</strong>Duvara dayalı 10 m'lik merdivenin alt ucu duvardan 6 m uzaktadır. Merdiven, duvara dik üçgenin hipotenüsüdür: yükseklik² = 10² − 6² = 64, yükseklik = 8 m.</div>
+  <div class="cozum"><strong>Çözümlü örnek</strong><p><strong>Soru:</strong> Kenarları 6, 8 ve x cm olan üçgen dar açılı ise x tam sayısı kaç farklı değer alabilir?</p><p>1) Üçgen eşitsizliği: 2 &lt; x &lt; 14.<br>2) Dar açılı olması için en uzun kenarın karesi diğer ikisinin kareleri toplamından küçük olmalı.<br>x en uzunsa (x ≥ 8): x² &lt; 36 + 64 = 100 → x &lt; 10 → x = 8, 9.<br>8 en uzunsa (x &lt; 8): 64 &lt; 36 + x² → x² &gt; 28 → x ≥ 6 → x = 6, 7.<br>Toplam x = 6, 7, 8, 9: <strong>4 değer.</strong></p></div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>"Pisagor her üçgende kullanılır." Hayır; yalnız dik üçgende c² = a² + b². Bir de "hipotenüs herhangi bir kenardır" yanlıştır; hipotenüs daima dik açının karşısındaki, en uzun kenardır.</div>
+  <div class="yokla" data-yokla="h8"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h8" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+</main>
+<footer>
+  <p>Halkaları okuduktan sonra teşhis testine geç: <a href="ogr-teshis-mat8-unite3.html">Kırık Halka teşhisi</a>.</p>
+  <p class="not">Bu sayfa taslaktır; içerik öğretmen kontrolünden geçmeden yayına alınmaz. Program: Türkiye Yüzyılı Maarif Modeli, 8. sınıf Matematik (MAT.8.3.1–MAT.8.3.6).</p>
+</footer>
+<script>
+(function(){
+'use strict';
+var ON="dd-mat8u3-", H=["h1", "h2", "h3", "h4", "h5", "h6", "h7", "h8"];
+var $=function(s,k){return (k||document).querySelector(s)};
+var $$=function(s,k){return Array.prototype.slice.call((k||document).querySelectorAll(s))};
+var NS='http://www.w3.org/2000/svg';
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function sayi(x,o){return x.toFixed(o===undefined?1:o).replace('.',',')}
+function ls(f){try{return f()}catch(e){return null}}
+var okunan={};
+function oku(){H.forEach(function(h){okunan[h]=ls(function(){return localStorage.getItem(ON+'okundu-'+h)})==='1'})}
+function ciz(){
+  var n=0;
+  H.forEach(function(h){
+    if(okunan[h])n++;
+    var b=$('[data-okundu="'+h+'"]');
+    b.setAttribute('aria-pressed',okunan[h]?'true':'false');
+    b.textContent=okunan[h]?'✓ Okudum (geri almak için dokun)':'Bu halkayı okudum';
+    $('#chips a[href="#'+h+'"]').classList.toggle('okundu',okunan[h]);
+  });
+  $('#ilerSayi').textContent=n+'/'+H.length;
+  var c=$('#ilerCubuk');c.setAttribute('aria-valuenow',n);c.firstElementChild.style.width=(n/H.length*100)+'%';
+}
+$$('[data-okundu]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var h=b.getAttribute('data-okundu');okunan[h]=!okunan[h];
+    ls(function(){localStorage.setItem(ON+'okundu-'+h,okunan[h]?'1':'0')});ciz();
+  });
+});
+$('#sifirla').addEventListener('click',function(){
+  if(!window.confirm('Okundu işaretlerinin hepsi silinsin mi?'))return;
+  H.forEach(function(h){okunan[h]=false;ls(function(){localStorage.removeItem(ON+'okundu-'+h)})});ciz();
+});
+oku();ciz();
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        $$('#chips a').forEach(function(a){a.removeAttribute('aria-current')});
+        var a=$('#chips a[href="#'+e.target.id+'"]');
+        a.setAttribute('aria-current','true');
+        var ch=$('#chips');
+        if(ch.scrollWidth>ch.clientWidth){ch.scrollLeft=a.offsetLeft-ch.clientWidth/2+a.offsetWidth/2}
+      }
+    });
+  },{rootMargin:'-30% 0px -60% 0px'});
+  $$('section.halka').forEach(function(s){io.observe(s)});
+}
+/* kendini yokla */
+var SORU={"h1": [{"q": "Açıları 90° ve 45° olan bir üçgenin üçüncü açısı kaç derecedir?", "s": ["45°", "135°", "90°"], "d": 0, "i": "Toplam 180°.", "a": "180° − 90° − 45° = 45°."}, {"q": "Açıları 40°, 50° ve 90° olan üçgen nasıl bir üçgendir?", "s": ["Dar açılı", "Dik açılı", "Geniş açılı"], "d": 1, "i": "Bir açısı 90°.", "a": "Bir açısı 90° olduğundan dik açılı üçgendir."}], "h2": [{"q": "m(A) = 70°, m(B) = 50°, m(C) = 60° ise hangi kenar en kısadır?", "s": ["|AC| (B'nin karşısı)", "|AB| (C'nin karşısı)", "|BC| (A'nın karşısı)"], "d": 0, "i": "En küçük açı hangisi?", "a": "En küçük açı B (50°); karşısındaki |AC| en kısa kenardır."}, {"q": "Bir üçgende en uzun kenarın karşısındaki açı için hangisi doğrudur?", "s": ["En küçük açıdır", "En büyük açıdır", "Daima 90°'dir"], "d": 1, "i": "Büyük açı karşısında uzun kenar.", "a": "En uzun kenar, en büyük açının karşısındadır."}], "h3": [{"q": "Hangi üç uzunluk (cm) bir üçgenin kenarları olabilir?", "s": ["2, 3, 6", "4, 5, 8", "1, 2, 4"], "d": 1, "i": "İki kısa kenarın toplamı en uzundan büyük mü?", "a": "4 + 5 = 9 > 8 → üçgen kurulur. Diğerlerinde toplam kısa kalır."}, {"q": "İki kenarı 3 cm ve 8 cm olan üçgenin üçüncü kenarı hangi aralıktadır?", "s": ["5 &lt; x &lt; 11", "3 &lt; x &lt; 8", "0 &lt; x &lt; 11"], "d": 0, "i": "|8 − 3| &lt; x &lt; 8 + 3.", "a": "5 &lt; x &lt; 11."}], "h4": [{"q": "Hangisi iki üçgenin eş olduğunu garanti eder?", "s": ["Üç açı sırasıyla eşit", "Üç kenar sırasıyla eşit", "Yalnız bir kenar eşit"], "d": 1, "i": "KKK.", "a": "Üç kenar sırasıyla eşitse (KKK) üçgenler eştir."}, {"q": "ABC ≅ DEF ise |BC| hangi kenara eşittir?", "s": ["|EF|", "|DE|", "|DF|"], "d": 0, "i": "B ↔ E, C ↔ F.", "a": "B ve C köşeleri E ve F'ye karşılık geldiğinden |BC| = |EF|."}], "h5": [{"q": "İki üçgenin ikişer açısı sırasıyla eşit ise üçgenler için ne söylenir?", "s": ["Benzerdir (AA)", "Eştir", "Hiçbir şey söylenemez"], "d": 0, "i": "Üçüncü açı da eşit çıkar.", "a": "AA koşuluyla benzerdir."}, {"q": "Benzerlik oranı 2 olan iki üçgenden küçüğünün bir kenarı 5 ise büyüğünün karşılık gelen kenarı kaçtır?", "s": ["10", "7", "2,5"], "d": 0, "i": "Oran 2: büyük = 2 · küçük.", "a": "5 · 2 = 10."}], "h6": [{"q": "Dik kenarları 6 cm ve 8 cm olan dik üçgenin hipotenüsü kaç cm'dir?", "s": ["10", "14", "100"], "d": 0, "i": "6² + 8² = c².", "a": "36 + 64 = 100, c = 10."}, {"q": "Kenarları 5, 12, 13 olan üçgen dik üçgen midir?", "s": ["Evet", "Hayır", "Bilinemez"], "d": 0, "i": "25 + 144 = ?", "a": "25 + 144 = 169 = 13². Evet, dik üçgendir."}], "h7": [{"q": "Kenarları 5, 12, 13 olan üçgen için hangisi doğrudur?", "s": ["Dik üçgendir", "Dar açılıdır", "Geniş açılıdır"], "d": 0, "i": "5² + 12² ile 13²'yi karşılaştır.", "a": "25 + 144 = 169 = 13², dik üçgendir."}, {"q": "c² &lt; a² + b² ise üçgen nasıldır?", "s": ["Dar açılı", "Dik", "Geniş açılı"], "d": 0, "i": "En büyük açı 90°'den küçük.", "a": "c² &lt; a² + b² dar açılı üçgendir."}], "h8": [{"q": "Dik kenarları 9 ve 12 olan dik üçgenin hipotenüsü kaçtır?", "s": ["15", "21", "225"], "d": 0, "i": "9² + 12² = c².", "a": "81 + 144 = 225, c = 15."}, {"q": "Kenarları 3, 4, 8 olan bir üçgen çizilebilir mi?", "s": ["Hayır, 3 + 4 &lt; 8", "Evet", "Yalnız dik açılıysa"], "d": 0, "i": "Üçgen eşitsizliği.", "a": "3 + 4 = 7 &lt; 8, üçgen kurulamaz."}]};
+$$('[data-yokla]').forEach(function(kutu){
+  var h=kutu.getAttribute('data-yokla');
+  SORU[h].forEach(function(q,qi){
+    var fs=document.createElement('fieldset');fs.className='soru';
+    var lg=document.createElement('legend');lg.innerHTML=(qi+1)+'. '+q.q;fs.appendChild(lg);
+    var ipB=document.createElement('button');ipB.type='button';ipB.className='btn';ipB.textContent='İpucu';
+    var gec=document.createElement('p');gec.className='geri';gec.setAttribute('aria-live','polite');
+    var yanlisSay=0,bitti=false;
+    var ipuT=document.createElement('p');ipuT.className='geri i';ipuT.hidden=true;ipuT.innerHTML='İpucu: '+q.i;
+    var gosB=document.createElement('button');gosB.type='button';gosB.className='btn';gosB.textContent='Cevabı göster';
+    var btns=q.s.map(function(t,i){
+      var b=document.createElement('button');b.type='button';b.className='sik';b.innerHTML='<span class="harf">'+'ABCD'[i]+')</span> '+t;
+      b.addEventListener('click',function(){
+        if(bitti)return;
+        if(i===q.d){
+          bitti=true;b.classList.add('dogru');
+          gec.className='geri d';gec.innerHTML='Doğru. '+q.a;
+          btns.forEach(function(x){x.disabled=true});ipB.hidden=true;ipuT.hidden=true;
+          if(gosB.parentNode)gosB.parentNode.removeChild(gosB);
+        }else{
+          yanlisSay++;b.classList.add('yanlis');b.disabled=true;
+          gec.className='geri y';gec.textContent='Henüz değil. Bir kez daha düşün; ipucuna bakabilirsin.';
+          ipuT.hidden=false;
+          if(yanlisSay>=2&&!gosB.parentNode){fs.appendChild(gosB)}
+        }
+      });
+      fs.appendChild(b);return b;
+    });
+    gosB.addEventListener('click',function(){
+      bitti=true;btns.forEach(function(x,i){x.disabled=true;if(i===q.d)x.classList.add('dogru')});
+      gec.className='geri i';gec.innerHTML='Cevap: '+'ABCD'[q.d]+'. '+q.a;ipB.hidden=true;ipuT.hidden=true;
+      if(gosB.parentNode)gosB.parentNode.removeChild(gosB);
+    });
+    ipB.addEventListener('click',function(){ipuT.hidden=!ipuT.hidden});
+    fs.appendChild(ipB);fs.appendChild(ipuT);fs.appendChild(gec);
+    kutu.appendChild(fs);
+  });
+});
+
+/* ---- üçgen çizici (h3 ve h7) ---- */
+function ucgenKur(p,tur){
+  var A=$('#'+p+'A'),B=$('#'+p+'B'),C=$('#'+p+'C'),svg=$('#'+p+'Svg'),oz=$('#'+p+'Oz');if(!A)return;
+  var S=24,X0=200,Y0=262;
+  function ciz(){
+    var a=+A.value,b=+B.value,c=+C.value;
+    $('#'+p+'Av').textContent=a;$('#'+p+'Bv').textContent=b;$('#'+p+'Cv').textContent=c;
+    svg.innerHTML='';
+    var ax=X0-c*S/2,bx=X0+c*S/2;
+    /* çemberler: A merkezli r=b, B merkezli r=a */
+    el('circle',{cx:ax,cy:Y0,r:b*S,fill:'none',stroke:'var(--ana)','stroke-width':1.5,'stroke-dasharray':'5 5',opacity:.6},svg);
+    el('circle',{cx:bx,cy:Y0,r:a*S,fill:'none',stroke:'var(--yanlis)','stroke-width':1.5,'stroke-dasharray':'5 5',opacity:.6},svg);
+    el('line',{x1:ax,y1:Y0,x2:bx,y2:Y0,stroke:'var(--metin)','stroke-width':4,'stroke-linecap':'round'},svg);
+    var ok=(a+b>c)&&(a+c>b)&&(b+c>a);
+    var xc=(b*b+c*c-a*a)/(2*c),yc2=b*b-xc*xc;
+    var tA=el('text',{x:ax-6,y:Y0+22,'text-anchor':'end','font-size':16,'font-weight':700},svg);tA.textContent='A';
+    var tB=el('text',{x:bx+6,y:Y0+22,'font-size':16,'font-weight':700},svg);tB.textContent='B';
+    if(ok&&yc2>1e-9){
+      var cx=ax+xc*S,cy=Y0-Math.sqrt(yc2)*S;
+      el('polygon',{points:[ax,Y0,bx,Y0,cx,cy].join(' '),fill:'var(--gunes)','fill-opacity':.35,stroke:'var(--metin)','stroke-width':3,'stroke-linejoin':'round'},svg);
+      el('circle',{cx:cx,cy:cy,r:5,fill:'var(--metin)'},svg);
+      var tC=el('text',{x:cx+8,y:cy-6,'font-size':16,'font-weight':700},svg);tC.textContent='C';
+    }
+    var m=[a,b,c].sort(function(x,y){return x-y});
+    var u1=a+b>c,u2=a+c>b,u3=b+c>a;
+    var mark=function(v){return v?'✓':'✗'};
+    var t;
+    if(tur){
+      if(!ok){t='Bu uzunluklarla üçgen kurulamaz ('+m[0]+' + '+m[1]+(m[0]+m[1]===m[2]?' = ':' < ')+m[2]+'). Önce üçgen eşitsizliğini sağlayan kenarlar seç.'}
+      else{
+        var k2=m[0]*m[0]+m[1]*m[1],e2=m[2]*m[2];
+        t='En uzun kenar '+m[2]+'. '+m[0]+'² + '+m[1]+'² = '+k2+'; '+m[2]+'² = '+e2+'. ';
+        t+=(k2===e2)?'Eşit: <b>dik açılı</b> üçgen.':(e2<k2)?'En uzun kenarın karesi küçük: <b>dar açılı</b> üçgen.':'En uzun kenarın karesi büyük: <b>geniş açılı</b> üçgen.';
+      }
+    }else{
+      t='a + b = '+(a+b)+' '+(u1?'&gt;':'≤')+' c = '+c+' '+mark(u1)+'<br>a + c = '+(a+c)+' '+(u2?'&gt;':'≤')+' b = '+b+' '+mark(u2)+'<br>b + c = '+(b+c)+' '+(u3?'&gt;':'≤')+' a = '+a+' '+mark(u3)+'<br>';
+      t+=ok?'<b>Üçgen kurulur.</b> Yaylar C noktasında kesişir.':'<b>Üçgen kurulamaz.</b> '+(m[0]+m[1]===m[2]?'Toplam en uzun kenara eşit: parçalar doğru üzerine yatar.':'İki kısa kenarın toplamı en uzun kenardan küçük; yaylar buluşmaz.');
+    }
+    oz.innerHTML=t;
+  }
+  [A,B,C].forEach(function(e){e.addEventListener('input',ciz)});ciz();
+}
+ucgenKur('e',false);ucgenKur('t',true);
+
+})();
+</script>
+</body>
+</html>
