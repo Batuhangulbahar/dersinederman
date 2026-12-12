@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>8. Sınıf Matematik · Cebirsel Düşünme ve Değişimler · Kırık Halka teşhisi</title>
+<!-- Taslak: içerik öğretmen kontrolünden geçmeden yayına alınmaz. Tek dosya, internetsiz; dış kaynak yok. -->
+<style>
+:root{
+  --zemin:#f7f5ef; --yuzey:#ffffff; --metin:#1f2430; --soluk:#5b6270;
+  --ana:#2457c5; --ana-acik:#e6edfb; --dogru:#1f7a4d; --yanlis:#b3261e; --uyari:#a15c00;
+  --yaricap:14px; --golge:0 1px 3px rgba(0,0,0,.08);
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  /* bu sayfaya özel */
+  --ana-metin:#ffffff; --cizgi:#d9d6cb; --gunes:#f2a900; --sicak:#e8742c; --soguk:#2f7fd6;
+  --yanlis-acik:#fbe9e7; --dogru-acik:#e3f4ea; --uyari-acik:#fdf0dc;
+  --dunya-gece:#2b3a55; --dunya-gunduz:#5fa8e8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --zemin:#14171f; --yuzey:#1e222d; --metin:#e8eaf0; --soluk:#a3a9b7;
+    --ana:#8fb0f5; --ana-acik:#25304a; --dogru:#58c58a; --yanlis:#ff8a80; --uyari:#f0b35a;
+    --golge:0 1px 3px rgba(0,0,0,.5);
+    --ana-metin:#0d1220; --cizgi:#363b49; --gunes:#ffc933; --sicak:#f08a4b; --soguk:#6aa8f0;
+    --yanlis-acik:#3a2220; --dogru-acik:#1d3328; --uyari-acik:#3a2d17;
+    --dunya-gece:#1a2438; --dunya-gunduz:#5fa8e8;
+  }
+}
+*{box-sizing:border-box}
+html{font-size:106.25%; scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+body{margin:0; background:var(--zemin); color:var(--metin); line-height:1.6; font-size:1rem}
+a{color:var(--ana)}
+.atla{position:absolute; left:-999px; top:0; background:var(--ana); color:var(--ana-metin); padding:.75rem 1rem; z-index:20}
+.atla:focus{left:8px; top:8px}
+:focus-visible{outline:3px solid var(--ana); outline-offset:2px}
+header.ust{padding:1.25rem 1rem .5rem; max-width:820px; margin:0 auto}
+h1{font-size:1.6rem; line-height:1.25; margin:.2rem 0 .4rem}
+.rozet{display:inline-block; font-size:1rem; padding:.1rem .6rem; border-radius:999px; background:var(--uyari-acik); color:var(--uyari); border:1px solid var(--uyari)}
+.giris{color:var(--soluk); margin:.25rem 0 .75rem}
+
+/* içindekiler + ilerleme */
+.menu{position:sticky; top:0; z-index:10; background:var(--zemin); border-bottom:1px solid var(--cizgi); padding:.5rem 0}
+.menu-ic{max-width:820px; margin:0 auto; padding:0 1rem}
+.ilerleme{display:flex; align-items:center; gap:.6rem; margin-bottom:.4rem}
+.ilerleme .cubuk{flex:1 1 50px; height:10px; background:var(--cizgi); border-radius:999px; overflow:hidden}
+.ilerleme .cubuk i{display:block; height:100%; width:0; background:var(--dogru); transition:width .3s}
+.ilerleme b{font-variant-numeric:tabular-nums}
+.chips{display:flex; gap:.4rem; overflow-x:auto; padding-bottom:.25rem; -webkit-overflow-scrolling:touch; scrollbar-width:thin}
+.chips a{flex:0 0 auto; min-height:44px; display:inline-flex; align-items:center; gap:.35rem; padding:.2rem .8rem; border:1px solid var(--cizgi); background:var(--yuzey); border-radius:999px; text-decoration:none; color:var(--metin); font-size:1rem; white-space:nowrap}
+.chips a[aria-current="true"]{border-color:var(--ana); background:var(--ana-acik)}
+.chips a .no{font-weight:700; color:var(--ana)}
+.chips a .ok{display:none; color:var(--dogru); font-weight:700}
+.chips a.okundu .ok{display:inline}
+
+main{max-width:820px; margin:0 auto; padding:0 1rem 3rem}
+section.halka{background:var(--yuzey); border-radius:var(--yaricap); box-shadow:var(--golge); padding:1rem 1.1rem 1.2rem; margin:1.1rem 0; scroll-margin-top:130px; border:1px solid var(--cizgi)}
+section.halka h2{font-size:1.3rem; line-height:1.3; margin:.1rem 0 .6rem}
+section.halka h2 .no{display:inline-block; min-width:2.2rem; text-align:center; background:var(--ana); color:var(--ana-metin); border-radius:8px; padding:0 .4rem; margin-right:.45rem; font-size:1rem}
+h3{font-size:1.05rem; margin:1rem 0 .3rem}
+p{margin:.5rem 0}
+.ornek,.yanilgi,.dene,.yokla{border-radius:12px; padding:.75rem .9rem; margin:.9rem 0}
+.ornek{background:var(--ana-acik); border-left:5px solid var(--ana)}
+.yanilgi{background:var(--uyari-acik); border-left:5px solid var(--uyari)}
+.yanilgi strong:first-child,.ornek strong:first-child{display:block}
+.dene{background:var(--zemin); border:2px dashed var(--ana)}
+.dene h3{margin-top:0}
+.yokla{background:var(--zemin); border:1px solid var(--cizgi)}
+.etiket{font-weight:700}
+.not{color:var(--soluk)}
+
+button,select,input[type=range]{font:inherit}
+.btn{min-height:44px; min-width:44px; padding:.35rem .9rem; border-radius:10px; border:1px solid var(--ana); background:var(--yuzey); color:var(--metin); cursor:pointer}
+.btn:hover{background:var(--ana-acik)}
+.btn[aria-pressed="true"]{background:var(--ana); color:var(--ana-metin)}
+.btn.birincil{background:var(--ana); color:var(--ana-metin)}
+.btn.okundu-btn[aria-pressed="true"]{background:var(--dogru); border-color:var(--dogru); color:#fff}
+@media (prefers-color-scheme: dark){ .btn.okundu-btn[aria-pressed="true"]{color:#0d1220} }
+.satir{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.5rem 0}
+.sag-alt{margin-top:.8rem}
+
+/* yoklama */
+.soru{border:0; padding:0; margin:.2rem 0 1rem}
+.soru legend{font-weight:600; padding:0; margin-bottom:.4rem}
+.sik{display:block; width:100%; text-align:left; min-height:44px; margin:.3rem 0; padding:.4rem .8rem; border-radius:10px; border:1px solid var(--cizgi); background:var(--yuzey); color:var(--metin); cursor:pointer}
+.sik:hover:not(:disabled){border-color:var(--ana)}
+.sik.yanlis{border-color:var(--yanlis); background:var(--yanlis-acik)}
+.sik.dogru{border-color:var(--dogru); background:var(--dogru-acik)}
+.sik:disabled{cursor:default}
+.geri{margin:.4rem 0 0; min-height:1.5rem}
+.geri.d{color:var(--dogru)} .geri.y{color:var(--yanlis)} .geri.i{color:var(--uyari)}
+
+/* etkileşim çizimleri */
+svg.cizim{width:100%; height:auto; display:block; background:var(--yuzey); border:1px solid var(--cizgi); border-radius:12px}
+svg text{fill:var(--metin); font-family:inherit}
+svg .soluk{fill:var(--soluk)}
+.kutu-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.6rem; margin:.7rem 0}
+.kart{background:var(--yuzey); border:1px solid var(--cizgi); border-radius:12px; padding:.6rem .8rem}
+.kart h4{margin:0 0 .2rem; font-size:1rem}
+.kart .buyuk{font-size:1.25rem; font-weight:700}
+.kayd{display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; margin:.6rem 0}
+.kayd label{font-weight:600}
+input[type=range]{flex:1 1 220px; min-height:44px; accent-color:var(--ana)}
+select{min-height:44px; padding:.2rem .5rem; border-radius:10px; border:1px solid var(--ana); background:var(--yuzey); color:var(--metin)}
+.olcu{height:14px; background:var(--cizgi); border-radius:999px; overflow:hidden}
+.olcu i{display:block; height:100%; background:var(--gunes); width:100%}
+
+footer{max-width:820px; margin:0 auto; padding:1rem 1rem 3rem; color:var(--soluk)}
+@keyframes akis{to{stroke-dashoffset:-24}}
+.akim{stroke-dasharray:8 8; animation:akis 1s linear infinite}
+@media (max-width:520px){
+  h1{font-size:1.4rem}
+  section.halka{padding:.8rem .8rem 1rem}
+}
+
+sup,sub{font-size:.95em; line-height:0}
+sup{position:relative; top:-.45em; vertical-align:baseline}
+sub{position:relative; top:.3em; vertical-align:baseline}
+.fr{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; font-size:1em; line-height:1.25; margin:0 .15em}
+.fr .u{border-bottom:1.5px solid currentColor; padding:0 .25em}
+.fr .a{padding:0 .25em}
+.kok{white-space:nowrap}
+.kok .ic{border-top:1.5px solid currentColor; padding:0 .12em}
+.m{white-space:nowrap}
+.cozum{background:var(--dogru-acik); border-left:5px solid var(--dogru); border-radius:12px; padding:.75rem .9rem; margin:.9rem 0}
+.cozum strong:first-child{display:block}
+.sayidog{display:block; width:100%; height:auto}
+.sonuc-kutu{border:2px solid var(--ana); border-radius:var(--yaricap); padding:1rem; background:var(--yuzey); margin:1rem 0}
+.durum{display:inline-block; min-width:5.5rem; text-align:center; border-radius:999px; padding:0 .6rem; font-size:1rem; border:1px solid var(--cizgi)}
+.durum.ok{background:var(--dogru-acik); color:var(--dogru); border-color:var(--dogru)}
+.durum.kirik{background:var(--yanlis-acik); color:var(--yanlis); border-color:var(--yanlis)}
+.durum.yok{color:var(--soluk)}
+.liste{list-style:none; padding:0; margin:.5rem 0}
+.liste li{display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; padding:.35rem 0; border-bottom:1px solid var(--cizgi)}
+.kod{font-family:ui-monospace,Consolas,monospace; font-size:1.4rem; letter-spacing:.12em; font-weight:700; background:var(--ana-acik); border-radius:10px; padding:.3rem .8rem; display:inline-block}
+input[type=text]{font:inherit; min-height:44px; padding:.2rem .6rem; border-radius:10px; border:1px solid var(--ana); background:var(--yuzey); color:var(--metin); width:12rem; text-transform:uppercase}
+.sik .harf{display:inline-block; min-width:1.6rem; font-weight:700; color:var(--ana)}
+.ilerleme-soru{color:var(--soluk)}
+.gizli{display:none}
+
+</style>
+</head>
+<!-- KONTROL: Soruların tek doğru cevabı iki kez elle kontrol edildi; yine de öğretmen kontrolü gerekir. -->
+<!-- KONTROL: Teşhis, halka başına 3 soruyla çalışır; tek soruluk dikkat hataları üçüncü soruyla dengelenir ama %100 güvenilir değildir. -->
+<!-- KONTROL: "Yanılgı notları" öğrencinin seçtiği yanlış şıkka göre otomatik gösterilir; dil ve içerik öğretmenle gözden geçirilmeli. -->
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <span class="rozet">Taslak · öğretmen kontrolü bekliyor</span>
+  <h1>Cebirsel Düşünme ve Değişimler · Kırık Halka teşhisi</h1>
+</header>
+<main id="icerik" style="max-width:820px;margin:0 auto;padding:0 1rem 3rem">
+
+<section id="giris" class="halka">
+  <h2>Hangi halkadan başlamalısın?</h2>
+  <p>Birkaç LGS tarzı soruyla konu zincirindeki zayıf halkayı buluruz. Yanılırsan sorular bir önceki halkaya iner; doğru yaparsan yukarı çıkar. Sonunda "önce şu halkayı çalış" diye bir sonuç alırsın. Ad yazman gerekmez; sonuç yalnız bu cihazda kalır.</p>
+  <div class="satir">
+    <button type="button" class="btn birincil" id="basla">Teşhisi başlat</button>
+    <button type="button" class="btn" id="serbest">10 soruluk serbest deneme</button>
+    <a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="ogr-kesif-mat8-unite2.html">Önce konu anlatımı</a>
+  </div>
+  <p class="not">Her soruda ipucu isteyebilirsin. İpucu cevabı söylemez.</p>
+  <p id="sonKod" hidden>Bu cihazdaki son sonuç kodu: <span class="kod" id="sonKodMetin"></span> <button type="button" class="btn" id="sonKodGoster">Çöz</button></p>
+  <details style="margin-top:1rem"><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer">Öğretmen: kod çöz</summary>
+    <div class="satir"><label for="kodGiris">Öğrencinin kodu:</label> <input type="text" id="kodGiris" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX" aria-describedby="kodYardim"> <button type="button" class="btn" id="kodCoz">Çöz</button></div>
+    <p class="not" id="kodYardim">8 karakterlik kod öğrencinin adını içermez; yalnız halka durumlarını ve doğru sayısını taşır.</p>
+    <div id="kodSonuc" aria-live="polite"></div>
+  </details>
+</section>
+
+<section id="soruEkrani" class="halka" hidden>
+  <h2 id="sNo" style="font-size:1.1rem">Soru</h2>
+  <p class="ilerleme-soru" id="sKonu"></p>
+  <p id="sMetin" style="font-size:1.1rem"></p>
+  <div id="siklar"></div>
+  <div class="satir"><button type="button" class="btn" id="ipucuBtn">İpucu</button></div>
+  <p class="geri i" id="ipucuMetin" hidden></p>
+  <div id="geriBildirim" aria-live="polite" hidden></div>
+  <div class="sag-alt"><button type="button" class="btn birincil" id="siradaki" hidden>Sonraki soru</button></div>
+</section>
+
+<section id="sonucEkrani" class="halka" hidden>
+  <h2>Sonuç</h2>
+  <div id="sonucIcerik"></div>
+  <h3>Öğretmen kodu</h3>
+  <p>Bu kodu öğretmenine verirsen sonucunu görebilir. Kod adını içermez.</p>
+  <p><span class="kod" id="kodMetin"></span> <button type="button" class="btn" id="kopyala">Kopyala</button> <span id="kopyaDurum" aria-live="polite"></span></p>
+  <div class="satir"><button type="button" class="btn birincil yeniden">Yeniden başla</button></div>
+</section>
+</main>
+<footer>
+  <p>Konu anlatımı: <a href="ogr-kesif-mat8-unite2.html">Keşfet sayfası</a>. Program: Türkiye Yüzyılı Maarif Modeli, 8. sınıf Matematik (MAT.8.2.1–MAT.8.2.4).</p>
+  <p class="not">Taslak; içerik öğretmen kontrolünden geçmeden yayına alınmaz.</p>
+</footer>
+<script>
+(function(){
+'use strict';
+var UNITE=2, ON="dd-mat8u2-", KESIF="ogr-kesif-mat8-unite2.html";
+var HAL=[{"id": "h1", "ad": "Cebirsel ifadeler ve değer bulma"}, {"id": "h2", "ad": "Sıralı ikili ve dik koordinat sistemi"}, {"id": "h3", "ad": "Doğrusal ilişki ve sabit değişim hızı"}, {"id": "h4", "ad": "Doğrusal fonksiyon: f(x) = mx + n"}, {"id": "h5", "ad": "Doğrusal fonksiyonun grafiği: eğim ve başlangıç değeri"}, {"id": "h6", "ad": "Temsiller arası geçiş ve gerçek yaşam problemleri"}, {"id": "h7", "ad": "İki doğrunun birbirine göre durumu"}, {"id": "h8", "ad": "Doğrusal fonksiyon problemleri ve algoritma"}];          /* [{id,ad}] sıra = zincir sırası, her halkanın önkoşulu bir önceki halkadır */
+var SORULAR=[{"h": 0, "q": "x = −2 iken 3x + 5 ifadesinin değeri kaçtır?", "s": [{"t": "−1", "d": 1, "n": ""}, {"t": "11", "d": 0, "n": "−2 yerine 2 yazmış (negatif işareti atlamış): 3 · 2 + 5."}, {"t": "1", "d": 0, "n": "İşlemi doğru yapıp sonucun işaretini ters yazmış."}, {"t": "−11", "d": 0, "n": "Toplamayı çıkarma yapmış: 3 · (−2) − 5."}], "i": "x yerine (−2) koy; 3 · (−2) önce hesaplanır.", "a": "3 · (−2) + 5 = −6 + 5 = −1."}, {"h": 0, "q": "2x + 3x ifadesinin sadeleşmiş hâli hangisidir?", "s": [{"t": "5x", "d": 1, "n": ""}, {"t": "5x²", "d": 0, "n": "Toplamayı çarpma sanmış (x · x = x²)."}, {"t": "6x", "d": 0, "n": "Katsayıları çarpmış (2 · 3 = 6)."}, {"t": "5", "d": 0, "n": "x harfini yazmayı unutmuş."}], "i": "2 tane x ile 3 tane x toplam kaç tane x eder?", "a": "2x + 3x = (2 + 3)x = 5x."}, {"h": 0, "q": "Bir kalem a TL'dir. Bir defter, kalemin fiyatının 3 katından 2 TL fazladır. Bir defterin fiyatı a cinsinden hangisidir?", "s": [{"t": "3a + 2", "d": 1, "n": ""}, {"t": "3(a + 2)", "d": 0, "n": "\"3 katından 2 fazla\" ifadesini \"(a + 2)'nin 3 katı\" diye okumuş."}, {"t": "a + 3 + 2", "d": 0, "n": "Çarpma yerine toplama yapmış."}, {"t": "5a", "d": 0, "n": "3 ile 2'yi toplayıp a ile çarpmış."}], "i": "Önce kalemin 3 katını yaz, sonra 2 ekle.", "a": "Kalemin 3 katı 3a; 2 TL fazlası 3a + 2."}, {"h": 1, "q": "A(−3, 4) noktası hangi bölgededir?", "s": [{"t": "II. bölge", "d": 1, "n": ""}, {"t": "I. bölge", "d": 0, "n": "x'in negatif olduğunu görmemiş."}, {"t": "III. bölge", "d": 0, "n": "y'yi de negatif sanmış."}, {"t": "IV. bölge", "d": 0, "n": "Koordinatların sırasını karıştırıp (4, −3) gibi düşünmüş."}], "i": "x negatif ise sola, y pozitif ise yukarı gidilir.", "a": "x &lt; 0 ve y > 0 → II. bölge."}, {"h": 1, "q": "(5, 0) noktası için hangisi doğrudur?", "s": [{"t": "x ekseni üzerindedir.", "d": 1, "n": ""}, {"t": "y ekseni üzerindedir.", "d": 0, "n": "x ve y'nin sırasını ters okumuş: (0, 5) gibi."}, {"t": "I. bölgededir.", "d": 0, "n": "Eksen üzerindeki noktaların bölgelere ait olmadığını bilmiyor."}, {"t": "Orijindir.", "d": 0, "n": "Orijin yalnız (0, 0) noktasıdır."}], "i": "y koordinatı 0 ise noktanın dikey olarak yeri değişmez.", "a": "y = 0 olduğundan nokta x ekseni üzerindedir."}, {"h": 1, "q": "Orijinden başlayarak önce 4 birim sola, sonra 3 birim yukarı giden noktanın koordinatları hangisidir?", "s": [{"t": "(−4, 3)", "d": 1, "n": ""}, {"t": "(3, −4)", "d": 0, "n": "Sıralı ikilide yatay ve dikeyin yerini değiştirmiş."}, {"t": "(4, 3)", "d": 0, "n": "Sola gitmeyi pozitif saymış."}, {"t": "(−3, 4)", "d": 0, "n": "Hem sırayı hem de sayıları karıştırmış."}], "i": "Sıra: önce yatay (x), sonra dikey (y). Sola gitmek negatiftir.", "a": "Sola 4 → x = −4, yukarı 3 → y = 3. Nokta (−4, 3)."}, {"h": 2, "q": "x = 1, 2, 3, 4 değerleri için y = 3, 7, 11, 15 ise değişim hızı kaçtır?", "s": [{"t": "4", "d": 1, "n": ""}, {"t": "3", "d": 0, "n": "İlk y değerini değişim hızı sanmış."}, {"t": "7", "d": 0, "n": "İkinci değeri okumuş."}, {"t": "11", "d": 0, "n": "Üçüncü değeri okumuş."}], "i": "Ardışık y değerleri arasındaki farka bak.", "a": "7 − 3 = 4, 11 − 7 = 4, 15 − 11 = 4. Hız 4."}, {"h": 2, "q": "x = 1, 2, 3, 4 iken aşağıdaki y değerlerinden hangisi doğrusal ilişkiyi gösterir?", "s": [{"t": "2, 4, 8, 16", "d": 0, "n": "Değerler katlanıyor; artışlar (2, 4, 8) sabit değil."}, {"t": "1, 4, 9, 16", "d": 0, "n": "Karelerin artışları 3, 5, 7 diye büyür; sabit değil."}, {"t": "5, 9, 13, 17", "d": 1, "n": ""}, {"t": "3, 5, 8, 12", "d": 0, "n": "Artışlar 2, 3, 4; sabit değil."}], "i": "Ardışık değerlerin farkı hep aynı olmalı.", "a": "5, 9, 13, 17 → artışlar 4, 4, 4. Doğrusal."}, {"h": 2, "q": "Doğrusal bir ilişkide x = 0 iken y = 4 ve x her 1 arttığında y, 3 artıyor. x = 6 iken y kaçtır?", "s": [{"t": "22", "d": 1, "n": ""}, {"t": "18", "d": 0, "n": "Başlangıç değeri olan 4'ü eklemeyi unutmuş (3 · 6)."}, {"t": "21", "d": 0, "n": "3 · 7 hesaplamış."}, {"t": "25", "d": 0, "n": "4 + 3 · 7 hesaplamış."}], "i": "Başlangıç değerinden 6 adım ilerle.", "a": "y = 4 + 6 · 3 = 22."}, {"h": 3, "q": "f(x) = 3x − 4 ise f(−2) kaçtır?", "s": [{"t": "−10", "d": 1, "n": ""}, {"t": "2", "d": 0, "n": "3 · (−2) = −6 yerine 6 almış: 6 − 4."}, {"t": "10", "d": 0, "n": "3 · 2 = 6 almış ve 4'ü toplamış: 6 + 4."}, {"t": "−2", "d": 0, "n": "x değerini sonuç sanmış."}], "i": "x yerine (−2) koy ve işaretlere dikkat et.", "a": "3 · (−2) − 4 = −6 − 4 = −10."}, {"h": 3, "q": "Bir depoda başlangıçta 20 L su vardır. Her dakika depoya 5 L su ekleniyor. t dakika sonra depodaki su miktarını veren f(t) kuralı hangisidir?", "s": [{"t": "f(t) = 5t + 20", "d": 1, "n": ""}, {"t": "f(t) = 20t + 5", "d": 0, "n": "Değişim hızı ile başlangıç değerini karıştırmış."}, {"t": "f(t) = 25t", "d": 0, "n": "Başlangıç ile hızı toplayıp t ile çarpmış."}, {"t": "f(t) = 20t", "d": 0, "n": "Hızı kullanıp başlangıç değerini yazmış."}], "i": "Hız t ile çarpılır; başlangıç değeri tek başına eklenir.", "a": "Her dakika 5 L: 5t. Başlangıç 20 L: + 20. f(t) = 5t + 20."}, {"h": 3, "q": "Doğrusal bir f fonksiyonu için f(0) = 3 ve f(1) = 5 ise f(x) kuralı hangisidir?", "s": [{"t": "f(x) = 2x + 3", "d": 1, "n": ""}, {"t": "f(x) = 3x + 2", "d": 0, "n": "n ile m'yi birbirine karıştırmış."}, {"t": "f(x) = 5x + 3", "d": 0, "n": "f(1) değerini m sanmış."}, {"t": "f(x) = x + 5", "d": 0, "n": "f(1) = 5 değerinden \"x + 5\" yazmış, f(0) = 3'ü kullanmamış."}], "i": "f(0), n'yi verir. f(1) − f(0), m'yi verir.", "a": "n = f(0) = 3. m = f(1) − f(0) = 5 − 3 = 2. f(x) = 2x + 3."}, {"h": 4, "q": "f(x) = −2x + 5 fonksiyonunun grafiği y eksenini hangi noktada keser?", "s": [{"t": "(0, 5)", "d": 1, "n": ""}, {"t": "(5, 0)", "d": 0, "n": "Koordinatların sırasını karıştırmış."}, {"t": "(0, −2)", "d": 0, "n": "Eğimi (katsayıyı) kesim noktası sanmış."}, {"t": "(−2, 0)", "d": 0, "n": "Eğimi x koordinatı olarak yazmış."}], "i": "y ekseni üzerinde x = 0 olur. f(0) kaç?", "a": "f(0) = −2 · 0 + 5 = 5. Nokta (0, 5)."}, {"h": 4, "q": "A(−1, 3) ve B(2, −3) noktalarından geçen doğrunun eğimi kaçtır?", "s": [{"t": "−2", "d": 1, "n": ""}, {"t": "2", "d": 0, "n": "Yükselişin işaretini kaçırmış (−3 − 3 yerine 3 + 3)."}, {"t": "−<span class=\"fr\"><span class=\"u\">1<\/span><span class=\"a\">2<\/span><\/span>", "d": 0, "n": "Pay ile paydayı ters yazmış (<span class=\"fr\"><span class=\"u\">3<\/span><span class=\"a\">−6<\/span><\/span>)."}, {"t": "<span class=\"fr\"><span class=\"u\">1<\/span><span class=\"a\">2<\/span><\/span>", "d": 0, "n": "Hem ters yazmış hem işareti atlamış."}], "i": "m = (y farkı) ÷ (x farkı).", "a": "m = <span class=\"fr\"><span class=\"u\">−3 − 3<\/span><span class=\"a\">2 − (−1)<\/span><\/span> = <span class=\"fr\"><span class=\"u\">−6<\/span><span class=\"a\">3<\/span><\/span> = −2."}, {"h": 4, "q": "Aşağıdaki fonksiyonlardan hangisinin grafiği soldan sağa doğru aşağı iner?", "s": [{"t": "f(x) = −3x + 1", "d": 1, "n": ""}, {"t": "f(x) = 3x − 1", "d": 0, "n": "Pozitif eğimli doğru yukarı çıkar."}, {"t": "f(x) = x + 5", "d": 0, "n": "Eğim 1 olan doğru yukarı çıkar."}, {"t": "f(x) = 5", "d": 0, "n": "Eğim 0 olan doğru yataydır, aşağı inmez."}], "i": "Eğimin işaretine bak.", "a": "Eğimi negatif olan doğru aşağı iner: m = −3."}, {"h": 5, "q": "Tabloda x = 0, 1, 2, 3 için f(x) = 2, 5, 8, 11 ise kural hangisidir?", "s": [{"t": "f(x) = 3x + 2", "d": 1, "n": ""}, {"t": "f(x) = 2x + 3", "d": 0, "n": "Başlangıç ile hızı birbirine karıştırmış."}, {"t": "f(x) = x + 3", "d": 0, "n": "x = 0 için f(0) = 3 çıkar; tabloyla uyuşmaz."}, {"t": "f(x) = 5x − 3", "d": 0, "n": "x = 0 için f(0) = −3 çıkar; tabloyla uyuşmaz."}], "i": "x = 0 iken değer n'dir; her adımdaki artış m'dir.", "a": "n = 2, artış 3: f(x) = 3x + 2. Kontrol: f(3) = 11 ✓."}, {"h": 5, "q": "Bir plajda şezlong kirası sabit 30 TL ve saati 10 TL'dir. 5 saat için ücret kaç TL olur?", "s": [{"t": "80", "d": 1, "n": ""}, {"t": "150", "d": 0, "n": "30 ile 5'i çarpmış (sabit ücreti saat sayısıyla çarpmış)."}, {"t": "35", "d": 0, "n": "30 ile 5'i toplamış."}, {"t": "50", "d": 0, "n": "Sabit 30 TL'yi unutmuş."}], "i": "Kural: 10 · (saat) + 30.", "a": "f(5) = 10 · 5 + 30 = 80 TL."}, {"h": 5, "q": "f(x) = 10x + 30 kuralıyla verilen kira ücretinde x = 50 saat için ücreti kesin olarak bulmak istiyorsun. Aşağıdakilerden hangisi en doğrudan yoldur?", "s": [{"t": "Kuralda x yerine 50 yazmak", "d": 1, "n": ""}, {"t": "Tablonun 50. satırına kadar yazmak", "d": 0, "n": "Bu yol da sonuca götürür ama çok uzundur; kural çok daha doğrudan."}, {"t": "Grafiğe bakıp tahmin etmek", "d": 0, "n": "Grafikten okuma yaklaşık sonuç verir, \"kesin\" değildir."}, {"t": "Ücret hesaplanamaz", "d": 0, "n": "Kural verildiği için hesaplanabilir."}], "i": "Kural her x için sonucu hemen verir.", "a": "f(50) = 10 · 50 + 30 = 530 TL. Kuralda x yerine yazmak en doğrudan yoldur."}, {"h": 6, "q": "y = 2x + 1 doğrusuna paralel olan doğru hangisidir?", "s": [{"t": "y = 2x − 5", "d": 1, "n": ""}, {"t": "y = −2x + 1", "d": 0, "n": "n'leri aynı alıp eğimi ters yapmış; bu doğru kesişir, paralel değildir."}, {"t": "y = x + 1", "d": 0, "n": "n'yi aynı almış; eğimler farklı olduğu için kesişirler."}, {"t": "y = <span class=\"fr\"><span class=\"u\">1<\/span><span class=\"a\">2<\/span><\/span>x + 1", "d": 0, "n": "Eğimi ters çevirmiş; ne paralel ne dik olur."}], "i": "Paralel doğruların eğimi eşittir.", "a": "Eğimi 2 olan, n'si farklı doğru: y = 2x − 5."}, {"h": 6, "q": "y = 3x − 2 doğrusuna dik olan bir doğrunun eğimi kaçtır?", "s": [{"t": "−<span class=\"fr\"><span class=\"u\">1<\/span><span class=\"a\">3<\/span><\/span>", "d": 1, "n": ""}, {"t": "−3", "d": 0, "n": "Yalnızca işareti değiştirmiş (3 · (−3) = −9 ≠ −1)."}, {"t": "<span class=\"fr\"><span class=\"u\">1<\/span><span class=\"a\">3<\/span><\/span>", "d": 0, "n": "Yalnızca tersini almış, işareti unutmuş (<span class=\"fr\"><span class=\"u\">1<\/span><span class=\"a\">3<\/span><\/span> · 3 = 1 ≠ −1)."}, {"t": "3", "d": 0, "n": "Aynı eğimi vermiş; bu doğru paraleldir."}], "i": "m₁ · m₂ = −1.", "a": "3 · m = −1 → m = −<span class=\"fr\"><span class=\"u\">1<\/span><span class=\"a\">3<\/span><\/span>."}, {"h": 6, "q": "y = −x + 4 ve y = x + 2 doğruları için hangisi doğrudur?", "s": [{"t": "Dik kesişirler.", "d": 1, "n": ""}, {"t": "Paraleldirler.", "d": 0, "n": "Eğimlerin mutlak değeri aynı olunca paralel sanmış; oysa eğimler −1 ve 1'dir, eşit değil."}, {"t": "Çakışıktırlar.", "d": 0, "n": "Aynı doğru olmadığı hemen görülür."}, {"t": "Kesişirler ama dik değillerdir.", "d": 0, "n": "Eğimlerin çarpımına bakmamış: (−1) · 1 = −1, yani dikler."}], "i": "Eğimlerin çarpımını hesapla.", "a": "m₁ = −1, m₂ = 1. Çarpım −1 olduğundan doğrular diktir."}, {"h": 7, "q": "1) x'i oku. 2) y = 2x + 3 hesapla. 3) y'yi yaz. Bu algoritmada x = 5 girilirse çıktı kaçtır?", "s": [{"t": "13", "d": 1, "n": ""}, {"t": "10", "d": 0, "n": "3'ü eklemeyi unutmuş (2 · 5)."}, {"t": "16", "d": 0, "n": "2(x + 3) gibi hesaplamış: 2 · 8."}, {"t": "8", "d": 0, "n": "x ile 3'ü toplamış (5 + 3)."}], "i": "Adımları sırayla uygula: önce 2 · 5, sonra +3.", "a": "2 · 5 + 3 = 13."}, {"h": 7, "q": "Aşağıdakilerden hangisi bir algoritma için doğrudur?", "s": [{"t": "Adımlar sıralı ve açık olmalıdır.", "d": 1, "n": ""}, {"t": "Adımların sırası sonucu değiştirmez.", "d": 0, "n": "Sıra değişince sonuç değişebilir."}, {"t": "Algoritma yalnızca bilgisayarda yazılır.", "d": 0, "n": "Günlük işlerin adımları da algoritmadır."}, {"t": "Her algoritmada mutlaka bir karar adımı bulunur.", "d": 0, "n": "Karar adımı gerekli değildir; yalnız sıralı adımlarla da algoritma olur."}], "i": "Algoritmanın tanımını hatırla: sıralı ve ...?", "a": "Algoritma, sıralı ve açık adımlardan oluşur."}, {"h": 7, "q": "1) x'i oku. 2) Eğer x ≥ 0 ise y = 3x, değilse y = −x. 3) y'yi yaz. x = −4 girilirse çıktı kaçtır?", "s": [{"t": "4", "d": 1, "n": ""}, {"t": "−12", "d": 0, "n": "\"Değilse\" kolunu uygulamayıp y = 3x yazmış."}, {"t": "−4", "d": 0, "n": "y = −x yerine y = x almış."}, {"t": "12", "d": 0, "n": "Önce 3x yapıp işareti pozitif almış."}], "i": "Koşulu sına: −4 ≥ 0 doğru mu?", "a": "−4 ≥ 0 değildir; y = −x = −(−4) = 4."}];  /* [{h:0..N-1, q, s:[{t,d,n}], i, a}] */
+window.SORULAR=SORULAR; window.HAL=HAL;
+var N=HAL.length, BASLA=3;
+var $=function(s,k){return (k||document).querySelector(s)};
+var $$=function(s,k){return Array.prototype.slice.call((k||document).querySelectorAll(s))};
+function ls(f){try{return f()}catch(e){return null}}
+function karistir(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* ============ ÖĞRETMEN KODU ============
+   Ad içermez. 35 bit durum -> 7 karakter + 1 kontrol karakteri = 8 karakter (XXXX-XXXX).
+   Alfabe (32): 0-9 ve I,L,O,U dışındaki harfler. Bit düzeni (baştan sona):
+     ünite(2) | halka durumları 8x2=16 (0 sorulmadı, 1 tamam, 2 kırık) | doğru(6) | soru(6) | mod(1: 0 uyarlamalı, 1 serbest) | ipucu(4)
+   Kontrol karakteri: ilk 7 karakter değerlerinin (2i+1) ağırlıklı toplamı mod 32. Tek karakter hatasını her zaman yakalar. */
+var ALF='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+function kontrolHane(v){var t=0;for(var i=0;i<v.length;i++)t+=v[i]*(2*i+1);return t%32}
+/* kodla(durum) -> 'XXXX-XXXX'. durum={u,st:[N sayı 0-2],dogru,soru,mod,ipucu} */
+function kodla(d){
+  var x=0;
+  function it(v,b){x=x*Math.pow(2,b)+Math.max(0,Math.min(Math.pow(2,b)-1,v|0))}
+  it(d.u,2);for(var i=0;i<8;i++)it(d.st[i]||0,2);it(d.dogru,6);it(d.soru,6);it(d.mod,1);it(d.ipucu,4);
+  var v=[];for(var k=0;k<7;k++){v.unshift(x%32);x=Math.floor(x/32)}
+  v.push(kontrolHane(v));
+  var s=v.map(function(c){return ALF[c]}).join('');
+  return s.slice(0,4)+'-'+s.slice(4);
+}
+/* coz(kod) -> durum nesnesi ya da {hata:'...'} */
+function coz(kod){
+  var s=String(kod||'').toUpperCase().replace(/[\s-]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');
+  if(s.length!==8)return {hata:'Kod 8 karakter olmalı.'};
+  var v=[];for(var i=0;i<8;i++){var p=ALF.indexOf(s[i]);if(p<0)return {hata:'Kodda geçersiz karakter var: '+s[i]};v.push(p)}
+  if(kontrolHane(v.slice(0,7))!==v[7])return {hata:'Kod yanlış yazılmış (kontrol hanesi tutmuyor). Bir daha dene.'};
+  var x=0;for(var k=0;k<7;k++)x=x*32+v[k];
+  function al(b){var p=Math.pow(2,b);var r=x%p;x=Math.floor(x/p);return r}
+  var ip=al(4),mod=al(1),soru=al(6),dg=al(6),st=[];
+  for(var j=7;j>=0;j--)st[j]=al(2);
+  var u=al(2);
+  return {u:u,st:st,dogru:dg,soru:soru,mod:mod,ipucu:ip};
+}
+window.kodla=kodla;window.coz=coz;
+
+/* ============ DURUM ============ */
+var S=null;
+function yeni(mod){
+  S={mod:mod,st:[],gecmis:[],ipucu:0,kuyruk:[],yon:'yukari',bitti:false,kirik:null,
+     cur:BASLA,sorulan:{},sonuclar:{}};
+  for(var i=0;i<N;i++)S.st[i]=0;
+  if(mod==='serbest'){
+    var pool=[];HAL.forEach(function(_,h){pool.push(karistir(SORULAR.map(function(q,i){return q.h===h?i:-1}).filter(function(i){return i>=0})))});
+    var sec=[];var turlar=karistir(HAL.map(function(_,i){return i}));
+    turlar.forEach(function(h){if(pool[h].length)sec.push(pool[h].shift())});
+    var kalan=karistir(turlar);var gi=0;
+    while(sec.length<10&&gi<200){var h=kalan[gi%kalan.length];gi++;if(pool[h].length)sec.push(pool[h].shift())}
+    S.kuyruk=karistir(sec).slice(0,10);
+  }
+}
+function halkaSorulari(h){return SORULAR.map(function(q,i){return q.h===h?i:-1}).filter(function(i){return i>=0})}
+function siradakiSoru(){
+  if(S.mod==='serbest'){return S.kuyruk.length?S.kuyruk.shift():null}
+  var h=S.cur,asked=S.sorulan[h]||[];
+  var hs=halkaSorulari(h);
+  for(var i=0;i<hs.length;i++)if(asked.indexOf(hs[i])<0)return hs[i];
+  return null;
+}
+/* uyarlamalı: bir halkanın sonucu */
+function halkaDegerlendir(h){
+  var r=S.sonuclar[h]||[];var n=r.length,c=r.filter(Boolean).length;
+  if(n>=2&&c===2&&n===2)return 'gecti';
+  if(n>=2&&c===0)return 'kaldi';
+  if(n>=3)return c>=2?'gecti':'kaldi';
+  return null;
+}
+function bUcuDene(){ /* A evresi yukarı doğru bitti: başlangıç halkasının altındaki sorulmamış halkaları sırayla (h1'den) doğrula */
+  if(S.yon==='yukari'&&S.st[BASLA]===1&&BASLA>0&&!S.fazB){S.fazB=true;S.kirikA=S.kirik;S.kirik=null;S.bitti=false;S.cur=0;return true}
+  return false;
+}
+function ilerlet(){ /* bir cevaptan sonra akışı yönet; true: yeni soru, false: bitti */
+  if(S.mod==='serbest'){
+    if(!S.kuyruk.length){bitirSerbest();return false}
+    return true;
+  }
+  var h=S.cur,d=halkaDegerlendir(h);
+  if(d===null)return true;
+  if(S.fazB){ /* B evresi: h1'den başlangıç halkasına kadar sırayla; ilk kırık halka son sonuçtur */
+    if(d==='gecti'){
+      S.st[h]=1;
+      if(h+1>=BASLA){S.kirik=S.kirikA;S.bitti=true;return false}
+      S.cur=h+1;return true;
+    }
+    S.st[h]=2;S.kirik=h;S.bitti=true;return false;
+  }
+  if(d==='gecti'){
+    S.st[h]=1;
+    if(S.yon==='asagi'){S.kirik=h+1;S.bitti=true;return false}
+    if(h>=N-1){S.bitti=true;S.kirik=null;return bUcuDene()}
+    S.cur=h+1;return true;
+  }else{
+    S.st[h]=2;
+    if(h===0){S.kirik=0;S.bitti=true;return false}
+    if(S.st[h-1]===1){S.kirik=h;S.bitti=true;return bUcuDene()}
+    S.yon='asagi';S.cur=h-1;return true;
+  }
+}
+function bitirSerbest(){
+  S.bitti=true;
+  for(var h=0;h<N;h++){
+    var r=S.sonuclar[h]||[];if(!r.length){S.st[h]=0;continue}
+    var c=r.filter(Boolean).length;S.st[h]=(c*2>=r.length)?1:2;
+  }
+  var ilk=S.st.indexOf(2);S.kirik=ilk>=0?ilk:null;
+}
+
+/* ============ ARAYÜZ ============ */
+var ekran={giris:$('#giris'),soru:$('#soruEkrani'),sonuc:$('#sonucEkrani')};
+function goster(k){for(var a in ekran)ekran[a].hidden=(a!==k);window.scrollTo(0,0);var b=ekran[k].querySelector('h2');if(b){b.setAttribute('tabindex','-1');b.focus({preventScroll:true})}}
+var cur={qi:null,siklar:null,cevaplandi:false,ipucuAcik:false};
+function soruGoster(qi){
+  var q=SORULAR[qi];cur={qi:qi,siklar:karistir(q.s),cevaplandi:false,ipucuAcik:false};
+  var no=S.gecmis.length+1;
+  $('#sNo').textContent='Soru '+no+(S.mod==='serbest'?' / 10':'');
+  $('#sKonu').textContent='Konu: '+HAL[q.h].ad;
+  $('#sMetin').innerHTML=q.q;
+  var kutu=$('#siklar');kutu.innerHTML='';
+  cur.siklar.forEach(function(o,i){
+    var b=document.createElement('button');b.type='button';b.className='sik';
+    b.innerHTML='<span class="harf">'+'ABCD'[i]+')</span> '+o.t;
+    b.addEventListener('click',function(){cevapla(i)});kutu.appendChild(b);
+  });
+  $('#ipucuMetin').hidden=true;$('#ipucuMetin').innerHTML='İpucu: '+q.i;
+  $('#ipucuBtn').hidden=false;$('#geriBildirim').hidden=true;$('#siradaki').hidden=true;
+  goster('soru');
+  $('#sMetin').setAttribute('tabindex','-1');
+}
+function cevapla(i){
+  if(cur.cevaplandi)return;cur.cevaplandi=true;
+  var q=SORULAR[cur.qi],o=cur.siklar[i],dogru=!!o.d;
+  var bt=$$('#siklar .sik');
+  bt.forEach(function(b,k){b.disabled=true;if(cur.siklar[k].d)b.classList.add('dogru');else if(k===i)b.classList.add('yanlis')});
+  var gb=$('#geriBildirim');gb.hidden=false;
+  gb.innerHTML=(dogru?'<p class="geri d"><b>Doğru.</b> ':'<p class="geri y"><b>Henüz değil.</b> Yanılgı notu: '+o.n+'</p><p class="geri i">')+'Çözüm: '+q.a+'</p>';
+  $('#ipucuBtn').hidden=true;$('#ipucuMetin').hidden=true;
+  var h=q.h;
+  (S.sorulan[h]=S.sorulan[h]||[]).push(cur.qi);
+  (S.sonuclar[h]=S.sonuclar[h]||[]).push(dogru);
+  S.gecmis.push({qi:cur.qi,h:h,dogru:dogru,not:dogru?null:o.n,ipucu:cur.ipucuAcik});
+  if(cur.ipucuAcik)S.ipucu++;
+  var devam=ilerlet();
+  var sb=$('#siradaki');sb.hidden=false;sb.textContent=devam?'Sonraki soru':'Sonucu gör';
+  sb.focus();
+}
+$('#ipucuBtn').addEventListener('click',function(){cur.ipucuAcik=true;$('#ipucuMetin').hidden=false});
+$('#siradaki').addEventListener('click',function(){
+  if(S.bitti){sonucGoster();return}
+  var qi=siradakiSoru();if(qi===null){S.bitti=true;sonucGoster();return}
+  soruGoster(qi);
+});
+function baslat(mod){yeni(mod);var qi=siradakiSoru();soruGoster(qi)}
+$('#basla').addEventListener('click',function(){baslat('uyarlamali')});
+$('#serbest').addEventListener('click',function(){baslat('serbest')});
+$$('.yeniden').forEach(function(b){b.addEventListener('click',function(){goster('giris')})});
+
+function durumDuzenle(){
+  var dogru=S.gecmis.filter(function(g){return g.dogru}).length;
+  return {u:UNITE,st:S.st.slice(),dogru:dogru,soru:S.gecmis.length,mod:S.mod==='serbest'?1:0,ipucu:S.ipucu};
+}
+function kirikHalka(st){var i=st.indexOf(2);return i>=0?i:null}
+function sonucCiz(d,gecmis,kutu){
+  var kirik=kirikHalka(d.st);kutu=kutu||$('#sonucIcerik');
+  var h='';
+  if(kirik!==null){
+    h+='<div class="sonuc-kutu"><h3 style="margin-top:0">Önce H'+(kirik+1)+': '+HAL[kirik].ad+'</h3>'+
+       '<p>Önce bu halkayı çalış, sonra bir üstüne geç.</p>'+
+       '<p><a class="btn birincil" style="display:inline-flex;align-items:center;text-decoration:none" href="'+KESIF+'#'+HAL[kirik].id+'">Konu anlatımında H'+(kirik+1)+'\'e git</a></p></div>';
+  }else if(d.st.indexOf(1)>=0){
+    h+='<div class="sonuc-kutu"><h3 style="margin-top:0">Kontrol edilen halkaların hepsi tamam</h3><p>Zinciri sağlam görünüyor. Serbest denemeyle farklı sorularda kendini sınayabilirsin.</p></div>';
+  }else{
+    h+='<div class="sonuc-kutu"><h3 style="margin-top:0">Henüz sonuç yok</h3></div>';
+  }
+  h+='<h3>Halka durumu</h3><ul class="liste">';
+  HAL.forEach(function(x,i){
+    var s=d.st[i],t=s===1?'Tamam':s===2?'Kırık':'Sorulmadı',c=s===1?'ok':s===2?'kirik':'yok';
+    h+='<li><span class="durum '+c+'">'+t+'</span> <span><b>H'+(i+1)+'</b> '+x.ad+'</span>'+
+       (s===2?' <a href="'+KESIF+'#'+x.id+'">Konuya git</a>':'')+'</li>';
+  });
+  h+='</ul>';
+  h+='<p>'+d.soru+' sorudan '+d.dogru+' doğru'+(d.ipucu?' · ipucu kullanılan soru: '+d.ipucu:'')+(d.mod?' · serbest deneme':' · uyarlamalı teşhis')+'.</p>';
+  if(gecmis){
+    var notlar=[];gecmis.forEach(function(g){if(g.not&&notlar.indexOf(g.not)<0)notlar.push(g.not)});
+    if(notlar.length){h+='<h3>Dikkat etmen gereken yanılgılar</h3><ul>';notlar.forEach(function(n){h+='<li>'+n+'</li>'});h+='</ul>'}
+  }
+  kutu.innerHTML=h;
+}
+function sonucGoster(){
+  var d=durumDuzenle();sonucCiz(d,S.gecmis);
+  var k=kodla(d);$('#kodMetin').textContent=k;
+  ls(function(){localStorage.setItem(ON+'son',JSON.stringify({t:Date.now(),kod:k}))});
+  goster('sonuc');
+}
+$('#kopyala').addEventListener('click',function(){
+  var k=$('#kodMetin').textContent;
+  try{navigator.clipboard.writeText(k).then(function(){$('#kopyaDurum').textContent='Kopyalandı.'},function(){$('#kopyaDurum').textContent='Kodu elle yaz: '+k})}catch(e){$('#kopyaDurum').textContent='Kodu elle yaz: '+k}
+});
+/* öğretmen: kod çöz */
+function kodCoz(){
+  var d=coz($('#kodGiris').value),c=$('#kodSonuc');
+  if(d.hata){c.innerHTML='<p class="geri y">'+d.hata+'</p>';return}
+  if(d.u!==UNITE){c.innerHTML='<p class="geri y">Bu kod başka bir ünitenin testine ait (ünite '+d.u+').</p>';return}
+  c.innerHTML='';var kap=document.createElement('div');c.appendChild(kap);
+  sonucCiz(d,null,kap);
+}
+$('#kodCoz').addEventListener('click',kodCoz);
+$('#kodGiris').addEventListener('keydown',function(e){if(e.key==='Enter')kodCoz()});
+var son=ls(function(){return JSON.parse(localStorage.getItem(ON+'son')||'null')});
+if(son&&son.kod){$('#sonKod').hidden=false;$('#sonKodMetin').textContent=son.kod}
+$('#sonKodGoster').addEventListener('click',function(){$('#kodGiris').value=$('#sonKodMetin').textContent;kodCoz();$('#kodGiris').scrollIntoView()});
+window.ddDurum=function(){return S};window.ddCur=function(){return cur};
+})();
+</script>
+</body>
+</html>

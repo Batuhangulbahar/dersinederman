@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>8. Sınıf Matematik · Sayılar ve Nicelikler · Keşfet</title>
+<!-- Taslak: içerik öğretmen kontrolünden geçmeden yayına alınmaz. Tek dosya, internetsiz; dış kaynak yok. -->
+<style>
+:root{
+  --zemin:#f7f5ef; --yuzey:#ffffff; --metin:#1f2430; --soluk:#5b6270;
+  --ana:#2457c5; --ana-acik:#e6edfb; --dogru:#1f7a4d; --yanlis:#b3261e; --uyari:#a15c00;
+  --yaricap:14px; --golge:0 1px 3px rgba(0,0,0,.08);
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  /* bu sayfaya özel */
+  --ana-metin:#ffffff; --cizgi:#d9d6cb; --gunes:#f2a900; --sicak:#e8742c; --soguk:#2f7fd6;
+  --yanlis-acik:#fbe9e7; --dogru-acik:#e3f4ea; --uyari-acik:#fdf0dc;
+  --dunya-gece:#2b3a55; --dunya-gunduz:#5fa8e8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --zemin:#14171f; --yuzey:#1e222d; --metin:#e8eaf0; --soluk:#a3a9b7;
+    --ana:#8fb0f5; --ana-acik:#25304a; --dogru:#58c58a; --yanlis:#ff8a80; --uyari:#f0b35a;
+    --golge:0 1px 3px rgba(0,0,0,.5);
+    --ana-metin:#0d1220; --cizgi:#363b49; --gunes:#ffc933; --sicak:#f08a4b; --soguk:#6aa8f0;
+    --yanlis-acik:#3a2220; --dogru-acik:#1d3328; --uyari-acik:#3a2d17;
+    --dunya-gece:#1a2438; --dunya-gunduz:#5fa8e8;
+  }
+}
+*{box-sizing:border-box}
+html{font-size:106.25%; scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+body{margin:0; background:var(--zemin); color:var(--metin); line-height:1.6; font-size:1rem}
+a{color:var(--ana)}
+.atla{position:absolute; left:-999px; top:0; background:var(--ana); color:var(--ana-metin); padding:.75rem 1rem; z-index:20}
+.atla:focus{left:8px; top:8px}
+:focus-visible{outline:3px solid var(--ana); outline-offset:2px}
+header.ust{padding:1.25rem 1rem .5rem; max-width:820px; margin:0 auto}
+h1{font-size:1.6rem; line-height:1.25; margin:.2rem 0 .4rem}
+.rozet{display:inline-block; font-size:1rem; padding:.1rem .6rem; border-radius:999px; background:var(--uyari-acik); color:var(--uyari); border:1px solid var(--uyari)}
+.giris{color:var(--soluk); margin:.25rem 0 .75rem}
+
+/* içindekiler + ilerleme */
+.menu{position:sticky; top:0; z-index:10; background:var(--zemin); border-bottom:1px solid var(--cizgi); padding:.5rem 0}
+.menu-ic{max-width:820px; margin:0 auto; padding:0 1rem}
+.ilerleme{display:flex; align-items:center; gap:.6rem; margin-bottom:.4rem}
+.ilerleme .cubuk{flex:1 1 50px; height:10px; background:var(--cizgi); border-radius:999px; overflow:hidden}
+.ilerleme .cubuk i{display:block; height:100%; width:0; background:var(--dogru); transition:width .3s}
+.ilerleme b{font-variant-numeric:tabular-nums}
+.chips{display:flex; gap:.4rem; overflow-x:auto; padding-bottom:.25rem; -webkit-overflow-scrolling:touch; scrollbar-width:thin}
+.chips a{flex:0 0 auto; min-height:44px; display:inline-flex; align-items:center; gap:.35rem; padding:.2rem .8rem; border:1px solid var(--cizgi); background:var(--yuzey); border-radius:999px; text-decoration:none; color:var(--metin); font-size:1rem; white-space:nowrap}
+.chips a[aria-current="true"]{border-color:var(--ana); background:var(--ana-acik)}
+.chips a .no{font-weight:700; color:var(--ana)}
+.chips a .ok{display:none; color:var(--dogru); font-weight:700}
+.chips a.okundu .ok{display:inline}
+
+main{max-width:820px; margin:0 auto; padding:0 1rem 3rem}
+section.halka{background:var(--yuzey); border-radius:var(--yaricap); box-shadow:var(--golge); padding:1rem 1.1rem 1.2rem; margin:1.1rem 0; scroll-margin-top:130px; border:1px solid var(--cizgi)}
+section.halka h2{font-size:1.3rem; line-height:1.3; margin:.1rem 0 .6rem}
+section.halka h2 .no{display:inline-block; min-width:2.2rem; text-align:center; background:var(--ana); color:var(--ana-metin); border-radius:8px; padding:0 .4rem; margin-right:.45rem; font-size:1rem}
+h3{font-size:1.05rem; margin:1rem 0 .3rem}
+p{margin:.5rem 0}
+.ornek,.yanilgi,.dene,.yokla{border-radius:12px; padding:.75rem .9rem; margin:.9rem 0}
+.ornek{background:var(--ana-acik); border-left:5px solid var(--ana)}
+.yanilgi{background:var(--uyari-acik); border-left:5px solid var(--uyari)}
+.yanilgi strong:first-child,.ornek strong:first-child{display:block}
+.dene{background:var(--zemin); border:2px dashed var(--ana)}
+.dene h3{margin-top:0}
+.yokla{background:var(--zemin); border:1px solid var(--cizgi)}
+.etiket{font-weight:700}
+.not{color:var(--soluk)}
+
+button,select,input[type=range]{font:inherit}
+.btn{min-height:44px; min-width:44px; padding:.35rem .9rem; border-radius:10px; border:1px solid var(--ana); background:var(--yuzey); color:var(--metin); cursor:pointer}
+.btn:hover{background:var(--ana-acik)}
+.btn[aria-pressed="true"]{background:var(--ana); color:var(--ana-metin)}
+.btn.birincil{background:var(--ana); color:var(--ana-metin)}
+.btn.okundu-btn[aria-pressed="true"]{background:var(--dogru); border-color:var(--dogru); color:#fff}
+@media (prefers-color-scheme: dark){ .btn.okundu-btn[aria-pressed="true"]{color:#0d1220} }
+.satir{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.5rem 0}
+.sag-alt{margin-top:.8rem}
+
+/* yoklama */
+.soru{border:0; padding:0; margin:.2rem 0 1rem}
+.soru legend{font-weight:600; padding:0; margin-bottom:.4rem}
+.sik{display:block; width:100%; text-align:left; min-height:44px; margin:.3rem 0; padding:.4rem .8rem; border-radius:10px; border:1px solid var(--cizgi); background:var(--yuzey); color:var(--metin); cursor:pointer}
+.sik:hover:not(:disabled){border-color:var(--ana)}
+.sik.yanlis{border-color:var(--yanlis); background:var(--yanlis-acik)}
+.sik.dogru{border-color:var(--dogru); background:var(--dogru-acik)}
+.sik:disabled{cursor:default}
+.geri{margin:.4rem 0 0; min-height:1.5rem}
+.geri.d{color:var(--dogru)} .geri.y{color:var(--yanlis)} .geri.i{color:var(--uyari)}
+
+/* etkileşim çizimleri */
+svg.cizim{width:100%; height:auto; display:block; background:var(--yuzey); border:1px solid var(--cizgi); border-radius:12px}
+svg text{fill:var(--metin); font-family:inherit}
+svg .soluk{fill:var(--soluk)}
+.kutu-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.6rem; margin:.7rem 0}
+.kart{background:var(--yuzey); border:1px solid var(--cizgi); border-radius:12px; padding:.6rem .8rem}
+.kart h4{margin:0 0 .2rem; font-size:1rem}
+.kart .buyuk{font-size:1.25rem; font-weight:700}
+.kayd{display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; margin:.6rem 0}
+.kayd label{font-weight:600}
+input[type=range]{flex:1 1 220px; min-height:44px; accent-color:var(--ana)}
+select{min-height:44px; padding:.2rem .5rem; border-radius:10px; border:1px solid var(--ana); background:var(--yuzey); color:var(--metin)}
+.olcu{height:14px; background:var(--cizgi); border-radius:999px; overflow:hidden}
+.olcu i{display:block; height:100%; background:var(--gunes); width:100%}
+
+footer{max-width:820px; margin:0 auto; padding:1rem 1rem 3rem; color:var(--soluk)}
+@keyframes akis{to{stroke-dashoffset:-24}}
+.akim{stroke-dasharray:8 8; animation:akis 1s linear infinite}
+@media (max-width:520px){
+  h1{font-size:1.4rem}
+  section.halka{padding:.8rem .8rem 1rem}
+}
+
+sup,sub{font-size:.95em; line-height:0}
+sup{position:relative; top:-.45em; vertical-align:baseline}
+sub{position:relative; top:.3em; vertical-align:baseline}
+.fr{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; font-size:1em; line-height:1.25; margin:0 .15em}
+.fr .u{border-bottom:1.5px solid currentColor; padding:0 .25em}
+.fr .a{padding:0 .25em}
+.kok{white-space:nowrap}
+.kok .ic{border-top:1.5px solid currentColor; padding:0 .12em}
+.m{white-space:nowrap}
+.cozum{background:var(--dogru-acik); border-left:5px solid var(--dogru); border-radius:12px; padding:.75rem .9rem; margin:.9rem 0}
+.cozum strong:first-child{display:block}
+.sayidog{display:block; width:100%; height:auto}
+.sonuc-kutu{border:2px solid var(--ana); border-radius:var(--yaricap); padding:1rem; background:var(--yuzey); margin:1rem 0}
+.durum{display:inline-block; min-width:5.5rem; text-align:center; border-radius:999px; padding:0 .6rem; font-size:1rem; border:1px solid var(--cizgi)}
+.durum.ok{background:var(--dogru-acik); color:var(--dogru); border-color:var(--dogru)}
+.durum.kirik{background:var(--yanlis-acik); color:var(--yanlis); border-color:var(--yanlis)}
+.durum.yok{color:var(--soluk)}
+.liste{list-style:none; padding:0; margin:.5rem 0}
+.liste li{display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; padding:.35rem 0; border-bottom:1px solid var(--cizgi)}
+.kod{font-family:ui-monospace,Consolas,monospace; font-size:1.4rem; letter-spacing:.12em; font-weight:700; background:var(--ana-acik); border-radius:10px; padding:.3rem .8rem; display:inline-block}
+input[type=text]{font:inherit; min-height:44px; padding:.2rem .6rem; border-radius:10px; border:1px solid var(--ana); background:var(--yuzey); color:var(--metin); width:12rem; text-transform:uppercase}
+.sik .harf{display:inline-block; min-width:1.6rem; font-weight:700; color:var(--ana)}
+.ilerleme-soru{color:var(--soluk)}
+.gizli{display:none}
+
+</style>
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<header class="ust">
+  <span class="rozet">Taslak · öğretmen kontrolü bekliyor</span>
+  <h1>Sayılar ve Nicelikler · Keşfet</h1>
+  <p class="giris">8. sınıf Matematik, 1. ünite (MAT.8.1.1–MAT.8.1.4). Halkaları sırayla oku, dokun ve dene, kendini yokla. Hiçbir yere ad yazman gerekmez; ilerlemen yalnız bu cihazda kalır.</p>
+</header>
+
+<nav class="menu" aria-label="Halka içindekiler">
+  <div class="menu-ic">
+    <div class="ilerleme">
+      <span>Okunan: <b id="ilerSayi">0/8</b></span>
+      <div class="cubuk" role="progressbar" aria-label="Okunan halka sayısı" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="ilerCubuk"><i></i></div>
+      <button type="button" class="btn" id="sifirla">Sıfırla</button>
+    </div>
+    <div class="chips" id="chips">
+      <a href="#h1"><span class="no">H1</span> Rasyonel sayılar <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h2"><span class="no">H2</span> Üslü ifade <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h3"><span class="no">H3</span> Üs kuralları <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h4"><span class="no">H4</span> Kare ve karekök <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h5"><span class="no">H5</span> Karekök yaklaşık <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h6"><span class="no">H6</span> Rasyonel / irrasyonel <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h7"><span class="no">H7</span> Gerçek sayılar <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h8"><span class="no">H8</span> Sayı aralıkları <span class="ok" aria-hidden="true">✓</span></a>
+      
+    </div>
+  </div>
+</nav>
+
+<main id="icerik">
+
+<!-- ============ H1 ============ -->
+<section class="halka" id="h1" aria-labelledby="h1b">
+  <h2 id="h1b"><span class="no">H1</span>Rasyonel sayılar ve ondalık gösterimleri</h2>
+  <p>Pay ve paydası tam sayı olan, paydası <strong>0 olmayan</strong> kesirlere <strong>rasyonel sayı</strong> denir. Örnekler: <span class="fr"><span class="u">3</span><span class="a">4</span></span>, −<span class="fr"><span class="u">1</span><span class="a">2</span></span>, 5 (çünkü 5 = <span class="fr"><span class="u">5</span><span class="a">1</span></span>).</p>
+<p>Her rasyonel sayıyı pay ÷ payda işlemiyle <strong>ondalık gösterime</strong> çevirebiliriz. <span class="fr"><span class="u">3</span><span class="a">4</span></span> = 0,75 olur. Sayı doğrusunda sıfırın sağındakiler pozitif, solundakiler negatiftir; <strong>sağdaki sayı her zaman daha büyüktür</strong>.</p>
+<p>Negatif sayıları karşılaştırırken dikkat: sıfıra daha yakın olan daha büyüktür. Örneğin −0,5 > −0,75.</p>
+  <div class="ornek"><strong>Örnek</strong><span class="fr"><span class="u">7</span><span class="a">20</span></span> = 7 ÷ 20 = 0,35. Bu sayı sayı doğrusunda 0 ile 1 arasındadır.</div>
+  <div class="cozum"><strong>Çözümlü örnek</strong><p><strong>Soru:</strong> −<span class="fr"><span class="u">3</span><span class="a">4</span></span> ile −<span class="fr"><span class="u">2</span><span class="a">3</span></span> sayılarından hangisi büyüktür?</p><p>Paydaları 12 yapalım: −<span class="fr"><span class="u">3</span><span class="a">4</span></span> = −<span class="fr"><span class="u">9</span><span class="a">12</span></span>, −<span class="fr"><span class="u">2</span><span class="a">3</span></span> = −<span class="fr"><span class="u">8</span><span class="a">12</span></span>. Negatiflerde sıfıra yakın olan büyüktür; −<span class="fr"><span class="u">8</span><span class="a">12</span></span>, −<span class="fr"><span class="u">9</span><span class="a">12</span></span>'den sıfıra daha yakındır. <strong>Cevap: −<span class="fr"><span class="u">2</span><span class="a">3</span></span> büyüktür.</strong></p></div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>"−<span class="fr"><span class="u">3</span><span class="a">4</span></span>, −<span class="fr"><span class="u">2</span><span class="a">3</span></span>'ten büyüktür çünkü 3 ve 4 daha büyük sayılar." Hayır. Önce işarete, sonra sıfıra uzaklığa bak. Negatif sayılarda sıfırdan uzaklaştıkça sayı küçülür.</div>
+  <div class="yokla" data-yokla="h1"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h1" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H2 ============ -->
+<section class="halka" id="h2" aria-labelledby="h2b">
+  <h2 id="h2b"><span class="no">H2</span>Üslü ifade: tam sayı üs</h2>
+  <p>Aynı sayıyı kendisiyle çarpmanın kısa yazılışı üslü ifadedir: a<sup>n</sup> = a × a × … × a (n tane a). Burada a <strong>taban</strong>, n <strong>üs</strong> olur. Bu yıl taban rasyonel sayı, üs tam sayı olabilir.</p>
+<ul><li>2<sup>3</sup> = 2 × 2 × 2 = 8</li><li>Sıfırdan farklı her a için a<sup>0</sup> = 1.</li><li>Negatif üs: a<sup>−n</sup> = <span class="fr"><span class="u">1</span><span class="a">a<sup>n</sup></span></span>. Örneğin 2<sup>−3</sup> = <span class="fr"><span class="u">1</span><span class="a">8</span></span>. Taban kesirse ters çevrilir: (<span class="fr"><span class="u">2</span><span class="a">3</span></span>)<sup>−1</sup> = <span class="fr"><span class="u">3</span><span class="a">2</span></span>.</li></ul>
+<p>Negatif taban: (−2)<sup>3</sup> = −8 ama (−2)<sup>2</sup> = 4. Çift üste negatif sayı pozitif olur, tek üste negatif kalır. Dikkat: −2<sup>2</sup> ifadesinde üs yalnızca 2'ye aittir, yani −2<sup>2</sup> = −4.</p>
+  <div class="dene" id="deneUs">
+    <h3>Dokun ve dene: Üs ne yapar?</h3>
+    <p>Tabanı ve üssü değiştir. Çarpmanın nasıl açıldığını izle.</p>
+    <div class="kayd"><label for="usT">Taban: <b id="usTv">2</b></label><input type="range" id="usT" min="-5" max="5" step="1" value="2"></div>
+    <div class="kayd"><label for="usN">Üs: <b id="usNv">3</b></label><input type="range" id="usN" min="-3" max="6" step="1" value="3"></div>
+    <div class="kart"><div id="usAcil" class="buyuk" aria-live="polite"></div><div id="usDeger"></div></div>
+  </div>
+  <div class="ornek"><strong>Örnek</strong>3<sup>2</sup> = 3 × 3 = 9 ve 10<sup>3</sup> = 1000. 10<sup>−2</sup> = <span class="fr"><span class="u">1</span><span class="a">100</span></span> = 0,01.</div>
+  <div class="cozum"><strong>Çözümlü örnek</strong><p><strong>Soru:</strong> (−2)<sup>3</sup> ile −2<sup>4</sup> değerlerini bulun.</p><p>(−2)<sup>3</sup> = (−2)(−2)(−2) = −8. −2<sup>4</sup> ifadesinde üs yalnız 2'ye aittir: −(2<sup>4</sup>) = −16. <strong>Cevap: −8 ve −16.</strong></p></div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>"2<sup>3</sup> = 2 × 3 = 6." Hayır. Üs, tabanın kaç kez çarpılacağını söyler: 2 × 2 × 2 = 8. Bir de: "(−2)<sup>2</sup> = −4" değildir; (−2)<sup>2</sup> = (−2)(−2) = 4.</div>
+  <!-- KONTROL: MAT.8.1.1 açıklamaları gerçek yaşam bağlamları (bakteri, hücre bölünmesi, deprem büyüklüğü) ile genelleme kurmayı öneriyor; bu taslakta yalnız sayısal sınama ve ders kitabı tarzı örnek var, bağlamlı etkinlik eklenebilir. -->
+  <div class="yokla" data-yokla="h2"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h2" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H3 ============ -->
+<section class="halka" id="h3" aria-labelledby="h3b">
+  <h2 id="h3b"><span class="no">H3</span>Üslü ifadelerde işlemler ve özellikler</h2>
+  <p>Örnekleri açıp inceleyerek şu <strong>genellemelere</strong> ulaşırız (a ≠ 0 için):</p>
+<ul>
+<li>Aynı tabanlı çarpma: a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup></li>
+<li>Aynı tabanlı bölme: a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup></li>
+<li>Üssün üssü: (a<sup>m</sup>)<sup>n</sup> = a<sup>m·n</sup></li>
+<li>Üsler aynıysa: a<sup>n</sup> · b<sup>n</sup> = (a·b)<sup>n</sup> ve a<sup>n</sup> ÷ b<sup>n</sup> = (<span class="fr"><span class="u">a</span><span class="a">b</span></span>)<sup>n</sup></li>
+</ul>
+<p>Önce örnekle <em>sına</em>: 2<sup>3</sup> · 2<sup>4</sup> = (2·2·2)(2·2·2·2) = 2<sup>7</sup>. Üsler toplandı. Kural bir örnekte tutmakla ispatlanmış olmaz; birkaç örnekle sınarız.</p>
+<p>Çok büyük ya da küçük sayıları 10'un kuvvetleriyle yazarız: 45000 = 4,5 · 10<sup>4</sup> ve 0,00045 = 4,5 · 10<sup>−4</sup>.</p>
+  <div class="dene" id="deneKural">
+    <h3>Dokun ve dene: Üs kuralını sına</h3>
+    <div class="kayd"><label for="kT">Taban: <b id="kTv">2</b></label><input type="range" id="kT" min="2" max="5" step="1" value="2"></div>
+    <div class="kayd"><label for="kM">m: <b id="kMv">3</b></label><input type="range" id="kM" min="1" max="5" step="1" value="3"></div>
+    <div class="kayd"><label for="kN">n: <b id="kNv">4</b></label><input type="range" id="kN" min="1" max="5" step="1" value="4"></div>
+    <div class="satir" role="group" aria-label="İşlem">
+      <button type="button" class="btn" data-kop="c" aria-pressed="true">Çarpma</button>
+      <button type="button" class="btn" data-kop="b" aria-pressed="false">Bölme</button>
+      <button type="button" class="btn" data-kop="u" aria-pressed="false">Üssün üssü</button>
+    </div>
+    <div class="kart" aria-live="polite"><div id="kSol"></div><div id="kSag"></div><div id="kSon" class="buyuk"></div></div>
+  </div>
+  <div class="ornek"><strong>Örnek</strong>3<sup>2</sup> · 3<sup>4</sup> = 3<sup>2+4</sup> = 3<sup>6</sup> = 729 ve (5<sup>2</sup>)<sup>3</sup> = 5<sup>6</sup> = 15625.</div>
+  <div class="cozum"><strong>Çözümlü örnek</strong><p><strong>Soru:</strong> <span class="fr"><span class="u">2<sup>3</sup> · 2<sup>4</sup></span><span class="a">2<sup>5</sup></span></span> işleminin sonucu kaçtır?</p><p>Paydaki çarpmada üsler toplanır: 2<sup>3</sup> · 2<sup>4</sup> = 2<sup>7</sup>. Bölmede üsler çıkarılır: 2<sup>7</sup> ÷ 2<sup>5</sup> = 2<sup>2</sup> = 4. <strong>Cevap: 4.</strong></p></div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>"2<sup>3</sup> · 2<sup>4</sup> = 2<sup>12</sup>" (üsleri çarpmak) ya da "2<sup>3</sup> · 2<sup>4</sup> = 4<sup>7</sup>" (tabanları çarpmak). İkisi de yanlış: taban aynıysa taban kalır, <em>üsler toplanır</em>: 2<sup>7</sup>. Üslerin çarpıldığı yer yalnız "üssün üssü"dür.</div>
+  <!-- KONTROL: 10 un kuvvetleriyle gösterim (bilimsel gösterim) MEB TYMM 8. sınıf programında bu temada açıkça geçiyor mu kontrol et; geçmiyorsa bu paragraf ve ilgili soru çıkarılabilir. -->
+  <div class="yokla" data-yokla="h3"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h3" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H4 ============ -->
+<section class="halka" id="h4" aria-labelledby="h4b">
+  <h2 id="h4b"><span class="no">H4</span>Karenin alanı, kenarı ve karekök</h2>
+  <p>Kenar uzunluğu a olan karenin alanı a × a = a² olur. Tersini düşün: <strong>alanı</strong> verilen karenin <strong>kenarı</strong> kaçtır? Alan 49 cm² ise kenar 7 cm'dir, çünkü 7 × 7 = 49.</p>
+<p>İşte bu işleme <strong>karekök</strong> alma denir. <span class="kok">√<span class="ic">49</span></span> = 7 yazılır ve "karekök 49 eşittir 7" diye okunur. Pozitif bir sayının karekökü de pozitiftir.</p>
+<p>Bir doğal sayının karesi olan sayılara <strong>tam kare</strong> denir: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144… Tam karelerin karekökü doğal sayıdır.</p>
+  <div class="ornek"><strong>Örnek</strong>Alanı 25 cm² olan karenin kenarı <span class="kok">√<span class="ic">25</span></span> = 5 cm'dir. <span class="kok">√<span class="ic">100</span></span> = 10 ve <span class="kok">√<span class="ic">1</span></span> = 1.</div>
+  <div class="cozum"><strong>Çözümlü örnek</strong><p><strong>Soru:</strong> Alanı 144 cm² olan karenin çevresi kaç cm'dir?</p><p>Kenar = <span class="kok">√<span class="ic">144</span></span> = 12 cm. Çevre = 4 × 12 = 48 cm. <strong>Cevap: 48 cm.</strong></p></div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>"<span class="kok">√<span class="ic">16</span></span> = 8" (ikiye bölmek). Karekök, ikiye bölme değildir; hangi sayıyı kendisiyle çarparsan 16 eder diye sorar: 4 × 4 = 16, yani <span class="kok">√<span class="ic">16</span></span> = 4. Bir de "<span class="kok">√<span class="ic">9 + 16</span></span> = 3 + 4" yanlıştır; kök içindeki toplama, kökler ayrı ayrı alınarak yapılmaz.</div>
+  <div class="yokla" data-yokla="h4"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h4" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H5 ============ -->
+<section class="halka" id="h5" aria-labelledby="h5b">
+  <h2 id="h5b"><span class="no">H5</span>Karekökün yaklaşık değeri ve sayı doğrusu</h2>
+  <p>Tam kare olmayan bir sayının karekökü doğal sayı <strong>değildir</strong>, iki ardışık doğal sayı arasındadır. Örneğin <span class="kok">√<span class="ic">12</span></span>: 3² = 9 ve 4² = 16 olduğundan 9 &lt; 12 &lt; 16, yani <strong>3 &lt; <span class="kok">√<span class="ic">12</span></span> &lt; 4</strong>.</p>
+<p>Daha iyi tahmin için ondalıklara bak: 3,4² = 11,56 ve 3,5² = 12,25. 12, 12,25'e daha yakın; demek ki <span class="kok">√<span class="ic">12</span></span> yaklaşık 3,5'e yakındır (3,46…).</p>
+<p>Karekökleri sayı doğrusunda yerleştirmek için tam kareleri <em>çapa</em> olarak kullanırız.</p>
+  <div class="dene" id="deneKok">
+    <h3>Dokun ve dene: Karekök sayı doğrusunda</h3>
+    <svg class="cizim" id="kokSvg" viewBox="0 0 560 150" role="img" aria-label="0 ile 9 arasında sayı doğrusu. Seçtiğin sayının karekökü işaretlenir. Sonuç aşağıda yazıyla da verilir."></svg>
+    <div class="kayd"><label for="kokN">Sayı: <b id="kokNv">12</b></label><input type="range" id="kokN" min="1" max="80" step="1" value="12" aria-describedby="kokOz"></div>
+    <p id="kokOz" aria-live="polite"></p>
+  </div>
+  <div class="ornek"><strong>Örnek</strong><span class="kok">√<span class="ic">20</span></span> için 16 &lt; 20 &lt; 25 olduğundan 4 &lt; <span class="kok">√<span class="ic">20</span></span> &lt; 5 olur. Yaklaşık değeri 4,5'e çok yakındır (4,47…).</div>
+  <div class="cozum"><strong>Çözümlü örnek</strong><p><strong>Soru:</strong> <span class="kok">√<span class="ic">30</span></span> hangi iki ardışık doğal sayı arasındadır? Hangisine daha yakındır?</p><p>5² = 25 ve 6² = 36. 25 &lt; 30 &lt; 36, yani 5 &lt; <span class="kok">√<span class="ic">30</span></span> &lt; 6. 30, 25'ten 5; 36'dan 6 uzaktır. 30, 25'e biraz daha yakın olsa da kök için 5,5² = 30,25 olduğundan <span class="kok">√<span class="ic">30</span></span> yaklaşık 5,5'tir (5,47…). <strong>Cevap: 5 ile 6 arasında.</strong></p></div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>"<span class="kok">√<span class="ic">40</span></span> yaklaşık 20'dir" (ikiye bölmek). Kontrol et: 20 × 20 = 400, 40 değil. <span class="kok">√<span class="ic">40</span></span>, 6 ile 7 arasındadır çünkü 36 &lt; 40 &lt; 49.</div>
+  <!-- KONTROL: Yaklaşık değer için "5,5² = 30,25" gibi ondalık denemeler kullanıldı; MEB programı hesap makinesi/tablo kullanımını da öneriyor, yöntem sırası öğretmenle eşleştirilmeli. -->
+  <div class="yokla" data-yokla="h5"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h5" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H6 ============ -->
+<section class="halka" id="h6" aria-labelledby="h6b">
+  <h2 id="h6b"><span class="no">H6</span>Rasyonel ve irrasyonel sayılar</h2>
+  <p>Bir sayının ondalık gösterimine bakarak rasyonel olup olmadığına karar veririz:</p>
+<ul>
+<li>Ondalık gösterimi <strong>sonlu</strong> ya da <strong>sonsuz ama devirli</strong> (aynı basamaklar tekrar ediyor) ise sayı <strong>rasyoneldir</strong>. Örnek: 0,75 ; 0,333… = <span class="fr"><span class="u">1</span><span class="a">3</span></span> ; 0,121212… .</li>
+<li>Ondalık gösterimi <strong>sonsuz ve devirsiz</strong> ise sayı <strong>irrasyoneldir</strong>. Örnek: <span class="kok">√<span class="ic">2</span></span> = 1,41421356… , π = 3,14159… .</li>
+</ul>
+<p>Tam kare olmayan pozitif tam sayıların kareköklerinden <span class="kok">√<span class="ic">2</span></span>, <span class="kok">√<span class="ic">3</span></span>, <span class="kok">√<span class="ic">5</span></span>, <span class="kok">√<span class="ic">7</span></span>… irrasyoneldir. Ama <span class="kok">√<span class="ic">9</span></span> = 3 ve <span class="kok">√<span class="ic"><span class="fr"><span class="u">1</span><span class="a">4</span></span></span></span> = <span class="fr"><span class="u">1</span><span class="a">2</span></span> rasyoneldir.</p>
+  <div class="ornek"><strong>Örnek</strong><span class="kok">√<span class="ic">5</span></span> = 2,2360679… ondalık gösterimi sonsuz ve devirsizdir, bu yüzden irrasyoneldir. 0,25 = <span class="fr"><span class="u">1</span><span class="a">4</span></span> rasyoneldir.</div>
+  <div class="cozum"><strong>Çözümlü örnek</strong><p><strong>Soru:</strong> <span class="kok">√<span class="ic">16</span></span>, <span class="kok">√<span class="ic">18</span></span>, <span class="kok">√<span class="ic"><span class="fr"><span class="u">9</span><span class="a">4</span></span></span></span> ve 0,25 sayılarından hangileri irrasyoneldir?</p><p><span class="kok">√<span class="ic">16</span></span> = 4 (rasyonel). <span class="kok">√<span class="ic">18</span></span> = 4,2426… (sonsuz, devirsiz: irrasyonel). <span class="kok">√<span class="ic"><span class="fr"><span class="u">9</span><span class="a">4</span></span></span></span> = <span class="fr"><span class="u">3</span><span class="a">2</span></span> (rasyonel). 0,25 = <span class="fr"><span class="u">1</span><span class="a">4</span></span> (rasyonel). <strong>Cevap: yalnız <span class="kok">√<span class="ic">18</span></span>.</strong></p></div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>"Karekök işareti olan her sayı irrasyoneldir." Yanlış: <span class="kok">√<span class="ic">9</span></span> = 3 ve <span class="kok">√<span class="ic"><span class="fr"><span class="u">1</span><span class="a">4</span></span></span></span> = <span class="fr"><span class="u">1</span><span class="a">2</span></span> rasyoneldir. Bir de "virgülden sonra çok basamak varsa irrasyoneldir" yanlıştır: 0,121212… sonsuz ama devirlidir, rasyoneldir.</div>
+  <!-- KONTROL: Devirli ondalık gösterimi çubuk (üst çizgi) yerine "…" ile yazdım; kitabın gösterimine göre uyarlanabilir. -->
+  <div class="yokla" data-yokla="h6"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h6" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H7 ============ -->
+<section class="halka" id="h7" aria-labelledby="h7b">
+  <h2 id="h7b"><span class="no">H7</span>Gerçek sayılar ve sayı doğrusu</h2>
+  <p>Rasyonel sayılar ile irrasyonel sayıların hepsine birlikte <strong>gerçek sayılar</strong> denir. Doğal sayılar ⊂ tam sayılar ⊂ rasyonel sayılar ⊂ gerçek sayılar biçiminde "iç içe" düşün; irrasyonel sayılar da gerçek sayıların içindedir.</p>
+<p>Sayı doğrusundaki <strong>her nokta bir gerçek sayıya</strong> karşılık gelir; irrasyonel sayılar da doğruda yerlerini alır. Karşılaştırmak için karelerle yardım alınır: <span class="kok">√<span class="ic">10</span></span> ile 3,2'yi kıyaslamak için 3,2² = 10,24 bulunur; 10 &lt; 10,24 olduğundan <span class="kok">√<span class="ic">10</span></span> &lt; 3,2.</p>
+  <div class="ornek"><strong>Örnek</strong><span class="kok">√<span class="ic">2</span></span> ≈ 1,41 olduğundan sayı doğrusunda 1 ile 2 arasında, 1,4'ün biraz sağındadır. −<span class="kok">√<span class="ic">2</span></span> ise 0'ın soluna aynı uzaklıktadır (≈ −1,41).</div>
+  <div class="cozum"><strong>Çözümlü örnek</strong><p><strong>Soru:</strong> <span class="kok">√<span class="ic">5</span></span> sayısını 2,2 ile 2,3 arasında bir yere yerleştirmek doğru mu?</p><p>2,2² = 4,84 &lt; 5 ve 2,3² = 5,29 > 5. Demek ki 2,2 &lt; <span class="kok">√<span class="ic">5</span></span> &lt; 2,3. <strong>Cevap: Evet.</strong></p></div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>"Sayı doğrusunda yalnız tam sayılar ve kesirler vardır; <span class="kok">√<span class="ic">2</span></span> gibi sayılara yer yoktur." Yanlış. Sayı doğrusunun her noktası bir gerçek sayıdır; <span class="kok">√<span class="ic">2</span></span> de bir noktadır.</div>
+  <div class="yokla" data-yokla="h7"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h7" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H8 ============ -->
+<section class="halka" id="h8" aria-labelledby="h8b">
+  <h2 id="h8b"><span class="no">H8</span>Gerçek sayı aralıkları</h2>
+  <p>İki sayı arasındaki tüm gerçek sayıları <strong>aralık</strong> olarak yazarız:</p>
+<ul>
+<li><strong>Açık aralık</strong> (a, b): a ve b dahil değil. Eşitsizlik: a &lt; x &lt; b. Sayı doğrusunda uçlar içi <em>boş</em> noktayla gösterilir.</li>
+<li><strong>Kapalı aralık</strong> [a, b]: a ve b dahil. a ≤ x ≤ b. Uçlar içi <em>dolu</em> noktadır.</li>
+<li><strong>Yarı açık</strong> [a, b) ya da (a, b]: bir ucu dahil, diğeri değil.</li>
+</ul>
+<p>Sınırsız aralıklar: x &gt; 2 için (2, ∞). Sonsuz bir sayı olmadığından yanında hep açık parantez kullanılır.</p>
+  <div class="dene" id="deneAralik">
+    <h3>Dokun ve dene: Aralığı kur</h3>
+    <svg class="cizim" id="arSvg" viewBox="0 0 560 120" role="img" aria-label="Sayı doğrusunda seçilen aralık. Sonuç aşağıda yazıyla da verilir."></svg>
+    <div class="kayd"><label for="arA">Sol uç a: <b id="arAv">-2</b></label><input type="range" id="arA" min="-6" max="5" step="1" value="-2"></div>
+    <div class="kayd"><label for="arB">Sağ uç b: <b id="arBv">3</b></label><input type="range" id="arB" min="-5" max="6" step="1" value="3"></div>
+    <div class="satir" role="group" aria-label="Uçlar">
+      <button type="button" class="btn" id="arAd" aria-pressed="true">a dahil</button>
+      <button type="button" class="btn" id="arBd" aria-pressed="false">b dahil</button>
+    </div>
+    <p id="arOz" aria-live="polite"></p>
+  </div>
+  <div class="ornek"><strong>Örnek</strong>−3 ≤ x &lt; 5 aralığı [−3, 5) biçiminde yazılır. −3 dahildir (köşeli parantez), 5 dahil değildir (yuvarlak parantez).</div>
+  <div class="cozum"><strong>Çözümlü örnek</strong><p><strong>Soru:</strong> [−2, 3) aralığında kaç tam sayı vardır?</p><p>−2 dahil, 3 dahil değil: −2, −1, 0, 1, 2. <strong>Cevap: 5 tam sayı.</strong></p></div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>"(2, 5) aralığında 2 ve 5 de vardır." Hayır; yuvarlak parantez "bu uç dahil değil" demektir. Köşeli parantez uç noktayı da kapsar. Aralıkta 2,0001 ve 4,9999 var ama 2 ve 5 yok.</div>
+  <div class="yokla" data-yokla="h8"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h8" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+</main>
+<footer>
+  <p>Halkaları okuduktan sonra teşhis testine geç: <a href="ogr-teshis-mat8-unite1.html">Kırık Halka teşhisi</a>.</p>
+  <p class="not">Bu sayfa taslaktır; içerik öğretmen kontrolünden geçmeden yayına alınmaz. Program: Türkiye Yüzyılı Maarif Modeli, 8. sınıf Matematik (MAT.8.1.1–MAT.8.1.4).</p>
+</footer>
+<script>
+(function(){
+'use strict';
+var ON="dd-mat8u1-", H=["h1", "h2", "h3", "h4", "h5", "h6", "h7", "h8"];
+var $=function(s,k){return (k||document).querySelector(s)};
+var $$=function(s,k){return Array.prototype.slice.call((k||document).querySelectorAll(s))};
+var NS='http://www.w3.org/2000/svg';
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function sayi(x,o){return x.toFixed(o===undefined?1:o).replace('.',',')}
+function ls(f){try{return f()}catch(e){return null}}
+var okunan={};
+function oku(){H.forEach(function(h){okunan[h]=ls(function(){return localStorage.getItem(ON+'okundu-'+h)})==='1'})}
+function ciz(){
+  var n=0;
+  H.forEach(function(h){
+    if(okunan[h])n++;
+    var b=$('[data-okundu="'+h+'"]');
+    b.setAttribute('aria-pressed',okunan[h]?'true':'false');
+    b.textContent=okunan[h]?'✓ Okudum (geri almak için dokun)':'Bu halkayı okudum';
+    $('#chips a[href="#'+h+'"]').classList.toggle('okundu',okunan[h]);
+  });
+  $('#ilerSayi').textContent=n+'/'+H.length;
+  var c=$('#ilerCubuk');c.setAttribute('aria-valuenow',n);c.firstElementChild.style.width=(n/H.length*100)+'%';
+}
+$$('[data-okundu]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var h=b.getAttribute('data-okundu');okunan[h]=!okunan[h];
+    ls(function(){localStorage.setItem(ON+'okundu-'+h,okunan[h]?'1':'0')});ciz();
+  });
+});
+$('#sifirla').addEventListener('click',function(){
+  if(!window.confirm('Okundu işaretlerinin hepsi silinsin mi?'))return;
+  H.forEach(function(h){okunan[h]=false;ls(function(){localStorage.removeItem(ON+'okundu-'+h)})});ciz();
+});
+oku();ciz();
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        $$('#chips a').forEach(function(a){a.removeAttribute('aria-current')});
+        var a=$('#chips a[href="#'+e.target.id+'"]');
+        a.setAttribute('aria-current','true');
+        var ch=$('#chips');
+        if(ch.scrollWidth>ch.clientWidth){ch.scrollLeft=a.offsetLeft-ch.clientWidth/2+a.offsetWidth/2}
+      }
+    });
+  },{rootMargin:'-30% 0px -60% 0px'});
+  $$('section.halka').forEach(function(s){io.observe(s)});
+}
+/* kendini yokla */
+var SORU={"h1": [{"q": "<span class=\"fr\"><span class=\"u\">1<\/span><span class=\"a\">4<\/span><\/span> sayısının ondalık gösterimi hangisidir?", "s": ["0,14", "0,25", "2,5"], "d": 1, "i": "1 ÷ 4 işlemini yap.", "a": "1 ÷ 4 = 0,25."}, {"q": "−<span class=\"fr\"><span class=\"u\">1<\/span><span class=\"a\">2<\/span><\/span>, −<span class=\"fr\"><span class=\"u\">3<\/span><span class=\"a\">4<\/span><\/span> ve 0 sayılarından en küçüğü hangisidir?", "s": ["0", "−<span class=\"fr\"><span class=\"u\">1<\/span><span class=\"a\">2<\/span><\/span>", "−<span class=\"fr\"><span class=\"u\">3<\/span><span class=\"a\">4<\/span><\/span>"], "d": 2, "i": "Negatif sayılarda sıfırdan en uzak olan en küçüktür.", "a": "−<span class=\"fr\"><span class=\"u\">3<\/span><span class=\"a\">4<\/span><\/span> = −0,75, −<span class=\"fr\"><span class=\"u\">1<\/span><span class=\"a\">2<\/span><\/span> = −0,5. En küçük −0,75'tir."}], "h2": [{"q": "2<sup>5<\/sup> kaçtır?", "s": ["10", "25", "32"], "d": 2, "i": "2'yi 5 kez çarp: 2·2·2·2·2.", "a": "2<sup>5<\/sup> = 32."}, {"q": "5<sup>0<\/sup> + 2<sup>−1<\/sup> hangisine eşittir?", "s": ["<span class=\"fr\"><span class=\"u\">3<\/span><span class=\"a\">2<\/span><\/span>", "<span class=\"fr\"><span class=\"u\">1<\/span><span class=\"a\">2<\/span><\/span>", "1"], "d": 0, "i": "5<sup>0<\/sup> = 1 ve 2<sup>−1<\/sup> = <span class=\"fr\"><span class=\"u\">1<\/span><span class=\"a\">2<\/span><\/span>.", "a": "1 + <span class=\"fr\"><span class=\"u\">1<\/span><span class=\"a\">2<\/span><\/span> = <span class=\"fr\"><span class=\"u\">3<\/span><span class=\"a\">2<\/span><\/span>."}], "h3": [{"q": "5<sup>2<\/sup> · 5<sup>3<\/sup> ifadesi hangisine eşittir?", "s": ["5<sup>6<\/sup>", "5<sup>5<\/sup>", "25<sup>5<\/sup>"], "d": 1, "i": "Aynı taban çarpılırken üsler ne olur?", "a": "Üsler toplanır: 5<sup>2+3<\/sup> = 5<sup>5<\/sup>."}, {"q": "(3<sup>2<\/sup>)<sup>2<\/sup> kaçtır?", "s": ["81", "36", "3<sup>4<\/sup> = 12"], "d": 0, "i": "Üssün üssünde üsler çarpılır.", "a": "(3<sup>2<\/sup>)<sup>2<\/sup> = 3<sup>4<\/sup> = 81."}], "h4": [{"q": "Alanı 36 cm² olan karenin bir kenarı kaç cm'dir?", "s": ["6", "18", "9"], "d": 0, "i": "Hangi sayıyı kendisiyle çarparsan 36 olur?", "a": "6 × 6 = 36, kenar 6 cm."}, {"q": "Hangisi tam kare sayı değildir?", "s": ["49", "64", "50"], "d": 2, "i": "Hangi sayının karekökü doğal sayı olmuyor?", "a": "50, hiçbir doğal sayının karesi değildir (49 ile 64 arasındadır)."}], "h5": [{"q": "<span class=\"kok\">√<span class=\"ic\">10<\/span><\/span> hangi iki doğal sayı arasındadır?", "s": ["2 ile 3", "3 ile 4", "5 ile 6"], "d": 1, "i": "9 ve 16'ya bak: 10 hangi iki tam kare arasında?", "a": "9 &lt; 10 &lt; 16 olduğundan 3 &lt; <span class=\"kok\">√<span class=\"ic\">10<\/span><\/span> &lt; 4."}, {"q": "<span class=\"kok\">√<span class=\"ic\">50<\/span><\/span> yaklaşık kaça yakındır?", "s": ["7", "25", "5"], "d": 0, "i": "49 bir tam kare mi?", "a": "49 &lt; 50 &lt; 64, <span class=\"kok\">√<span class=\"ic\">50<\/span><\/span> ≈ 7,07. Yani 7'ye çok yakındır."}], "h6": [{"q": "Hangisi irrasyoneldir?", "s": ["<span class=\"kok\">√<span class=\"ic\">25<\/span><\/span>", "<span class=\"kok\">√<span class=\"ic\"><span class=\"fr\"><span class=\"u\">4<\/span><span class=\"a\">9<\/span><\/span><\/span><\/span>", "<span class=\"kok\">√<span class=\"ic\">7<\/span><\/span>"], "d": 2, "i": "Hangi kök bir rasyonel sayıya eşit olmuyor?", "a": "<span class=\"kok\">√<span class=\"ic\">25<\/span><\/span> = 5, <span class=\"kok\">√<span class=\"ic\"><span class=\"fr\"><span class=\"u\">4<\/span><span class=\"a\">9<\/span><\/span><\/span><\/span> = <span class=\"fr\"><span class=\"u\">2<\/span><span class=\"a\">3<\/span><\/span>. <span class=\"kok\">√<span class=\"ic\">7<\/span><\/span> = 2,6457… sonsuz ve devirsiz."}, {"q": "0,333… sayısı için hangisi doğrudur?", "s": ["İrrasyoneldir çünkü sonsuzdur", "Rasyoneldir çünkü devirlidir", "Ne rasyonel ne irrasyoneldir"], "d": 1, "i": "3'ler sürekli tekrar ediyor mu?", "a": "0,333… = <span class=\"fr\"><span class=\"u\">1<\/span><span class=\"a\">3<\/span><\/span>. Devirli olduğu için rasyoneldir."}], "h7": [{"q": "Her rasyonel sayı hangi küme(ler)in elemanıdır?", "s": ["Gerçek sayıların", "Tam sayıların", "Doğal sayıların"], "d": 0, "i": "Rasyonel sayılar gerçek sayıların içinde mi?", "a": "Her rasyonel sayı gerçek sayıdır. (Her rasyonel sayı tam sayı olmak zorunda değildir.)"}, {"q": "<span class=\"kok\">√<span class=\"ic\">6<\/span><\/span> hangi iki sayı arasındadır?", "s": ["1 ile 2", "2 ile 3", "3 ile 4"], "d": 1, "i": "4 &lt; 6 &lt; 9", "a": "2² = 4 &lt; 6 &lt; 9 = 3², yani 2 &lt; <span class=\"kok\">√<span class=\"ic\">6<\/span><\/span> &lt; 3."}], "h8": [{"q": "x > 2 eşitsizliğinin aralık gösterimi hangisidir?", "s": ["[2, ∞)", "(2, ∞)", "(−∞, 2)"], "d": 1, "i": "2 dahil mi? ∞ yanına köşeli mi yuvarlak mı?", "a": "2 dahil değildir ve ∞ bir sayı değildir: (2, ∞)."}, {"q": "[1, 4] aralığında kaç doğal sayı vardır?", "s": ["2", "3", "4"], "d": 2, "i": "Köşeli parantez uçları da içerir.", "a": "1, 2, 3, 4: dört doğal sayı."}]};
+$$('[data-yokla]').forEach(function(kutu){
+  var h=kutu.getAttribute('data-yokla');
+  SORU[h].forEach(function(q,qi){
+    var fs=document.createElement('fieldset');fs.className='soru';
+    var lg=document.createElement('legend');lg.innerHTML=(qi+1)+'. '+q.q;fs.appendChild(lg);
+    var ipB=document.createElement('button');ipB.type='button';ipB.className='btn';ipB.textContent='İpucu';
+    var gec=document.createElement('p');gec.className='geri';gec.setAttribute('aria-live','polite');
+    var yanlisSay=0,bitti=false;
+    var ipuT=document.createElement('p');ipuT.className='geri i';ipuT.hidden=true;ipuT.innerHTML='İpucu: '+q.i;
+    var gosB=document.createElement('button');gosB.type='button';gosB.className='btn';gosB.textContent='Cevabı göster';
+    var btns=q.s.map(function(t,i){
+      var b=document.createElement('button');b.type='button';b.className='sik';b.innerHTML='<span class="harf">'+'ABCD'[i]+')</span> '+t;
+      b.addEventListener('click',function(){
+        if(bitti)return;
+        if(i===q.d){
+          bitti=true;b.classList.add('dogru');
+          gec.className='geri d';gec.innerHTML='Doğru. '+q.a;
+          btns.forEach(function(x){x.disabled=true});ipB.hidden=true;ipuT.hidden=true;
+          if(gosB.parentNode)gosB.parentNode.removeChild(gosB);
+        }else{
+          yanlisSay++;b.classList.add('yanlis');b.disabled=true;
+          gec.className='geri y';gec.textContent='Henüz değil. Bir kez daha düşün; ipucuna bakabilirsin.';
+          ipuT.hidden=false;
+          if(yanlisSay>=2&&!gosB.parentNode){fs.appendChild(gosB)}
+        }
+      });
+      fs.appendChild(b);return b;
+    });
+    gosB.addEventListener('click',function(){
+      bitti=true;btns.forEach(function(x,i){x.disabled=true;if(i===q.d)x.classList.add('dogru')});
+      gec.className='geri i';gec.innerHTML='Cevap: '+'ABCD'[q.d]+'. '+q.a;ipB.hidden=true;ipuT.hidden=true;
+      if(gosB.parentNode)gosB.parentNode.removeChild(gosB);
+    });
+    ipB.addEventListener('click',function(){ipuT.hidden=!ipuT.hidden});
+    fs.appendChild(ipB);fs.appendChild(ipuT);fs.appendChild(gec);
+    kutu.appendChild(fs);
+  });
+});
+
+/* ---- h2: üs gösterici ---- */
+(function(){
+  var t=$('#usT'),n=$('#usN');if(!t)return;
+  function ciz(){
+    var a=+t.value,k=+n.value;
+    $('#usTv').textContent=String(a).replace('-','−');$('#usNv').textContent=String(k).replace('-','−');
+    var A=a<0?'(−'+(-a)+')':''+a;
+    var acil,deg;
+    if(a===0&&k<=0){acil='0<sup>'+k+'</sup> tanımsızdır';deg='Taban 0 iken üs 0 ya da negatif olamaz.';}
+    else if(k===0){acil=A+'<sup>0</sup> = 1';deg='Sıfırdan farklı her sayının sıfırıncı kuvveti 1\'dir.';}
+    else if(k>0){
+      var f=[];for(var i=0;i<k;i++)f.push(A);var v=Math.pow(a,k);
+      acil=A+'<sup>'+k+'</sup> = '+f.join(' × ')+' = '+v;
+      deg=(a<0?(k%2===0?'Negatif taban, çift üs: sonuç pozitif.':'Negatif taban, tek üs: sonuç negatif.'):'Taban pozitif: sonuç pozitif.');
+    }else{
+      var p=-k,pv=Math.pow(a,p);
+      acil=A+'<sup>'+k+'</sup> = 1 / '+A+'<sup>'+p+'</sup> = 1 / '+pv+(pv<0?' = −1/'+(-pv):'');
+      deg='Negatif üs: sonuç, pozitif üslünün <strong>tersidir</strong>.';
+    }
+    $('#usAcil').innerHTML=acil.replace(/-(\d)/g,'−$1');$('#usDeger').innerHTML=deg;
+  }
+  t.addEventListener('input',ciz);n.addEventListener('input',ciz);ciz();
+})();
+/* ---- h3: üs kuralı sınayıcı ---- */
+(function(){
+  var T=$('#kT'),M=$('#kM'),N=$('#kN');if(!T)return;var op='c';
+  function ciz(){
+    var b=+T.value,m=+M.value,n=+N.value;
+    $('#kTv').textContent=b;$('#kMv').textContent=m;$('#kNv').textContent=n;
+    var sol,sag,ok,bm=Math.pow(b,m),bn=Math.pow(b,n);
+    function B(e){return b+'<sup>'+e+'</sup>'}
+    if(op==='c'){
+      sol=B(m)+' · '+B(n)+' = '+bm+' · '+bn+' = '+(bm*bn);
+      sag='Kural: '+B(m+'+'+n)+' = '+B(m+n)+' = '+Math.pow(b,m+n);ok=bm*bn===Math.pow(b,m+n);
+    }else if(op==='b'){
+      sol=B(m)+' ÷ '+B(n)+' = '+bm+' ÷ '+bn+' = '+(bm/bn<1?'1/'+(bn/bm):bm/bn);
+      var d=m-n;sag='Kural: '+B(m+'−'+n)+' = '+B(d)+' = '+(d>=0?Math.pow(b,d):'1/'+Math.pow(b,-d));ok=true;
+    }else{
+      sol='('+B(m)+')<sup>'+n+'</sup> = '+bm+' üssü '+n+' = '+Math.pow(bm,n);
+      sag='Kural: '+B(m+'·'+n)+' = '+B(m*n)+' = '+Math.pow(b,m*n);ok=Math.pow(bm,n)===Math.pow(b,m*n);
+    }
+    $('#kSol').innerHTML='Açarak: '+sol;$('#kSag').innerHTML=sag;
+    $('#kSon').textContent=ok?'İki sonuç aynı ✓':'Sonuçlar farklı';
+  }
+  [T,M,N].forEach(function(e){e.addEventListener('input',ciz)});
+  $$('[data-kop]').forEach(function(bt){bt.addEventListener('click',function(){op=bt.getAttribute('data-kop');$$('[data-kop]').forEach(function(x){x.setAttribute('aria-pressed',x===bt?'true':'false')});ciz()})});
+  ciz();
+})();
+/* ---- h5: karekök sayı doğrusu ---- */
+(function(){
+  var sl=$('#kokN'),svg=$('#kokSvg');if(!sl)return;
+  var X0=30,DX=55,Y=80;
+  function x(v){return X0+v*DX}
+  function ciz(){
+    var n=+sl.value;$('#kokNv').textContent=n;
+    svg.innerHTML='';
+    el('line',{x1:X0-10,y1:Y,x2:x(9)+10,y2:Y,stroke:'var(--metin)','stroke-width':2},svg);
+    for(var i=0;i<=9;i++){
+      el('line',{x1:x(i),y1:Y-8,x2:x(i),y2:Y+8,stroke:'var(--metin)','stroke-width':2},svg);
+      var t=el('text',{x:x(i),y:Y+32,'text-anchor':'middle','font-size':18},svg);t.textContent=i;
+    }
+    var r=Math.sqrt(n),k=Math.floor(r);
+    el('line',{x1:x(k),y1:Y,x2:x(r),y2:Y,stroke:'var(--ana)','stroke-width':6,'stroke-linecap':'round'},svg);
+    el('circle',{cx:x(r),cy:Y,r:9,fill:'var(--yanlis)',stroke:'var(--metin)','stroke-width':1.5},svg);
+    var u=el('text',{x:x(r),y:Y-22,'text-anchor':'middle','font-size':18,'font-weight':700},svg);u.textContent='√'+n;
+    var tam=(k*k===n);
+    $('#kokOz').innerHTML=tam?('<b>'+n+' bir tam karedir:</b> √'+n+' = '+k+'.'):
+      ('<b>'+k+'</b>² = '+(k*k)+' &lt; '+n+' &lt; '+((k+1)*(k+1))+' = <b>'+(k+1)+'</b>². Bu yüzden <b>'+k+' &lt; √'+n+' &lt; '+(k+1)+'</b>. Yaklaşık değeri '+sayi(r,2)+'.');
+  }
+  sl.addEventListener('input',ciz);ciz();
+})();
+/* ---- h8: aralık kurucu ---- */
+(function(){
+  var A=$('#arA'),B=$('#arB'),svg=$('#arSvg');if(!A)return;
+  var da=true,db=false;
+  var X0=30,DX=42,Y=60;
+  function x(v){return X0+(v+6)*DX}
+  function ciz(){
+    var a=+A.value,b=+B.value;
+    if(b<=a){b=a+1;B.value=b}
+    $('#arAv').textContent=String(a).replace('-','−');$('#arBv').textContent=String(b).replace('-','−');
+    $('#arAd').setAttribute('aria-pressed',da?'true':'false');$('#arBd').setAttribute('aria-pressed',db?'true':'false');
+    $('#arAd').textContent=da?'a dahil':'a dahil değil';$('#arBd').textContent=db?'b dahil':'b dahil değil';
+    svg.innerHTML='';
+    el('line',{x1:X0-12,y1:Y,x2:x(6)+12,y2:Y,stroke:'var(--metin)','stroke-width':2},svg);
+    for(var i=-6;i<=6;i++){
+      el('line',{x1:x(i),y1:Y-6,x2:x(i),y2:Y+6,stroke:'var(--metin)','stroke-width':2},svg);
+      var t=el('text',{x:x(i),y:Y+30,'text-anchor':'middle','font-size':16},svg);t.textContent=i;
+    }
+    el('line',{x1:x(a),y1:Y,x2:x(b),y2:Y,stroke:'var(--ana)','stroke-width':8},svg);
+    el('circle',{cx:x(a),cy:Y,r:8,fill:da?'var(--ana)':'var(--yuzey)',stroke:'var(--ana)','stroke-width':3},svg);
+    el('circle',{cx:x(b),cy:Y,r:8,fill:db?'var(--ana)':'var(--yuzey)',stroke:'var(--ana)','stroke-width':3},svg);
+    var not=(da?'[':'(')+a+', '+b+(db?']':')');
+    var esit=a+' '+(da?'≤':'&lt;')+' x '+(db?'≤':'&lt;')+' '+b;
+    var tam=[];for(var v=a;v<=b;v++){if((v===a&&!da)||(v===b&&!db))continue;tam.push(v)}
+    $('#arOz').innerHTML='Aralık gösterimi: <b>'+not.replace('-','−')+'</b> · Eşitsizlik: <b>'+esit.replace(/-/g,'−')+'</b><br>İçindeki tam sayılar: '+(tam.length?tam.join(', ').replace(/-/g,'−')+' ('+tam.length+' tane)':'yok');
+  }
+  A.addEventListener('input',ciz);B.addEventListener('input',ciz);
+  $('#arAd').addEventListener('click',function(){da=!da;ciz()});$('#arBd').addEventListener('click',function(){db=!db;ciz()});
+  ciz();
+})();
+
+})();
+</script>
+</body>
+</html>

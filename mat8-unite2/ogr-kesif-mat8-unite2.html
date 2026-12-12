@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>8. Sınıf Matematik · Cebirsel Düşünme ve Değişimler · Keşfet</title>
+<!-- Taslak: içerik öğretmen kontrolünden geçmeden yayına alınmaz. Tek dosya, internetsiz; dış kaynak yok. -->
+<style>
+:root{
+  --zemin:#f7f5ef; --yuzey:#ffffff; --metin:#1f2430; --soluk:#5b6270;
+  --ana:#2457c5; --ana-acik:#e6edfb; --dogru:#1f7a4d; --yanlis:#b3261e; --uyari:#a15c00;
+  --yaricap:14px; --golge:0 1px 3px rgba(0,0,0,.08);
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  /* bu sayfaya özel */
+  --ana-metin:#ffffff; --cizgi:#d9d6cb; --gunes:#f2a900; --sicak:#e8742c; --soguk:#2f7fd6;
+  --yanlis-acik:#fbe9e7; --dogru-acik:#e3f4ea; --uyari-acik:#fdf0dc;
+  --dunya-gece:#2b3a55; --dunya-gunduz:#5fa8e8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --zemin:#14171f; --yuzey:#1e222d; --metin:#e8eaf0; --soluk:#a3a9b7;
+    --ana:#8fb0f5; --ana-acik:#25304a; --dogru:#58c58a; --yanlis:#ff8a80; --uyari:#f0b35a;
+    --golge:0 1px 3px rgba(0,0,0,.5);
+    --ana-metin:#0d1220; --cizgi:#363b49; --gunes:#ffc933; --sicak:#f08a4b; --soguk:#6aa8f0;
+    --yanlis-acik:#3a2220; --dogru-acik:#1d3328; --uyari-acik:#3a2d17;
+    --dunya-gece:#1a2438; --dunya-gunduz:#5fa8e8;
+  }
+}
+*{box-sizing:border-box}
+html{font-size:106.25%; scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+body{margin:0; background:var(--zemin); color:var(--metin); line-height:1.6; font-size:1rem}
+a{color:var(--ana)}
+.atla{position:absolute; left:-999px; top:0; background:var(--ana); color:var(--ana-metin); padding:.75rem 1rem; z-index:20}
+.atla:focus{left:8px; top:8px}
+:focus-visible{outline:3px solid var(--ana); outline-offset:2px}
+header.ust{padding:1.25rem 1rem .5rem; max-width:820px; margin:0 auto}
+h1{font-size:1.6rem; line-height:1.25; margin:.2rem 0 .4rem}
+.rozet{display:inline-block; font-size:1rem; padding:.1rem .6rem; border-radius:999px; background:var(--uyari-acik); color:var(--uyari); border:1px solid var(--uyari)}
+.giris{color:var(--soluk); margin:.25rem 0 .75rem}
+
+/* içindekiler + ilerleme */
+.menu{position:sticky; top:0; z-index:10; background:var(--zemin); border-bottom:1px solid var(--cizgi); padding:.5rem 0}
+.menu-ic{max-width:820px; margin:0 auto; padding:0 1rem}
+.ilerleme{display:flex; align-items:center; gap:.6rem; margin-bottom:.4rem}
+.ilerleme .cubuk{flex:1 1 50px; height:10px; background:var(--cizgi); border-radius:999px; overflow:hidden}
+.ilerleme .cubuk i{display:block; height:100%; width:0; background:var(--dogru); transition:width .3s}
+.ilerleme b{font-variant-numeric:tabular-nums}
+.chips{display:flex; gap:.4rem; overflow-x:auto; padding-bottom:.25rem; -webkit-overflow-scrolling:touch; scrollbar-width:thin}
+.chips a{flex:0 0 auto; min-height:44px; display:inline-flex; align-items:center; gap:.35rem; padding:.2rem .8rem; border:1px solid var(--cizgi); background:var(--yuzey); border-radius:999px; text-decoration:none; color:var(--metin); font-size:1rem; white-space:nowrap}
+.chips a[aria-current="true"]{border-color:var(--ana); background:var(--ana-acik)}
+.chips a .no{font-weight:700; color:var(--ana)}
+.chips a .ok{display:none; color:var(--dogru); font-weight:700}
+.chips a.okundu .ok{display:inline}
+
+main{max-width:820px; margin:0 auto; padding:0 1rem 3rem}
+section.halka{background:var(--yuzey); border-radius:var(--yaricap); box-shadow:var(--golge); padding:1rem 1.1rem 1.2rem; margin:1.1rem 0; scroll-margin-top:130px; border:1px solid var(--cizgi)}
+section.halka h2{font-size:1.3rem; line-height:1.3; margin:.1rem 0 .6rem}
+section.halka h2 .no{display:inline-block; min-width:2.2rem; text-align:center; background:var(--ana); color:var(--ana-metin); border-radius:8px; padding:0 .4rem; margin-right:.45rem; font-size:1rem}
+h3{font-size:1.05rem; margin:1rem 0 .3rem}
+p{margin:.5rem 0}
+.ornek,.yanilgi,.dene,.yokla{border-radius:12px; padding:.75rem .9rem; margin:.9rem 0}
+.ornek{background:var(--ana-acik); border-left:5px solid var(--ana)}
+.yanilgi{background:var(--uyari-acik); border-left:5px solid var(--uyari)}
+.yanilgi strong:first-child,.ornek strong:first-child{display:block}
+.dene{background:var(--zemin); border:2px dashed var(--ana)}
+.dene h3{margin-top:0}
+.yokla{background:var(--zemin); border:1px solid var(--cizgi)}
+.etiket{font-weight:700}
+.not{color:var(--soluk)}
+
+button,select,input[type=range]{font:inherit}
+.btn{min-height:44px; min-width:44px; padding:.35rem .9rem; border-radius:10px; border:1px solid var(--ana); background:var(--yuzey); color:var(--metin); cursor:pointer}
+.btn:hover{background:var(--ana-acik)}
+.btn[aria-pressed="true"]{background:var(--ana); color:var(--ana-metin)}
+.btn.birincil{background:var(--ana); color:var(--ana-metin)}
+.btn.okundu-btn[aria-pressed="true"]{background:var(--dogru); border-color:var(--dogru); color:#fff}
+@media (prefers-color-scheme: dark){ .btn.okundu-btn[aria-pressed="true"]{color:#0d1220} }
+.satir{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.5rem 0}
+.sag-alt{margin-top:.8rem}
+
+/* yoklama */
+.soru{border:0; padding:0; margin:.2rem 0 1rem}
+.soru legend{font-weight:600; padding:0; margin-bottom:.4rem}
+.sik{display:block; width:100%; text-align:left; min-height:44px; margin:.3rem 0; padding:.4rem .8rem; border-radius:10px; border:1px solid var(--cizgi); background:var(--yuzey); color:var(--metin); cursor:pointer}
+.sik:hover:not(:disabled){border-color:var(--ana)}
+.sik.yanlis{border-color:var(--yanlis); background:var(--yanlis-acik)}
+.sik.dogru{border-color:var(--dogru); background:var(--dogru-acik)}
+.sik:disabled{cursor:default}
+.geri{margin:.4rem 0 0; min-height:1.5rem}
+.geri.d{color:var(--dogru)} .geri.y{color:var(--yanlis)} .geri.i{color:var(--uyari)}
+
+/* etkileşim çizimleri */
+svg.cizim{width:100%; height:auto; display:block; background:var(--yuzey); border:1px solid var(--cizgi); border-radius:12px}
+svg text{fill:var(--metin); font-family:inherit}
+svg .soluk{fill:var(--soluk)}
+.kutu-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.6rem; margin:.7rem 0}
+.kart{background:var(--yuzey); border:1px solid var(--cizgi); border-radius:12px; padding:.6rem .8rem}
+.kart h4{margin:0 0 .2rem; font-size:1rem}
+.kart .buyuk{font-size:1.25rem; font-weight:700}
+.kayd{display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; margin:.6rem 0}
+.kayd label{font-weight:600}
+input[type=range]{flex:1 1 220px; min-height:44px; accent-color:var(--ana)}
+select{min-height:44px; padding:.2rem .5rem; border-radius:10px; border:1px solid var(--ana); background:var(--yuzey); color:var(--metin)}
+.olcu{height:14px; background:var(--cizgi); border-radius:999px; overflow:hidden}
+.olcu i{display:block; height:100%; background:var(--gunes); width:100%}
+
+footer{max-width:820px; margin:0 auto; padding:1rem 1rem 3rem; color:var(--soluk)}
+@keyframes akis{to{stroke-dashoffset:-24}}
+.akim{stroke-dasharray:8 8; animation:akis 1s linear infinite}
+@media (max-width:520px){
+  h1{font-size:1.4rem}
+  section.halka{padding:.8rem .8rem 1rem}
+}
+
+sup,sub{font-size:.95em; line-height:0}
+sup{position:relative; top:-.45em; vertical-align:baseline}
+sub{position:relative; top:.3em; vertical-align:baseline}
+.fr{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; font-size:1em; line-height:1.25; margin:0 .15em}
+.fr .u{border-bottom:1.5px solid currentColor; padding:0 .25em}
+.fr .a{padding:0 .25em}
+.kok{white-space:nowrap}
+.kok .ic{border-top:1.5px solid currentColor; padding:0 .12em}
+.m{white-space:nowrap}
+.cozum{background:var(--dogru-acik); border-left:5px solid var(--dogru); border-radius:12px; padding:.75rem .9rem; margin:.9rem 0}
+.cozum strong:first-child{display:block}
+.sayidog{display:block; width:100%; height:auto}
+.sonuc-kutu{border:2px solid var(--ana); border-radius:var(--yaricap); padding:1rem; background:var(--yuzey); margin:1rem 0}
+.durum{display:inline-block; min-width:5.5rem; text-align:center; border-radius:999px; padding:0 .6rem; font-size:1rem; border:1px solid var(--cizgi)}
+.durum.ok{background:var(--dogru-acik); color:var(--dogru); border-color:var(--dogru)}
+.durum.kirik{background:var(--yanlis-acik); color:var(--yanlis); border-color:var(--yanlis)}
+.durum.yok{color:var(--soluk)}
+.liste{list-style:none; padding:0; margin:.5rem 0}
+.liste li{display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; padding:.35rem 0; border-bottom:1px solid var(--cizgi)}
+.kod{font-family:ui-monospace,Consolas,monospace; font-size:1.4rem; letter-spacing:.12em; font-weight:700; background:var(--ana-acik); border-radius:10px; padding:.3rem .8rem; display:inline-block}
+input[type=text]{font:inherit; min-height:44px; padding:.2rem .6rem; border-radius:10px; border:1px solid var(--ana); background:var(--yuzey); color:var(--metin); width:12rem; text-transform:uppercase}
+.sik .harf{display:inline-block; min-width:1.6rem; font-weight:700; color:var(--ana)}
+.ilerleme-soru{color:var(--soluk)}
+.gizli{display:none}
+
+</style>
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<header class="ust">
+  <span class="rozet">Taslak · öğretmen kontrolü bekliyor</span>
+  <h1>Cebirsel Düşünme ve Değişimler · Keşfet</h1>
+  <p class="giris">8. sınıf Matematik, 2. ünite (MAT.8.2.1–MAT.8.2.4). Halkaları sırayla oku, dokun ve dene, kendini yokla. Hiçbir yere ad yazman gerekmez; ilerlemen yalnız bu cihazda kalır.</p>
+</header>
+
+<nav class="menu" aria-label="Halka içindekiler">
+  <div class="menu-ic">
+    <div class="ilerleme">
+      <span>Okunan: <b id="ilerSayi">0/8</b></span>
+      <div class="cubuk" role="progressbar" aria-label="Okunan halka sayısı" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="ilerCubuk"><i></i></div>
+      <button type="button" class="btn" id="sifirla">Sıfırla</button>
+    </div>
+    <div class="chips" id="chips">
+      <a href="#h1"><span class="no">H1</span> Cebirsel ifade <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h2"><span class="no">H2</span> Koordinat sistemi <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h3"><span class="no">H3</span> Doğrusal ilişki <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h4"><span class="no">H4</span> Doğrusal fonksiyon <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h5"><span class="no">H5</span> Grafik ve eğim <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h6"><span class="no">H6</span> Temsiller <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h7"><span class="no">H7</span> İki doğru <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h8"><span class="no">H8</span> Algoritma <span class="ok" aria-hidden="true">✓</span></a>
+      
+    </div>
+  </div>
+</nav>
+
+<main id="icerik">
+
+<!-- ============ H1 ============ -->
+<section class="halka" id="h1" aria-labelledby="h1b">
+  <h2 id="h1b"><span class="no">H1</span>Cebirsel ifadeler ve değer bulma</h2>
+  <p>Bilmediğimiz ya da değişebilen bir sayıyı <strong>harfle</strong> gösteririz: x, a, n… Harf ve sayılarla yazılan ifadelere <strong>cebirsel ifade</strong> denir. 3x + 2 bir cebirsel ifadedir.</p>
+<p>3x demek 3 × x demektir (çarpma işareti yazılmaz). Harfin yerine bir sayı koyunca ifadenin <strong>değeri</strong> bulunur. x = 4 için 3x + 2 = 3 · 4 + 2 = 14.</p>
+<p>Aynı harfli terimler toplanır: 2x + 3x = 5x. Ama 2x + 3 daha fazla sadeleşmez, çünkü 3 sayısı x ile aynı türden değildir.</p>
+  <div class="ornek"><strong>Örnek</strong>Bir kalem x TL ise 3 kalem 3x TL eder. Üstüne 2 TL poşet ücreti eklersek ödenecek tutar 3x + 2 olur. Kalem 4 TL ise 3 · 4 + 2 = 14 TL.</div>
+  <div class="cozum"><strong>Çözümlü örnek</strong><p><strong>Soru:</strong> a = −3 iken 2a − 5 ifadesinin değeri kaçtır?</p><p>a yerine −3 yazalım: 2 · (−3) − 5 = −6 − 5 = −11. <strong>Cevap: −11.</strong></p></div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>"2x + 3 = 5x" (toplayıp birleştirmek). Hayır; 2x ile 3 aynı türden terim değildir, toplanıp tek terim olmaz. Bir de "3x, otuz üç gibi yan yana iki sayıdır" değildir; 3x, 3 ile x'in çarpımıdır.</div>
+  <div class="yokla" data-yokla="h1"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h1" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H2 ============ -->
+<section class="halka" id="h2" aria-labelledby="h2b">
+  <h2 id="h2b"><span class="no">H2</span>Sıralı ikili ve dik koordinat sistemi</h2>
+  <p>Birbirini dik kesen iki sayı doğrusu bir <strong>dik koordinat sistemi</strong> oluşturur. Yatay olana <strong>x ekseni</strong>, dikey olana <strong>y ekseni</strong> denir. Kesiştikleri nokta <strong>orijin</strong> O(0, 0)'dır.</p>
+<p>Bir noktanın yerini <strong>sıralı ikiliyle</strong> (x, y) yazarız. <strong>Önce yatay</strong> (x), <strong>sonra dikey</strong> (y) gidilir. A(3, −2) noktası orijinden 3 birim sağa, 2 birim aşağıdadır. Sıra önemlidir: (3, 5) ile (5, 3) farklı noktalardır.</p>
+<p>Eksenler düzlemi 4 bölgeye ayırır: I. bölge (+, +), II. bölge (−, +), III. bölge (−, −), IV. bölge (+, −). Eksenler üzerindeki noktalar hiçbir bölgede sayılmaz.</p>
+  <div class="dene" id="deneNokta">
+    <h3>Dokun ve dene: Noktayı yerleştir</h3>
+    <svg class="cizim" id="noktaSvg" viewBox="0 0 400 400" role="img" aria-label="Dik koordinat sistemi. Seçtiğin sıralı ikiliye karşılık gelen nokta işaretlenir. Sonuç aşağıda yazıyla da verilir."></svg>
+    <div class="kayd"><label for="npX">x: <b id="npXv">3</b></label><input type="range" id="npX" min="-6" max="6" step="1" value="3"></div>
+    <div class="kayd"><label for="npY">y: <b id="npYv">-2</b></label><input type="range" id="npY" min="-6" max="6" step="1" value="-2"></div>
+    <p id="npOz" aria-live="polite"></p>
+  </div>
+  <div class="ornek"><strong>Örnek</strong>B(−4, 5) noktası orijinden 4 birim sola, 5 birim yukarıdadır. x negatif, y pozitif olduğundan II. bölgededir.</div>
+  <div class="cozum"><strong>Çözümlü örnek</strong><p><strong>Soru:</strong> C(0, −3) noktası nerededir?</p><p>x = 0 olduğundan sağa-sola gidilmez; 3 birim aşağı inilir. Nokta y ekseni üzerindedir, hiçbir bölgede değildir. <strong>Cevap: y ekseni üzerinde.</strong></p></div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>"(3, 5) ile (5, 3) aynı noktadır." Hayır; önce x (yatay), sonra y (dikey) yazılır. (3, 5) noktası 3 sağda 5 yukarıda; (5, 3) 5 sağda 3 yukarıdadır. Bir de "x ekseni üzerindeki bir nokta I. bölgededir" yanlıştır; eksenler üzerindeki noktalar bölgelerin dışındadır.</div>
+  <div class="yokla" data-yokla="h2"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h2" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H3 ============ -->
+<section class="halka" id="h3" aria-labelledby="h3b">
+  <h2 id="h3b"><span class="no">H3</span>Doğrusal ilişki ve sabit değişim hızı</h2>
+  <p>Bir niceliğin her seferinde <strong>aynı miktar</strong> artması ya da azalması sonucu diğer nicelik de her seferinde aynı miktar değişiyorsa aralarındaki ilişki <strong>doğrusaldır</strong>. Bu sabit miktara <strong>değişim hızı</strong> denir.</p>
+<p>Tabloda bakılır: x 1'er artarken y hep aynı sayıda artıyorsa (ya da hep aynı sayıda azalıyorsa) ilişki doğrusaldır.</p>
+<table style="border-collapse:collapse;margin:.5rem 0"><tr><th style="border:1px solid var(--cizgi);padding:.3rem .8rem">x</th><td style="border:1px solid var(--cizgi);padding:.3rem .8rem">1</td><td style="border:1px solid var(--cizgi);padding:.3rem .8rem">2</td><td style="border:1px solid var(--cizgi);padding:.3rem .8rem">3</td><td style="border:1px solid var(--cizgi);padding:.3rem .8rem">4</td></tr><tr><th style="border:1px solid var(--cizgi);padding:.3rem .8rem">y</th><td style="border:1px solid var(--cizgi);padding:.3rem .8rem">5</td><td style="border:1px solid var(--cizgi);padding:.3rem .8rem">8</td><td style="border:1px solid var(--cizgi);padding:.3rem .8rem">11</td><td style="border:1px solid var(--cizgi);padding:.3rem .8rem">14</td></tr></table>
+<p>Her adımda y, 3 artıyor: değişim hızı 3'tür.</p>
+  <div class="ornek"><strong>Örnek</strong>Taksi açılışta 5 TL yazar, her km için 3 TL ekler. 0, 1, 2, 3 km için ücret 5, 8, 11, 14 TL olur. Hep 3 TL artıyor, ilişki doğrusaldır.</div>
+  <div class="cozum"><strong>Çözümlü örnek</strong><p><strong>Soru:</strong> x = 0, 1, 2, 3 için y = 4, 7, 10, 13 ise ilişki doğrusal mıdır? x = 5 iken y kaçtır?</p><p>Artışlar 3, 3, 3: doğrusal. x = 3'te y = 13; her adımda 3 artar. x = 4 → 16, x = 5 → 19. <strong>Cevap: Doğrusal; y = 19.</strong></p></div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>"y değerleri sürekli artıyorsa ilişki doğrusaldır." Hayır; artış <em>sabit</em> olmalı. y = 2, 4, 8, 16 artıyor ama artışlar 2, 4, 8 diye büyüyor; ilişki doğrusal değildir.</div>
+  <div class="yokla" data-yokla="h3"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h3" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H4 ============ -->
+<section class="halka" id="h4" aria-labelledby="h4b">
+  <h2 id="h4b"><span class="no">H4</span>Doğrusal fonksiyon: f(x) = mx + n</h2>
+  <p>Doğrusal ilişkiyi bir <strong>kuralla</strong> yazabiliriz: <strong>f(x) = mx + n</strong>. Burada x girdidir (bağımsız değişken), f(x) çıktıdır (bağımlı değişken; y de diyebiliriz).</p>
+<ul>
+<li><strong>m</strong>: x bir arttığında f(x)'in değişimi (değişim hızı).</li>
+<li><strong>n</strong>: x = 0 iken f(x)'in değeri (başlangıç değeri).</li>
+</ul>
+<p>f(x) = 2x + 3 ise f(4) = 2 · 4 + 3 = 11. "f(4)", "x yerine 4 koy" demektir; f ile 4'ün çarpımı değildir.</p>
+  <div class="ornek"><strong>Örnek</strong>Taksi: açılış 5 TL, km başına 3 TL. x km için ücret f(x) = 3x + 5. f(4) = 3 · 4 + 5 = 17 TL.</div>
+  <div class="cozum"><strong>Çözümlü örnek</strong><p><strong>Soru:</strong> f(x) = −2x + 1 için f(3) kaçtır ve f(x) = 7 ise x kaçtır?</p><p>f(3) = −2 · 3 + 1 = −5. −2x + 1 = 7 ise −2x = 6, x = −3. <strong>Cevap: f(3) = −5 ve x = −3.</strong></p></div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>"f(4), f ile 4'ün çarpımıdır." Hayır; f(4), kuralda x yerine 4 yazılarak bulunur. Bir de "f(x) = 2x + 3 ise f(4) = 24 + 3" yanlıştır; 2x, 2 çarpı x demektir: 2 · 4 = 8, f(4) = 8 + 3 = 11.</div>
+  <div class="yokla" data-yokla="h4"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h4" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H5 ============ -->
+<section class="halka" id="h5" aria-labelledby="h5b">
+  <h2 id="h5b"><span class="no">H5</span>Doğrusal fonksiyonun grafiği: eğim ve başlangıç değeri</h2>
+  <p>f(x) = mx + n kuralındaki (x, f(x)) noktaları koordinat sisteminde işaretlenirse bir <strong>doğru</strong> çıkar. Bu doğru <strong>doğrusal fonksiyonun grafiğidir</strong>.</p>
+<ul>
+<li><strong>n</strong>: Doğrunun y eksenini kestiği nokta (0, n).</li>
+<li><strong>m (eğim)</strong>: x bir birim sağa gidince doğrunun ne kadar yukarı (m &gt; 0) ya da aşağı (m &lt; 0) gittiği. m = 0 ise doğru yataydır.</li>
+</ul>
+<p>İki noktası (x₁, y₁) ve (x₂, y₂) bilinen doğrunun eğimi: <strong>m = <span class="fr"><span class="u">y₂ − y₁</span><span class="a">x₂ − x₁</span></span></strong>.</p>
+  <div class="dene" id="deneGrafik">
+    <h3>Dokun ve dene: m ve n grafiği nasıl değiştirir?</h3>
+    <svg class="cizim" id="grSvg" viewBox="0 0 400 400" role="img" aria-label="Dik koordinat sisteminde y = mx + n doğrusu. m ve n kaydırıcılarıyla doğru değişir. Sonuç aşağıda yazıyla da verilir."></svg>
+    <div class="kayd"><label for="grM">m (eğim): <b id="grMv">1</b></label><input type="range" id="grM" min="-4" max="4" step="0.5" value="1"></div>
+    <div class="kayd"><label for="grN">n (başlangıç): <b id="grNv">2</b></label><input type="range" id="grN" min="-5" max="5" step="1" value="2"></div>
+    <p id="grOz" aria-live="polite"></p>
+  </div>
+  <div class="ornek"><strong>Örnek</strong>f(x) = 2x − 1 grafiği y eksenini (0, −1) noktasında keser. x = 1 için f(1) = 1, nokta (1, 1). Doğru sağa 1 gidince 2 yukarı çıkar; eğim 2'dir.</div>
+  <div class="cozum"><strong>Çözümlü örnek</strong><p><strong>Soru:</strong> (1, 2) ve (3, 8) noktalarından geçen doğrunun kuralını bulun.</p><p>Eğim m = <span class="fr"><span class="u">8 − 2</span><span class="a">3 − 1</span></span> = <span class="fr"><span class="u">6</span><span class="a">2</span></span> = 3. Kural f(x) = 3x + n. (1, 2) noktasını yazalım: 2 = 3 · 1 + n, n = −1. <strong>Cevap: f(x) = 3x − 1.</strong></p></div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>"y = 3x + 2 doğrusunun eğimi 2'dir." Hayır; eğim x'in katsayısıdır, yani 3. 2 ise y eksenini kestiği yerdir. Bir de eğimi hesaplarken pay ile paydayı ters yazmak yanlıştır: yükseliş (y farkı) üstte, yatay fark (x farkı) altta olmalı.</div>
+  <!-- KONTROL: Eğimin "x bir arttığında değişim" ve "iki noktadan hesap" yöntemleri; MEB metni eğim kavramını hangi aşamada tanıtıyor (MAT.8.2.2 açıklamaları "eğim"i anıyor) öğretmenle eşleştirilmeli. -->
+  <div class="yokla" data-yokla="h5"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h5" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H6 ============ -->
+<section class="halka" id="h6" aria-labelledby="h6b">
+  <h2 id="h6b"><span class="no">H6</span>Temsiller arası geçiş ve gerçek yaşam problemleri</h2>
+  <p>Aynı doğrusal durumu üç şekilde gösterebiliriz:</p>
+<ul>
+<li><strong>Cebirsel</strong> (kural): f(x) = 10x + 30</li>
+<li><strong>Tablo</strong>: bazı x değerleri için f(x) değerleri</li>
+<li><strong>Grafik</strong>: koordinat sisteminde doğru</li>
+</ul>
+<p>Problemde önce <em>başlangıç değerini</em> ve <em>değişim hızını</em> bul; sonra kuralı yaz. Tablodan kural bulmak için x = 0 değerine (n) ve ardışık farka (m) bak.</p>
+<p>Hangi temsilin seçileceği duruma bağlıdır: <strong>kural</strong> her x için kesin sonuç verir, <strong>tablo</strong> birkaç değeri hemen gösterir, <strong>grafik</strong> genel gidişi bir bakışta görmeyi sağlar.</p>
+  <div class="ornek"><strong>Örnek</strong>Bisiklet kiralama: sabit 20 TL, saati 15 TL. Kural f(x) = 15x + 20. Tablo: 0 saat 20 TL, 1 saat 35 TL, 2 saat 50 TL. Grafik (0, 20) noktasından başlayan yükselen bir doğrudur.</div>
+  <div class="cozum"><strong>Çözümlü örnek</strong><p><strong>Soru:</strong> Bisiklet kiralamada 3 saatin ücreti kaç TL'dir? Ücret 110 TL ise kaç saat kiralanmıştır?</p><p>f(3) = 15 · 3 + 20 = 65 TL. 15x + 20 = 110 ise 15x = 90, x = 6. <strong>Cevap: 65 TL; 6 saat.</strong></p></div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>"Tablo her zaman en iyi temsildir, hepsinde onu kullanmalıyım." Hayır; çok sayıda x için ya da büyük bir x için kural, genel gidişi görmek için grafik daha kullanışlıdır. Bir de "grafikten okunan değer her zaman tam kesindir" yanlıştır; grafikten çoğu zaman yaklaşık okunur.</div>
+  <!-- KONTROL: "Hangi temsil daha ekonomik/kullanışlı" (MAT.8.2.2 d–e) bir yargı sorusudur; öğretmen kontrolünde farklı doğru yanıtlar olabilir. Teşhisteki ilgili soruyu nesnel bir ölçüte (tam değer bulma) bağladım. -->
+  <div class="yokla" data-yokla="h6"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h6" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H7 ============ -->
+<section class="halka" id="h7" aria-labelledby="h7b">
+  <h2 id="h7b"><span class="no">H7</span>İki doğrunun birbirine göre durumu</h2>
+  <p>f(x) = m₁x + n₁ ve g(x) = m₂x + n₂ doğrularının durumu eğimlerine ve başlangıç değerlerine bakılarak anlaşılır:</p>
+<ul>
+<li><strong>Paralel:</strong> m₁ = m₂ ve n₁ ≠ n₂. Hiç kesişmezler.</li>
+<li><strong>Çakışık:</strong> m₁ = m₂ ve n₁ = n₂. Aynı doğrudur.</li>
+<li><strong>Kesişen:</strong> m₁ ≠ m₂. Tek noktada kesişirler.</li>
+<li><strong>Dik:</strong> m₁ · m₂ = −1. Kesişirler ve aralarındaki açı 90°'dir.</li>
+</ul>
+  <div class="dene" id="deneIki">
+    <h3>Dokun ve dene: İki doğru nasıl durur?</h3>
+    <svg class="cizim" id="ikSvg" viewBox="0 0 400 400" role="img" aria-label="Aynı koordinat sisteminde iki doğru. Kaydırıcılarla eğim ve başlangıç değerleri değişir. Sonuç aşağıda yazıyla da verilir."></svg>
+    <div class="kayd"><label for="ikM1">Mavi doğru m: <b id="ikM1v">2</b></label><input type="range" id="ikM1" min="-4" max="4" step="0.5" value="2"></div>
+    <div class="kayd"><label for="ikN1">Mavi doğru n: <b id="ikN1v">1</b></label><input type="range" id="ikN1" min="-5" max="5" step="1" value="1"></div>
+    <div class="kayd"><label for="ikM2">Kırmızı doğru m: <b id="ikM2v">-0,5</b></label><input type="range" id="ikM2" min="-4" max="4" step="0.5" value="-0.5"></div>
+    <div class="kayd"><label for="ikN2">Kırmızı doğru n: <b id="ikN2v">-2</b></label><input type="range" id="ikN2" min="-5" max="5" step="1" value="-2"></div>
+    <div class="satir" role="group" aria-label="Hazır durumlar">
+      <button type="button" class="btn" id="ikPar">Paralel yap</button>
+      <button type="button" class="btn" id="ikDik">Dik yap</button>
+      <button type="button" class="btn" id="ikCak">Çakıştır</button>
+    </div>
+    <p id="ikOz" aria-live="polite"></p>
+  </div>
+  <div class="ornek"><strong>Örnek</strong>y = 2x + 1 ile y = 2x − 3 paraleldir (eğimler eşit, n'ler farklı). y = 2x + 1 ile y = −<span class="fr"><span class="u">1</span><span class="a">2</span></span>x + 4 diktir, çünkü 2 · (−<span class="fr"><span class="u">1</span><span class="a">2</span></span>) = −1.</div>
+  <div class="cozum"><strong>Çözümlü örnek</strong><p><strong>Soru:</strong> y = 3x + 1 doğrusuna dik olan y = mx + 5 doğrusunda m kaçtır?</p><p>Dik olması için 3 · m = −1, m = −<span class="fr"><span class="u">1</span><span class="a">3</span></span>. <strong>Cevap: m = −<span class="fr"><span class="u">1</span><span class="a">3</span></span>.</strong></p></div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>"Paralel doğruların n'leri de aynıdır" yanlıştır; n'ler aynıysa doğrular çakışır. Bir de "dik doğruların eğimleri zıt işaretlidir (m₂ = −m₁)" yanlıştır: 2 ile −2 dik değildir; çarpımları −4. Dik için çarpım −1 olmalı: 2 ile −<span class="fr"><span class="u">1</span><span class="a">2</span></span>.</div>
+  <!-- KONTROL: Dik doğruların eğimlerinin çarpımının −1 olması (MAT.8.2.3 açıklamasında geçtiği rapor edildi); paralel/çakışık/kesişen adlandırmaları kitaptaki terimlerle eşleştirilmeli. -->
+  <div class="yokla" data-yokla="h7"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h7" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H8 ============ -->
+<section class="halka" id="h8" aria-labelledby="h8b">
+  <h2 id="h8b"><span class="no">H8</span>Doğrusal fonksiyon problemleri ve algoritma</h2>
+  <p><strong>Algoritma</strong>, bir problemi çözmek için izlenen <strong>sıralı ve açık adımlardır</strong>. Doğrusal fonksiyon problemlerinde çözüm adımlarını (girdi → işlem → çıktı) düzenli yazmak hataları azaltır.</p>
+<p>Algoritma sözel adımlarla ya da <strong>akış şemasıyla</strong> gösterilebilir. Akış şemasında "Başla/Bitir", "Girdi/Çıktı", "İşlem" ve "Karar" kutuları kullanılır.</p>
+<p>Örnek algoritma: <br>1) x'i oku. <br>2) y = 2x + 3 hesapla. <br>3) y'yi yaz.</p>
+  <div class="ornek"><strong>Örnek</strong>Taksi ücreti algoritması: 1) Kilometreyi (x) oku. 2) Ücreti f = 3x + 5 olarak hesapla. 3) Ücreti yaz. x = 4 için çıktı 17 TL.</div>
+  <div class="cozum"><strong>Çözümlü örnek</strong><p><strong>Soru:</strong> 1) x'i oku. 2) Eğer x ≥ 0 ise y = 3x, değilse y = −x. 3) y'yi yaz. Algoritmada x = −4 girilirse çıktı kaçtır?</p><p>x = −4 için "x ≥ 0" koşulu sağlanmaz; "değilse" kolu çalışır: y = −(−4) = 4. <strong>Cevap: 4.</strong></p></div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>"Algoritmada adımların sırası önemli değildir." Hayır; sıra değişirse sonuç değişebilir (önce hesaplayıp sonra x'i okuyamazsın). Bir de "algoritma yalnızca bilgisayarda yazılır" yanlıştır; günlük işlerin adımları da algoritmadır.</div>
+  <!-- KONTROL: Programdaki "algoritma ifade yöntemleri" (akış şeması, sözde kod Türkçe) bu taslakta yalnızca sözel adım ve karar ifadesiyle anlatıldı; akış şeması çizimi eklenmedi. -->
+  <div class="yokla" data-yokla="h8"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h8" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+</main>
+<footer>
+  <p>Halkaları okuduktan sonra teşhis testine geç: <a href="ogr-teshis-mat8-unite2.html">Kırık Halka teşhisi</a>.</p>
+  <p class="not">Bu sayfa taslaktır; içerik öğretmen kontrolünden geçmeden yayına alınmaz. Program: Türkiye Yüzyılı Maarif Modeli, 8. sınıf Matematik (MAT.8.2.1–MAT.8.2.4).</p>
+</footer>
+<script>
+(function(){
+'use strict';
+var ON="dd-mat8u2-", H=["h1", "h2", "h3", "h4", "h5", "h6", "h7", "h8"];
+var $=function(s,k){return (k||document).querySelector(s)};
+var $$=function(s,k){return Array.prototype.slice.call((k||document).querySelectorAll(s))};
+var NS='http://www.w3.org/2000/svg';
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function sayi(x,o){return x.toFixed(o===undefined?1:o).replace('.',',')}
+function ls(f){try{return f()}catch(e){return null}}
+var okunan={};
+function oku(){H.forEach(function(h){okunan[h]=ls(function(){return localStorage.getItem(ON+'okundu-'+h)})==='1'})}
+function ciz(){
+  var n=0;
+  H.forEach(function(h){
+    if(okunan[h])n++;
+    var b=$('[data-okundu="'+h+'"]');
+    b.setAttribute('aria-pressed',okunan[h]?'true':'false');
+    b.textContent=okunan[h]?'✓ Okudum (geri almak için dokun)':'Bu halkayı okudum';
+    $('#chips a[href="#'+h+'"]').classList.toggle('okundu',okunan[h]);
+  });
+  $('#ilerSayi').textContent=n+'/'+H.length;
+  var c=$('#ilerCubuk');c.setAttribute('aria-valuenow',n);c.firstElementChild.style.width=(n/H.length*100)+'%';
+}
+$$('[data-okundu]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var h=b.getAttribute('data-okundu');okunan[h]=!okunan[h];
+    ls(function(){localStorage.setItem(ON+'okundu-'+h,okunan[h]?'1':'0')});ciz();
+  });
+});
+$('#sifirla').addEventListener('click',function(){
+  if(!window.confirm('Okundu işaretlerinin hepsi silinsin mi?'))return;
+  H.forEach(function(h){okunan[h]=false;ls(function(){localStorage.removeItem(ON+'okundu-'+h)})});ciz();
+});
+oku();ciz();
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        $$('#chips a').forEach(function(a){a.removeAttribute('aria-current')});
+        var a=$('#chips a[href="#'+e.target.id+'"]');
+        a.setAttribute('aria-current','true');
+        var ch=$('#chips');
+        if(ch.scrollWidth>ch.clientWidth){ch.scrollLeft=a.offsetLeft-ch.clientWidth/2+a.offsetWidth/2}
+      }
+    });
+  },{rootMargin:'-30% 0px -60% 0px'});
+  $$('section.halka').forEach(function(s){io.observe(s)});
+}
+/* kendini yokla */
+var SORU={"h1": [{"q": "x = 5 için 4x − 3 ifadesinin değeri kaçtır?", "s": ["17", "23", "2"], "d": 0, "i": "x yerine 5 yaz: 4 · 5 − 3.", "a": "4 · 5 − 3 = 20 − 3 = 17."}, {"q": "Hangisi 2x + 5x ifadesinin sadeleşmiş hâlidir?", "s": ["7x", "10x", "7x²"], "d": 0, "i": "Aynı harfli terimlerin katsayıları toplanır.", "a": "2x + 5x = 7x."}], "h2": [{"q": "D(−2, −5) noktası hangi bölgededir?", "s": ["II. bölge", "III. bölge", "IV. bölge"], "d": 1, "i": "İki koordinat da negatif.", "a": "x &lt; 0 ve y &lt; 0 olduğundan III. bölge."}, {"q": "A(4, 0) noktası nerededir?", "s": ["x ekseni üzerinde", "y ekseni üzerinde", "I. bölgede"], "d": 0, "i": "y = 0 ise dikey olarak hiç gidilmez.", "a": "y = 0 olduğundan nokta x ekseni üzerindedir."}], "h3": [{"q": "Tabloda x: 1, 2, 3 için y: 7, 10, 13. Değişim hızı kaçtır?", "s": ["3", "7", "13"], "d": 0, "i": "y bir adımda ne kadar artıyor?", "a": "10 − 7 = 3 ve 13 − 10 = 3. Değişim hızı 3."}, {"q": "Hangisinde y değerleri doğrusal ilişki oluşturur (x = 1, 2, 3, 4)?", "s": ["2, 4, 8, 16", "3, 6, 9, 12", "1, 4, 9, 16"], "d": 1, "i": "Artışlar hep aynı mı?", "a": "3, 6, 9, 12 → her adımda +3."}], "h4": [{"q": "f(x) = 2x + 3 ise f(4) kaçtır?", "s": ["11", "24", "9"], "d": 0, "i": "x yerine 4 yaz: 2 · 4 + 3.", "a": "2 · 4 + 3 = 11."}, {"q": "f(x) = x − 6 için f(x) = 0 ise x kaçtır?", "s": ["−6", "6", "0"], "d": 1, "i": "x − 6 = 0 denklemini çöz.", "a": "x = 6."}], "h5": [{"q": "f(x) = 4x − 3 grafiği y eksenini hangi noktada keser?", "s": ["(0, −3)", "(0, 4)", "(−3, 0)"], "d": 0, "i": "x = 0 koy.", "a": "f(0) = −3, nokta (0, −3)."}, {"q": "f(x) = −x + 2 grafiği soldan sağa doğru nasıl gider?", "s": ["Yukarı", "Aşağı", "Yatay"], "d": 1, "i": "Eğim pozitif mi negatif mi?", "a": "m = −1 &lt; 0 olduğundan doğru aşağı iner."}], "h6": [{"q": "x: 0, 1, 2 için f(x): 2, 5, 8 ise kural hangisidir?", "s": ["f(x) = 3x + 2", "f(x) = 2x + 3", "f(x) = x + 2"], "d": 0, "i": "n = f(0), m = artış.", "a": "n = 2 ve artış 3: f(x) = 3x + 2."}, {"q": "Sabit 10 TL + saati 4 TL olan bir ücret için 5 saatin ücreti kaç TL'dir?", "s": ["30", "20", "50"], "d": 0, "i": "f(x) = 4x + 10.", "a": "4 · 5 + 10 = 30."}], "h7": [{"q": "y = 4x − 1 doğrusuna paralel olan hangisidir?", "s": ["y = 4x + 7", "y = −4x − 1", "y = <span class=\"fr\"><span class=\"u\">1<\/span><span class=\"a\">4<\/span><\/span>x − 1"], "d": 0, "i": "Paralel doğruların eğimi eşittir.", "a": "Eğimi 4 olan ve n'si farklı olan: y = 4x + 7."}, {"q": "Eğimi 5 olan doğruya dik olan doğrunun eğimi kaçtır?", "s": ["−5", "−<span class=\"fr\"><span class=\"u\">1<\/span><span class=\"a\">5<\/span><\/span>", "<span class=\"fr\"><span class=\"u\">1<\/span><span class=\"a\">5<\/span><\/span>"], "d": 1, "i": "Çarpım −1 olmalı.", "a": "5 · m = −1 → m = −<span class=\"fr\"><span class=\"u\">1<\/span><span class=\"a\">5<\/span><\/span>."}], "h8": [{"q": "Algoritma: 1) x'i oku 2) y = 4x − 1 hesapla 3) y'yi yaz. x = 2 için çıktı kaçtır?", "s": ["7", "8", "−1"], "d": 0, "i": "x yerine 2 koy.", "a": "4 · 2 − 1 = 7."}, {"q": "Hangisi algoritmanın özelliğidir?", "s": ["Adımlar sıralı ve açıktır", "Adım sırası fark etmez", "Yalnız bilgisayarda yazılır"], "d": 0, "i": "Her adım ne yapılacağını açıkça söylemeli.", "a": "Algoritma, sıralı ve açık adımlardan oluşur."}]};
+$$('[data-yokla]').forEach(function(kutu){
+  var h=kutu.getAttribute('data-yokla');
+  SORU[h].forEach(function(q,qi){
+    var fs=document.createElement('fieldset');fs.className='soru';
+    var lg=document.createElement('legend');lg.innerHTML=(qi+1)+'. '+q.q;fs.appendChild(lg);
+    var ipB=document.createElement('button');ipB.type='button';ipB.className='btn';ipB.textContent='İpucu';
+    var gec=document.createElement('p');gec.className='geri';gec.setAttribute('aria-live','polite');
+    var yanlisSay=0,bitti=false;
+    var ipuT=document.createElement('p');ipuT.className='geri i';ipuT.hidden=true;ipuT.innerHTML='İpucu: '+q.i;
+    var gosB=document.createElement('button');gosB.type='button';gosB.className='btn';gosB.textContent='Cevabı göster';
+    var btns=q.s.map(function(t,i){
+      var b=document.createElement('button');b.type='button';b.className='sik';b.innerHTML='<span class="harf">'+'ABCD'[i]+')</span> '+t;
+      b.addEventListener('click',function(){
+        if(bitti)return;
+        if(i===q.d){
+          bitti=true;b.classList.add('dogru');
+          gec.className='geri d';gec.innerHTML='Doğru. '+q.a;
+          btns.forEach(function(x){x.disabled=true});ipB.hidden=true;ipuT.hidden=true;
+          if(gosB.parentNode)gosB.parentNode.removeChild(gosB);
+        }else{
+          yanlisSay++;b.classList.add('yanlis');b.disabled=true;
+          gec.className='geri y';gec.textContent='Henüz değil. Bir kez daha düşün; ipucuna bakabilirsin.';
+          ipuT.hidden=false;
+          if(yanlisSay>=2&&!gosB.parentNode){fs.appendChild(gosB)}
+        }
+      });
+      fs.appendChild(b);return b;
+    });
+    gosB.addEventListener('click',function(){
+      bitti=true;btns.forEach(function(x,i){x.disabled=true;if(i===q.d)x.classList.add('dogru')});
+      gec.className='geri i';gec.innerHTML='Cevap: '+'ABCD'[q.d]+'. '+q.a;ipB.hidden=true;ipuT.hidden=true;
+      if(gosB.parentNode)gosB.parentNode.removeChild(gosB);
+    });
+    ipB.addEventListener('click',function(){ipuT.hidden=!ipuT.hidden});
+    fs.appendChild(ipB);fs.appendChild(ipuT);fs.appendChild(gec);
+    kutu.appendChild(fs);
+  });
+});
+
+/* ---- koordinat sistemi yardımcıları ---- */
+var KS=28,KO=200;
+function kx(x){return KO+x*KS}
+function ky(y){return KO-y*KS}
+function eksi(s){return String(s).replace(/-(?=\d)/g,'−')}
+function ond(v){return eksi(String(v).replace('.',','))}
+function izgara(svg){
+  svg.innerHTML='';
+  for(var i=-7;i<=7;i++){
+    el('line',{x1:kx(i),y1:0,x2:kx(i),y2:400,stroke:'var(--cizgi)','stroke-width':1},svg);
+    el('line',{x1:0,y1:ky(i),x2:400,y2:ky(i),stroke:'var(--cizgi)','stroke-width':1},svg);
+  }
+  el('line',{x1:0,y1:KO,x2:400,y2:KO,stroke:'var(--metin)','stroke-width':2},svg);
+  el('line',{x1:KO,y1:0,x2:KO,y2:400,stroke:'var(--metin)','stroke-width':2},svg);
+  for(var j=-6;j<=6;j+=2){
+    if(j===0)continue;
+    var t=el('text',{x:kx(j),y:KO+18,'text-anchor':'middle','font-size':13},svg);t.textContent=eksi(j);
+    var u=el('text',{x:KO-6,y:ky(j)+4,'text-anchor':'end','font-size':13},svg);u.textContent=eksi(j);
+  }
+  var a=el('text',{x:390,y:KO-8,'text-anchor':'end','font-size':15,'font-weight':700},svg);a.textContent='x';
+  var b=el('text',{x:KO+8,y:14,'font-size':15,'font-weight':700},svg);b.textContent='y';
+  var o=el('text',{x:KO-6,y:KO+16,'text-anchor':'end','font-size':13},svg);o.textContent='O';
+}
+function dogruCiz(svg,m,n,renk){
+  el('line',{x1:kx(-8),y1:ky(-8*m+n),x2:kx(8),y2:ky(8*m+n),stroke:renk,'stroke-width':4,'stroke-linecap':'round'},svg);
+}
+function denklem(m,n){
+  var s='y = ';
+  if(m===0)return s+ond(n);
+  s+=(m===1?'x':m===-1?'−x':ond(m)+'x');
+  if(n>0)s+=' + '+ond(n);else if(n<0)s+=' − '+ond(-n);
+  return s;
+}
+/* ---- h2: nokta ---- */
+(function(){
+  var X=$('#npX'),Y=$('#npY'),svg=$('#noktaSvg');if(!X)return;
+  function ciz(){
+    var x=+X.value,y=+Y.value;
+    $('#npXv').textContent=eksi(x);$('#npYv').textContent=eksi(y);
+    izgara(svg);
+    el('line',{x1:kx(0),y1:ky(0),x2:kx(x),y2:ky(0),stroke:'var(--ana)','stroke-width':3,'stroke-dasharray':'6 4'},svg);
+    el('line',{x1:kx(x),y1:ky(0),x2:kx(x),y2:ky(y),stroke:'var(--yanlis)','stroke-width':3,'stroke-dasharray':'6 4'},svg);
+    el('circle',{cx:kx(x),cy:ky(y),r:7,fill:'var(--yanlis)',stroke:'var(--metin)','stroke-width':1.5},svg);
+    var t=el('text',{x:kx(x)+10,y:ky(y)-10,'font-size':15,'font-weight':700},svg);t.textContent='A('+eksi(x)+', '+eksi(y)+')';
+    var yer;
+    if(x===0&&y===0)yer='orijindir';
+    else if(y===0)yer='x ekseni üzerindedir (hiçbir bölgede değil)';
+    else if(x===0)yer='y ekseni üzerindedir (hiçbir bölgede değil)';
+    else yer=(x>0&&y>0?'I':x<0&&y>0?'II':x<0&&y<0?'III':'IV')+'. bölgededir';
+    var yol=(x===0?'':'önce '+Math.abs(x)+' birim '+(x>0?'sağa':'sola'))+(x!==0&&y!==0?', sonra ':'')+(y===0?'':Math.abs(y)+' birim '+(y>0?'yukarı':'aşağı'));
+    $('#npOz').innerHTML='A('+eksi(x)+', '+eksi(y)+'): orijinden '+(yol||'hiç gidilmez')+'. Nokta <b>'+yer+'</b>.';
+  }
+  X.addEventListener('input',ciz);Y.addEventListener('input',ciz);ciz();
+})();
+/* ---- h5: grafik ---- */
+(function(){
+  var M=$('#grM'),N=$('#grN'),svg=$('#grSvg');if(!M)return;
+  function ciz(){
+    var m=+M.value,n=+N.value;
+    $('#grMv').textContent=ond(m);$('#grNv').textContent=eksi(n);
+    izgara(svg);dogruCiz(svg,m,n,'var(--ana)');
+    el('circle',{cx:kx(0),cy:ky(n),r:7,fill:'var(--yanlis)',stroke:'var(--metin)','stroke-width':1.5},svg);
+    var t=el('text',{x:kx(0)+10,y:ky(n)-8,'font-size':14,'font-weight':700},svg);t.textContent='(0, '+eksi(n)+')';
+    var yon=m>0?'Eğim pozitif: doğru soldan sağa yukarı çıkar.':m<0?'Eğim negatif: doğru soldan sağa aşağı iner.':'Eğim 0: doğru yataydır.';
+    $('#grOz').innerHTML='<b>f(x) = '+denklem(m,n).replace('y = ','')+'</b>. Doğru y eksenini ('+0+', '+eksi(n)+') noktasında keser. x bir artınca y '+(m===0?'değişmez':ond(Math.abs(m))+' '+(m>0?'artar':'azalır'))+'. '+yon;
+  }
+  M.addEventListener('input',ciz);N.addEventListener('input',ciz);ciz();
+})();
+/* ---- h7: iki doğru ---- */
+(function(){
+  var M1=$('#ikM1'),N1=$('#ikN1'),M2=$('#ikM2'),N2=$('#ikN2'),svg=$('#ikSvg');if(!M1)return;
+  function ciz(){
+    var m1=+M1.value,n1=+N1.value,m2=+M2.value,n2=+N2.value;
+    $('#ikM1v').textContent=ond(m1);$('#ikN1v').textContent=eksi(n1);$('#ikM2v').textContent=ond(m2);$('#ikN2v').textContent=eksi(n2);
+    izgara(svg);dogruCiz(svg,m1,n1,'var(--ana)');dogruCiz(svg,m2,n2,'var(--yanlis)');
+    var d;
+    if(m1===m2)d=(n1===n2)?'<b>çakışıktır</b> (aynı doğru)':'<b>paraleldir</b> (eğimler eşit, n\'ler farklı); hiç kesişmezler';
+    else if(Math.abs(m1*m2+1)<1e-9)d='<b>diktir</b>: '+ond(m1)+' · ('+ond(m2)+')'+' = −1';
+    else d='<b>kesişir</b> (eğimler farklı), ama dik değildir: '+ond(m1)+' · ('+ond(m2)+')'+' = '+ond(Math.round(m1*m2*100)/100)+' ≠ −1';
+    $('#ikOz').innerHTML='Mavi: '+denklem(m1,n1)+' · Kırmızı: '+denklem(m2,n2)+'<br>İki doğru '+d+'.';
+  }
+  function set(a,b,c,d){M1.value=a;N1.value=b;M2.value=c;N2.value=d;ciz()}
+  [M1,N1,M2,N2].forEach(function(e){e.addEventListener('input',ciz)});
+  $('#ikPar').addEventListener('click',function(){var n2=+N1.value+2;if(n2>5)n2=+N1.value-2;set(M1.value,N1.value,M1.value,n2)});
+  $('#ikDik').addEventListener('click',function(){set(2,1,-0.5,-2)});
+  $('#ikCak').addEventListener('click',function(){set(M1.value,N1.value,M1.value,N1.value)});
+  ciz();
+})();
+
+})();
+</script>
+</body>
+</html>
