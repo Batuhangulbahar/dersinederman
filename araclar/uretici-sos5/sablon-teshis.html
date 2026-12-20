@@ -102,7 +102,7 @@ progress{width:100%;height:.9rem;accent-color:var(--ana)}
 
 <script>
 /* =====================================================================
-   Dersime Derman · 5. sınıf Sosyal Bilgiler · Kırık Halka teşhisi (ortak şablon; ünite verisi ayrı üretilir)
+   Dersime Derman · 5. sınıf Sosyal Bilgiler · Kırık Halka teşhisi (ortak şablon; alan verisi ayrı üretilir)
    Bölümler: 1) Halka tanımları  2) Soru bankası  3) Şekiller  4) Teşhis motoru
              5) Öğretmen kodu (kodUret / kodCoz)  6) Arayüz
    Bölüm 1–5 tarayıcıdan bağımsızdır (DOM kullanmaz); testler Node'da çalıştırır.
@@ -282,7 +282,7 @@ function serbestDegerlendir(cevaplar){ /* cevaplar: [{id, secim}] */
 }
 
 /* ---------- 5) ÖĞRETMEN KODU ----------
-   Biçim: "S5N" (N = ünite no; Alan 2 için S52) + 4 veri karakteri + 1 kontrol karakteri = 8 karakter (gösterimde S5N-XXXX-C).
+   Biçim: "S5N" (N = alan no; Alan 2 için S52) + 4 veri karakteri + 1 kontrol karakteri = 8 karakter (gösterimde S5N-XXXX-C).
    - "S5N": Sosyal 5. sınıf, N. öğrenme alanı (sürüm etiketi). Ad, numara, tarih YOKTUR.
    - Veri: sekiz halkanın (h1…h8) her biri 0 = bakılmadı, 1 = zayıf, 2 = sağlam. Üçlü sayı sistemi:
            n = Σ durum[hk] · 3^(k-1)   (0 … 6560), 31 karakterli alfabede 4 basamakla yazılır.
@@ -375,7 +375,7 @@ function giris(){
       '<div class="sira"><button class="btn" id="b-eski">Sonucu göster</button><button class="btn" id="b-sil">Kaydı sil</button></div></section>';
   }
   bas('<h1 data-odak id="ana-baslik">'+esc(UNITE.ad)+' · Kırık Halka Testi</h1>'+
-    '<p>5. sınıf Sosyal Bilgiler, '+UNITE.no+'. ünite. Birkaç soruyla bu konunun hangi basamağında takıldığını bulalım. <b>Adını yazman gerekmez;</b> sonuçların yalnız bu cihazda kalır.</p>'+
+    '<p>5. sınıf Sosyal Bilgiler, '+UNITE.no+'. Öğrenme Alanı. Birkaç soruyla bu konunun hangi basamağında takıldığını bulalım. <b>Adını yazman gerekmez;</b> sonuçların yalnız bu cihazda kalır.</p>'+
     '<section class="kart" aria-labelledby="t1"><h2 id="t1">Kırık halka teşhisi</h2>'+
     '<p>En çok '+MAKS_TESHIS+' soru. Bir konuda yanılırsan bir önceki konuya iner, nerede takıldığını bulur. Sonda “önce şunu çalış” önerisi alırsın.</p>'+
     '<p class="soluk kucuk">İstersen her soruda ipucu alabilirsin; ama ipucuyla bulduğun cevap bu konuyu henüz pekiştirmediğin anlamına gelir. “Bilmiyorum” demekten çekinme: teşhis için en dürüst cevap odur.</p>'+
@@ -385,7 +385,7 @@ function giris(){
     '<label class="onay"><input type="checkbox" id="sure-ac"> Süre sayacı göster</label>'+
     '<div class="sira"><button class="btn dolu" id="b-serbest">Testi başlat</button></div></section>'+
     onc+
-    '<p class="soluk kucuk">Önce konuyu keşfetmek istersen: <a href="'+K+'">Konu anlatımı</a>. Bu sayfa taslaktır; bilimsel içerik öğretmen kontrolünden geçmeden yayına alınmaz.</p>');
+    '<p class="soluk kucuk">Önce konuyu keşfetmek istersen: <a href="'+K+'">Konu anlatımı</a>. Bu sayfa taslaktır; içerik öğretmen kontrolünden geçmeden yayına alınmaz.</p>');
   document.getElementById("b-teshis").onclick=function(){baslat("teshis");};
   document.getElementById("b-serbest").onclick=function(){S.sureAcik=document.getElementById("sure-ac").checked;baslat("serbest");};
   var be=document.getElementById("b-eski");

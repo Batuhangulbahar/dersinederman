@@ -94,10 +94,27 @@ def kesif(n):
 </html>
 '''
 
+KULLANIM = """Kullanım:
+    python araclar/uretici-sos5/uret.py [N ...] [--kontrol]
+      N          alan numarası (1, 2, 3); verilmezse veri dosyası olan tüm alanlar
+      --kontrol  yazmaz; depodaki HTML ile aynı mı diye bakar (fark varsa çıkış kodu 1)
+      --help     bu yardımı gösterir
+"""
+
 def main():
-    arg = [a for a in sys.argv[1:] if not a.startswith("--")]
-    kontrol = "--kontrol" in sys.argv
-    n_list = arg or ["1", "2", "3"]
+    args = sys.argv[1:]
+    if "--help" in args or "-h" in args:
+        print(KULLANIM); sys.exit(0)
+    bilinmeyen = [a for a in args if a != "--kontrol" and not a.isdigit()]
+    if bilinmeyen:
+        print("Bilinmeyen argüman:", " ".join(bilinmeyen), file=sys.stderr); print(KULLANIM, file=sys.stderr); sys.exit(2)
+    kontrol = "--kontrol" in args
+    arg = [a for a in args if a.isdigit()]
+    mevcut = [n for n in ("1", "2", "3") if (V / f"veri{n}.js").exists()]
+    yok = [n for n in arg if n not in mevcut]
+    if yok:
+        print("Veri dosyası yok:", " ".join(yok), file=sys.stderr); sys.exit(2)
+    n_list = arg or mevcut
     farkli = 0
     isler = []
     for n in n_list:

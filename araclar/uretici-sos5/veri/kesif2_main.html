@@ -1,0 +1,159 @@
+<!-- ============ H1 ============ -->
+<section class="halka" id="h1" aria-labelledby="h1b">
+  <h2 id="h1b"><span class="no">H1</span>Yön bulma ve harita okuma</h2>
+  <p>Dört <strong>ana yön</strong> vardır: kuzey, doğu, güney, batı. Aralarındaki yönlere <strong>ara yön</strong> denir: kuzeydoğu, güneydoğu, güneybatı, kuzeybatı.</p>
+  <p>Güneş doğudan doğar, batıdan batar. Pusula iğnesinin bir ucu hep kuzeyi gösterir. Kuzeyin tersi güney, doğunun tersi batıdır.</p>
+  <p>Haritada renklerin ve sembollerin anlamı <strong>açıklama (lejant)</strong> bölümünde yazılır. Yönü <strong>yön oku</strong> gösterir.</p>
+  <!-- KONTROL: Yön ve harita bilgisi programda "temel kabul" (4. sınıftan gelir). Yalnız hatırlatma amaçlı kısa anlatıldı. -->
+  <div class="pusula" aria-label="Yön tablosu">
+    <div>Kuzeybatı</div><div><strong>Kuzey</strong></div><div>Kuzeydoğu</div>
+    <div><strong>Batı</strong></div><div class="orta">Sen</div><div><strong>Doğu</strong></div>
+    <div>Güneybatı</div><div><strong>Güney</strong></div><div>Güneydoğu</div>
+  </div>
+  <div class="dene" id="denemeYon">
+    <h3>Dokun ve dene: Hangi yön?</h3>
+    <div id="yonKap"></div>
+    <p id="yonOzet" aria-live="polite" class="not"></p>
+  </div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Haritada kuzey her zaman yukarıdadır." Çoğu haritada öyledir ama emin olmak için yön okuna bak.</div>
+  <div class="yokla" data-yokla="h1"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h1" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H2 ============ -->
+<section class="halka" id="h2" aria-labelledby="h2b">
+  <h2 id="h2b"><span class="no">H2</span>İlimin göreceli konumu</h2>
+  <p><strong>Göreceli konum</strong>, bir yerin çevresindeki yerlere göre nerede olduğudur. Tam adres değildir.</p>
+  <p>Şunlara bakarak anlatırız: <strong>komşu iller</strong>, <strong>yeryüzü şekilleri</strong> (dağ, ova), <strong>su kaynakları</strong> (göl, akarsu, deniz) ve önemli <strong>tarihî yerler</strong>.</p>
+  <!-- KONTROL: Örnek iller (Eskişehir–Ankara, Konya–Ankara, Van–Ankara yönleri) ders kitabı/atlasla kontrol edilsin. Program ilin kendi çevresinden örnek ister; sayfa il-bağımsız tutuldu. -->
+  <div class="ornek"><strong>Örnek</strong>
+    "Eskişehir, Ankara'nın batısındadır." Bu cümle Eskişehir'in Ankara'ya göre yönünü söyler. Bu bir göreceli konum bilgisidir.</div>
+  <div class="dene" id="denemeKonum">
+    <h3>Dokun ve dene: Hangi yönde?</h3>
+    <p>Ankara'ya göre yönü bul.</p>
+    <div id="konumKap"></div>
+    <p id="konumOzet" aria-live="polite" class="not"></p>
+  </div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Göreceli konum, bir yerin tam adresidir." Hayır. Çevresindeki yerlere göre durumudur.</div>
+  <div class="yokla" data-yokla="h2"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h2" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H3 ============ -->
+<section class="halka" id="h3" aria-labelledby="h3b">
+  <h2 id="h3b"><span class="no">H3</span>Göreceli konumu anlatma</h2>
+  <p>Konumu üç yolla gösterebilirsin: <strong>tablo</strong>, <strong>Türkiye dilsiz haritası</strong> ya da görselli <strong>bilgi kartı</strong>. Sonra kısa bir <strong>özet</strong> yaparsın.</p>
+  <p>Özet kısa olur ve önemli bilgileri içerir: yön, komşu iller, su kaynağı, yeryüzü şekli.</p>
+  <!-- KONTROL: Araçlar programın SB.5.2.1 uygulama örnekleridir (tablo, Türkiye dilsiz mülki idare haritası, bilgi kartı, sözlü sunum). -->
+  <div class="dene" id="denemeOzet">
+    <h3>Dokun ve dene: Konum cümlem</h3>
+    <p>Kendi ilinle bir cümle kur. Yazdıkların hiçbir yere gönderilmez.</p>
+    <div class="satir"><label for="ozIl">İlim:</label><input type="text" id="ozIl" maxlength="30" autocomplete="off"></div>
+    <div class="satir"><label for="ozKom">Komşu ilim:</label><input type="text" id="ozKom" maxlength="30" autocomplete="off"></div>
+    <div class="satir"><label for="ozYon">Komşu ilim, benim ilime göre hangi yönde?</label>
+      <select id="ozYon"><option>kuzeyinde</option><option>kuzeydoğusunda</option><option>doğusunda</option><option>güneydoğusunda</option><option>güneyinde</option><option>güneybatısında</option><option>batısında</option><option>kuzeybatısında</option></select></div>
+    <div class="satir"><label for="ozSu">Yakınında bir su kaynağı var mı?</label><input type="text" id="ozSu" maxlength="30" autocomplete="off" placeholder="örneğin bir akarsu"></div>
+    <p id="ozCikti" aria-live="polite" class="not"></p>
+  </div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Konumu yalnız yazıyla anlatabilirim." Tablo, harita ve bilgi kartı da konumu güzel gösterir.</div>
+  <div class="yokla" data-yokla="h3"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h3" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H4 ============ -->
+<section class="halka" id="h4" aria-labelledby="h4b">
+  <h2 id="h4b"><span class="no">H4</span>Doğal ve beşerî çevre; değişimin nedenleri</h2>
+  <p><strong>Doğal çevre</strong>, doğanın kendiliğinden var ettiği yerlerdir: dağ, akarsu, orman, göl.</p>
+  <p><strong>Beşerî çevre</strong>, insanların yaptığı yerlerdir: yol, köprü, apartman, baraj, tarla.</p>
+  <p>Çevre zamanla değişir. Değişimin <strong>nedeni</strong> doğa olayı da olabilir (sel gibi), insan faaliyeti de olabilir (yol yapmak, orman kesmek gibi).</p>
+  <!-- KONTROL: "Beşerî çevre" tanımı ders kitabıyla uyumlu mu? Tarla beşerî çevre sayıldı (arazi kullanımı). -->
+  <div class="dene" id="denemeCevre">
+    <h3>Dokun ve dene: Doğal mı, beşerî mi?</h3>
+    <div id="cevreKap"></div>
+    <p id="cevreOzet" aria-live="polite" class="not"></p>
+  </div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Çevredeki bütün değişimleri insanlar yapar." Hayır. Sel gibi doğa olayları da çevreyi değiştirir.</div>
+  <div class="yokla" data-yokla="h4"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h4" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H5 ============ -->
+<section class="halka" id="h5" aria-labelledby="h5b">
+  <h2 id="h5b"><span class="no">H5</span>Değişimin etkilediği unsurlar ve sonuçları</h2>
+  <p>Bir değişim şunları etkileyebilir: <strong>su kaynakları</strong>, <strong>bitki örtüsü</strong>, <strong>arazi kullanımı</strong>, <strong>yerleşim alanları</strong>, <strong>ulaşım</strong> ve <strong>nüfus</strong>.</p>
+  <p><strong>Neden</strong> bir şeyin olmasına yol açar. <strong>Sonuç</strong> ise ondan doğan durumdur.</p>
+  <p>Gelecek nesillere temiz bir çevre bırakmak için su kaynaklarını, ormanları ve yerleşim alanlarını korumalıyız. <strong>Yeşil vatan</strong> fikri, doğal varlıklarımızı korumanın önemini anlatır.</p>
+  <!-- KONTROL: "Yeşil vatan" tanımı ders kitabıyla uyumlu mu? Etkilenen unsurlar listesi programdan (su kaynakları, bitki örtüsü, arazi kullanımı, yerleşim, ulaşım, nüfus). -->
+  <div class="dene" id="denemeNeden">
+    <h3>Dokun ve dene: Neden mi, sonuç mu?</h3>
+    <div id="nedenKap"></div>
+    <p id="nedenOzet" aria-live="polite" class="not"></p>
+  </div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Neden ile sonuç aynı şeydir." Hayır. Neden önce gelir; sonuç ondan doğar.</div>
+  <div class="yokla" data-yokla="h5"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h5" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H6 ============ -->
+<section class="halka" id="h6" aria-labelledby="h6b">
+  <h2 id="h6b"><span class="no">H6</span>Afetler, AFAD ve etkilerini azaltma</h2>
+  <p><strong>Afet</strong>, insanlara ve çevreye zarar veren büyük olaydır. Deprem, sel, heyelan örnektir.</p>
+  <p><strong>AFAD</strong> (Afet ve Acil Durum Yönetimi Başkanlığı), afetlere hazırlık, müdahale ve yardım çalışmaları yapar.</p>
+  <p>Hazırlıklı olursak etkiler azalır. Acil durum çantası hazırlamak, toplanma alanını öğrenmek ve ağır eşyaları sabitlemek gibi.</p>
+  <p>Bir <strong>farkındalık etkinliği</strong> da yapabiliriz: önce <em>plan</em>, sonra <em>uygulama</em>, en sonda <em>değerlendirme</em>. Afet anında doğru bilgi için AFAD gibi güvenilir kaynaklara bakarız.</p>
+  <!-- KONTROL: Çök-kapan-tutun, acil durum çantası ve toplanma alanı örnekleri AFAD önerileriyle uyumlu mu? Programda "Deprem değil ihmal öldürür" sözü geçiyor. -->
+  <div class="dene" id="denemeAfet">
+    <h3>Dokun ve dene: Ne zaman yapılır?</h3>
+    <div id="afetKap"></div>
+    <p id="afetOzet" aria-live="polite" class="not"></p>
+  </div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Afetler önlenemez, hazırlık yapmak boşuna." Hayır. Hazırlık ve bilgi, zararı azaltır.</div>
+  <div class="yokla" data-yokla="h6"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h6" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H7 ============ -->
+<section class="halka" id="h7" aria-labelledby="h7b">
+  <h2 id="h7b"><span class="no">H7</span>Kara sınırı olan komşu devletler</h2>
+  <p>Ülkemizin kara sınırı olan <strong>8 komşu devleti</strong> vardır. Yönlerine göre:</p>
+  <ul>
+    <li><strong>Batı:</strong> Yunanistan (başkenti Atina), Bulgaristan (başkenti Sofya)</li>
+    <li><strong>Kuzeydoğu:</strong> Gürcistan (başkenti Tiflis)</li>
+    <li><strong>Doğu:</strong> Ermenistan (Erivan), Azerbaycan (Bakü; sınırımız Nahçıvan üzerindendir), İran (Tahran)</li>
+    <li><strong>Güney:</strong> Irak (Bağdat), Suriye (Şam)</li>
+  </ul>
+  <p>Yunanistan, Bulgaristan, Suriye ve Gürcistan ile ayrıca deniz sınırımız da vardır.</p>
+  <!-- KONTROL: Komşu listesi, başkentler, yön grupları ve Azerbaycan/Nahçıvan anlatımı ders kitabı ve atlasla uyumlu mu? Programda: "başkentleri, bağımsızlık sembolleri ve ülkemize göre konumları". Bayrak ve millî marş ayrıntısı yazılmadı. -->
+  <div class="dene" id="denemeKomsu">
+    <h3>Dokun ve dene: Başkent eşleştir</h3>
+    <div id="komsuKap"></div>
+    <p id="komsuOzet" aria-live="polite" class="not"></p>
+  </div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Deniz komşusu olan her ülkeyle kara sınırımız da vardır." Hayır. Örneğin kara sınırımız olan komşular 8 tanedir; deniz komşuları farklı olabilir.</div>
+  <div class="yokla" data-yokla="h7"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h7" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H8 ============ -->
+<section class="halka" id="h8" aria-labelledby="h8b">
+  <h2 id="h8b"><span class="no">H8</span>Güvenilir kaynaktan bilgi bulma</h2>
+  <p>Bilgi toplarken önce <strong>kaynak</strong> seçeriz. Ders kitabı, atlas, ansiklopedi ve resmî kurumların siteleri güvenilirdir.</p>
+  <p>Bulduğumuz bilgiyi <strong>başka bir güvenilir kaynakla karşılaştırıp doğrularız</strong>. Sonra bilgiyi bir <strong>tabloya kaydederiz</strong>.</p>
+  <!-- KONTROL: Program (SB.5.2.4): kaynakları belirleme, bilgi bulma, doğrulama, kaydetme. -->
+  <div class="dene" id="denemeKaynak">
+    <h3>Dokun ve dene: Güvenilir mi?</h3>
+    <div id="kaynakKap"></div>
+    <p id="kaynakOzet" aria-live="polite" class="not"></p>
+  </div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "İnternette gördüğüm her bilgi doğrudur." Hayır. Her bilgiyi güvenilir kaynakla karşılaştır.</div>
+  <div class="yokla" data-yokla="h8"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h8" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>

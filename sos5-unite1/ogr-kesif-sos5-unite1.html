@@ -494,7 +494,7 @@ function siniflandir(kapId,ozetId,ogeler,kats){
     var g=document.createElement('span');g.setAttribute('role','group');g.setAttribute('aria-label',o.t+' için bir seçenek seç');g.className='etk-satir';
     var msg=document.createElement('p');msg.className='geri';msg.setAttribute('aria-live','polite');
     var bitti=false;
-    kats.forEach(function(kt,ki){
+    (o.kats||kats).forEach(function(kt,ki){
       var b=document.createElement('button');b.type='button';b.className='btn';b.textContent=kt;
       b.addEventListener('click',function(){
         if(bitti)return;
