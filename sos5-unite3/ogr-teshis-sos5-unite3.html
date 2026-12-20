@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ortak Mirasımız · Kırık Halka Testi (5. sınıf Sosyal Bilgiler, 3. öğrenme alanı)</title>
+<!--
+  Dersime Derman · 5. sınıf Sosyal Bilgiler · 3. öğrenme alanı · Test + Kırık Halka teşhisi (TYMM programı)
+  Tek dosya, internetsiz, öğrenci adı yok. Sonuç yalnız localStorage'da ("dd-sos5u3-" önekli anahtarlar).
+  Halka kimlikleri sos5-unite3/README.md ile aynıdır; DEĞİŞTİRMEYİN.
+
+  KONTROL listesi (öğretmen/ekip doğrulasın):
+  - Program: TYMM Sosyal Bilgiler 5. sınıf, 3. Öğrenme Alanı "Ortak Mirasımız" (SB.5.3.1–5.3.3), 18 ders saati. Kaynak: tymm.meb.gov.tr/assets/pdf/sosyal-bilgiler-dersi_20260902_111029_619.pdf (s.49–52).
+  - Tarih aralığı yaklaşık verildi: yalnız Göbeklitepe için "yaklaşık 12 bin yıl önce". Ders kitabındaki yıllarla uyumlu mu? Çatalhöyük, Çayönü ve Hacılar için yıl yazılmadı.
+  - İlk yerleşimler: Çayönü (Diyarbakır), Çatalhöyük (Konya), Hacılar (Burdur), Göbeklitepe (Şanlıurfa) il bilgileri doğru mu? Çatalhöyük evlerinin kerpiçten olması ve ilk yerleşimlerdeki beslenme/barınma anlatımı kitapla uyumlu mu?
+  - Medeniyet katkıları: Sümer (çivi yazısı), Babil (Hammurabi Kanunları), Hitit (çivi yazısı kullanımı, kanunlar), Lidya (parayı kullanma), İyonlar (bilim ve felsefe). Asur'un katkısı sayfalarda yalnızca "Anadolu'da ticaret yapması" ile geçti; kitapta hangi katkılar öne çıkarılıyor?
+  - Program Mezopotamya ve Anadolu medeniyetlerini "Sümer, Babil, Asur, Hitit, Lidya ve İyonlar" diye sayar; Frigler ve Urartular zenginleştirme önerisidir, sayfalara alınmadı.
+  - Somut olmayan miras örneği (Karagöz) ve UNESCO Dünya Mirası örnekleri (Göbeklitepe, Çatalhöyük) ders kitabıyla uyumlu mu?
+  - Tarih şeridi ve MÖ/MS: sorularda "MÖ'de sayı büyüdükçe eski" kuralı kullanıldı; kitabın anlatımıyla aynı mı?
+-->
+<style>
+:root{
+  --zemin:#f7f5ef; --yuzey:#ffffff; --metin:#1f2430; --soluk:#5b6270;
+  --ana:#2457c5; --ana-acik:#e6edfb; --dogru:#1f7a4d; --yanlis:#b3261e; --uyari:#a15c00;
+  --yaricap:14px; --golge:0 1px 3px rgba(0,0,0,.08);
+  --cizgi:#d9d6cc; --ana-uzeri:#ffffff;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --zemin:#14161c; --yuzey:#1e222b; --metin:#e8eaf0; --soluk:#a8aebc;
+    --ana:#8fb0ff; --ana-acik:#23304f; --dogru:#5fd29a; --yanlis:#ff8f86; --uyari:#f0b35a;
+    --golge:none; --cizgi:#363b48; --ana-uzeri:#0f1320;
+  }
+}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;background:var(--zemin);color:var(--metin);font-size:1.0625rem;line-height:1.55}
+.sar{max-width:46rem;margin:0 auto;padding:1rem 1rem 3rem}
+h1{font-size:1.6rem;line-height:1.25;margin:.4rem 0 .6rem}
+h2{font-size:1.3rem;line-height:1.3;margin:.2rem 0 .6rem}
+h3{font-size:1.1rem;margin:0 0 .3rem}
+p{margin:.4rem 0 .8rem}
+:focus-visible{outline:3px solid var(--ana);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+a{color:var(--ana)}
+.kart{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:var(--yaricap);box-shadow:var(--golge);padding:1rem 1.1rem;margin:0 0 1rem}
+.soluk{color:var(--soluk)}
+.kucuk{font-size:1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;min-width:44px;padding:.55rem 1.1rem;border-radius:var(--yaricap);border:2px solid var(--ana);background:var(--yuzey);color:var(--ana);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.dolu{background:var(--ana);color:var(--ana-uzeri)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn:hover:not([disabled]){filter:brightness(.96)}
+.sira{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0}
+.etiket{display:inline-block;font-size:1rem;font-weight:600;padding:.1rem .6rem;border-radius:999px;border:1.5px solid currentColor}
+.dogru{color:var(--dogru)} .yanlis{color:var(--yanlis)} .uyari{color:var(--uyari)}
+.onay{display:flex;align-items:center;gap:.6rem;min-height:44px}
+.onay input{width:1.4rem;height:1.4rem;accent-color:var(--ana)}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0;font-weight:600}
+.secenek{display:flex;align-items:flex-start;gap:.7rem;min-height:44px;padding:.65rem .8rem;margin:.5rem 0;border:2px solid var(--cizgi);border-radius:var(--yaricap);background:var(--yuzey);cursor:pointer}
+.secenek:hover{border-color:var(--ana)}
+.secenek input{margin-top:.3rem;width:1.3rem;height:1.3rem;accent-color:var(--ana);flex:none}
+.secenek.secili{border-color:var(--ana);background:var(--ana-acik)}
+.secenek b{flex:none;min-width:1.4rem}
+.ifade{margin:.4rem 0 .8rem;padding-left:0;list-style:none}
+.ifade li{margin:.25rem 0}
+.tablo{border-collapse:collapse;margin:.6rem 0;width:100%;font-size:1rem}
+.tablo th,.tablo td{border:1px solid var(--cizgi);padding:.4rem .6rem;text-align:left}
+.tablo th{background:var(--ana-acik)}
+.sekil{display:block;width:100%;max-width:30rem;height:auto;margin:.6rem auto;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:var(--yaricap)}
+.sv-m{fill:var(--metin);font:14px system-ui,sans-serif}
+.sv-ms{fill:var(--soluk);font:12.5px system-ui,sans-serif}
+.sv-c{stroke:var(--metin);fill:none;stroke-width:1.5}
+.sv-g{stroke:var(--cizgi);fill:none;stroke-width:1}
+.sv-yor{stroke:var(--soluk);fill:none;stroke-width:1.5;stroke-dasharray:5 4}
+.sv-gunes{fill:#f2b01e;stroke:#a96d00;stroke-width:1.5}
+.sv-dunya{fill:#4a90d9;stroke:#1d4f86;stroke-width:1.5}
+.sv-gece{fill:#0b1b33;fill-opacity:.55}
+.sv-eksen{stroke:var(--metin);stroke-width:2.2;stroke-linecap:round}
+.sv-kuzey{fill:#d63a2f}
+.sv-ok{stroke:var(--ana);fill:none;stroke-width:2.5}
+.sv-isin{fill:#f2b01e;fill-opacity:.35;stroke:none}
+.sv-isinc{stroke:#c98500;stroke-width:2}
+.sv-yuz{stroke:var(--metin);stroke-width:3}
+.sv-yuzv{stroke:var(--yanlis);stroke-width:6;stroke-linecap:butt}
+.sv-deniz{fill:#4a90d9;fill-opacity:.55}
+.sv-kara{fill:#c9a66b;fill-opacity:.7}
+.sv-bar{fill:var(--ana);fill-opacity:.55}
+.sv-cizgi2{stroke:var(--yanlis);stroke-width:2.5;fill:none}
+.sv-nokta{fill:var(--yanlis)}
+.sv-pt{fill:var(--ana-acik);stroke:var(--ana);stroke-width:2}
+.ipucu{border-left:5px solid var(--uyari);background:var(--ana-acik);padding:.6rem .8rem;border-radius:0 var(--yaricap) var(--yaricap) 0;margin:.6rem 0}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+progress{width:100%;height:.9rem;accent-color:var(--ana)}
+.halka-satir{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem 0;border-top:1px solid var(--cizgi)}
+.halka-satir:first-child{border-top:0}
+.halka-satir .ad{flex:1}
+.kod{font:700 1.6rem/1.2 ui-monospace,Consolas,monospace;letter-spacing:.08em;padding:.5rem .8rem;border:2px dashed var(--ana);border-radius:var(--yaricap);display:inline-block;background:var(--ana-acik);user-select:all}
+.kirik{border:2px solid var(--uyari)}
+.dogru-kutu{border-left:5px solid var(--dogru);padding-left:.7rem}
+.yanlis-kutu{border-left:5px solid var(--yanlis);padding-left:.7rem}
+.ust{display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap}
+@media (max-width:30rem){ h1{font-size:1.4rem} .btn{width:100%} .sira .btn{flex:1 1 100%} }
+@media (prefers-reduced-motion: no-preference){ .secenek,.btn{transition:background-color .15s,border-color .15s} }
+@media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+</style>
+</head>
+<body>
+<main class="sar" id="uygulama" aria-live="off">
+  <noscript><p class="kart">Bu sayfanın çalışması için tarayıcıda JavaScript açık olmalı.</p></noscript>
+</main>
+<div id="duyuru" class="sr" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   Dersime Derman · 5. sınıf Sosyal Bilgiler · Kırık Halka teşhisi (ortak şablon; alan verisi ayrı üretilir)
+   Bölümler: 1) Halka tanımları  2) Soru bankası  3) Şekiller  4) Teşhis motoru
+             5) Öğretmen kodu (kodUret / kodCoz)  6) Arayüz
+   Bölüm 1–5 tarayıcıdan bağımsızdır (DOM kullanmaz); testler Node'da çalıştırır.
+   ===================================================================== */
+(function (global) {
+"use strict";
+
+/* ---------- 1) HALKALAR ---------- */
+var UNITE={no:3,ad:"Ortak Mirasımız",kod:"S53",anahtar:"dd-sos5u3-",kesif:"ogr-kesif-sos5-unite3.html"};
+var HALKA_ID = ["h1","h2","h3","h4","h5","h6","h7","h8"];
+/* zincirler: A h1→h2→h3 (zaman, arkeoloji, ilk yerleşimler); B h4→h5→h6 (medeniyetler); C h7→h8 (ortak miras) */
+var HALKALAR = {
+  h1:{ad:"Zaman kavramları: MÖ, MS, Milat, yüzyıl", zincir:"A", derinlik:1, onkosul:null,
+      yanilgi:"MÖ yıllarında sayı büyüdükçe olayın daha yeni olduğunu sanmak; oysa MÖ’de sayı büyüdükçe geçmişe gidilir."},
+  h2:{ad:"Arkeoloji, höyük ve Göbeklitepe", zincir:"A", derinlik:2, onkosul:"h1",
+      yanilgi:"Arkeolojiyi ‘hazine avı’ sanmak; oysa geçmişi kazı ve buluntularla incelemektir."},
+  h3:{ad:"Anadolu’nun ilk yerleşimlerinde sosyal hayat", zincir:"A", derinlik:3, onkosul:"h2",
+      yanilgi:"Avcı-toplayıcı yaşamı ile yerleşik hayatı karıştırmak; ilk yerleşimlerin yaşamını günümüze benzetmek."},
+  h4:{ad:"Medeniyet ve Mezopotamya–Anadolu medeniyetleri", zincir:"B", derinlik:1, onkosul:null,
+      yanilgi:"Sümer, Babil, Asur ile Hitit, Lidya, İyonları aynı bölgeye koymak."},
+  h5:{ad:"Medeniyetlerin ortak mirasa katkıları", zincir:"B", derinlik:2, onkosul:"h4",
+      yanilgi:"Hangi medeniyetin hangi katkıyı yaptığını (yazı, hukuk, para, bilim) karıştırmak."},
+  h6:{ad:"Benzerlik, farklılık ve birbirinden etkilenme", zincir:"B", derinlik:3, onkosul:"h5",
+      yanilgi:"Medeniyetlerin birbirinden bağımsız ve hiç etkilenmeden geliştiğini sanmak."},
+  h7:{ad:"Ortak miras ögeleri: somut ve somut olmayan miras, UNESCO", zincir:"C", derinlik:1, onkosul:null,
+      yanilgi:"Somut ile somut olmayan mirası karıştırmak; ortak mirası yalnız eski binalar sanmak."},
+  h8:{ad:"Ortak mirasın önemi, korunması ve paylaşılması", zincir:"C", derinlik:2, onkosul:"h7",
+      yanilgi:"Ortak mirası korumanın bir devlet işi olduğunu, bireyin yapacağı bir şey olmadığını sanmak."}
+};
+var MIN_SORU = {h3:2,h5:2,h6:2,h8:2};
+var GIRIS_SIRASI = ["h3","h6","h8","h2","h5","h7","h1","h4"];
+
+/* Q(id, halka, zorluk, soru kökü, DOĞRU şık, [[yanlış şık, yanılgı etiketi, açıklama] ×3], açıklama, ipucu)
+   Doğru şık A olarak yazılır; balance.js şıkları A–D arasında dengeler. */
+function Q(id,h,z,kok,d,y,ac,ip){
+  var L=["B","C","D"], sec={A:d}, not={};
+  y.forEach(function(w,i){ sec[L[i]]=w[0]; not[L[i]]=[w[1],w[2]]; });
+  return {id:id,h:h,z:z,kok:kok,sec:sec,dogru:"A",not:not,ac:ac,ip:ip};
+}
+
+var SORULAR = [
+{"id":"h1-1","h":"h1","z":1,"kok":"MÖ kısaltması ne demektir?","sec":{"A":"Milattan Önce","B":"Medeniyetler Önce","C":"Mezopotamya Öncesi","D":"Milattan Sonra"},"dogru":"A","not":{"B":["zaman-karisma","MÖ, medeniyetlerle değil, takvimle ilgilidir: Milattan Önce."],"C":["zaman-karisma","MÖ bir bölgeyi değil, bir zamanı gösterir: Milattan Önce."],"D":["zaman-karisma","Milattan sonrası MS ile gösterilir. MÖ, Milattan Önce demektir."]},"ac":"MÖ, Milattan Önce; MS ise Milattan Sonra demektir. Milat, tarih hesabında başlangıç olarak kabul edilen noktadır.","ip":"Kısaltmanın ilk harfi ‘Milat’ı, ikinci harfi ‘Önce’yi anlatır."},
+{"id":"h1-2","h":"h1","z":2,"kok":"Bir yüzyıl kaç yıldır?","sec":{"A":"50 yıl","B":"10 yıl","C":"100 yıl","D":"1000 yıl"},"dogru":"C","not":{"A":["zaman-sure","50 yıl yarım yüzyıldır; bir yüzyıl 100 yıldır."],"B":["zaman-sure","10 yıla on yıl (on yıllık) denir; yüzyıl yüz yıldır."],"D":["zaman-sure","1000 yıla bin yıl denir; yüzyıl 100 yıldır."]},"ac":"Bir yüzyıl 100 yıldır. 1000 yıla ise bin yıl denir.","ip":"‘Yüz’ kelimesi yüzyılın içinde saklı."},
+{"id":"h1-3","h":"h1","z":2,"kok":"Hangi olay daha eskidir?","sec":{"A":"MÖ 2000’de yaşanan bir olay","B":"MÖ 3000’de yaşanan bir olay","C":"MS 1000’de yaşanan bir olay","D":"İkisi de aynı zamandadır"},"dogru":"B","not":{"A":["zaman-sira","MÖ’de sayı büyüdükçe geçmişe gidilir. MÖ 3000, MÖ 2000’den daha eskidir."],"C":["zaman-sira","MS yıllar Milat’tan sonradır; MÖ 3000 çok daha eskidir."],"D":["zaman-sira","Aralarında yaklaşık 1000 yıl vardır; aynı zamanda değildir."]},"ac":"MÖ yıllarında sayı büyüdükçe olay daha eskidir. MÖ 3000, MÖ 2000’den eskidir.","ip":"Milat’tan geriye doğru say: MÖ 1, MÖ 2, ... Sayı büyüdükçe nereye gidiyorsun?"},
+{"id":"h1-4","h":"h1","z":3,"kok":"Aşağıdaki yılları en eskiden en yeniye doğru sıralarsak hangi sıra doğru olur? (MÖ 3000, MÖ 1000, MS 500, MS 1500)","sec":{"A":"MS 1500, MS 500, MÖ 1000, MÖ 3000","B":"MS 500, MS 1500, MÖ 1000, MÖ 3000","C":"MÖ 1000, MÖ 3000, MS 500, MS 1500","D":"MÖ 3000, MÖ 1000, MS 500, MS 1500"},"dogru":"D","not":{"A":["zaman-sira","Bu sıra en yeniden en eskiye doğrudur; soru en eskiden en yeniyi istiyor."],"B":["zaman-sira","MS yıllar Milat’tan sonradır; MÖ yıllar daha eskidir ve önce gelir."],"C":["zaman-sira","MÖ 3000, MÖ 1000’den daha eskidir; MÖ’de sayı büyüdükçe daha eski olur."]},"ac":"Tarih şeridinde önce MÖ yıllar (büyük sayıdan küçüğe), sonra MS yıllar (küçük sayıdan büyüğe) gelir.","ip":"Önce Milat’tan önceye, sonra sonrasına bak."},
+{"id":"h2-1","h":"h2","z":1,"kok":"Arkeoloji nedir?","sec":{"A":"Hayvanları inceleyen bilimdir.","B":"Yıldızları inceleyen bilimdir.","C":"Hava durumunu tahmin eden bilimdir.","D":"Geçmişteki insanların yaşamını kazı ve buluntular yoluyla inceleyen bilimdir."},"dogru":"D","not":{"A":["arkeoloji-karisma","Hayvanları inceleyen bilime zooloji denir. Arkeoloji, geçmiş insan yaşamını inceler."],"B":["arkeoloji-karisma","Yıldızları inceleyen bilime astronomi denir."],"C":["arkeoloji-karisma","Hava durumunu inceleyen bilime meteoroloji denir."]},"ac":"Arkeoloji, kazılarda bulunan eserler ve kalıntılarla geçmişte yaşamış insanları inceleyen bilimdir.","ip":"Kazı ve toprağın altındaki buluntular geçmişi anlatır."},
+{"id":"h2-2","h":"h2","z":2,"kok":"Höyük nedir?","sec":{"A":"Doğada kendiliğinden oluşan büyük bir dağdır.","B":"Aynı yerde yüzyıllar boyunca kurulan yerleşimlerin üst üste birikmesiyle oluşan tepedir.","C":"Yalnızca bir mezar yeridir.","D":"Sadece taştan yapılmış bir kaledir."},"dogru":"B","not":{"A":["hoyuk-karisma","Höyük, insanların yerleşimlerinin birikmesiyle oluşur; doğal bir dağ değildir."],"C":["hoyuk-karisma","Höyükler insanların yaşadığı yerlerdir; mezar yeri değildir."],"D":["hoyuk-karisma","Höyük bir kale değildir; yerleşim katmanlarının oluşturduğu tepedir."]},"ac":"Höyük, aynı yerde birbiri üzerine kurulan yerleşimlerin kalıntılarının birikmesiyle oluşan yapay tepedir.","ip":"‘Üst üste’ kelimesi önemli. Evler yıkılınca üzerlerine yenileri yapılmış."},
+{"id":"h2-3","h":"h2","z":2,"kok":"Göbeklitepe için hangisi doğrudur?","sec":{"A":"Şanlıurfa’dadır; inanç merkezi olarak büyük önem taşıyan çok eski bir yerdir.","B":"Konya’dadır; evlerden oluşan bir yerleşimdir.","C":"Roma döneminde yapılmış bir limandır.","D":"Sadece bir çiftlik evidir."},"dogru":"A","not":{"B":["gobekli-karisma","Evlerden oluşan, Konya’daki yer Çatalhöyük’tür. Göbeklitepe Şanlıurfa’dadır."],"C":["gobekli-karisma","Göbeklitepe Roma’dan çok daha eskidir (yaklaşık 12 bin yıl) ve bir liman değildir."],"D":["gobekli-karisma","Göbeklitepe büyük taş sütunları olan, inanç merkezi olarak görülen bir yerdir."]},"ac":"Göbeklitepe, Şanlıurfa’dadır ve çok eski bir inanç merkezi olarak büyük önem taşır.","ip":"Büyük T biçimli taş sütunlar hangi yerde bulunur?"},
+{"id":"h2-4","h":"h2","z":3,"kok":"Arkeologlar kazı yaparken toprak katmanlarını neden dikkatle inceler?","sec":{"A":"Bütün katmanların aynı yaşta olduğunu göstermek için","B":"Hazine bulmak için","C":"Alttaki katmanlar daha eski, üsttekiler daha yeni dönemleri gösterdiği için","D":"Toprağı düzleştirmek için"},"dogru":"C","not":{"A":["arkeoloji-hazine","Katmanlar farklı zamanlardan kalır; alttakiler daha eskidir."],"B":["arkeoloji-hazine","Arkeoloji hazine avı değildir. Katmanlar geçmişin sırasını ve yaşamı anlamaya yardım eder."],"D":["arkeoloji-hazine","Amaç toprağı düzleştirmek değil, katmanlardan geçmişi okumaktır."]},"ac":"Katmanların sırası, hangi buluntunun hangi dönemden olduğunu gösterir; alttakiler daha eskidir.","ip":"Evler üst üste yapıldıysa en alttaki kimin?"},
+{"id":"h3-1","h":"h3","z":1,"kok":"Avcı-toplayıcı topluluklar nasıl beslenirdi?","sec":{"A":"Tarla ekip hasat yaparak","B":"Hayvan avlayarak ve doğadan bitki toplayarak","C":"Fabrikada yemek üreterek","D":"Marketten alışveriş yaparak"},"dogru":"B","not":{"A":["beslenme-karisma","Tarım yapmak yerleşik hayata geçen topluluklara özgüdür. Avcı-toplayıcılar avlanır ve toplar."],"C":["beslenme-karisma","Fabrikalar çok sonra kuruldu. Avcı-toplayıcılar doğadan besin sağlardı."],"D":["beslenme-karisma","O dönemde market yoktu. Besinleri doğadan bulurlardı."]},"ac":"Avcı-toplayıcılar hayvan avlar, yenilebilir bitkileri toplar; besin için sık sık yer değiştirirlerdi.","ip":"Avcı hayvan avlar, toplayıcı da ne yapar?"},
+{"id":"h3-2","h":"h3","z":2,"kok":"Çayönü, Çatalhöyük ve Hacılar için hangisi doğrudur?","sec":{"A":"Anadolu’daki ilk yerleşim yerlerindendir.","B":"Sadece gemi yapılan limanlardır.","C":"Mezopotamya’da kurulan medeniyetlerdir.","D":"Birer modern şehirdir."},"dogru":"A","not":{"B":["yerlesim-karisma","Bu yerler limanlar değildir; insanların yerleşik yaşamının izlerini taşıyan eski yerleşimlerdir."],"C":["yerlesim-karisma","Bunlar Anadolu’daki ilk yerleşim yerleridir; Mezopotamya medeniyetleri başka konudur."],"D":["yerlesim-karisma","Bunlar çok eski yerleşimlerdir; modern şehir değildir."]},"ac":"Çayönü, Çatalhöyük ve Hacılar, Anadolu’daki ilk yerleşim yerleri arasında yer alır.","ip":"Bu üç yer bize ilk yerleşik hayatın izlerini gösterir."},
+{"id":"h3-3","h":"h3","z":2,"kok":"İnsanların yerleşik hayata geçmesindeki en önemli gelişme hangisidir?","sec":{"A":"Arabaların icat edilmesi","B":"Telefonun bulunması","C":"Tarımın başlaması ve bazı hayvanların evcilleştirilmesi","D":"Paranın kullanılmaya başlanması"},"dogru":"C","not":{"A":["yerlesik-neden","Arabalar çok sonra gelişti; yerleşik hayatın nedeni tarım ve hayvancılıktır."],"B":["yerlesik-neden","Telefon çok yenidir; yerleşik hayatla ilgisi yoktur."],"D":["yerlesik-neden","Para yerleşik hayattan çok sonradır. Yerleşik hayat tarım ve hayvancılıkla başladı."]},"ac":"Tarım yapmak ve hayvanları evcilleştirmek, insanların bir yerde sürekli yaşamasını (yerleşik hayatı) mümkün kıldı.","ip":"Bir yerde kalıp ekim yapmak için ne gerekir?"},
+{"id":"h3-4","h":"h3","z":3,"kok":"Çatalhöyük’te yaşayan insanlar evlerini kerpiçten yapmıştır. Günümüz evleriyle karşılaştırıldığında hangisi ortak bir yöndür?","sec":{"A":"İkisi de aynı malzemeyle yapılır.","B":"İkisinde de market vardır.","C":"İkisinde de elektrik vardır.","D":"İkisi de insanın barınma ihtiyacını karşılar."},"dogru":"D","not":{"A":["karsilastirma-yanlis","Günümüzde beton, tuğla gibi farklı malzemeler de kullanılır; malzemeler aynı değildir."],"B":["karsilastirma-yanlis","O dönemde market yoktu; ortak yön barınma ihtiyacıdır."],"C":["karsilastirma-yanlis","O dönemde elektrik yoktu; bu fark yönüdür."]},"ac":"İlk yerleşimlerdeki evler de günümüz evleri de barınma ihtiyacını karşılar. Malzeme ve imkânlar ise farklıdır.","ip":"Soru ‘ortak yön’ soruyor. İhtiyaç aynı mı, imkân aynı mı?"},
+{"id":"h4-1","h":"h4","z":1,"kok":"Medeniyet ne demektir?","sec":{"A":"Bir toplumun yazı, hukuk, bilim, sanat ve ticaret gibi alanlarda geliştirdiği düzenli yaşam bütünüdür.","B":"Tek bir kişinin yaptığı bir icattır.","C":"Yalnızca büyük binaların tamamıdır.","D":"Sadece savaşlardır."},"dogru":"A","not":{"B":["medeniyet-dar","Medeniyet bir toplumun birçok alandaki birikimidir; tek bir icat değildir."],"C":["medeniyet-dar","Medeniyet yalnız bina değildir; yazı, hukuk, bilim, sanat ve ticareti de kapsar."],"D":["medeniyet-dar","Medeniyet savaşlarla değil, yaşam biçimi ve birikimle ilgilidir."]},"ac":"Medeniyet, bir toplumun bilim, hukuk, sanat, ekonomi, yazı gibi alanlarda geliştirdiği birikimlerin bütünüdür.","ip":"Sadece bir şey değil, birçok alanda birikim."},
+{"id":"h4-2","h":"h4","z":2,"kok":"Aşağıdakilerden hangisi Mezopotamya medeniyetlerinden biridir?","sec":{"A":"Hititler","B":"Sümerler","C":"Lidyalılar","D":"İyonlar"},"dogru":"B","not":{"A":["bolge-karisma","Hititler Anadolu’da kurulmuştur."],"C":["bolge-karisma","Lidyalılar Anadolu’da, Ege Bölgesi’nde kurulmuştur."],"D":["bolge-karisma","İyonlar Anadolu’nun Ege kıyılarında yaşamıştır."]},"ac":"Sümerler, Babiller ve Asurlular Mezopotamya medeniyetleridir.","ip":"Sümer, Babil, Asur: üçü de aynı bölgede."},
+{"id":"h4-3","h":"h4","z":2,"kok":"Aşağıdakilerden hangisi Anadolu medeniyetlerinden biridir?","sec":{"A":"Sümerler","B":"Asurlular","C":"Babiller","D":"Lidyalılar"},"dogru":"D","not":{"A":["bolge-karisma","Sümerler Mezopotamya’da kurulmuştur."],"B":["bolge-karisma","Asurlular Mezopotamya’da kurulmuştur; Anadolu’ya yalnız ticaret için gelmişlerdir."],"C":["bolge-karisma","Babiller Mezopotamya’da kurulmuştur."]},"ac":"Hititler, Lidyalılar ve İyonlar Anadolu medeniyetleridir.","ip":"Hitit, Lidya, İyon: üçü de Anadolu’da."},
+{"id":"h4-4","h":"h4","z":3,"kok":"Mezopotamya ve Anadolu neden “medeniyetlerin beşiği” olarak anılır?","sec":{"A":"Burada hiç medeniyet kurulmadığı için","B":"Yalnız tek bir medeniyetin yaşadığı için","C":"Birçok medeniyetin burada kurulup birbirinden etkilenerek gelişmesi ve yayılması nedeniyle","D":"Çok soğuk bir bölge olduğu için"},"dogru":"C","not":{"A":["medeniyet-beşik","Tam tersi; burada birçok medeniyet kurulmuştur."],"B":["medeniyet-beşik","Burada birden çok medeniyet yaşamıştır."],"D":["medeniyet-beşik","Bölgenin iklimi bunun nedeni değildir; medeniyetlerin kurulması ve yayılması nedenidir."]},"ac":"Mezopotamya ve Anadolu’da birçok medeniyet kurulmuş; birbirinden etkilenerek gelişmiş ve yayılmıştır.","ip":"Beşik: bir şeyin ilk büyüdüğü yer."},
+{"id":"h5-1","h":"h5","z":1,"kok":"Çivi yazısını geliştiren medeniyet aşağıdakilerden hangisidir?","sec":{"A":"İyonlar","B":"Sümerler","C":"Lidyalılar","D":"Hititler"},"dogru":"B","not":{"A":["katki-karisma","İyonlar bilim ve felsefedeki çalışmalarıyla bilinir; çivi yazısını Sümerler geliştirmiştir."],"C":["katki-karisma","Lidyalılar parayı kullanmasıyla bilinir; çivi yazısını geliştiren Sümerlerdir."],"D":["katki-karisma","Hititler çivi yazısını kullanmıştır ama bu yazıyı geliştiren Sümerlerdir."]},"ac":"Sümerler çivi yazısını geliştirmiştir. Yazı, bilgilerin kaydedilmesini ve sonraki nesillere aktarılmasını sağlar.","ip":"Çivi yazısı Mezopotamya’da ortaya çıktı."},
+{"id":"h5-2","h":"h5","z":2,"kok":"Ticareti kolaylaştırmak için parayı kullanan Anadolu medeniyeti hangisidir?","sec":{"A":"Sümerler","B":"Asurlular","C":"Babiller","D":"Lidyalılar"},"dogru":"D","not":{"A":["katki-karisma","Sümerler Mezopotamya’dadır ve yazıyı geliştirmesiyle bilinir. Parayı kullanan Anadolu medeniyeti Lidyalılardır."],"B":["katki-karisma","Asurlular ticaret yapmıştır ama parayı kullanması ile bilinen Anadolu medeniyeti Lidyalılardır."],"C":["katki-karisma","Babiller Hammurabi Kanunları ile bilinir. Parayı kullanan Anadolu medeniyeti Lidyalılardır."]},"ac":"Lidyalılar parayı kullanarak ticareti kolaylaştırmış ve ekonomiye katkı yapmıştır.","ip":"Ticarette takas yerine ne kullanıldı?"},
+{"id":"h5-3","h":"h5","z":2,"kok":"Hammurabi Kanunları hangi medeniyete aittir?","sec":{"A":"Babiller","B":"Hititler","C":"İyonlar","D":"Lidyalılar"},"dogru":"A","not":{"B":["katki-karisma","Hititlerin de kanunları vardır ama Hammurabi Kanunları Babillere aittir."],"C":["katki-karisma","İyonlar bilim ve felsefeye katkısıyla bilinir. Hammurabi Kanunları Babillere aittir."],"D":["katki-karisma","Lidyalılar parayı kullanmasıyla bilinir. Hammurabi Kanunları Babillere aittir."]},"ac":"Hammurabi Kanunları Babillere aittir ve yazılı hukuka önemli bir örnektir.","ip":"Kanunun adı bir kral adı: Hammurabi, Babil Kralı."},
+{"id":"h5-4","h":"h5","z":3,"kok":"Lidyalıların parayı kullanması, ortak mirasa katkı başlıklarından hangisine girer?","sec":{"A":"Hukuk","B":"Kültür","C":"Ekonomi","D":"Bilim"},"dogru":"C","not":{"A":["katki-baslik","Hukuk kanunlarla ilgilidir. Para ticaretle ilgilidir; ekonomiye girer."],"B":["katki-baslik","Kültür dil, sanat, gelenek gibi alanlardır. Para ticaretle ilgili olduğu için ekonomiye girer."],"D":["katki-baslik","Bilim doğayı anlamaya yönelik çalışmadır. Para, ticareti kolaylaştırdığı için ekonomiye girer."]},"ac":"Para ticareti kolaylaştırdığı için ekonomi başlığına girer. Kanunlar hukuk, yazı kültür ve bilim başlıklarında değerlendirilir.","ip":"Para ne işe yarar? Alışveriş ve ticaret hangi başlıkta?"},
+{"id":"h6-1","h":"h6","z":1,"kok":"Mezopotamya ve Anadolu medeniyetlerinin ortak yönü hangisidir?","sec":{"A":"Hiçbiri yazı kullanmamıştır.","B":"Hepsi bilim, kültür, ekonomi ve hukuk gibi alanlarda ortak mirasa katkı yapmıştır.","C":"Hepsi aynı şehirde yaşamıştır.","D":"Hiçbiri başka medeniyetlerden etkilenmemiştir."},"dogru":"B","not":{"A":["benzerlik-yanlis","Birçoğu yazı kullanmıştır; örneğin Sümerler ve Hititler çivi yazısı kullanmıştır."],"C":["benzerlik-yanlis","Bu medeniyetler farklı yerlerde ve farklı zamanlarda yaşamıştır."],"D":["benzerlik-yanlis","Medeniyetler birbirinden etkilenmiştir."]},"ac":"Mezopotamya ve Anadolu medeniyetlerinin hepsi bilim, kültür, ekonomi ve hukuk alanlarında ortak mirasa katkı yapmıştır.","ip":"Hepsinin insanlığa bıraktığı bir miras var."},
+{"id":"h6-2","h":"h6","z":2,"kok":"Medeniyetlerin birbirinden etkilenmesinin sonucu hangisidir?","sec":{"A":"Bilgi ve buluşlar yayılır, medeniyetler daha da gelişir.","B":"Hiçbir değişiklik olmaz.","C":"Bütün bilgiler yok olur.","D":"Medeniyetler birbirinden tamamen kopar."},"dogru":"A","not":{"B":["etkilenme-yanlis","Etkileşim değişim ve gelişim getirir."],"C":["etkilenme-yanlis","Etkileşim bilginin yok olmasına değil, yayılmasına neden olur."],"D":["etkilenme-yanlis","Etkilenme, medeniyetleri birbirine yaklaştırır."]},"ac":"Medeniyetler birbirinden etkilendikçe bilgi, yazı ve teknik yayılır; hepsi gelişir.","ip":"Birbirinden öğrenen iki komşuyu düşün."},
+{"id":"h6-3","h":"h6","z":2,"kok":"Sümerler ve Hititler arasında benzer olan hangisidir?","sec":{"A":"İkisi de parayı ilk kullananlardır.","B":"İkisi de Ege kıyısında kurulmuştur.","C":"İkisi de çivi yazısı kullanmıştır.","D":"İkisi de hiç tekerlek tanımamıştır."},"dogru":"C","not":{"A":["benzerlik-yanlis","Parayı kullanmasıyla bilinen Lidyalılardır."],"B":["benzerlik-yanlis","Sümerler Mezopotamya’da, Hititler Anadolu’nun iç kesimlerindedir."],"D":["benzerlik-yanlis","Bu bilgi doğru değildir; bu iki medeniyet de tekerleği tanıyordu."]},"ac":"Sümerler çivi yazısını geliştirmiş, Hititler de çivi yazısını kullanmıştır. Bu bir benzerliktir.","ip":"Yazı konusunda ikisi de ne kullandı?"},
+{"id":"h6-4","h":"h6","z":3,"kok":"Sümerlerin yazıyı geliştirmesi ile Lidyalıların parayı kullanması için hangisi doğrudur?","sec":{"A":"İkisi de ortak mirasa katkı değildir.","B":"Lidyalılar yazıyı Sümerlerden önce geliştirmiştir.","C":"İkisi de aynı alana ve aynı katkıya aittir.","D":"İkisi de ortak mirasa katkıdır; biri bilgiyi kaydetmeye, öteki ticarete yardım eder."},"dogru":"D","not":{"A":["benzerlik-yanlis","İkisi de insanlığa kalan önemli katkılardır."],"B":["benzerlik-yanlis","Çivi yazısını Sümerler geliştirmiştir; Lidyalılar parayı kullanmasıyla bilinir."],"C":["benzerlik-yanlis","Biri yazı (kültür/iletişim), diğeri para (ekonomi). Aynı katkı değildir."]},"ac":"Yazı bilgiyi kaydetmeyi, para ticareti kolaylaştırmayı sağlar. İkisi farklı ama değerli katkılardır.","ip":"Yazı ne işe yarar? Para ne işe yarar? Aynı iş mi?"},
+{"id":"h7-1","h":"h7","z":1,"kok":"Ortak miras nedir?","sec":{"A":"Yalnız bir ailenin evi","B":"Bugün yeni yapılan alışveriş merkezleri","C":"Sadece para ve altın","D":"Geçmişten bugüne ulaşan ve bütün insanlığın değer verdiği eserler ve gelenekler"},"dogru":"D","not":{"A":["miras-dar","Ortak miras tek bir aileye ait değildir; herkese ve gelecek nesillere aittir."],"B":["miras-dar","Ortak miras geçmişten gelen değerlerdir; yeni yapılar değildir."],"C":["miras-dar","Ortak miras para değil, eserler, yapılar ve gelenekleri kapsar."]},"ac":"Ortak miras, geçmişten bize ulaşan ve gelecek nesillere aktarılması gereken eser ve geleneklerdir.","ip":"Miras bize kalan şeydir. ‘Ortak’ kimlere?"},
+{"id":"h7-2","h":"h7","z":2,"kok":"Aşağıdakilerden hangisi somut kültürel mirasa örnektir?","sec":{"A":"Tarihî bir ören yeri (örneğin Göbeklitepe)","B":"Bir halk türküsü","C":"Bir masal","D":"Bir bayram geleneği"},"dogru":"A","not":{"B":["somut-karisma","Türkü dokunulamayan bir mirastır; somut olmayan kültürel mirasa girer."],"C":["somut-karisma","Masallar anlatılır, dokunulmaz; somut olmayan mirastır."],"D":["somut-karisma","Gelenekler dokunulamaz; somut olmayan mirastır."]},"ac":"Somut kültürel miras dokunulabilen yapı ve eserlerdir (ören yeri, kale, cami, müze eseri gibi).","ip":"Somut: dokunabildiğin, görebildiğin şey."},
+{"id":"h7-3","h":"h7","z":2,"kok":"Aşağıdakilerden hangisi somut olmayan kültürel mirasa örnektir?","sec":{"A":"Bir ören yeri","B":"Bir müzedeki heykel","C":"Karagöz gösterisi","D":"Bir cami binası"},"dogru":"C","not":{"A":["somut-karisma","Ören yeri dokunulabildiği için somut mirastır."],"B":["somut-karisma","Heykel dokunulabilir bir eserdir; somut mirastır."],"D":["somut-karisma","Bina dokunulabilir; somut mirastır."]},"ac":"Gösteriler, törenler, türküler, el sanatı bilgisi gibi dokunulamayan değerler somut olmayan kültürel mirastır.","ip":"Bir gösteri ya da gelenek dokunulabilir mi?"},
+{"id":"h7-4","h":"h7","z":3,"kok":"UNESCO Dünya Mirası Listesi hangi yerleri içerir?","sec":{"A":"Sadece bir ülkenin kendi kullandığı yerleri","B":"Bütün insanlık için önemli kabul edilen kültürel ve doğal alanları","C":"Dünyadaki bütün şehirleri","D":"Dünyadaki en büyük binaları"},"dogru":"B","not":{"A":["unesco-karisma","Liste tek bir ülkeye değil, bütün insanlığa ait değerleri içerir."],"C":["unesco-karisma","Listede yalnız olağanüstü değeri olan yerler vardır; bütün şehirler değil."],"D":["unesco-karisma","Liste yapıların büyüklüğüne değil, önemine göre yapılır."]},"ac":"UNESCO Dünya Mirası Listesi, bütün insanlık için olağanüstü değeri olan kültürel ve doğal alanları içerir.","ip":"UNESCO: Birleşmiş Milletler Eğitim, Bilim ve Kültür Örgütü."},
+{"id":"h8-1","h":"h8","z":1,"kok":"Ortak miras ögelerini neden korumalıyız?","sec":{"A":"Yalnız turistleri sevindirmek için","B":"Gelecekte kimse görmesin diye","C":"Geçmişimizi tanımak ve gelecek nesillere aktarmak için","D":"Hiçbir önemi yok diye"},"dogru":"C","not":{"A":["miras-koruma","Asıl amaç kendi geçmişimizi tanımak ve gelecek nesillere ulaştırmaktır."],"B":["miras-koruma","Koruma, gelecek nesillerin de görebilmesi içindir."],"D":["miras-koruma","Ortak miras çok önemlidir; geçmişimizin kanıtıdır."]},"ac":"Ortak miras geçmişimizi anlatır. Korursak gelecek nesillere ulaşır.","ip":"Bugünkü insanlar korumazsa çocuklarımız görebilir mi?"},
+{"id":"h8-2","h":"h8","z":2,"kok":"Tarihî bir yerde aşağıdaki davranışlardan hangisi doğrudur?","sec":{"A":"Küçük bir parçayı hatıra diye almak","B":"Duvara adımızı yazmak","C":"Eserlerin üzerine tırmanmak","D":"Eserlere dokunmadan izlemek ve yazı yazmamak"},"dogru":"D","not":{"A":["miras-koruma","Parça almak eserin zarar görmesine neden olur."],"B":["miras-koruma","Duvara yazmak esere zarar verir."],"C":["miras-koruma","Tırmanmak eseri bozabilir."]},"ac":"Tarihî yerlerde eserlere zarar vermeden gezeriz; dokunmadan, yazı yazmadan izleriz.","ip":"Eser bizden sonra da durmalı."},
+{"id":"h8-3","h":"h8","z":2,"kok":"Bir öğrenci, ilindeki bir ortak miras ögesini tanıtan bir afiş hazırlayacak. Doğru sıra hangisidir?","sec":{"A":"Afişi hazırlamak yerine hiçbir şey yapmamak","B":"Önce ögeyi incelemek ve önemini düşünmek, sonra afişi hazırlamak","C":"Önce afişi süslemek, sonra inceleme yapmak","D":"Hiç inceleme yapmadan başkasının afişini kopyalamak"},"dogru":"B","not":{"A":["urun-sira","Ürün oluşturmak, öğrendiklerini paylaşmanın bir yoludur."],"C":["urun-sira","İnceleme yapmadan hazırlanan ürün yanlış ya da eksik olabilir. Önce inceleme gerekir."],"D":["urun-sira","Kopyalamak kendi çıkarımını göstermez. Kendi incelemene dayanmalısın."]},"ac":"Önce ögeyi incelersin ve önemini düşünürsün; sonra çıkarımına dayanan ürünü hazırlarsın.","ip":"Konuyu bilmeden anlatmak mümkün mü?"},
+{"id":"h8-4","h":"h8","z":3,"kok":"Hazırladığın afişi okulda sergilemenin asıl amacı nedir?","sec":{"A":"Ortak mirasın önemini başkalarına anlatıp farkındalık oluşturmak","B":"Başkalarına zarar vermek","C":"Yalnız en güzel afişi seçmek","D":"Afişi unutturmak"},"dogru":"A","not":{"B":["miras-paylasim","Paylaşım, iyiliğe ve farkındalığa hizmet eder."],"C":["miras-paylasim","Amaç yarışma değil; ortak mirasın önemini paylaşmak."],"D":["miras-paylasim","Paylaşım ürünün görülmesini ve etkili olmasını sağlar."]},"ac":"Ürünü paylaşmak, ortak mirasın önemini başkalarına duyurur ve onlarda da farkındalık oluşturur.","ip":"Paylaşılan bilgi kimleri etkiler?"}
+];
+
+var ANAHTAR = UNITE.anahtar;
+var MAKS_TESHIS = 15;
+var SERBEST_ADET = 10;
+
+/* ---------- 3) ŞEKİLLER (inline SVG, internetsiz) ---------- */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function f1(n){return Math.round(n*10)/10;}
+function svgSar(vb,aria,ic){return '<svg class="sekil" viewBox="'+vb+'" role="img" aria-label="'+esc(aria)+'" xmlns="http://www.w3.org/2000/svg">'+ic+'</svg>';}
+function okTanim(id){return '<defs><marker id="'+id+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ana)"/></marker></defs>';}
+function yay(cx,cy,r,a0,a1){ /* derece cinsinden, ekran koordinatı */
+  var p0=[cx+r*Math.cos(a0*Math.PI/180),cy+r*Math.sin(a0*Math.PI/180)];
+  var p1=[cx+r*Math.cos(a1*Math.PI/180),cy+r*Math.sin(a1*Math.PI/180)];
+  var buyuk=Math.abs(a1-a0)>180?1:0, yon=a1>a0?1:0;
+  return 'M'+f1(p0[0])+','+f1(p0[1])+' A'+r+','+r+' 0 '+buyuk+' '+yon+' '+f1(p1[0])+','+f1(p1[1]);
+}
+/* Dünya: gx,gy Güneş'in yönü (birim vektör). Gece yarısı Güneş'in tersindedir. Eksen yıl boyu aynı (sağa eğik). */
+function dunyaSvg(cx,cy,r,gx,gy){
+  var aci=Math.atan2(-gy,-gx)*180/Math.PI-180;
+  var dx=11.5, dy=26;
+  return '<circle class="sv-dunya" cx="'+cx+'" cy="'+cy+'" r="'+r+'"/>'+
+    '<path class="sv-gece" d="M0,'+(-r)+' A'+r+','+r+' 0 0 0 0,'+r+' Z" transform="translate('+cx+','+cy+') rotate('+f1(aci)+')"/>'+
+    '<line class="sv-eksen" x1="'+(cx-dx)+'" y1="'+(cy+dy)+'" x2="'+(cx+dx)+'" y2="'+(cy-dy)+'"/>'+
+    '<circle class="sv-kuzey" cx="'+(cx+dx)+'" cy="'+(cy-dy)+'" r="3.6"/>';
+}
+var SEKIL = {};
+
+
+/* ---------- 4) TEŞHİS MOTORU ---------- */
+var SORU_ID = {}; SORULAR.forEach(function(q){SORU_ID[q.id]=q;});
+function soruBul(id){return SORU_ID[id]||null;}
+
+/* Bir halkanın sayımı: say=true olan cevaplar "doğru" (ipucusuz doğru), diğerleri "yanlış". */
+function sayim(cev,h){
+  var r=0,w=0,mz=0;
+  cev.forEach(function(c){ if(c.halka!==h)return; if(c.say){r++; if(c.z>mz)mz=c.z;} else w++; });
+  return {r:r,w:w,n:r+w,mz:mz};
+}
+/* Durum kodu: 0 = bakılmadı, 1 = zayıf, 2 = sağlam. En az bir yanlış var ve yanlış >= doğru ise zayıf. */
+function durumHesapla(cev){
+  var d={};
+  HALKA_ID.forEach(function(h){
+    var s=sayim(cev,h);
+    d[h]= s.n===0 ? 0 : ((s.w>=1 && s.w>=s.r) ? 1 : 2);
+  });
+  return d;
+}
+/* Kırık halka sırası: önce en çok zayıf halkası olan zincir (A, B, C), zincir içinde önkoşula en yakın halka. */
+function calismaSirasi(durum){
+  var zayif=HALKA_ID.filter(function(h){return durum[h]===1;});
+  var say={}; zayif.forEach(function(h){var z=HALKALAR[h].zincir; say[z]=(say[z]||0)+1;});
+  zayif.sort(function(a,b){
+    var za=HALKALAR[a].zincir, zb=HALKALAR[b].zincir;
+    if(say[za]!==say[zb]) return say[zb]-say[za];
+    if(za!==zb) return za<zb?-1:1;
+    return HALKALAR[a].derinlik-HALKALAR[b].derinlik;
+  });
+  return zayif;
+}
+
+function karistir(dizi,rng){
+  var a=dizi.slice(), i, j, t;
+  for(i=a.length-1;i>0;i--){ j=Math.floor(rng()*(i+1)); t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+
+/**
+ * Uyarlamalı teşhis oturumu.
+ * Kurallar: (1) yanlış yapılan halkanın önkoşulu hiç sorulmadıysa hemen ona inilir;
+ * (2) hiç sorulmamış halkalar GIRIS_SIRASI ile yoklanır; (3) tek yanlış/eşit durumda aynı halkadan
+ * doğrulama sorusu sorulur; (4) hep doğru ama yalnız kolay soruyla sınanan halkaya daha zor soru sorulur.
+ * En çok MAKS_TESHIS soru. Zorluk: son cevaba göre bir basamak yukarı/aşağı (başlangıç 1).
+ */
+function yeniTeshis(rng){
+  rng=rng||Math.random;
+  var cev=[], sorulan={}, seviye=1;
+  function aday(h,hedef,filtre){
+    var l=SORULAR.filter(function(q){return q.h===h && !sorulan[q.id] && (!filtre||filtre(q));});
+    if(!l.length) return null;
+    var en=Math.min.apply(null,l.map(function(q){return Math.abs(q.z-hedef);}));
+    var k=l.filter(function(q){return Math.abs(q.z-hedef)===en;});
+    return k[Math.floor(rng()*k.length)];
+  }
+  function siradaki(){
+    var i,h,q,s;
+    if(cev.length>=MAKS_TESHIS) return null;
+    /* 1) iniş: son yanlıştan geriye, önkoşulu hiç sorulmamış halka */
+    for(i=cev.length-1;i>=0;i--){
+      if(!cev[i].say){
+        var p=HALKALAR[cev[i].halka].onkosul;
+        if(p && sayim(cev,p).n===0){ q=aday(p,Math.max(1,seviye)); if(q) return q; }
+      }
+    }
+    /* 2) kapsama */
+    for(i=0;i<GIRIS_SIRASI.length;i++){
+      h=GIRIS_SIRASI[i];
+      if(sayim(cev,h).n===0){ q=aday(h,seviye); if(q) return q; }
+    }
+    /* 3) doğrulama: köke yakın halka önce */
+    var belirsiz=HALKA_ID.filter(function(x){
+      var c=sayim(cev,x); return c.n<3 && ((c.r===0&&c.w===1)||(c.r===c.w&&c.r>0));
+    }).sort(function(a,b){return HALKALAR[a].derinlik-HALKALAR[b].derinlik||HALKA_ID.indexOf(a)-HALKA_ID.indexOf(b);});
+    for(i=0;i<belirsiz.length;i++){
+      h=belirsiz[i]; s=sayim(cev,h);
+      var sonYanlis=0; cev.forEach(function(c){if(c.halka===h&&!c.say)sonYanlis=c.z;});
+      q=aday(h,s.r===0?Math.max(1,sonYanlis-1):2); if(q) return q;
+    }
+    /* 3b) asgari soru sayısı */
+    for(i=0;i<GIRIS_SIRASI.length;i++){
+      h=GIRIS_SIRASI[i]; s=sayim(cev,h);
+      if(MIN_SORU[h] && s.n>0 && s.n<MIN_SORU[h]){ q=aday(h,Math.max(1,Math.min(3,seviye))); if(q) return q; }
+    }
+    /* 4) yükseltme: yalnız kolay soruyla "sağlam" çıkan halka */
+    for(i=0;i<GIRIS_SIRASI.length;i++){
+      h=GIRIS_SIRASI[i]; s=sayim(cev,h);
+      if(s.r>=1 && s.w===0 && s.mz<2){ q=aday(h,3,function(x){return x.z>s.mz;}); if(q) return q; }
+    }
+    return null;
+  }
+  function cevapla(id,secim,ipucu){
+    var q=soruBul(id); if(!q) throw new Error("bilinmeyen soru: "+id);
+    var dogru=(secim===q.dogru);
+    var rec={id:id,halka:q.h,z:q.z,secim:secim||null,dogru:dogru,ipucu:!!ipucu,say:dogru&&!ipucu};
+    cev.push(rec); sorulan[id]=true;
+    seviye = rec.say ? Math.min(3,seviye+1) : Math.max(1,seviye-1);
+    return rec;
+  }
+  function sonuc(){
+    var durum=durumHesapla(cev), sira=calismaSirasi(durum), ayr={};
+    HALKA_ID.forEach(function(h){
+      var notlar=[];
+      cev.forEach(function(c){
+        if(c.halka!==h||c.say) return;
+        var q=soruBul(c.id), t;
+        if(!c.secim) t="Bir soruda “bilmiyorum” dedin.";
+        else if(c.dogru) t="Bir soruyu ipucuyla doğru buldun; bu halka henüz oturmamış.";
+        else t=q.not[c.secim][1];
+        if(notlar.indexOf(t)<0) notlar.push(t);
+      });
+      ayr[h]={durum:durum[h],notlar:notlar,sayim:sayim(cev,h)};
+    });
+    return {durum:durum,kod:kodUret(durum),sayi:cev.length,kirik:sira.length?sira[0]:null,sira:sira,ayrinti:ayr};
+  }
+  return {cevaplar:cev,siradaki:siradaki,cevapla:cevapla,sonuc:sonuc,
+          get seviye(){return seviye;}, get sayi(){return cev.length;}};
+}
+
+/** Serbest test: her halkadan dengeli 10 soru seçer, zorluğa göre dizer (kolaydan zora). */
+function serbestSorular(rng){
+  rng=rng||Math.random;
+  var grup={}, sira=[], sec=[], i, k;
+  HALKA_ID.forEach(function(h){grup[h]=karistir(SORULAR.filter(function(q){return q.h===h;}),rng);});
+  var haO=karistir(HALKA_ID,rng);
+  k=0;
+  while(sec.length<SERBEST_ADET && k<100){
+    for(i=0;i<haO.length && sec.length<SERBEST_ADET;i++){ if(grup[haO[i]].length) sec.push(grup[haO[i]].shift()); }
+    k++;
+  }
+  sec=karistir(sec,rng);
+  sec.sort(function(a,b){return a.z-b.z;}); /* kararlı olmayabilir; zorluk sırası yeterli */
+  return sec.map(function(q){return q.id;});
+}
+function serbestDegerlendir(cevaplar){ /* cevaplar: [{id, secim}] */
+  var dogru=0, yanlislar=[];
+  cevaplar.forEach(function(c){
+    var q=soruBul(c.id), ok=(c.secim===q.dogru);
+    if(ok) dogru++; else yanlislar.push({id:c.id,secim:c.secim||null,halka:q.h});
+  });
+  return {dogru:dogru,toplam:cevaplar.length,yanlislar:yanlislar};
+}
+
+/* ---------- 5) ÖĞRETMEN KODU ----------
+   Biçim: "S5N" (N = alan no; Alan 2 için S52) + 4 veri karakteri + 1 kontrol karakteri = 8 karakter (gösterimde S5N-XXXX-C).
+   - "S5N": Sosyal 5. sınıf, N. öğrenme alanı (sürüm etiketi). Ad, numara, tarih YOKTUR.
+   - Veri: sekiz halkanın (h1…h8) her biri 0 = bakılmadı, 1 = zayıf, 2 = sağlam. Üçlü sayı sistemi:
+           n = Σ durum[hk] · 3^(k-1)   (0 … 6560), 31 karakterli alfabede 4 basamakla yazılır.
+   - Kontrol: ilk 7 karakterin değerlerinin (konum+1) ile ağırlıklı toplamının 31'e göre kalanı.
+     31 asal ve alfabe 31 karakter olduğu için tek karakter hatası ve yan yana iki karakterin yer
+     değiştirmesi her zaman yakalanır.
+   Alfabede 0/O, 1/I/L karışıklığı olmaması için O, I, L, U, Z yoktur; çözerken O→0, I ve L→1 kabul edilir. */
+var KOD_ALFABE="0123456789ABCDEFGHJKMNPQRSTVWXY";
+var KOD_ONEK=UNITE.kod;
+function kodDeger(ch){return KOD_ALFABE.indexOf(ch);}
+function kodKontrol(yedi){
+  var t=0,i;
+  for(i=0;i<yedi.length;i++) t+=(i+1)*kodDeger(yedi.charAt(i));
+  return KOD_ALFABE.charAt(t%31);
+}
+/**
+ * Halka durumlarından öğretmen kodu üretir.
+ * @param {Object} durum  {h1:0|1|2, … h8:0|1|2}; eksik halka 0 (bakılmadı) sayılır.
+ * @returns {string} "S5N-XXXX-C" biçiminde kod (tireler gösterim içindir; çözerken atılır).
+ */
+function kodUret(durum){
+  var n=0, kat=1;
+  HALKA_ID.forEach(function(h){
+    var v=durum && durum[h]!=null ? durum[h] : 0;
+    if(v!==0&&v!==1&&v!==2) throw new Error("geçersiz durum: "+h+"="+v);
+    n+=v*kat; kat*=3;
+  });
+  var veri="",i;
+  for(i=0;i<4;i++){ veri=KOD_ALFABE.charAt(n%31)+veri; n=Math.floor(n/31); }
+  var yedi=KOD_ONEK+veri;
+  return KOD_ONEK+"-"+veri+"-"+kodKontrol(yedi);
+}
+/**
+ * Öğretmen kodunu çözer.
+ * @param {string} girdi  Elle yazılmış kod (küçük harf, boşluk ve tire serbest).
+ * @returns {{gecerli:true, durum:Object}|{gecerli:false, neden:string}}
+ *   neden: "uzunluk" | "onek" | "karakter" | "kontrol" | "aralik"
+ */
+function kodCoz(girdi){
+  var k=String(girdi==null?"":girdi).toUpperCase().replace(/[\s\-_.]/g,"").replace(/O/g,"0").replace(/[IL]/g,"1");
+  if(k.length!==8) return {gecerli:false,neden:"uzunluk"};
+  if(k.indexOf(KOD_ONEK)!==0) return {gecerli:false,neden:"onek"};
+  var i;
+  for(i=0;i<8;i++) if(kodDeger(k.charAt(i))<0) return {gecerli:false,neden:"karakter"};
+  if(kodKontrol(k.substring(0,7))!==k.charAt(7)) return {gecerli:false,neden:"kontrol"};
+  var n=0; for(i=3;i<7;i++) n=n*31+kodDeger(k.charAt(i));
+  if(n>6560) return {gecerli:false,neden:"aralik"};
+  var durum={}, j;
+  for(j=0;j<HALKA_ID.length;j++){ durum[HALKA_ID[j]]=n%3; n=Math.floor(n/3); }
+  return {gecerli:true,durum:durum};
+}
+
+var API={ANAHTAR:ANAHTAR,MAKS_TESHIS:MAKS_TESHIS,SERBEST_ADET:SERBEST_ADET,HALKA_ID:HALKA_ID,HALKALAR:HALKALAR,SORULAR:SORULAR,
+  soruBul:soruBul,yeniTeshis:yeniTeshis,serbestSorular:serbestSorular,serbestDegerlendir:serbestDegerlendir,
+  durumHesapla:durumHesapla,calismaSirasi:calismaSirasi,kodUret:kodUret,kodCoz:kodCoz,SEKIL:SEKIL};
+global.DD_SOS5=API;
+
+/* ---------- 6) ARAYÜZ ---------- */
+if(typeof document==="undefined") return;
+
+var kok=document.getElementById("uygulama");
+var duyuruKutu=document.getElementById("duyuru");
+var K=UNITE.kesif;
+var S={mod:null,oturum:null,sorular:null,idx:0,soru:null,secim:null,ipucu:false,baslangic:0,sureAcik:false,sureZ:null,serbestCev:[],gecen:0};
+
+function depo(){try{var x=global.localStorage;x.setItem(ANAHTAR+"t","1");x.removeItem(ANAHTAR+"t");return x;}catch(e){return null;}}
+var DEPO=depo();
+function oku(a){try{return DEPO?JSON.parse(DEPO.getItem(ANAHTAR+a)):null;}catch(e){return null;}}
+function yaz(a,v){try{if(DEPO)DEPO.setItem(ANAHTAR+a,JSON.stringify(v));}catch(e){}}
+function sil(a){try{if(DEPO)DEPO.removeItem(ANAHTAR+a);}catch(e){}}
+function duyur(m){duyuruKutu.textContent="";setTimeout(function(){duyuruKutu.textContent=m;},30);}
+function odak(){var e=kok.querySelector("[data-odak]");if(e){e.setAttribute("tabindex","-1");e.focus({preventScroll:false});}}
+function bas(html){clearInterval(S.sureZ);S.sureZ=null;kok.innerHTML=html;odak();global.scrollTo(0,0);}
+function halkaLink(h){return K+"#"+h;}
+function tarih(ms){try{return new Date(ms).toLocaleDateString("tr-TR");}catch(e){return "";}}
+function sureYaz(sn){var d=Math.floor(sn/60), s=sn%60; return d+" dk "+(s<10?"0":"")+s+" sn";}
+
+var DURUM_ADI={0:"Bakılmadı",1:"Zayıf",2:"Sağlam"};
+var DURUM_SIMGE={0:"–",1:"⚠",2:"✔"};
+var DURUM_SINIF={0:"soluk",1:"uyari",2:"dogru"};
+
+function giris(){
+  S.mod=null;
+  var son=oku("son");
+  var onc="";
+  if(son&&son.durum){
+    var kirikAd=son.kirik?("Kırık halka: "+son.kirik.toUpperCase()+" — "+HALKALAR[son.kirik].ad):"Zayıf halka bulunmadı";
+    onc='<section class="kart" aria-labelledby="oncb"><h2 id="oncb">Son teşhisin</h2>'+
+      '<p>'+esc(tarih(son.t))+' · '+esc(kirikAd)+'<br>Öğretmen kodu: <span class="kod" style="font-size:1.1rem;padding:.1rem .5rem">'+esc(son.kod)+'</span></p>'+
+      '<div class="sira"><button class="btn" id="b-eski">Sonucu göster</button><button class="btn" id="b-sil">Kaydı sil</button></div></section>';
+  }
+  bas('<h1 data-odak id="ana-baslik">'+esc(UNITE.ad)+' · Kırık Halka Testi</h1>'+
+    '<p>5. sınıf Sosyal Bilgiler, '+UNITE.no+'. Öğrenme Alanı. Birkaç soruyla bu konunun hangi basamağında takıldığını bulalım. <b>Adını yazman gerekmez;</b> sonuçların yalnız bu cihazda kalır.</p>'+
+    '<section class="kart" aria-labelledby="t1"><h2 id="t1">Kırık halka teşhisi</h2>'+
+    '<p>En çok '+MAKS_TESHIS+' soru. Bir konuda yanılırsan bir önceki konuya iner, nerede takıldığını bulur. Sonda “önce şunu çalış” önerisi alırsın.</p>'+
+    '<p class="soluk kucuk">İstersen her soruda ipucu alabilirsin; ama ipucuyla bulduğun cevap bu konuyu henüz pekiştirmediğin anlamına gelir. “Bilmiyorum” demekten çekinme: teşhis için en dürüst cevap odur.</p>'+
+    '<div class="sira"><button class="btn dolu" id="b-teshis">Teşhisi başlat</button></div></section>'+
+    '<section class="kart" aria-labelledby="t2"><h2 id="t2">Serbest test</h2>'+
+    '<p>'+SERBEST_ADET+' soruluk deneme. Sonda yanlışların açıklanır.</p>'+
+    '<label class="onay"><input type="checkbox" id="sure-ac"> Süre sayacı göster</label>'+
+    '<div class="sira"><button class="btn dolu" id="b-serbest">Testi başlat</button></div></section>'+
+    onc+
+    '<p class="soluk kucuk">Önce konuyu keşfetmek istersen: <a href="'+K+'">Konu anlatımı</a>. Bu sayfa taslaktır; içerik öğretmen kontrolünden geçmeden yayına alınmaz.</p>');
+  document.getElementById("b-teshis").onclick=function(){baslat("teshis");};
+  document.getElementById("b-serbest").onclick=function(){S.sureAcik=document.getElementById("sure-ac").checked;baslat("serbest");};
+  var be=document.getElementById("b-eski");
+  if(be){be.onclick=function(){teshisSonucGoster(son,true);}; document.getElementById("b-sil").onclick=function(){if(global.confirm("Kayıtlı sonucu bu cihazdan silmek istiyor musun?")){sil("son");sil("serbest");giris();}};}
+}
+
+function baslat(mod){
+  S.mod=mod; S.baslangic=Date.now(); S.serbestCev=[]; S.idx=0;
+  if(mod==="teshis"){S.oturum=yeniTeshis(); S.soru=S.oturum.siradaki();}
+  else {S.sorular=serbestSorular(); S.soru=soruBul(S.sorular[0]);}
+  soruGoster();
+}
+
+function sekilHtml(q){return q.sekil?SEKIL[q.sekil]():"";}
+function tabloHtml(t){
+  if(!t) return "";
+  return '<table class="tablo"><thead><tr>'+t.b.map(function(x){return '<th scope="col">'+esc(x)+'</th>';}).join("")+'</tr></thead><tbody>'+
+    t.s.map(function(r){return '<tr>'+r.map(function(x,i){return i===0?'<th scope="row">'+esc(x)+'</th>':'<td>'+esc(x)+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table>';
+}
+var ROMA=["I","II","III"];
+function soruGoster(){
+  var q=S.soru; S.secim=null; S.ipucu=false;
+  var n=(S.mod==="teshis")?S.oturum.sayi+1:S.idx+1;
+  var toplam=(S.mod==="teshis")?("en çok "+MAKS_TESHIS):SERBEST_ADET;
+  var maks=(S.mod==="teshis")?MAKS_TESHIS:SERBEST_ADET;
+  var html='<div class="ust"><p class="soluk" style="margin:0" id="sayac">'+(S.mod==="teshis"?"Teşhis":"Serbest test")+' · Soru '+n+' / '+toplam+'</p>'+
+    (S.mod==="serbest"&&S.sureAcik?'<p class="soluk" style="margin:0" id="sure" aria-hidden="true">Süre: 0 dk 00 sn</p>':'')+'</div>'+
+    '<progress max="'+maks+'" value="'+(n-1)+'" aria-label="İlerleme"></progress>'+
+    '<section class="kart" style="margin-top:.8rem" aria-labelledby="sk">'+
+    '<h2 id="sk" data-odak style="font-size:1.1rem">'+esc(q.kok)+'</h2>'+
+    (q.ifadeler?'<ul class="ifade">'+q.ifadeler.map(function(t,i){return '<li><b>'+ROMA[i]+'.</b> '+esc(t)+'</li>';}).join("")+'</ul>':'')+
+    tabloHtml(q.tablo)+sekilHtml(q)+
+    (q.son?'<p><b>'+esc(q.son)+'</b></p>':'')+
+    '<form id="f" onsubmit="return false"><fieldset><legend class="sr">Cevap şıkları</legend>'+
+    ["A","B","C","D"].map(function(h){return '<label class="secenek" data-h="'+h+'"><input type="radio" name="s" value="'+h+'"><span><b>'+h+')</b> '+esc(q.sec[h])+'</span></label>';}).join("")+
+    '</fieldset></form>'+
+    '<div id="ip-yer"></div>'+
+    '<div class="sira"><button class="btn" id="b-ip" type="button">İpucu al</button><button class="btn" id="b-bil" type="button">Bilmiyorum</button>'+
+    '<button class="btn dolu" id="b-ilerle" type="button" disabled>'+((S.mod==="serbest"&&S.idx===SERBEST_ADET-1)?"Bitir":"Cevabı kaydet ve ilerle")+'</button></div>'+
+    '<p class="soluk kucuk" style="margin-bottom:0">Klavye: A, B, C, D tuşlarıyla şık seçebilirsin. İpucuyla bulunan cevap, konuyu pekiştirmiş saymaz.</p>'+
+    '</section>';
+  bas(html);
+  var secenekler=kok.querySelectorAll(".secenek");
+  Array.prototype.forEach.call(kok.querySelectorAll('input[name="s"]'),function(inp){
+    inp.addEventListener("change",function(){sec(inp.value);});
+  });
+  document.getElementById("b-ip").onclick=function(){
+    S.ipucu=true; document.getElementById("ip-yer").innerHTML='<div class="ipucu" role="note"><b>İpucu:</b> '+esc(q.ip)+'</div>';
+    this.disabled=true; duyur("İpucu gösterildi");
+  };
+  document.getElementById("b-bil").onclick=function(){S.secim=null;bitirSoru(true);};
+  document.getElementById("b-ilerle").onclick=function(){bitirSoru(false);};
+  if(S.mod==="serbest"&&S.sureAcik){
+    var onceki=S.gecen||0;
+    if(n===1){S.serbestBas=Date.now();}
+    S.sureZ=setInterval(function(){var e=document.getElementById("sure");if(e)e.textContent="Süre: "+sureYaz(Math.floor((Date.now()-S.serbestBas)/1000));},1000);
+  }
+  void secenekler;
+}
+function sec(v){
+  S.secim=v;
+  Array.prototype.forEach.call(kok.querySelectorAll(".secenek"),function(l){l.classList.toggle("secili",l.getAttribute("data-h")===v);});
+  document.getElementById("b-ilerle").disabled=false;
+}
+function bitirSoru(bilmiyor){
+  var q=S.soru;
+  if(!bilmiyor&&!S.secim) return;
+  var secim=bilmiyor?null:S.secim;
+  if(S.mod==="teshis"){
+    S.oturum.cevapla(q.id,secim,S.ipucu);
+    var s=S.oturum.siradaki();
+    if(!s){teshisBitir();return;}
+    S.soru=s; soruGoster();
+  } else {
+    S.serbestCev.push({id:q.id,secim:secim,ipucu:S.ipucu});
+    S.idx++;
+    if(S.idx>=S.sorular.length){serbestBitir();return;}
+    S.soru=soruBul(S.sorular[S.idx]); soruGoster();
+  }
+}
+
+function teshisBitir(){
+  var r=S.oturum.sonuc();
+  var kayit={t:Date.now(),durum:r.durum,kod:r.kod,kirik:r.kirik,sira:r.sira,sayi:r.sayi,notlar:{}};
+  HALKA_ID.forEach(function(h){kayit.notlar[h]=r.ayrinti[h].notlar;});
+  yaz("son",kayit);
+  var gecmis=oku("gecmis")||[]; gecmis.unshift({t:kayit.t,kod:kayit.kod,kirik:kayit.kirik}); yaz("gecmis",gecmis.slice(0,10));
+  teshisSonucGoster(kayit,false);
+}
+
+function teshisSonucGoster(r,eski){
+  var ana=r.kirik;
+  var baslik, kutu;
+  if(ana){
+    baslik='Kırık halka: '+ana.toUpperCase()+' — '+esc(HALKALAR[ana].ad);
+    kutu='<section class="kart kirik" aria-labelledby="kb"><h2 id="kb" data-odak>'+baslik+'</h2>'+
+      '<p><b>Önce bunu çalış.</b> '+esc(HALKALAR[ana].yanilgi)+'</p>'+
+      '<div class="sira"><a class="btn dolu" href="'+halkaLink(ana)+'">'+ana.toUpperCase()+' konusuna git</a></div>'+
+      (r.sira&&r.sira.length>1?'<p class="soluk kucuk">Sonra bunlara da bak: '+r.sira.slice(1).map(function(h){return '<a href="'+halkaLink(h)+'">'+h.toUpperCase()+' · '+esc(HALKALAR[h].ad)+'</a>';}).join(", ")+'.</p>':'')+'</section>';
+  } else {
+    var bakilan=HALKA_ID.some(function(h){return r.durum[h]!==0;});
+    kutu='<section class="kart" aria-labelledby="kb"><h2 id="kb" data-odak>'+(bakilan?'Zayıf halka bulunmadı':'Sonuç çıkmadı')+'</h2>'+
+      '<p>'+(bakilan?'Sorulan konularda sağlam görünüyorsun. İstersen serbest testle kendini dene.':'Henüz yeterli soru cevaplanmadı.')+'</p></section>';
+  }
+  var satirlar=HALKA_ID.map(function(h){
+    var d=r.durum[h], n=(r.notlar&&r.notlar[h])||[];
+    return '<div class="halka-satir"><div class="ad"><h3>'+h.toUpperCase()+' · '+esc(HALKALAR[h].ad)+'</h3>'+
+      (d===1?(n.length?'<ul style="margin:.2rem 0;padding-left:1.2rem">'+n.map(function(t){return '<li>'+esc(t)+'</li>';}).join("")+'</ul>':'')+'<a href="'+halkaLink(h)+'">Konuya git</a>':'')+
+      (d===0?'<span class="soluk">Soru sınırı dolduğu için bu halkaya bakılmadı.</span>':'')+
+      '</div><span class="etiket '+DURUM_SINIF[d]+'">'+DURUM_SIMGE[d]+' '+DURUM_ADI[d]+'</span></div>';
+  }).join("");
+  bas('<h1 style="font-size:1.4rem">Teşhis sonucun</h1>'+(eski?'<p class="soluk">Kayıt tarihi: '+esc(tarih(r.t))+'</p>':'')+kutu+
+    '<section class="kart" aria-labelledby="hb"><h2 id="hb" style="font-size:1.15rem">Halka halka durum</h2>'+satirlar+'</section>'+
+    '<section class="kart" aria-labelledby="kod"><h2 id="kod" style="font-size:1.15rem">Öğretmenine gösterilecek kod</h2>'+
+    '<p>Bu kodda adın yok; yalnızca yukarıdaki durumlar var. Öğretmenin isterse kodu açar.</p>'+
+    '<p><span class="kod" id="kodmetin">'+esc(r.kod)+'</span></p>'+
+    '<div class="sira"><button class="btn" id="b-kopya">Kodu kopyala</button></div></section>'+
+    '<div class="sira"><button class="btn dolu" id="b-yeni">Yeniden başla</button><button class="btn" id="b-sb">Serbest teste geç</button><button class="btn" id="b-ana">Ana ekran</button></div>');
+  var kb=document.getElementById("b-kopya");
+  kb.onclick=function(){
+    var m=r.kod;
+    function tamam(){duyur("Kod kopyalandı");kb.textContent="Kopyalandı ✔";}
+    function yedek(){var rg=document.createRange();rg.selectNodeContents(document.getElementById("kodmetin"));var se=global.getSelection();se.removeAllRanges();se.addRange(rg);try{document.execCommand("copy");tamam();}catch(e){duyur("Kodu elle kopyala");}}
+    if(global.navigator&&navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m).then(tamam,yedek);}else yedek();
+  };
+  document.getElementById("b-yeni").onclick=function(){baslat("teshis");};
+  document.getElementById("b-sb").onclick=function(){S.sureAcik=false;baslat("serbest");};
+  document.getElementById("b-ana").onclick=giris;
+  duyur("Teşhis sonucu hazır");
+}
+
+function serbestBitir(){
+  var gecen=Math.floor((Date.now()-S.baslangic)/1000);
+  var d=serbestDegerlendir(S.serbestCev);
+  yaz("serbest",{t:Date.now(),dogru:d.dogru,toplam:d.toplam,sure:S.sureAcik?gecen:null});
+  var yan=d.yanlislar.map(function(y){
+    var q=soruBul(y.id);
+    var cev=y.secim?('<b>'+y.secim+')</b> '+esc(q.sec[y.secim])):'<i>Bilmiyorum dedin</i>';
+    return '<section class="kart yanlis-kutu"><h3>'+esc(q.kok)+'</h3>'+
+      (q.ifadeler?'<ul class="ifade">'+q.ifadeler.map(function(t,i){return '<li><b>'+ROMA[i]+'.</b> '+esc(t)+'</li>';}).join("")+'</ul>':'')+
+      (q.son?'<p><b>'+esc(q.son)+'</b></p>':'')+
+      '<p><span class="yanlis"><b>Senin cevabın:</b></span> '+cev+'</p>'+
+      (y.secim?'<p><b>Neden olmadı?</b> '+esc(q.not[y.secim][1])+'</p>':'')+
+      '<p><span class="dogru"><b>Doğru cevap:</b></span> <b>'+q.dogru+')</b> '+esc(q.sec[q.dogru])+'</p>'+
+      '<p>'+esc(q.ac)+'</p><p><a href="'+halkaLink(q.h)+'">'+q.h.toUpperCase()+' · '+esc(HALKALAR[q.h].ad)+' konusuna git</a></p></section>';
+  }).join("");
+  bas('<h1 data-odak style="font-size:1.4rem">Serbest test sonucu</h1>'+
+    '<section class="kart"><h2 style="font-size:1.15rem" id="skor">'+d.dogru+' / '+d.toplam+' doğru</h2>'+
+    (S.sureAcik?'<p>Süre: '+esc(sureYaz(gecen))+'</p>':'')+
+    '<p>'+(d.yanlislar.length?'Yanlış yaptığın '+d.yanlislar.length+' soru aşağıda açıklandı.':'Hepsini doğru yaptın. Harika!')+'</p></section>'+yan+
+    '<div class="sira"><button class="btn dolu" id="b-yeni">Yeni deneme</button><button class="btn" id="b-teshis">Kırık halka teşhisine geç</button><button class="btn" id="b-ana">Ana ekran</button></div>');
+  document.getElementById("b-yeni").onclick=function(){baslat("serbest");};
+  document.getElementById("b-teshis").onclick=function(){baslat("teshis");};
+  document.getElementById("b-ana").onclick=giris;
+  duyur("Serbest test sonucu hazır");
+}
+
+document.addEventListener("keydown",function(e){
+  if(!S.soru||!document.getElementById("f")) return;
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  var t=e.target&&e.target.tagName;
+  if(t==="BUTTON"||t==="A"||t==="TEXTAREA") return;
+  var k=(e.key||"").toUpperCase();
+  if("ABCD".indexOf(k)>=0&&k.length===1){
+    var inp=kok.querySelector('input[value="'+k+'"]'); if(inp){inp.checked=true;sec(k);inp.focus();}
+  }
+});
+
+giris();
+})(typeof window!=="undefined"?window:globalThis);
+</script>
+</body>
+</html>

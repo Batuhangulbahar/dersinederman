@@ -9,7 +9,9 @@ function siniflandir(kapId,ozetId,ogeler,kats){
     var g=document.createElement('span');g.setAttribute('role','group');g.setAttribute('aria-label',o.t+' için bir seçenek seç');g.className='etk-satir';
     var msg=document.createElement('p');msg.className='geri';msg.setAttribute('aria-live','polite');
     var bitti=false;
-    (o.kats||kats).forEach(function(kt,ki){
+    var sira=(o.kats||kats).map(function(kt,ki){return {kt:kt,ki:ki};});
+    for(var m=sira.length-1;m>0;m--){var r=Math.floor(Math.random()*(m+1));var tmp=sira[m];sira[m]=sira[r];sira[r]=tmp;}
+    sira.forEach(function(e){var kt=e.kt,ki=e.ki;
       var b=document.createElement('button');b.type='button';b.className='btn';b.textContent=kt;
       b.addEventListener('click',function(){
         if(bitti)return;

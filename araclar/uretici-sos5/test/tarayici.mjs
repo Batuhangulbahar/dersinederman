@@ -35,6 +35,7 @@ const res={};
 /* --- keşif --- */
 await send('Emulation.setDeviceMetricsOverride',{width:390,height:800,deviceScaleFactor:1,mobile:true});
 await nav(`ogr-kesif-sos5-unite${N}.html`);
+await ev(`localStorage.clear()`);await nav(`ogr-kesif-sos5-unite${N}.html`);
 res.kesifYukleme=logs.slice();
 res.kesifLint=await ev(lint);
 // ortak etkileşimler: tüm düğmeleri sırayla dene
