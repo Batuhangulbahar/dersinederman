@@ -58,7 +58,7 @@
       e("span", {class:"etiket", text:"✨ Oyna, öğren, güçlen"}),
       e("h1", {}, ["Hadi ", e("em", {text:"derse"}), " başlayalım!"]),
       e("p", {class:"alt-baslik", text:"Sınıfını seç, dersini seç; konu anlatımı ve teşhis testleriyle eksiklerini bul, kırık halkaları onar."}),
-      e("a", {class:"dugme", href:"#/sinif"}, ["Başla ", e("span", {"aria-hidden":"true", text:"→FE0E"})]),
+      e("a", {class:"dugme", href:"#/sinif"}, ["Başla ", e("span", {"aria-hidden":"true", text:"→︎"})]),
       e("ul", {class:"ozellikler"}, [
         e("li", {text:"🔒 Hesap yok"}), e("li", {text:"📱 Telefonda da çalışır"}), e("li", {text:"💾 İlerlemen cihazında kalır"})
       ])
@@ -69,7 +69,7 @@
       return e("li", {}, [e("a", {class:"kart r-"+s.renk, href:"#/sinif/"+s.n}, [
         e("span", {class:"buyuk", text:s.n+"."}),
         e("h2", {text:s.n+". sınıf"}), e("p", {text:s.not}),
-        e("span", {class:"git"}, ["Bu sınıfı seç ", e("span", {"aria-hidden":"true", text:"→FE0E"})])
+        e("span", {class:"git"}, ["Bu sınıfı seç ", e("span", {"aria-hidden":"true", text:"→︎"})])
       ])]);
     }));
     return {baslik:"Sınıfını seç", yol:[{ad:"Sınıf", href:"#/sinif"}], dugum:e("section", {class:"ekran"}, [
@@ -85,7 +85,7 @@
       return e("li", {}, [e("a", {class:"kart r-"+c.renk, href:href}, [
         e("span", {class:"simge", "aria-hidden":"true", text:c.simge}),
         e("h2", {text:c.ad}), e("p", {text:c.not}),
-        e("span", {class:"git"}, [c.dogrudan ? "Derse git " : "Ünitelere bak ", e("span", {"aria-hidden":"true", text:"→FE0E"})])
+        e("span", {class:"git"}, [c.dogrudan ? "Derse git " : "Ünitelere bak ", e("span", {"aria-hidden":"true", text:"→︎"})])
       ])]);
     }));
     return {baslik:sinif+". sınıf dersleri", yol:[{ad:"Sınıf", href:"#/sinif"},{ad:sinif+". sınıf", href:"#/sinif/"+sinif}],
