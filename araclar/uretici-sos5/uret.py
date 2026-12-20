@@ -30,6 +30,7 @@ def teshis(n):
            f"  Halka kimlikleri sos5-unite{n}/README.md ile aynıdır; DEĞİŞTİRMEYİN.\n\n"
            f"  KONTROL listesi (öğretmen/ekip doğrulasın):\n{kon}\n-->")
     sablon = sablon.replace("</style>", oku(D / "tema-pastel.css") + "</style>", 1)
+    sablon = sablon.replace("<html lang=\"tr\">", f"<html lang=\"tr\" data-alan=\"{n}\">", 1)
     sablon = sablon.replace("{{EFEKT}}", oku(D / "efekt.js"))
     return (sablon.replace("{{BASLIK_VE_YORUM}}", bas)
                   .replace("/*@@VERI@@*/", dengeli).replace("/*@@SEKIL@@*/", sekil))
@@ -46,7 +47,7 @@ def kesif(n):
     ana = oku(V / f"kesif{n}_main.html"); soru = oku(V / f"kesif{n}_js.js"); etk = oku(V / f"kesif{n}_etk.js")
     chiphtml = "\n".join('      <a href="#h%d"><span class="no">H%d</span> %s <span class="ok" aria-hidden="true">✓</span></a>' % (i + 1, i + 1, c) for i, c in enumerate(chips))
     return f'''<!doctype html>
-<html lang="tr">
+<html lang="tr" data-alan="{n}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

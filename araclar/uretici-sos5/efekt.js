@@ -47,9 +47,9 @@ var FX={
     var cv=document.createElement('canvas');
     try{if(!(cv.getContext('webgl')||cv.getContext('experimental-webgl')))return null}catch(e){return null}
     var ef=guvenli(function(){
-      var renk=getComputedStyle(el).getPropertyValue('--bant').trim()||'#ffa98a';
+      var renk=getComputedStyle(el).getPropertyValue('--bant').trim()||'#f1d5c9';
       return g.VANTA.WAVES({el:el,mouseControls:false,touchControls:false,gyroControls:false,
-        color:parseInt(renk.replace('#',''),16),shininess:18,waveHeight:9,waveSpeed:.5,zoom:.9,scale:1,scaleMobile:1,forceAnimate:false});
+        color:parseInt(renk.replace('#',''),16),shininess:8,waveHeight:6,waveSpeed:.3,zoom:.9,scale:1,scaleMobile:1,forceAnimate:false});
     });
     if(!ef)return null;
     /* düşük FPS (~25) */

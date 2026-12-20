@@ -91,5 +91,27 @@ await nav(`ogr-teshis-sos5-unite${N}.html`);
 res.teshisPaketler=await ev(`JSON.stringify({anime:typeof window.anime,confetti:typeof window.confetti,three:typeof window.THREE})`);
 res.efektKonsol=logs.slice();
 res.efektKontrol=(res.efektAzaltilmis.bantCanvas===0&&res.azaltilmisKonfeti===0&&res.efektKonsol.length===0&&res.efektNormal.anime&&res.efektNormal.confetti&&res.efektNormal.vanta)?'TAMAM':'HATA';
+/* --- kontrast: alan renginde ana üstünde ana-metin >= 4.5, metin/zemin ve metin/açık tonlar >= 7, soluk >= 4.5 --- */
+const kontrastJs=`(()=>{const cs=getComputedStyle(document.documentElement);const v=n=>cs.getPropertyValue(n).trim();
+const c=document.createElement('canvas').getContext('2d');
+const rgb=x=>{c.fillStyle='#000';c.fillStyle=x;const h=c.fillStyle;if(h[0]==='#')return [1,3,5].map(i=>parseInt(h.substr(i,2),16));const m=h.match(/[\d.]+/g).map(Number);return m.slice(0,3)};
+const L=x=>{const [r,g,b]=rgb(x).map(u=>{u/=255;return u<=.03928?u/12.92:Math.pow((u+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b};
+const oran=(a,b)=>{const x=L(a),y=L(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const t2=getComputedStyle(document.querySelector('.ornek,.chips a,.kart')||document.body).backgroundColor;
+const r={alan:document.documentElement.dataset.alan,
+ anaUzeriAnaMetin:oran(v('--ana'),v('--ana-metin')),metinZemin:oran(v('--metin'),v('--zemin')),metinYuzey:oran(v('--metin'),v('--yuzey')),
+ metinAcik:oran(v('--metin'),v('--acik')),metinOrta:oran(v('--metin'),v('--orta')),metinBant:oran(v('--metin'),v('--bant')),
+ soluk:oran(v('--soluk'),v('--zemin')),anaYuzey:oran(v('--ana'),v('--yuzey')),dogru:oran(v('--dogru'),v('--dogru-acik')),yanlis:oran(v('--yanlis'),v('--yanlis-acik'))};
+return r})()`;
+res.kontrast={};
+for(const koyu of [false,true]){
+  await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:koyu?'dark':'light'}]});
+  await nav(`ogr-kesif-sos5-unite${N}.html`);
+  const k=await ev(kontrastJs);const o=typeof k==='string'?JSON.parse(k):k;
+  res.kontrast[koyu?'koyu':'acik']=Object.fromEntries(Object.entries(o).map(([a,b])=>[a,typeof b==='number'?Math.round(b*10)/10:b]));
+  const esik={anaUzeriAnaMetin:4.5,metinZemin:7,metinYuzey:7,metinAcik:7,metinOrta:7,metinBant:7,soluk:4.5,anaYuzey:4.5,dogru:4.5,yanlis:4.5};
+  for(const [a,m] of Object.entries(esik)) if(o[a]<m) (res.kontrastHata??=[]).push((koyu?'koyu ':'acik ')+a+' '+o[a].toFixed(2)+' < '+m);
+}
+res.kontrastKontrol=res.kontrastHata?'HATA':'TAMAM';
 console.log(JSON.stringify(res,null,1));
 chrome.kill();process.exit(0);
