@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Birlikte Yaşamak · Kırık Halka Testi (5. sınıf Sosyal Bilgiler, 1. öğrenme alanı)</title>
+<!--
+  Dersime Derman · 5. sınıf Sosyal Bilgiler · 1. öğrenme alanı · Test + Kırık Halka teşhisi (TYMM programı)
+  Tek dosya, internetsiz, öğrenci adı yok. Sonuç yalnız localStorage'da ("dd-sos5u1-" önekli anahtarlar).
+  Halka kimlikleri sos5-unite1/README.md ile aynıdır; DEĞİŞTİRMEYİN.
+
+  KONTROL listesi (öğretmen/ekip doğrulasın):
+  - Program: TYMM Sosyal Bilgiler 5. sınıf, 1. Öğrenme Alanı "Birlikte Yaşamak" (SB.5.1.1–5.1.3), 16 ders saati. Kaynak: tymm.meb.gov.tr/assets/pdf/sosyal-bilgiler-dersi_20260902_111029_619.pdf (s.39–41).
+  - Soru dili programın örnek uygulamalarına dayanır: rol örnekleri (çocuk, kardeş, abla/ağabey; lider, arabulucu; sınıf başkanı, nöbetçi; gönüllü, yönetici, kampanya sorumlusu), görev paylaşımı (yönetici, ihtiyaç saptama, kaynak belirleyici, kampanya sorumlusu, faaliyet yürütücüleri), "Güçlü ve Zayıf Yönler" tablosu.
+  - h3: hak ve sorumluluk örnekleri öğretmen/ders kitabıyla uyumlu mu? (ör. "sevgi görmek, güvende olmak" hak; "oda toplamak" sorumluluk.)
+  - h4-3: KKTC–Türkiye benzerlikleri (dil, bayramlar, tarihî bağlar) ders kitabındaki ifadelerle aynı düzeyde mi?
+  - h6-3: STK tanımı ("gönüllü, devlet kurumu olmayan") ders kitabındaki tanımla uyumlu mu?
+  - Tüm sorularda belirli bir ilden/ülkeden örnek verilmedi; ünitenin öğrenci etkinlikleri kendi çevresinden doldurulur.
+-->
+<style>
+:root{
+  --zemin:#f7f5ef; --yuzey:#ffffff; --metin:#1f2430; --soluk:#5b6270;
+  --ana:#2457c5; --ana-acik:#e6edfb; --dogru:#1f7a4d; --yanlis:#b3261e; --uyari:#a15c00;
+  --yaricap:14px; --golge:0 1px 3px rgba(0,0,0,.08);
+  --cizgi:#d9d6cc; --ana-uzeri:#ffffff;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --zemin:#14161c; --yuzey:#1e222b; --metin:#e8eaf0; --soluk:#a8aebc;
+    --ana:#8fb0ff; --ana-acik:#23304f; --dogru:#5fd29a; --yanlis:#ff8f86; --uyari:#f0b35a;
+    --golge:none; --cizgi:#363b48; --ana-uzeri:#0f1320;
+  }
+}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;background:var(--zemin);color:var(--metin);font-size:1.0625rem;line-height:1.55}
+.sar{max-width:46rem;margin:0 auto;padding:1rem 1rem 3rem}
+h1{font-size:1.6rem;line-height:1.25;margin:.4rem 0 .6rem}
+h2{font-size:1.3rem;line-height:1.3;margin:.2rem 0 .6rem}
+h3{font-size:1.1rem;margin:0 0 .3rem}
+p{margin:.4rem 0 .8rem}
+:focus-visible{outline:3px solid var(--ana);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+a{color:var(--ana)}
+.kart{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:var(--yaricap);box-shadow:var(--golge);padding:1rem 1.1rem;margin:0 0 1rem}
+.soluk{color:var(--soluk)}
+.kucuk{font-size:1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;min-width:44px;padding:.55rem 1.1rem;border-radius:var(--yaricap);border:2px solid var(--ana);background:var(--yuzey);color:var(--ana);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.dolu{background:var(--ana);color:var(--ana-uzeri)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn:hover:not([disabled]){filter:brightness(.96)}
+.sira{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0}
+.etiket{display:inline-block;font-size:1rem;font-weight:600;padding:.1rem .6rem;border-radius:999px;border:1.5px solid currentColor}
+.dogru{color:var(--dogru)} .yanlis{color:var(--yanlis)} .uyari{color:var(--uyari)}
+.onay{display:flex;align-items:center;gap:.6rem;min-height:44px}
+.onay input{width:1.4rem;height:1.4rem;accent-color:var(--ana)}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0;font-weight:600}
+.secenek{display:flex;align-items:flex-start;gap:.7rem;min-height:44px;padding:.65rem .8rem;margin:.5rem 0;border:2px solid var(--cizgi);border-radius:var(--yaricap);background:var(--yuzey);cursor:pointer}
+.secenek:hover{border-color:var(--ana)}
+.secenek input{margin-top:.3rem;width:1.3rem;height:1.3rem;accent-color:var(--ana);flex:none}
+.secenek.secili{border-color:var(--ana);background:var(--ana-acik)}
+.secenek b{flex:none;min-width:1.4rem}
+.ifade{margin:.4rem 0 .8rem;padding-left:0;list-style:none}
+.ifade li{margin:.25rem 0}
+.tablo{border-collapse:collapse;margin:.6rem 0;width:100%;font-size:1rem}
+.tablo th,.tablo td{border:1px solid var(--cizgi);padding:.4rem .6rem;text-align:left}
+.tablo th{background:var(--ana-acik)}
+.sekil{display:block;width:100%;max-width:30rem;height:auto;margin:.6rem auto;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:var(--yaricap)}
+.sv-m{fill:var(--metin);font:14px system-ui,sans-serif}
+.sv-ms{fill:var(--soluk);font:12.5px system-ui,sans-serif}
+.sv-c{stroke:var(--metin);fill:none;stroke-width:1.5}
+.sv-g{stroke:var(--cizgi);fill:none;stroke-width:1}
+.sv-yor{stroke:var(--soluk);fill:none;stroke-width:1.5;stroke-dasharray:5 4}
+.sv-gunes{fill:#f2b01e;stroke:#a96d00;stroke-width:1.5}
+.sv-dunya{fill:#4a90d9;stroke:#1d4f86;stroke-width:1.5}
+.sv-gece{fill:#0b1b33;fill-opacity:.55}
+.sv-eksen{stroke:var(--metin);stroke-width:2.2;stroke-linecap:round}
+.sv-kuzey{fill:#d63a2f}
+.sv-ok{stroke:var(--ana);fill:none;stroke-width:2.5}
+.sv-isin{fill:#f2b01e;fill-opacity:.35;stroke:none}
+.sv-isinc{stroke:#c98500;stroke-width:2}
+.sv-yuz{stroke:var(--metin);stroke-width:3}
+.sv-yuzv{stroke:var(--yanlis);stroke-width:6;stroke-linecap:butt}
+.sv-deniz{fill:#4a90d9;fill-opacity:.55}
+.sv-kara{fill:#c9a66b;fill-opacity:.7}
+.sv-bar{fill:var(--ana);fill-opacity:.55}
+.sv-cizgi2{stroke:var(--yanlis);stroke-width:2.5;fill:none}
+.sv-nokta{fill:var(--yanlis)}
+.sv-pt{fill:var(--ana-acik);stroke:var(--ana);stroke-width:2}
+.ipucu{border-left:5px solid var(--uyari);background:var(--ana-acik);padding:.6rem .8rem;border-radius:0 var(--yaricap) var(--yaricap) 0;margin:.6rem 0}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+progress{width:100%;height:.9rem;accent-color:var(--ana)}
+.halka-satir{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem 0;border-top:1px solid var(--cizgi)}
+.halka-satir:first-child{border-top:0}
+.halka-satir .ad{flex:1}
+.kod{font:700 1.6rem/1.2 ui-monospace,Consolas,monospace;letter-spacing:.08em;padding:.5rem .8rem;border:2px dashed var(--ana);border-radius:var(--yaricap);display:inline-block;background:var(--ana-acik);user-select:all}
+.kirik{border:2px solid var(--uyari)}
+.dogru-kutu{border-left:5px solid var(--dogru);padding-left:.7rem}
+.yanlis-kutu{border-left:5px solid var(--yanlis);padding-left:.7rem}
+.ust{display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap}
+@media (max-width:30rem){ h1{font-size:1.4rem} .btn{width:100%} .sira .btn{flex:1 1 100%} }
+@media (prefers-reduced-motion: no-preference){ .secenek,.btn{transition:background-color .15s,border-color .15s} }
+@media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+</style>
+</head>
+<body>
+<main class="sar" id="uygulama" aria-live="off">
+  <noscript><p class="kart">Bu sayfanın çalışması için tarayıcıda JavaScript açık olmalı.</p></noscript>
+</main>
+<div id="duyuru" class="sr" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   Dersime Derman · 5. sınıf Sosyal Bilgiler · Kırık Halka teşhisi (ortak şablon; ünite verisi ayrı üretilir)
+   Bölümler: 1) Halka tanımları  2) Soru bankası  3) Şekiller  4) Teşhis motoru
+             5) Öğretmen kodu (kodUret / kodCoz)  6) Arayüz
+   Bölüm 1–5 tarayıcıdan bağımsızdır (DOM kullanmaz); testler Node'da çalıştırır.
+   ===================================================================== */
+(function (global) {
+"use strict";
+
+/* ---------- 1) HALKALAR ---------- */
+var UNITE={no:1,ad:"Birlikte Yaşamak",kod:"S51",anahtar:"dd-sos5u1-",kesif:"ogr-kesif-sos5-unite1.html"};
+var HALKA_ID = ["h1","h2","h3","h4","h5","h6","h7","h8"];
+/* zincirler: A h1→h2→h3 (gruplar ve roller); B h4→h5 (kültür ve saygı); C h6→h7→h8 (yardımlaşma ve proje) */
+var HALKALAR = {
+  h1:{ad:"Dâhil olduğum gruplar", zincir:"A", derinlik:1, onkosul:null,
+      yanilgi:"Grubu yalnız aile ya da yalnız sınıf sanmak; aile, arkadaş, okul ve sosyal sorumluluk gruplarının hepsinin birer grup olduğunu görememek."},
+  h2:{ad:"Gruplardaki roller", zincir:"A", derinlik:2, onkosul:"h1",
+      yanilgi:"Rolü ‘her zaman aynı kalan bir unvan’ sanmak; oysa bir kişinin farklı gruplarda farklı rolleri olur."},
+  h3:{ad:"Grup, rol, hak ve sorumluluk ilişkisi", zincir:"A", derinlik:3, onkosul:"h2",
+      yanilgi:"Hak ile sorumluluğu karıştırmak ya da rolün yalnız hak getirdiğini sanmak."},
+  h4:{ad:"Kültür ve kültürel özellikler", zincir:"B", derinlik:1, onkosul:null,
+      yanilgi:"Kültürü yalnız müzik ya da yemek sanmak; dil, giyim, kutlama ve gelenekleri de kapsadığını unutmak."},
+  h5:{ad:"Kültürel özelliklere saygı ve birlikte yaşama", zincir:"B", derinlik:2, onkosul:"h4",
+      yanilgi:"Farklı kültürü ‘yanlış’ ya da ‘garip’ saymak; saygının farklılığı kabul etmek olduğunu görememek."},
+  h6:{ad:"Yardımlaşma, dayanışma ve toplumsal birlik", zincir:"C", derinlik:1, onkosul:null,
+      yanilgi:"Yardımlaşmayı yalnız para vermek sanmak; zaman, emek ve fikir vermenin de yardımlaşma olduğunu unutmak."},
+  h7:{ad:"Sosyal sorumluluk projesi için fikir üretme ve müzakere", zincir:"C", derinlik:2, onkosul:"h6",
+      yanilgi:"En çok oyu ya da en yüksek sesi ‘doğru fikir’ saymak; fikirlerin güçlü ve zayıf yönlerini tartışmadan seçmek."},
+  h8:{ad:"Projeyi eyleme dönüştürme ve görev paylaşımı", zincir:"C", derinlik:3, onkosul:"h7",
+      yanilgi:"Projeyi tek kişinin yapacağını ya da görev paylaşımının gerekmediğini sanmak."}
+};
+var MIN_SORU = {h3:2,h5:2,h7:2,h8:2};
+var GIRIS_SIRASI = ["h3","h5","h8","h2","h7","h1","h4","h6"];
+
+/* Q(id, halka, zorluk, soru kökü, DOĞRU şık, [[yanlış şık, yanılgı etiketi, açıklama] ×3], açıklama, ipucu)
+   Doğru şık A olarak yazılır; balance.js şıkları A–D arasında dengeler. */
+function Q(id,h,z,kok,d,y,ac,ip){
+  var L=["B","C","D"], sec={A:d}, not={};
+  y.forEach(function(w,i){ sec[L[i]]=w[0]; not[L[i]]=[w[1],w[2]]; });
+  return {id:id,h:h,z:z,kok:kok,sec:sec,dogru:"A",not:not,ac:ac,ip:ip};
+}
+
+var SORULAR = [
+{"id":"h1-1","h":"h1","z":1,"kok":"Aşağıdakilerden hangisi bir gruba örnektir?","sec":{"A":"Aynı sınıfta ders gören öğrenciler","B":"Gökyüzündeki bulutlar","C":"Tek başına kitap okuyan bir çocuk","D":"Sokaktan geçen birbirini tanımayan insanlar"},"dogru":"A","not":{"B":["grup-insan-degil","Sosyal Bilgiler’de grup, ortak amaçla bir araya gelen insanlardan oluşur."],"C":["grup-tek","Grup en az iki kişiden oluşur. Tek kişi bir grup olmaz."],"D":["grup-rastgele","Birbirini tanımayan, ortak bir amacı olmayan insanlar bir grup olmaz. Grupta ortak bir bağ ve amaç vardır."]},"ac":"Grup, ortak bir amaç ya da bağ için bir araya gelen insanlardır. Sınıf, ailen ve arkadaşların birer gruptur.","ip":"Grupta insanların birbirini tanıması ve ortak bir amacı olması gerekir."},
+{"id":"h1-2","h":"h1","z":2,"kok":"Elif’in ailesi, sınıfı, mahalledeki arkadaşları ve okulun yardım kulübü vardır. Elif kaç farklı gruba dâhildir?","sec":{"A":"2 gruba, çünkü yalnız aile ve okul grup sayılır","B":"1 gruba, çünkü hepsi aynı çocuktan oluşur","C":"4 gruba (aile, sınıf, arkadaşlar, yardım kulübü)","D":"3 gruba, çünkü kulüp bir grup olmaz"},"dogru":"C","not":{"A":["grup-dar","Arkadaş grubu ve yardım kulübü de birer gruptur. Gruplar yalnız aile ve okuldan ibaret değildir."],"B":["grup-tek","Elif aynı kişi olsa da her biri farklı insanlardan oluşan ve farklı amacı olan ayrı bir gruptur."],"D":["grup-dar","Okuldaki kulüp, ortak amaçla toplanan insanlardan oluşur; o da bir gruptur."]},"ac":"Aile, sınıf, arkadaşlar ve yardım kulübü farklı gruplardır. Bir kişi aynı anda birçok gruba dâhil olabilir.","ip":"Her birinde farklı insanlar ve farklı bir amaç var. Kaç tane ayrı topluluk say."},
+{"id":"h1-3","h":"h1","z":2,"kok":"Aşağıdakilerden hangisi “sosyal sorumluluk grubu” için en iyi örnektir?","sec":{"A":"Aynı apartmanda oturan komşu aileler","B":"İhtiyacı olanlara yardım etmek için bir araya gelen gönüllü öğrenciler","C":"Sınıfta aynı sırada oturan iki arkadaş","D":"Futbol maçında aynı takımı tutan kişiler"},"dogru":"B","not":{"A":["grup-karisma","Komşular başka bir gruptur. Sosyal sorumluluk grubunun amacı topluma yararlı bir iş yapmaktır."],"C":["grup-karisma","Bu bir arkadaş grubudur. Sosyal sorumluluk grubu toplumun ihtiyacına yönelik çalışır."],"D":["grup-karisma","Aynı takımı tutmak bir ilgi birliğidir; sosyal sorumluluk grubunun amacı topluma fayda sağlamaktır."]},"ac":"Sosyal sorumluluk grubu, topluma yararlı bir iş yapmak için bir araya gelen insanlardan oluşur.","ip":"Sosyal sorumluluk: topluma karşı ‘ben de bir şey yapabilirim’ diyerek bir araya gelmek."},
+{"id":"h1-4","h":"h1","z":3,"kok":"Ahmet ortaokula başladı. Eski sınıf arkadaşlarından bazıları başka okula gitti. Bu durumla ilgili hangisi doğrudur?","sec":{"A":"Ahmet’in ailesi de başka bir aile olur.","B":"Ahmet’in gruplarının hiçbiri değişmez.","C":"Ahmet hiçbir gruba dâhil olmaz.","D":"Ahmet’in dâhil olduğu gruplar değişir; yeni gruplara katılır, bazılarıyla bağı azalır."},"dogru":"D","not":{"A":["grup-sabit","Okul değiştirmek ailenin değişmesi anlamına gelmez. Değişen gruplar okul ve arkadaş grubudur."],"B":["grup-sabit","Gruplar sabit değildir. Okul değişince sınıf ve arkadaş grupları da değişir; aile grubu ise genellikle sürer."],"C":["grup-sabit","İnsan hayatı boyunca gruplara dâhil olur. Okul değişince yeni sınıf ve yeni arkadaş grupları oluşur."]},"ac":"Bir kişinin dâhil olduğu gruplar zamanla değişebilir. Ortaokula başlayınca yeni sınıf ve arkadaş grupları oluşur.","ip":"Yeni okulda yeni sınıf arkadaşları da olacak. Aile de değişiyor mu?"},
+{"id":"h2-1","h":"h2","z":1,"kok":"Sınıfta öğretmene yardım eden, tahtayı silen ya da sınıfın düzenine bakan öğrencinin rolü nedir?","sec":{"A":"Aile büyüğü","B":"Okul müdürü","C":"Sınıf öğretmeni","D":"Nöbetçi öğrenci"},"dogru":"D","not":{"A":["rol-karisma","Aile büyüğü ailedeki bir roldür; bu görev okul grubundaki nöbetçi öğrencinindir."],"B":["rol-karisma","Müdür okulun yöneticisidir. Bu görev sınıftaki nöbetçi öğrencinin rolüdür."],"C":["rol-karisma","Öğretmen sınıfın öğretmenidir; tahtayı silen ve düzene yardım eden öğrencinin rolü nöbetçiliktir."]},"ac":"Nöbetçi öğrenci okul grubundaki bir roldür. Görevi sınıfın düzenine ve temizliğine yardım etmektir.","ip":"Sınıfta bu işi sırayla yapan öğrenciye ne denir?"},
+{"id":"h2-2","h":"h2","z":2,"kok":"Zeynep evde ablasına “abla”, okulda arkadaşlarına “sınıf başkanı” oluyor. Bu durum neyi gösterir?","sec":{"A":"Zeynep’in rolleri birbirine karışmıştır.","B":"Bir kişinin farklı gruplarda farklı rolleri olabilir.","C":"Sınıf başkanı olan kişi evde de sınıf başkanıdır.","D":"Bir kişi en fazla bir role sahip olabilir."},"dogru":"B","not":{"A":["rol-tek","Roller karışmış değildir. Her grupta farklı bir rol üstlenmek çok doğaldır."],"C":["rol-tek","Sınıf başkanlığı okul grubundaki bir roldür. Evde rolün farklıdır."],"D":["rol-tek","Bir kişi birçok gruba dâhil olduğu için birçok rol üstlenebilir."]},"ac":"Roller gruplara göre değişir. Zeynep evde abla, okulda sınıf başkanıdır.","ip":"Zeynep her grupta aynı şey mi?"},
+{"id":"h2-3","h":"h2","z":2,"kok":"Aşağıdaki rollerden hangisi aile grubuna aittir?","sec":{"A":"Kardeş","B":"Sınıf başkanı","C":"Gönüllü","D":"Kampanya sorumlusu"},"dogru":"A","not":{"B":["rol-karisma","Sınıf başkanı okul grubundaki bir roldür."],"C":["rol-karisma","Gönüllü, sosyal sorumluluk grubundaki bir roldür."],"D":["rol-karisma","Kampanya sorumlusu, sosyal sorumluluk grubunda yardım kampanyasını yürüten kişidir."]},"ac":"Çocuk, kardeş, abla ve ağabey aile grubundaki rollerdir.","ip":"Evde hangi rolleri üstlenirsin? Aile grubunu düşün."},
+{"id":"h2-4","h":"h2","z":3,"kok":"Bir yardım kampanyasında “kampanya sorumlusu” olan Deniz’in görevi aşağıdakilerden hangisidir?","sec":{"A":"Yalnızca sınıf başkanıyla konuşmak","B":"Kampanyadan kazanılan her şeyi kendisine almak","C":"Kampanyanın duyurulmasını ve yürütülmesini takip etmek","D":"Hiçbir işe karışmadan beklemek"},"dogru":"C","not":{"A":["rol-yetki","Kampanya sorumlusunun görevi bunun çok ötesindedir: duyuru, çağrı ve takip."],"B":["rol-yetki","Kampanya sorumlusunun görevi toplananı gerekenlere ulaştırmaktır; kendisine almak onun görevi değildir."],"D":["rol-yetki","Her rol bir sorumluluk taşır. Kampanya sorumlusu kampanyayı yürütür ve takip eder."]},"ac":"Kampanya sorumlusu, sosyal sorumluluk grubunda kampanyanın tanıtılması ve yürütülmesinden sorumludur.","ip":"Rolün adı görevini söyler: kampanyadan kim sorumlu?"},
+{"id":"h3-1","h":"h3","z":1,"kok":"“Sorumluluk” için aşağıdakilerden hangisi doğrudur?","sec":{"A":"Canımızın istediği zaman yaptığımız iştir.","B":"Üstlendiğimiz rolün gereği olarak yapmamız gereken iştir.","C":"Yalnız büyüklerin yaptığı iştir.","D":"Başkalarından isteyebileceğimiz şeydir."},"dogru":"B","not":{"A":["hak-sorumluluk","Sorumluluk isteğe bağlı değildir; rolümüzün gerektirdiği, yapmamız gereken iştir."],"C":["hak-sorumluluk","Çocukların da sorumlulukları vardır, örneğin ders çalışmak ya da sınıfı temiz tutmak."],"D":["hak-sorumluluk","İstediğimiz şeyler haklarımızdır. Sorumluluk bizim yapmamız gereken iştir."]},"ac":"Sorumluluk, bir rolün gereği yapmamız gereken görevdir. Hak ise bizim isteyebileceğimiz şeydir.","ip":"Bir şeyi ‘yapmam gerekir’ ise bu hak mı, sorumluluk mu?"},
+{"id":"h3-2","h":"h3","z":2,"kok":"Sınıf başkanının aşağıdakilerden hangisi bir sorumluluğudur?","sec":{"A":"Sınıfı temsil etmek ve sınıf düzenine yardımcı olmak","B":"Ödev yapmamak","C":"Sınıf arkadaşlarının söylediklerini görmezden gelmek","D":"Her ders istediği yerde oturmak"},"dogru":"A","not":{"B":["hak-sorumluluk","Sınıf başkanının da öğrencilik sorumlulukları vardır; ödev yapmak da bunlardan biridir."],"C":["hak-sorumluluk","Sınıf başkanı arkadaşlarını dinleyerek temsil eder, görmezden gelmez."],"D":["hak-sorumluluk","Bu bir ayrıcalık gibi görünür; sorumluluk, rolün gerektirdiği görevdir. Sınıf başkanı da sınıfın düzenine uyar."]},"ac":"Sınıf başkanı sınıfı temsil eder ve düzene yardım eder. Bunlar rolünün sorumluluklarıdır.","ip":"Sorumluluk, rolün senden beklediği görevdir."},
+{"id":"h3-3","h":"h3","z":2,"kok":"Ali evde “çocuk” rolündedir. Aşağıdakilerden hangisi onun HAKKI sayılır?","sec":{"A":"Aile büyüklerine saygılı davranmak","B":"Ders çalışmak","C":"Sevgi görmek ve güvende olmak","D":"Odasını toplamak"},"dogru":"C","not":{"A":["hak-sorumluluk","Saygılı davranmak bir sorumluluktur."],"B":["hak-sorumluluk","Ders çalışmak öğrencinin sorumluluğudur. Hak ise sevgi görmek, güvende olmak gibi şeylerdir."],"D":["hak-sorumluluk","Odayı toplamak bir sorumluluktur; hak ise bize verilen, isteyebileceğimiz şeydir."]},"ac":"Sevgi görmek ve güvende olmak çocuğun haklarındandır. Oda toplamak, saygılı davranmak ve ders çalışmak ise sorumluluklardır.","ip":"‘Bana sunulması gereken şey’ hak; ‘benim yapmam gereken şey’ sorumluluk."},
+{"id":"h3-4","h":"h3","z":3,"kok":"Bir çocuğun aile grubundaki rolü ile okul grubundaki rolü karşılaştırılıyor. Hangisi doğru bir karşılaştırmadır?","sec":{"A":"Yalnız ailede hak ve sorumluluk vardır.","B":"Hak ve sorumluluklar tüm gruplarda tamamen aynıdır.","C":"Okulda hak vardır ama sorumluluk yoktur.","D":"Her iki grupta da hak ve sorumluluk vardır, ama içerikleri farklıdır."},"dogru":"D","not":{"A":["hak-sorumluluk","Okulda da haklarımız (öğrenim görmek, dinlenilmek) ve sorumluluklarımız (derse hazırlanmak) vardır."],"B":["hak-sorumluluk","Roller farklı olduğu için hak ve sorumluluklar da farklıdır: evde oda toplamak, okulda derse hazırlanmak gibi."],"C":["hak-sorumluluk","Her grupta hem hak hem sorumluluk vardır."]},"ac":"Her grupta ve her rolde hak ve sorumluluk vardır; içerikleri gruba ve role göre değişir.","ip":"Evdeki ve okuldaki görevlerini düşün: aynı mı?"},
+{"id":"h4-1","h":"h4","z":1,"kok":"Aşağıdakilerden hangisi kültürel bir özelliktir?","sec":{"A":"Bir toplumun konuştuğu dil","B":"Bir şehrin hava durumu","C":"Bir kişinin boyu","D":"Bir okulun bahçe büyüklüğü"},"dogru":"A","not":{"B":["kultur-dar","Hava durumu doğa olayıdır, kültür değildir."],"C":["kultur-dar","Boy bir kişinin fiziksel özelliğidir. Kültür; dil, yemek, giyim, kutlama, gelenek gibi toplumun ortak yaşayış biçimleridir."],"D":["kultur-dar","Bahçe büyüklüğü bir toplumun yaşayış biçimini göstermez; kültür ögesi değildir."]},"ac":"Kültür; dil, müzik, yemek, giyim, kutlama, gelenek ve görenekler gibi bir toplumun ortak yaşayış özelliklerinin bütünüdür.","ip":"Kültür bir toplumun yaşayış biçimidir. Hangi seçenek bir toplumun ortak alışkanlığı?"},
+{"id":"h4-2","h":"h4","z":2,"kok":"Aşağıdakilerden hangisi kültürün bir ögesidir?","sec":{"A":"Bir ülkenin harita üzerindeki yeri","B":"Geleneksel bir kutlama töreni","C":"Havanın sıcaklığı","D":"Bir dağın yüksekliği"},"dogru":"B","not":{"A":["kultur-karisma","Bir ülkenin yeri coğrafi bir bilgidir; kültür ögesi toplumun yaşayışıyla ilgilidir."],"C":["kultur-karisma","Sıcaklık doğa olayıdır; kültür ögesi değildir."],"D":["kultur-karisma","Dağın yüksekliği coğrafya bilgisidir. Kültür ise toplumun yaşayış biçimini anlatır."]},"ac":"Kutlamalar, törenler, yemekler, giysiler, dil ve müzik kültürün ögeleridir.","ip":"Toplumlar bayramları ve törenleri nasıl yaşar? Bu hangi başlığa girer?"},
+{"id":"h4-3","h":"h4","z":2,"kok":"KKTC ile Türkiye için hangisi doğrudur?","sec":{"A":"Hiçbir ortak özellikleri yoktur.","B":"KKTC’de kimse Türkçe konuşmaz.","C":"İkisinde de tüm gelenekler tamamen aynıdır.","D":"Dil, bayramlar ve tarihî bağlar gibi benzer kültürel özellikleri vardır."},"dogru":"D","not":{"A":["kultur-farkli","İki ülkenin Türkçe konuşulması, bazı bayramlar ve tarihî bağlar gibi birçok ortak yanı vardır."],"B":["kultur-farkli","KKTC’de Türkçe konuşulur; iki ülkenin ortak dili Türkçedir."],"C":["kultur-farkli","Her toplumun kendine özgü yönleri de vardır. Benzerlikler çok, ama her şey birebir aynı değildir."]},"ac":"Türkiye ve KKTC arasında dil, bayramlar ve tarihî bağlar gibi birçok kültürel benzerlik vardır.","ip":"İki ülkenin ortak dili var mı?"},
+{"id":"h4-4","h":"h4","z":3,"kok":"Aşağıdaki sınıflandırmalardan hangisi doğrudur? (Kültür ögeleri: dil, yemek, giyim, kutlama)","sec":{"A":"“Tören” yemek, “çorba” giyim, “şal” kutlama ögesidir.","B":"“Tören” giyim, “çorba” kutlama, “şal” yemek ögesidir.","C":"“Tören” kutlama, “çorba” yemek, “şal” giyim ögesidir.","D":"Hepsi dil ögesidir."},"dogru":"C","not":{"A":["kultur-karisma","Çorba bir yemektir, şal giysidir, tören ise kutlamayla ilgilidir. Ögeleri doğru gruba koy."],"B":["kultur-karisma","Şal giyilir, çorba içilir, tören yapılır. Ögeleri karıştırdın."],"D":["kultur-karisma","Dil, konuşmak ve yazmakla ilgilidir. Burada tören, yemek ve giyim ögeleri var."]},"ac":"Çorba yemek, şal giyim, tören ise kutlamayla ilgili kültür ögesidir. Ögeleri türlerine göre sınıflandırabiliriz.","ip":"Her ögeyi ‘ne yapılır?’ diye düşün: yenir, giyilir, kutlanır, konuşulur."},
+{"id":"h5-1","h":"h5","z":1,"kok":"Kültürel özelliklere saygı göstermek ne demektir?","sec":{"A":"Farklı kültürleri küçümsemek","B":"Farklı kültürlerin özelliklerini kabul etmek ve onlara değer vermek","C":"Herkesin bizim gibi yaşamasını istemek","D":"Farklı kültürlerin özelliklerini görmezden gelmek"},"dogru":"B","not":{"A":["saygi-kabul-yok","Küçümsemek saygısızlıktır."],"C":["saygi-kabul-yok","Saygı, herkesin kendi kültürünü yaşayabilmesini kabul etmektir. Herkesin aynı olmasını istemek saygı değildir."],"D":["saygi-kabul-yok","Görmezden gelmek ilgisizliktir. Saygı, farklılığı fark etmek ve değer vermektir."]},"ac":"Saygı, farklı kültürlere ait özellikleri tanımak, kabul etmek ve onlara değer vermektir.","ip":"Saygı gösterilen birine nasıl davranırsın?"},
+{"id":"h5-2","h":"h5","z":2,"kok":"Sınıfa başka bir ülkeden gelen yeni bir arkadaş farklı bir yemek getirdi. Ona nasıl davranmak kültürel özelliklere saygı gösterir?","sec":{"A":"“Bu çok tuhaf” diyerek gülmek","B":"Arkadaşına yemeği bir daha getirmemesini söylemek","C":"Yemeği hiç görmemiş gibi yapmak","D":"Nasıl bir yemek olduğunu sorarak ilgilenmek ve nazik davranmak"},"dogru":"D","not":{"A":["saygi-kabul-yok","Gülmek ve ‘tuhaf’ demek arkadaşının kültürünü küçümsemektir."],"B":["saygi-kabul-yok","Birini kendi kültürünü yaşamaktan alıkoymak saygısızlıktır."],"C":["saygi-kabul-yok","İlgisizlik de saygı göstermez. İlgi ve nezaket göstermek gerekir."]},"ac":"Farklı bir yemeğe merak ve nezaketle yaklaşmak saygı göstermenin güzel bir yoludur.","ip":"Merak etmek ve nazik olmak, küçümsemekten nasıl ayrılır?"},
+{"id":"h5-3","h":"h5","z":2,"kok":"Kültürel özelliklere saygı göstermek birlikte yaşamayı nasıl etkiler?","sec":{"A":"İnsanlar farklı olsa da barış içinde ve uyum içinde yaşayabilir.","B":"Hiçbir etkisi olmaz.","C":"Herkes aynı kültüre sahip olur.","D":"İnsanların birbirinden uzaklaşmasına neden olur."},"dogru":"A","not":{"B":["saygi-etki","Saygı, toplumda huzuru ve uyumu artırır; etkisi büyüktür."],"C":["saygi-etki","Saygıyla herkes kendi kültürünü korur; kültürler birbirine benzer hâle gelmez."],"D":["saygi-etki","Saygı insanları birbirine yaklaştırır, uzaklaştırmaz."]},"ac":"Saygı, farklı kültürlerden insanların birlikte huzurla yaşamasını sağlar.","ip":"Saygılı bir ortamda mı yoksa saygısız bir ortamda mı daha huzurlu yaşanır?"},
+{"id":"h5-4","h":"h5","z":3,"kok":"Bir okulda farklı şehirlerden gelen öğrenciler vardır. Öğretmen her öğrencinin kendi yöresinden bir oyun ya da türkü tanıtmasını istedi. Bu etkinliğin amacı en çok hangisidir?","sec":{"A":"Hangi yörenin daha iyi olduğunu belirlemek","B":"Tüm yörelerin tek bir kültüre dönüşmesini sağlamak","C":"Farklılıkları tanıyıp birbirine saygı ve ortak bir yakınlık duymak","D":"Öğrencilerin kendi yörelerinden utanmasını sağlamak"},"dogru":"C","not":{"A":["saygi-kabul-yok","Amaç yarıştırmak değil, farklılıkları tanımak ve saygı duymaktır."],"B":["saygi-kabul-yok","Amaç çeşitliliği korumaktır; tek tipleştirmek değil."],"D":["saygi-kabul-yok","Etkinlik bir yöreyi küçültmek için değil, her yöreyi tanıtmak içindir."]},"ac":"Farklı yöreleri tanımak, farklılıklara saygı duymayı ve birlikte yaşama kültürünü güçlendirir.","ip":"Herkesin kendi yöresini tanıtması hangi duyguyu büyütür: saygıyı mı, rekabeti mi?"},
+{"id":"h6-1","h":"h6","z":1,"kok":"Aşağıdakilerden hangisi yardımlaşmaya örnektir?","sec":{"A":"Arkadaşının ödevini kendi adına yazmak","B":"Komşunun ağır poşetlerini taşımasına yardım etmek","C":"Yalnızca kendi işini yapmak","D":"Arkadaşının oyuncağını izinsiz almak"},"dogru":"B","not":{"A":["yardim-karisma","Ödevi onun yerine yapmak gerçek yardım değildir; öğrenmesini engeller."],"C":["yardim-karisma","Kendi işini yapmak önemli, ama yardımlaşma başkalarına da el uzatmaktır."],"D":["yardim-karisma","İzinsiz almak yardımlaşma değildir."]},"ac":"Başkasına ihtiyaç duyduğu bir işte elinden geleni yapmak yardımlaşmadır.","ip":"Birine ihtiyaç duyduğu anda el uzatmak ne demek?"},
+{"id":"h6-2","h":"h6","z":2,"kok":"Bir mahallede sel olduktan sonra herkes evlerini temizlemek için birbirine destek oldu. Bu durum neyi gösterir?","sec":{"A":"Dayanışma, insanları zor zamanda bir arada tutar.","B":"Yardımlaşmanın gereksiz olduğunu","C":"Herkesin kendi işine baktığını","D":"Sadece para ile yardım edilebileceğini"},"dogru":"A","not":{"B":["yardim-karisma","Yardımlaşma zor zamanları atlatmayı kolaylaştırır; gereksiz değildir."],"C":["yardim-karisma","Burada herkes başkasına da yardım etti; bu dayanışmadır."],"D":["yardim-para","Yardım yalnız para ile olmaz. Emek, zaman ve moral desteği de yardımdır."]},"ac":"Dayanışma, insanların zor zamanlarda birbirine destek olmasıdır ve toplumsal birliği güçlendirir.","ip":"Birlikte hareket eden bir mahalle zor zamanı nasıl atlatır?"},
+{"id":"h6-3","h":"h6","z":2,"kok":"STK (Sivil Toplum Kuruluşu) ile ilgili hangisi doğrudur?","sec":{"A":"Yalnızca devletin kurduğu bir kurumdur.","B":"Sadece para kazanmak için kurulur.","C":"Gönüllü olarak bir amaç için bir araya gelen insanlardan oluşan, devlet kurumu olmayan bir kuruluştur.","D":"Sadece okullarda bulunur."},"dogru":"C","not":{"A":["stk-yanlis","STK’lar, insanların gönüllü olarak kurduğu kuruluşlardır; devlet kurumu değildir."],"B":["stk-yanlis","STK’ların amacı genellikle topluma yarar sağlamaktır; para kazanmak değildir."],"D":["stk-yanlis","STK’lar dernek, vakıf gibi birçok biçimde, okul dışında da bulunur."]},"ac":"STK’lar, toplumun yararı için gönüllülerce kurulan ve devlet kurumu olmayan kuruluşlardır; yardımlaşmaya katkı sağlar.","ip":"STK harflerini aç: S… T… K…"},
+{"id":"h6-4","h":"h6","z":3,"kok":"Aşağıdaki durumların hangisinde yardımlaşma toplumsal birliği en çok güçlendirir?","sec":{"A":"Bir kişinin tüm işi yapıp diğerlerinin izlemesi","B":"Komşuların birbirini görmemesi","C":"Herkesin yalnız kendi bahçesini düzenlemesi","D":"Mahalledeki herkesin, yaşlılar için ortak bir bahçe düzenlemesinde birlikte çalışması"},"dogru":"D","not":{"A":["yardim-karisma","Yardımlaşmada herkes katkı verir; tek kişinin yükü birliği zayıflatır."],"B":["yardim-karisma","Birbirini görmemek birliği değil, yalnızlığı artırır."],"C":["yardim-karisma","Herkes kendi işine baktığında ortak bir yarar ve birlik oluşmaz."]},"ac":"Herkesin katkı verdiği ortak çalışmalar, insanları birbirine yaklaştırır ve toplumsal birliği güçlendirir.","ip":"‘Birlikte’ yapılan iş toplumu nasıl etkiler?"},
+{"id":"h7-1","h":"h7","z":1,"kok":"Sosyal sorumluluk projesi için ilk adım hangisidir?","sec":{"A":"Hemen malzeme satın almak","B":"Hiçbir plan yapmadan herkese dağıtmak","C":"Yalnızca sosyal medyada paylaşım yapmak","D":"Topluma yarar sağlayacak bir ihtiyacı belirlemek"},"dogru":"D","not":{"A":["proje-sira","Önce neye ihtiyaç olduğunu bilmeliyiz. İhtiyacı bilmeden harekete geçmek yanlış yönlendirir."],"B":["proje-sira","Önce plan ve ihtiyaç belirlemek gerekir."],"C":["proje-sira","Paylaşım, projenin bir parçası olabilir ama ilk adım değildir."]},"ac":"Projenin ilk adımı ihtiyacı belirlemektir: kimin neye ihtiyacı var?","ip":"Önce ‘neden ve kimin için’ sorusunu cevaplamalıyız."},
+{"id":"h7-2","h":"h7","z":2,"kok":"Sınıfta üç proje fikri ortaya çıktı. Fikirleri sınıfça seçmeden önce ne yapmak en doğrudur?","sec":{"A":"Her fikrin güçlü ve zayıf yönlerini birlikte konuşmak","B":"En yüksek sesle konuşanın fikrini seçmek","C":"Öğretmenin fikrini kimseye sormadan seçmek","D":"Hiçbir fikri tartışmadan kura çekmek"},"dogru":"A","not":{"B":["musavere-yanlis","Fikir, güçlü olduğu için seçilmeli; yüksek sesle söylendiği için değil."],"C":["musavere-yanlis","Müzakerede öğrencilerin de fikri alınır; ortak karar verilir."],"D":["musavere-yanlis","Fikirleri tartışmak, daha iyi bir karar vermemizi sağlar."]},"ac":"Müzakere, fikirlerin güçlü ve zayıf yönlerini birlikte tartışarak ortak bir karara ulaşmaktır.","ip":"Karar vermeden önce neleri tartışmamız gerekir?"},
+{"id":"h7-3","h":"h7","z":2,"kok":"Bir grup fikir üretirken aşağıdakilerden hangisini yapması doğru değildir?","sec":{"A":"Herkesin fikrini söylemesine fırsat vermek","B":"Zayıf yönleri iyileştirmek için birlikte çözüm aramak","C":"Arkadaşlarının fikirlerini dinlemeden küçümsemek","D":"Fikirleri yazıp bir tabloda toplamak"},"dogru":"C","not":{"A":["musavere-yanlis","Bu doğru bir davranıştır. Soru, yanlış olanı soruyor."],"B":["musavere-yanlis","Bu da doğru bir davranıştır."],"D":["musavere-yanlis","Bu da doğru bir davranıştır."]},"ac":"Fikir üretirken herkesi dinlemek, fikirleri yazmak ve zayıf yönleri birlikte iyileştirmek gerekir. Küçümsemek ise doğru değildir.","ip":"Soru ‘doğru olmayanı’ soruyor. Hangi davranış arkadaşına saygısızlık?"},
+{"id":"h7-4","h":"h7","z":3,"kok":"“Güçlü ve Zayıf Yönler” tablosu neden kullanılır?","sec":{"A":"Fikirleri silmek için","B":"Fikirlerin hangi yönlerinin iyi, hangi yönlerinin geliştirilmesi gerektiğini görmek için","C":"Öğrencileri not vermek için","D":"Sadece en uzun fikri seçmek için"},"dogru":"B","not":{"A":["musavere-yanlis","Tablo fikri silmek için değil, geliştirmek için kullanılır."],"C":["musavere-yanlis","Tablo, öğrencileri değil fikirleri değerlendirmek için kullanılır."],"D":["musavere-yanlis","Fikrin uzunluğu önemli değildir; güçlü ve zayıf yönleri önemlidir."]},"ac":"Güçlü ve Zayıf Yönler tablosu, fikirleri iyileştirmeye ve ortak bir karar vermeye yardım eder.","ip":"Tablonun adı ne işe yaradığını söylüyor."},
+{"id":"h8-1","h":"h8","z":1,"kok":"Bir sosyal sorumluluk projesinde görev paylaşımı neden yapılır?","sec":{"A":"Hiçbir işin yapılmaması için","B":"Bir kişinin tüm işi yapması için","C":"Her kişinin bir iş üstlenmesi ve işlerin eksiksiz yapılması için","D":"Sadece yöneticinin söz hakkı olması için"},"dogru":"C","not":{"A":["gorev-tek","Görev paylaşımı işleri ortaya çıkarmak içindir."],"B":["gorev-tek","Görev paylaşımı yükü paylaşmak içindir. Tek kişi yaparsa iş aksar."],"D":["gorev-tek","Her görev önemlidir; herkesin sözü ve görevi vardır."]},"ac":"Görev paylaşımıyla herkes bir iş üstlenir ve proje düzenli yürür.","ip":"Ekipte herkes bir şey yaparsa iş nasıl olur?"},
+{"id":"h8-2","h":"h8","z":2,"kok":"Bir yardım kampanyasında hangi görev, ‘kaynakları belirlemek’ ile ilgilidir?","sec":{"A":"Kampanya sorumlusu","B":"Yönetici","C":"Faaliyet yürütücüsü","D":"Kaynak belirleyici"},"dogru":"D","not":{"A":["gorev-karisma","Kampanya sorumlusu duyuru ve yürütme işinden sorumludur."],"B":["gorev-karisma","Yönetici işi koordine eder; kaynakları (malzeme, bağış) belirlemek kaynak belirleyicinin görevidir."],"C":["gorev-karisma","Faaliyet yürütücüleri etkinliği uygular; kaynak belirleme başka bir görevdir."]},"ac":"Kaynak belirleyici, projede gereken malzeme ve desteği belirleyen kişidir.","ip":"‘Kaynak’ kelimesi malzeme ve desteği anlatır."},
+{"id":"h8-3","h":"h8","z":2,"kok":"Okulumuzda hazırlanan bir sosyal sorumluluk projesi neden veli ve okul idaresinin gözetiminde yapılır?","sec":{"A":"Öğretmenlerin tüm işi yapması için","B":"Güvenli ve düzenli bir şekilde yürütülmesi için","C":"Öğrencilerin hiç görev almaması için","D":"Projeyi gizli tutmak için"},"dogru":"B","not":{"A":["gorev-yanlis","İşleri öğrenciler paylaşır; yetişkinler yol gösterir ve güvenliği sağlar."],"C":["gorev-yanlis","Proje öğrencilerin görev alacağı bir çalışmadır; gözetim güvenlik içindir."],"D":["gorev-yanlis","Proje gizli değildir; paylaşılır ve duyurulur."]},"ac":"Veli ve okul idaresinin gözetimi, projenin güvenli ve uygun biçimde yürütülmesini sağlar.","ip":"Çocukların yaptığı işte yetişkinin gözetimi neye hizmet eder?"},
+{"id":"h8-4","h":"h8","z":3,"kok":"Bir grup, yaptığı yardım projesini broşür ve video ile paylaştı. Bunun asıl amacı hangisidir?","sec":{"A":"Projeyi tanıtıp başkalarını da yardımlaşmaya ve dayanışmaya teşvik etmek","B":"Başka insanların projeye katılmasını engellemek","C":"Sadece gösteriş yapmak","D":"Projeyi unutturmak"},"dogru":"A","not":{"B":["gorev-yanlis","Paylaşım, katılımı artırmak içindir."],"C":["gorev-yanlis","Amaç gösteriş değildir; başkalarına örnek olmak ve yardımlaşmayı yaygınlaştırmaktır."],"D":["gorev-yanlis","Paylaşım, projenin duyulmasını ve örnek olmasını sağlar."]},"ac":"Broşür ve videolar projeyi duyurur, başkalarını da yardımlaşmaya ve dayanışmaya teşvik eder.","ip":"Paylaşılan bir iyilik başkalarını nasıl etkiler?"}
+];
+
+var ANAHTAR = UNITE.anahtar;
+var MAKS_TESHIS = 15;
+var SERBEST_ADET = 10;
+
+/* ---------- 3) ŞEKİLLER (inline SVG, internetsiz) ---------- */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function f1(n){return Math.round(n*10)/10;}
+function svgSar(vb,aria,ic){return '<svg class="sekil" viewBox="'+vb+'" role="img" aria-label="'+esc(aria)+'" xmlns="http://www.w3.org/2000/svg">'+ic+'</svg>';}
+function okTanim(id){return '<defs><marker id="'+id+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ana)"/></marker></defs>';}
+function yay(cx,cy,r,a0,a1){ /* derece cinsinden, ekran koordinatı */
+  var p0=[cx+r*Math.cos(a0*Math.PI/180),cy+r*Math.sin(a0*Math.PI/180)];
+  var p1=[cx+r*Math.cos(a1*Math.PI/180),cy+r*Math.sin(a1*Math.PI/180)];
+  var buyuk=Math.abs(a1-a0)>180?1:0, yon=a1>a0?1:0;
+  return 'M'+f1(p0[0])+','+f1(p0[1])+' A'+r+','+r+' 0 '+buyuk+' '+yon+' '+f1(p1[0])+','+f1(p1[1]);
+}
+/* Dünya: gx,gy Güneş'in yönü (birim vektör). Gece yarısı Güneş'in tersindedir. Eksen yıl boyu aynı (sağa eğik). */
+function dunyaSvg(cx,cy,r,gx,gy){
+  var aci=Math.atan2(-gy,-gx)*180/Math.PI-180;
+  var dx=11.5, dy=26;
+  return '<circle class="sv-dunya" cx="'+cx+'" cy="'+cy+'" r="'+r+'"/>'+
+    '<path class="sv-gece" d="M0,'+(-r)+' A'+r+','+r+' 0 0 0 0,'+r+' Z" transform="translate('+cx+','+cy+') rotate('+f1(aci)+')"/>'+
+    '<line class="sv-eksen" x1="'+(cx-dx)+'" y1="'+(cy+dy)+'" x2="'+(cx+dx)+'" y2="'+(cy-dy)+'"/>'+
+    '<circle class="sv-kuzey" cx="'+(cx+dx)+'" cy="'+(cy-dy)+'" r="3.6"/>';
+}
+var SEKIL = {};
+
+
+/* ---------- 4) TEŞHİS MOTORU ---------- */
+var SORU_ID = {}; SORULAR.forEach(function(q){SORU_ID[q.id]=q;});
+function soruBul(id){return SORU_ID[id]||null;}
+
+/* Bir halkanın sayımı: say=true olan cevaplar "doğru" (ipucusuz doğru), diğerleri "yanlış". */
+function sayim(cev,h){
+  var r=0,w=0,mz=0;
+  cev.forEach(function(c){ if(c.halka!==h)return; if(c.say){r++; if(c.z>mz)mz=c.z;} else w++; });
+  return {r:r,w:w,n:r+w,mz:mz};
+}
+/* Durum kodu: 0 = bakılmadı, 1 = zayıf, 2 = sağlam. En az bir yanlış var ve yanlış >= doğru ise zayıf. */
+function durumHesapla(cev){
+  var d={};
+  HALKA_ID.forEach(function(h){
+    var s=sayim(cev,h);
+    d[h]= s.n===0 ? 0 : ((s.w>=1 && s.w>=s.r) ? 1 : 2);
+  });
+  return d;
+}
+/* Kırık halka sırası: önce en çok zayıf halkası olan zincir (A, B, C), zincir içinde önkoşula en yakın halka. */
+function calismaSirasi(durum){
+  var zayif=HALKA_ID.filter(function(h){return durum[h]===1;});
+  var say={}; zayif.forEach(function(h){var z=HALKALAR[h].zincir; say[z]=(say[z]||0)+1;});
+  zayif.sort(function(a,b){
+    var za=HALKALAR[a].zincir, zb=HALKALAR[b].zincir;
+    if(say[za]!==say[zb]) return say[zb]-say[za];
+    if(za!==zb) return za<zb?-1:1;
+    return HALKALAR[a].derinlik-HALKALAR[b].derinlik;
+  });
+  return zayif;
+}
+
+function karistir(dizi,rng){
+  var a=dizi.slice(), i, j, t;
+  for(i=a.length-1;i>0;i--){ j=Math.floor(rng()*(i+1)); t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+
+/**
+ * Uyarlamalı teşhis oturumu.
+ * Kurallar: (1) yanlış yapılan halkanın önkoşulu hiç sorulmadıysa hemen ona inilir;
+ * (2) hiç sorulmamış halkalar GIRIS_SIRASI ile yoklanır; (3) tek yanlış/eşit durumda aynı halkadan
+ * doğrulama sorusu sorulur; (4) hep doğru ama yalnız kolay soruyla sınanan halkaya daha zor soru sorulur.
+ * En çok MAKS_TESHIS soru. Zorluk: son cevaba göre bir basamak yukarı/aşağı (başlangıç 1).
+ */
+function yeniTeshis(rng){
+  rng=rng||Math.random;
+  var cev=[], sorulan={}, seviye=1;
+  function aday(h,hedef,filtre){
+    var l=SORULAR.filter(function(q){return q.h===h && !sorulan[q.id] && (!filtre||filtre(q));});
+    if(!l.length) return null;
+    var en=Math.min.apply(null,l.map(function(q){return Math.abs(q.z-hedef);}));
+    var k=l.filter(function(q){return Math.abs(q.z-hedef)===en;});
+    return k[Math.floor(rng()*k.length)];
+  }
+  function siradaki(){
+    var i,h,q,s;
+    if(cev.length>=MAKS_TESHIS) return null;
+    /* 1) iniş: son yanlıştan geriye, önkoşulu hiç sorulmamış halka */
+    for(i=cev.length-1;i>=0;i--){
+      if(!cev[i].say){
+        var p=HALKALAR[cev[i].halka].onkosul;
+        if(p && sayim(cev,p).n===0){ q=aday(p,Math.max(1,seviye)); if(q) return q; }
+      }
+    }
+    /* 2) kapsama */
+    for(i=0;i<GIRIS_SIRASI.length;i++){
+      h=GIRIS_SIRASI[i];
+      if(sayim(cev,h).n===0){ q=aday(h,seviye); if(q) return q; }
+    }
+    /* 3) doğrulama: köke yakın halka önce */
+    var belirsiz=HALKA_ID.filter(function(x){
+      var c=sayim(cev,x); return c.n<3 && ((c.r===0&&c.w===1)||(c.r===c.w&&c.r>0));
+    }).sort(function(a,b){return HALKALAR[a].derinlik-HALKALAR[b].derinlik||HALKA_ID.indexOf(a)-HALKA_ID.indexOf(b);});
+    for(i=0;i<belirsiz.length;i++){
+      h=belirsiz[i]; s=sayim(cev,h);
+      var sonYanlis=0; cev.forEach(function(c){if(c.halka===h&&!c.say)sonYanlis=c.z;});
+      q=aday(h,s.r===0?Math.max(1,sonYanlis-1):2); if(q) return q;
+    }
+    /* 3b) asgari soru sayısı */
+    for(i=0;i<GIRIS_SIRASI.length;i++){
+      h=GIRIS_SIRASI[i]; s=sayim(cev,h);
+      if(MIN_SORU[h] && s.n>0 && s.n<MIN_SORU[h]){ q=aday(h,Math.max(1,Math.min(3,seviye))); if(q) return q; }
+    }
+    /* 4) yükseltme: yalnız kolay soruyla "sağlam" çıkan halka */
+    for(i=0;i<GIRIS_SIRASI.length;i++){
+      h=GIRIS_SIRASI[i]; s=sayim(cev,h);
+      if(s.r>=1 && s.w===0 && s.mz<2){ q=aday(h,3,function(x){return x.z>s.mz;}); if(q) return q; }
+    }
+    return null;
+  }
+  function cevapla(id,secim,ipucu){
+    var q=soruBul(id); if(!q) throw new Error("bilinmeyen soru: "+id);
+    var dogru=(secim===q.dogru);
+    var rec={id:id,halka:q.h,z:q.z,secim:secim||null,dogru:dogru,ipucu:!!ipucu,say:dogru&&!ipucu};
+    cev.push(rec); sorulan[id]=true;
+    seviye = rec.say ? Math.min(3,seviye+1) : Math.max(1,seviye-1);
+    return rec;
+  }
+  function sonuc(){
+    var durum=durumHesapla(cev), sira=calismaSirasi(durum), ayr={};
+    HALKA_ID.forEach(function(h){
+      var notlar=[];
+      cev.forEach(function(c){
+        if(c.halka!==h||c.say) return;
+        var q=soruBul(c.id), t;
+        if(!c.secim) t="Bir soruda “bilmiyorum” dedin.";
+        else if(c.dogru) t="Bir soruyu ipucuyla doğru buldun; bu halka henüz oturmamış.";
+        else t=q.not[c.secim][1];
+        if(notlar.indexOf(t)<0) notlar.push(t);
+      });
+      ayr[h]={durum:durum[h],notlar:notlar,sayim:sayim(cev,h)};
+    });
+    return {durum:durum,kod:kodUret(durum),sayi:cev.length,kirik:sira.length?sira[0]:null,sira:sira,ayrinti:ayr};
+  }
+  return {cevaplar:cev,siradaki:siradaki,cevapla:cevapla,sonuc:sonuc,
+          get seviye(){return seviye;}, get sayi(){return cev.length;}};
+}
+
+/** Serbest test: her halkadan dengeli 10 soru seçer, zorluğa göre dizer (kolaydan zora). */
+function serbestSorular(rng){
+  rng=rng||Math.random;
+  var grup={}, sira=[], sec=[], i, k;
+  HALKA_ID.forEach(function(h){grup[h]=karistir(SORULAR.filter(function(q){return q.h===h;}),rng);});
+  var haO=karistir(HALKA_ID,rng);
+  k=0;
+  while(sec.length<SERBEST_ADET && k<100){
+    for(i=0;i<haO.length && sec.length<SERBEST_ADET;i++){ if(grup[haO[i]].length) sec.push(grup[haO[i]].shift()); }
+    k++;
+  }
+  sec=karistir(sec,rng);
+  sec.sort(function(a,b){return a.z-b.z;}); /* kararlı olmayabilir; zorluk sırası yeterli */
+  return sec.map(function(q){return q.id;});
+}
+function serbestDegerlendir(cevaplar){ /* cevaplar: [{id, secim}] */
+  var dogru=0, yanlislar=[];
+  cevaplar.forEach(function(c){
+    var q=soruBul(c.id), ok=(c.secim===q.dogru);
+    if(ok) dogru++; else yanlislar.push({id:c.id,secim:c.secim||null,halka:q.h});
+  });
+  return {dogru:dogru,toplam:cevaplar.length,yanlislar:yanlislar};
+}
+
+/* ---------- 5) ÖĞRETMEN KODU ----------
+   Biçim: "S5N" (N = ünite no; Alan 2 için S52) + 4 veri karakteri + 1 kontrol karakteri = 8 karakter (gösterimde S5N-XXXX-C).
+   - "S5N": Sosyal 5. sınıf, N. öğrenme alanı (sürüm etiketi). Ad, numara, tarih YOKTUR.
+   - Veri: sekiz halkanın (h1…h8) her biri 0 = bakılmadı, 1 = zayıf, 2 = sağlam. Üçlü sayı sistemi:
+           n = Σ durum[hk] · 3^(k-1)   (0 … 6560), 31 karakterli alfabede 4 basamakla yazılır.
+   - Kontrol: ilk 7 karakterin değerlerinin (konum+1) ile ağırlıklı toplamının 31'e göre kalanı.
+     31 asal ve alfabe 31 karakter olduğu için tek karakter hatası ve yan yana iki karakterin yer
+     değiştirmesi her zaman yakalanır.
+   Alfabede 0/O, 1/I/L karışıklığı olmaması için O, I, L, U, Z yoktur; çözerken O→0, I ve L→1 kabul edilir. */
+var KOD_ALFABE="0123456789ABCDEFGHJKMNPQRSTVWXY";
+var KOD_ONEK=UNITE.kod;
+function kodDeger(ch){return KOD_ALFABE.indexOf(ch);}
+function kodKontrol(yedi){
+  var t=0,i;
+  for(i=0;i<yedi.length;i++) t+=(i+1)*kodDeger(yedi.charAt(i));
+  return KOD_ALFABE.charAt(t%31);
+}
+/**
+ * Halka durumlarından öğretmen kodu üretir.
+ * @param {Object} durum  {h1:0|1|2, … h8:0|1|2}; eksik halka 0 (bakılmadı) sayılır.
+ * @returns {string} "S5N-XXXX-C" biçiminde kod (tireler gösterim içindir; çözerken atılır).
+ */
+function kodUret(durum){
+  var n=0, kat=1;
+  HALKA_ID.forEach(function(h){
+    var v=durum && durum[h]!=null ? durum[h] : 0;
+    if(v!==0&&v!==1&&v!==2) throw new Error("geçersiz durum: "+h+"="+v);
+    n+=v*kat; kat*=3;
+  });
+  var veri="",i;
+  for(i=0;i<4;i++){ veri=KOD_ALFABE.charAt(n%31)+veri; n=Math.floor(n/31); }
+  var yedi=KOD_ONEK+veri;
+  return KOD_ONEK+"-"+veri+"-"+kodKontrol(yedi);
+}
+/**
+ * Öğretmen kodunu çözer.
+ * @param {string} girdi  Elle yazılmış kod (küçük harf, boşluk ve tire serbest).
+ * @returns {{gecerli:true, durum:Object}|{gecerli:false, neden:string}}
+ *   neden: "uzunluk" | "onek" | "karakter" | "kontrol" | "aralik"
+ */
+function kodCoz(girdi){
+  var k=String(girdi==null?"":girdi).toUpperCase().replace(/[\s\-_.]/g,"").replace(/O/g,"0").replace(/[IL]/g,"1");
+  if(k.length!==8) return {gecerli:false,neden:"uzunluk"};
+  if(k.indexOf(KOD_ONEK)!==0) return {gecerli:false,neden:"onek"};
+  var i;
+  for(i=0;i<8;i++) if(kodDeger(k.charAt(i))<0) return {gecerli:false,neden:"karakter"};
+  if(kodKontrol(k.substring(0,7))!==k.charAt(7)) return {gecerli:false,neden:"kontrol"};
+  var n=0; for(i=3;i<7;i++) n=n*31+kodDeger(k.charAt(i));
+  if(n>6560) return {gecerli:false,neden:"aralik"};
+  var durum={}, j;
+  for(j=0;j<HALKA_ID.length;j++){ durum[HALKA_ID[j]]=n%3; n=Math.floor(n/3); }
+  return {gecerli:true,durum:durum};
+}
+
+var API={ANAHTAR:ANAHTAR,MAKS_TESHIS:MAKS_TESHIS,SERBEST_ADET:SERBEST_ADET,HALKA_ID:HALKA_ID,HALKALAR:HALKALAR,SORULAR:SORULAR,
+  soruBul:soruBul,yeniTeshis:yeniTeshis,serbestSorular:serbestSorular,serbestDegerlendir:serbestDegerlendir,
+  durumHesapla:durumHesapla,calismaSirasi:calismaSirasi,kodUret:kodUret,kodCoz:kodCoz,SEKIL:SEKIL};
+global.DD_SOS5=API;
+
+/* ---------- 6) ARAYÜZ ---------- */
+if(typeof document==="undefined") return;
+
+var kok=document.getElementById("uygulama");
+var duyuruKutu=document.getElementById("duyuru");
+var K=UNITE.kesif;
+var S={mod:null,oturum:null,sorular:null,idx:0,soru:null,secim:null,ipucu:false,baslangic:0,sureAcik:false,sureZ:null,serbestCev:[],gecen:0};
+
+function depo(){try{var x=global.localStorage;x.setItem(ANAHTAR+"t","1");x.removeItem(ANAHTAR+"t");return x;}catch(e){return null;}}
+var DEPO=depo();
+function oku(a){try{return DEPO?JSON.parse(DEPO.getItem(ANAHTAR+a)):null;}catch(e){return null;}}
+function yaz(a,v){try{if(DEPO)DEPO.setItem(ANAHTAR+a,JSON.stringify(v));}catch(e){}}
+function sil(a){try{if(DEPO)DEPO.removeItem(ANAHTAR+a);}catch(e){}}
+function duyur(m){duyuruKutu.textContent="";setTimeout(function(){duyuruKutu.textContent=m;},30);}
+function odak(){var e=kok.querySelector("[data-odak]");if(e){e.setAttribute("tabindex","-1");e.focus({preventScroll:false});}}
+function bas(html){clearInterval(S.sureZ);S.sureZ=null;kok.innerHTML=html;odak();global.scrollTo(0,0);}
+function halkaLink(h){return K+"#"+h;}
+function tarih(ms){try{return new Date(ms).toLocaleDateString("tr-TR");}catch(e){return "";}}
+function sureYaz(sn){var d=Math.floor(sn/60), s=sn%60; return d+" dk "+(s<10?"0":"")+s+" sn";}
+
+var DURUM_ADI={0:"Bakılmadı",1:"Zayıf",2:"Sağlam"};
+var DURUM_SIMGE={0:"–",1:"⚠",2:"✔"};
+var DURUM_SINIF={0:"soluk",1:"uyari",2:"dogru"};
+
+function giris(){
+  S.mod=null;
+  var son=oku("son");
+  var onc="";
+  if(son&&son.durum){
+    var kirikAd=son.kirik?("Kırık halka: "+son.kirik.toUpperCase()+" — "+HALKALAR[son.kirik].ad):"Zayıf halka bulunmadı";
+    onc='<section class="kart" aria-labelledby="oncb"><h2 id="oncb">Son teşhisin</h2>'+
+      '<p>'+esc(tarih(son.t))+' · '+esc(kirikAd)+'<br>Öğretmen kodu: <span class="kod" style="font-size:1.1rem;padding:.1rem .5rem">'+esc(son.kod)+'</span></p>'+
+      '<div class="sira"><button class="btn" id="b-eski">Sonucu göster</button><button class="btn" id="b-sil">Kaydı sil</button></div></section>';
+  }
+  bas('<h1 data-odak id="ana-baslik">'+esc(UNITE.ad)+' · Kırık Halka Testi</h1>'+
+    '<p>5. sınıf Sosyal Bilgiler, '+UNITE.no+'. ünite. Birkaç soruyla bu konunun hangi basamağında takıldığını bulalım. <b>Adını yazman gerekmez;</b> sonuçların yalnız bu cihazda kalır.</p>'+
+    '<section class="kart" aria-labelledby="t1"><h2 id="t1">Kırık halka teşhisi</h2>'+
+    '<p>En çok '+MAKS_TESHIS+' soru. Bir konuda yanılırsan bir önceki konuya iner, nerede takıldığını bulur. Sonda “önce şunu çalış” önerisi alırsın.</p>'+
+    '<p class="soluk kucuk">İstersen her soruda ipucu alabilirsin; ama ipucuyla bulduğun cevap bu konuyu henüz pekiştirmediğin anlamına gelir. “Bilmiyorum” demekten çekinme: teşhis için en dürüst cevap odur.</p>'+
+    '<div class="sira"><button class="btn dolu" id="b-teshis">Teşhisi başlat</button></div></section>'+
+    '<section class="kart" aria-labelledby="t2"><h2 id="t2">Serbest test</h2>'+
+    '<p>'+SERBEST_ADET+' soruluk deneme. Sonda yanlışların açıklanır.</p>'+
+    '<label class="onay"><input type="checkbox" id="sure-ac"> Süre sayacı göster</label>'+
+    '<div class="sira"><button class="btn dolu" id="b-serbest">Testi başlat</button></div></section>'+
+    onc+
+    '<p class="soluk kucuk">Önce konuyu keşfetmek istersen: <a href="'+K+'">Konu anlatımı</a>. Bu sayfa taslaktır; bilimsel içerik öğretmen kontrolünden geçmeden yayına alınmaz.</p>');
+  document.getElementById("b-teshis").onclick=function(){baslat("teshis");};
+  document.getElementById("b-serbest").onclick=function(){S.sureAcik=document.getElementById("sure-ac").checked;baslat("serbest");};
+  var be=document.getElementById("b-eski");
+  if(be){be.onclick=function(){teshisSonucGoster(son,true);}; document.getElementById("b-sil").onclick=function(){if(global.confirm("Kayıtlı sonucu bu cihazdan silmek istiyor musun?")){sil("son");sil("serbest");giris();}};}
+}
+
+function baslat(mod){
+  S.mod=mod; S.baslangic=Date.now(); S.serbestCev=[]; S.idx=0;
+  if(mod==="teshis"){S.oturum=yeniTeshis(); S.soru=S.oturum.siradaki();}
+  else {S.sorular=serbestSorular(); S.soru=soruBul(S.sorular[0]);}
+  soruGoster();
+}
+
+function sekilHtml(q){return q.sekil?SEKIL[q.sekil]():"";}
+function tabloHtml(t){
+  if(!t) return "";
+  return '<table class="tablo"><thead><tr>'+t.b.map(function(x){return '<th scope="col">'+esc(x)+'</th>';}).join("")+'</tr></thead><tbody>'+
+    t.s.map(function(r){return '<tr>'+r.map(function(x,i){return i===0?'<th scope="row">'+esc(x)+'</th>':'<td>'+esc(x)+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table>';
+}
+var ROMA=["I","II","III"];
+function soruGoster(){
+  var q=S.soru; S.secim=null; S.ipucu=false;
+  var n=(S.mod==="teshis")?S.oturum.sayi+1:S.idx+1;
+  var toplam=(S.mod==="teshis")?("en çok "+MAKS_TESHIS):SERBEST_ADET;
+  var maks=(S.mod==="teshis")?MAKS_TESHIS:SERBEST_ADET;
+  var html='<div class="ust"><p class="soluk" style="margin:0" id="sayac">'+(S.mod==="teshis"?"Teşhis":"Serbest test")+' · Soru '+n+' / '+toplam+'</p>'+
+    (S.mod==="serbest"&&S.sureAcik?'<p class="soluk" style="margin:0" id="sure" aria-hidden="true">Süre: 0 dk 00 sn</p>':'')+'</div>'+
+    '<progress max="'+maks+'" value="'+(n-1)+'" aria-label="İlerleme"></progress>'+
+    '<section class="kart" style="margin-top:.8rem" aria-labelledby="sk">'+
+    '<h2 id="sk" data-odak style="font-size:1.1rem">'+esc(q.kok)+'</h2>'+
+    (q.ifadeler?'<ul class="ifade">'+q.ifadeler.map(function(t,i){return '<li><b>'+ROMA[i]+'.</b> '+esc(t)+'</li>';}).join("")+'</ul>':'')+
+    tabloHtml(q.tablo)+sekilHtml(q)+
+    (q.son?'<p><b>'+esc(q.son)+'</b></p>':'')+
+    '<form id="f" onsubmit="return false"><fieldset><legend class="sr">Cevap şıkları</legend>'+
+    ["A","B","C","D"].map(function(h){return '<label class="secenek" data-h="'+h+'"><input type="radio" name="s" value="'+h+'"><span><b>'+h+')</b> '+esc(q.sec[h])+'</span></label>';}).join("")+
+    '</fieldset></form>'+
+    '<div id="ip-yer"></div>'+
+    '<div class="sira"><button class="btn" id="b-ip" type="button">İpucu al</button><button class="btn" id="b-bil" type="button">Bilmiyorum</button>'+
+    '<button class="btn dolu" id="b-ilerle" type="button" disabled>'+((S.mod==="serbest"&&S.idx===SERBEST_ADET-1)?"Bitir":"Cevabı kaydet ve ilerle")+'</button></div>'+
+    '<p class="soluk kucuk" style="margin-bottom:0">Klavye: A, B, C, D tuşlarıyla şık seçebilirsin. İpucuyla bulunan cevap, konuyu pekiştirmiş saymaz.</p>'+
+    '</section>';
+  bas(html);
+  var secenekler=kok.querySelectorAll(".secenek");
+  Array.prototype.forEach.call(kok.querySelectorAll('input[name="s"]'),function(inp){
+    inp.addEventListener("change",function(){sec(inp.value);});
+  });
+  document.getElementById("b-ip").onclick=function(){
+    S.ipucu=true; document.getElementById("ip-yer").innerHTML='<div class="ipucu" role="note"><b>İpucu:</b> '+esc(q.ip)+'</div>';
+    this.disabled=true; duyur("İpucu gösterildi");
+  };
+  document.getElementById("b-bil").onclick=function(){S.secim=null;bitirSoru(true);};
+  document.getElementById("b-ilerle").onclick=function(){bitirSoru(false);};
+  if(S.mod==="serbest"&&S.sureAcik){
+    var onceki=S.gecen||0;
+    if(n===1){S.serbestBas=Date.now();}
+    S.sureZ=setInterval(function(){var e=document.getElementById("sure");if(e)e.textContent="Süre: "+sureYaz(Math.floor((Date.now()-S.serbestBas)/1000));},1000);
+  }
+  void secenekler;
+}
+function sec(v){
+  S.secim=v;
+  Array.prototype.forEach.call(kok.querySelectorAll(".secenek"),function(l){l.classList.toggle("secili",l.getAttribute("data-h")===v);});
+  document.getElementById("b-ilerle").disabled=false;
+}
+function bitirSoru(bilmiyor){
+  var q=S.soru;
+  if(!bilmiyor&&!S.secim) return;
+  var secim=bilmiyor?null:S.secim;
+  if(S.mod==="teshis"){
+    S.oturum.cevapla(q.id,secim,S.ipucu);
+    var s=S.oturum.siradaki();
+    if(!s){teshisBitir();return;}
+    S.soru=s; soruGoster();
+  } else {
+    S.serbestCev.push({id:q.id,secim:secim,ipucu:S.ipucu});
+    S.idx++;
+    if(S.idx>=S.sorular.length){serbestBitir();return;}
+    S.soru=soruBul(S.sorular[S.idx]); soruGoster();
+  }
+}
+
+function teshisBitir(){
+  var r=S.oturum.sonuc();
+  var kayit={t:Date.now(),durum:r.durum,kod:r.kod,kirik:r.kirik,sira:r.sira,sayi:r.sayi,notlar:{}};
+  HALKA_ID.forEach(function(h){kayit.notlar[h]=r.ayrinti[h].notlar;});
+  yaz("son",kayit);
+  var gecmis=oku("gecmis")||[]; gecmis.unshift({t:kayit.t,kod:kayit.kod,kirik:kayit.kirik}); yaz("gecmis",gecmis.slice(0,10));
+  teshisSonucGoster(kayit,false);
+}
+
+function teshisSonucGoster(r,eski){
+  var ana=r.kirik;
+  var baslik, kutu;
+  if(ana){
+    baslik='Kırık halka: '+ana.toUpperCase()+' — '+esc(HALKALAR[ana].ad);
+    kutu='<section class="kart kirik" aria-labelledby="kb"><h2 id="kb" data-odak>'+baslik+'</h2>'+
+      '<p><b>Önce bunu çalış.</b> '+esc(HALKALAR[ana].yanilgi)+'</p>'+
+      '<div class="sira"><a class="btn dolu" href="'+halkaLink(ana)+'">'+ana.toUpperCase()+' konusuna git</a></div>'+
+      (r.sira&&r.sira.length>1?'<p class="soluk kucuk">Sonra bunlara da bak: '+r.sira.slice(1).map(function(h){return '<a href="'+halkaLink(h)+'">'+h.toUpperCase()+' · '+esc(HALKALAR[h].ad)+'</a>';}).join(", ")+'.</p>':'')+'</section>';
+  } else {
+    var bakilan=HALKA_ID.some(function(h){return r.durum[h]!==0;});
+    kutu='<section class="kart" aria-labelledby="kb"><h2 id="kb" data-odak>'+(bakilan?'Zayıf halka bulunmadı':'Sonuç çıkmadı')+'</h2>'+
+      '<p>'+(bakilan?'Sorulan konularda sağlam görünüyorsun. İstersen serbest testle kendini dene.':'Henüz yeterli soru cevaplanmadı.')+'</p></section>';
+  }
+  var satirlar=HALKA_ID.map(function(h){
+    var d=r.durum[h], n=(r.notlar&&r.notlar[h])||[];
+    return '<div class="halka-satir"><div class="ad"><h3>'+h.toUpperCase()+' · '+esc(HALKALAR[h].ad)+'</h3>'+
+      (d===1?(n.length?'<ul style="margin:.2rem 0;padding-left:1.2rem">'+n.map(function(t){return '<li>'+esc(t)+'</li>';}).join("")+'</ul>':'')+'<a href="'+halkaLink(h)+'">Konuya git</a>':'')+
+      (d===0?'<span class="soluk">Soru sınırı dolduğu için bu halkaya bakılmadı.</span>':'')+
+      '</div><span class="etiket '+DURUM_SINIF[d]+'">'+DURUM_SIMGE[d]+' '+DURUM_ADI[d]+'</span></div>';
+  }).join("");
+  bas('<h1 style="font-size:1.4rem">Teşhis sonucun</h1>'+(eski?'<p class="soluk">Kayıt tarihi: '+esc(tarih(r.t))+'</p>':'')+kutu+
+    '<section class="kart" aria-labelledby="hb"><h2 id="hb" style="font-size:1.15rem">Halka halka durum</h2>'+satirlar+'</section>'+
+    '<section class="kart" aria-labelledby="kod"><h2 id="kod" style="font-size:1.15rem">Öğretmenine gösterilecek kod</h2>'+
+    '<p>Bu kodda adın yok; yalnızca yukarıdaki durumlar var. Öğretmenin isterse kodu açar.</p>'+
+    '<p><span class="kod" id="kodmetin">'+esc(r.kod)+'</span></p>'+
+    '<div class="sira"><button class="btn" id="b-kopya">Kodu kopyala</button></div></section>'+
+    '<div class="sira"><button class="btn dolu" id="b-yeni">Yeniden başla</button><button class="btn" id="b-sb">Serbest teste geç</button><button class="btn" id="b-ana">Ana ekran</button></div>');
+  var kb=document.getElementById("b-kopya");
+  kb.onclick=function(){
+    var m=r.kod;
+    function tamam(){duyur("Kod kopyalandı");kb.textContent="Kopyalandı ✔";}
+    function yedek(){var rg=document.createRange();rg.selectNodeContents(document.getElementById("kodmetin"));var se=global.getSelection();se.removeAllRanges();se.addRange(rg);try{document.execCommand("copy");tamam();}catch(e){duyur("Kodu elle kopyala");}}
+    if(global.navigator&&navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m).then(tamam,yedek);}else yedek();
+  };
+  document.getElementById("b-yeni").onclick=function(){baslat("teshis");};
+  document.getElementById("b-sb").onclick=function(){S.sureAcik=false;baslat("serbest");};
+  document.getElementById("b-ana").onclick=giris;
+  duyur("Teşhis sonucu hazır");
+}
+
+function serbestBitir(){
+  var gecen=Math.floor((Date.now()-S.baslangic)/1000);
+  var d=serbestDegerlendir(S.serbestCev);
+  yaz("serbest",{t:Date.now(),dogru:d.dogru,toplam:d.toplam,sure:S.sureAcik?gecen:null});
+  var yan=d.yanlislar.map(function(y){
+    var q=soruBul(y.id);
+    var cev=y.secim?('<b>'+y.secim+')</b> '+esc(q.sec[y.secim])):'<i>Bilmiyorum dedin</i>';
+    return '<section class="kart yanlis-kutu"><h3>'+esc(q.kok)+'</h3>'+
+      (q.ifadeler?'<ul class="ifade">'+q.ifadeler.map(function(t,i){return '<li><b>'+ROMA[i]+'.</b> '+esc(t)+'</li>';}).join("")+'</ul>':'')+
+      (q.son?'<p><b>'+esc(q.son)+'</b></p>':'')+
+      '<p><span class="yanlis"><b>Senin cevabın:</b></span> '+cev+'</p>'+
+      (y.secim?'<p><b>Neden olmadı?</b> '+esc(q.not[y.secim][1])+'</p>':'')+
+      '<p><span class="dogru"><b>Doğru cevap:</b></span> <b>'+q.dogru+')</b> '+esc(q.sec[q.dogru])+'</p>'+
+      '<p>'+esc(q.ac)+'</p><p><a href="'+halkaLink(q.h)+'">'+q.h.toUpperCase()+' · '+esc(HALKALAR[q.h].ad)+' konusuna git</a></p></section>';
+  }).join("");
+  bas('<h1 data-odak style="font-size:1.4rem">Serbest test sonucu</h1>'+
+    '<section class="kart"><h2 style="font-size:1.15rem" id="skor">'+d.dogru+' / '+d.toplam+' doğru</h2>'+
+    (S.sureAcik?'<p>Süre: '+esc(sureYaz(gecen))+'</p>':'')+
+    '<p>'+(d.yanlislar.length?'Yanlış yaptığın '+d.yanlislar.length+' soru aşağıda açıklandı.':'Hepsini doğru yaptın. Harika!')+'</p></section>'+yan+
+    '<div class="sira"><button class="btn dolu" id="b-yeni">Yeni deneme</button><button class="btn" id="b-teshis">Kırık halka teşhisine geç</button><button class="btn" id="b-ana">Ana ekran</button></div>');
+  document.getElementById("b-yeni").onclick=function(){baslat("serbest");};
+  document.getElementById("b-teshis").onclick=function(){baslat("teshis");};
+  document.getElementById("b-ana").onclick=giris;
+  duyur("Serbest test sonucu hazır");
+}
+
+document.addEventListener("keydown",function(e){
+  if(!S.soru||!document.getElementById("f")) return;
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  var t=e.target&&e.target.tagName;
+  if(t==="BUTTON"||t==="A"||t==="TEXTAREA") return;
+  var k=(e.key||"").toUpperCase();
+  if("ABCD".indexOf(k)>=0&&k.length===1){
+    var inp=kok.querySelector('input[value="'+k+'"]'); if(inp){inp.checked=true;sec(k);inp.focus();}
+  }
+});
+
+giris();
+})(typeof window!=="undefined"?window:globalThis);
+</script>
+</body>
+</html>

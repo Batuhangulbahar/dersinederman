@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>5. Sınıf Sosyal Bilgiler · 1. Öğrenme Alanı · Birlikte Yaşamak · Keşfet</title>
+<!-- Taslak: içerik öğretmen kontrolünden geçmeden yayına alınmaz. İnternetsiz çalışır; dış kaynak yok. Program: TYMM Sosyal Bilgiler Dersi Öğretim Programı, 5. sınıf, 1. öğrenme alanı (tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi). -->
+<style>
+:root{
+  --zemin:#f7f5ef; --yuzey:#ffffff; --metin:#1f2430; --soluk:#5b6270;
+  --ana:#2457c5; --ana-acik:#e6edfb; --dogru:#1f7a4d; --yanlis:#b3261e; --uyari:#a15c00;
+  --yaricap:14px; --golge:0 1px 3px rgba(0,0,0,.08);
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  /* bu sayfaya özel */
+  --ana-metin:#ffffff; --cizgi:#d9d6cb; --gunes:#f2a900; --sicak:#e8742c; --soguk:#2f7fd6;
+  --yanlis-acik:#fbe9e7; --dogru-acik:#e3f4ea; --uyari-acik:#fdf0dc;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --zemin:#14171f; --yuzey:#1e222d; --metin:#e8eaf0; --soluk:#a3a9b7;
+    --ana:#8fb0f5; --ana-acik:#25304a; --dogru:#58c58a; --yanlis:#ff8a80; --uyari:#f0b35a;
+    --golge:0 1px 3px rgba(0,0,0,.5);
+    --ana-metin:#0d1220; --cizgi:#363b49; --gunes:#ffc933; --sicak:#f08a4b; --soguk:#6aa8f0;
+    --yanlis-acik:#3a2220; --dogru-acik:#1d3328; --uyari-acik:#3a2d17;
+  }
+}
+*{box-sizing:border-box}
+html{font-size:112.5%; scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+body{margin:0; background:var(--zemin); color:var(--metin); line-height:1.6; font-size:1rem}
+a{color:var(--ana)}
+.atla{position:absolute; left:-999px; top:0; background:var(--ana); color:var(--ana-metin); padding:.75rem 1rem; z-index:20}
+.atla:focus{left:8px; top:8px}
+:focus-visible{outline:3px solid var(--ana); outline-offset:2px}
+header.ust{padding:1.25rem 1rem .5rem; max-width:820px; margin:0 auto}
+h1{font-size:1.6rem; line-height:1.25; margin:.2rem 0 .4rem}
+.rozet{display:inline-block; font-size:1rem; padding:.1rem .6rem; border-radius:999px; background:var(--uyari-acik); color:var(--uyari); border:1px solid var(--uyari)}
+.giris{color:var(--soluk); margin:.25rem 0 .75rem}
+
+/* içindekiler + ilerleme */
+.menu{position:sticky; top:0; z-index:10; background:var(--zemin); border-bottom:1px solid var(--cizgi); padding:.5rem 0}
+.menu-ic{max-width:820px; margin:0 auto; padding:0 1rem}
+.ilerleme{display:flex; align-items:center; gap:.6rem; margin-bottom:.4rem}
+.ilerleme .cubuk{flex:1 1 50px; height:10px; background:var(--cizgi); border-radius:999px; overflow:hidden}
+.ilerleme .cubuk i{display:block; height:100%; width:0; background:var(--dogru); transition:width .3s}
+.ilerleme b{font-variant-numeric:tabular-nums}
+.chips{display:flex; gap:.4rem; overflow-x:auto; padding-bottom:.25rem; -webkit-overflow-scrolling:touch; scrollbar-width:thin}
+.chips a{flex:0 0 auto; min-height:44px; display:inline-flex; align-items:center; gap:.35rem; padding:.2rem .8rem; border:1px solid var(--cizgi); background:var(--yuzey); border-radius:999px; text-decoration:none; color:var(--metin); font-size:1rem; white-space:nowrap}
+.chips a[aria-current="true"]{border-color:var(--ana); background:var(--ana-acik)}
+.chips a .no{font-weight:700; color:var(--ana)}
+.chips a .ok{display:none; color:var(--dogru); font-weight:700}
+.chips a.okundu .ok{display:inline}
+
+main{max-width:820px; margin:0 auto; padding:0 1rem 3rem}
+section.halka{background:var(--yuzey); border-radius:var(--yaricap); box-shadow:var(--golge); padding:1rem 1.1rem 1.2rem; margin:1.1rem 0; scroll-margin-top:130px; border:1px solid var(--cizgi)}
+section.halka h2{font-size:1.3rem; line-height:1.3; margin:.1rem 0 .6rem}
+section.halka h2 .no{display:inline-block; min-width:2.2rem; text-align:center; background:var(--ana); color:var(--ana-metin); border-radius:8px; padding:0 .4rem; margin-right:.45rem; font-size:1rem}
+h3{font-size:1.05rem; margin:1rem 0 .3rem}
+p{margin:.5rem 0}
+.ornek,.yanilgi,.dene,.yokla{border-radius:12px; padding:.75rem .9rem; margin:.9rem 0}
+.ornek{background:var(--ana-acik); border-left:5px solid var(--ana)}
+.yanilgi{background:var(--uyari-acik); border-left:5px solid var(--uyari)}
+.yanilgi strong:first-child,.ornek strong:first-child{display:block}
+.dene{background:var(--zemin); border:2px dashed var(--ana)}
+.dene h3{margin-top:0}
+.yokla{background:var(--zemin); border:1px solid var(--cizgi)}
+.etiket{font-weight:700}
+.not{color:var(--soluk)}
+
+button,select,input[type=range]{font:inherit}
+.btn{min-height:44px; min-width:44px; padding:.35rem .9rem; border-radius:10px; border:1px solid var(--ana); background:var(--yuzey); color:var(--metin); cursor:pointer}
+.btn:hover{background:var(--ana-acik)}
+.btn[aria-pressed="true"]{background:var(--ana); color:var(--ana-metin)}
+.btn.birincil{background:var(--ana); color:var(--ana-metin)}
+.btn.okundu-btn[aria-pressed="true"]{background:var(--dogru); border-color:var(--dogru); color:#fff}
+@media (prefers-color-scheme: dark){ .btn.okundu-btn[aria-pressed="true"]{color:#0d1220} }
+.satir{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.5rem 0}
+.sag-alt{margin-top:.8rem}
+
+/* yoklama */
+.soru{border:0; padding:0; margin:.2rem 0 1rem}
+.soru legend{font-weight:600; padding:0; margin-bottom:.4rem}
+.sik{display:block; width:100%; text-align:left; min-height:44px; margin:.3rem 0; padding:.4rem .8rem; border-radius:10px; border:1px solid var(--cizgi); background:var(--yuzey); color:var(--metin); cursor:pointer}
+.sik:hover:not(:disabled){border-color:var(--ana)}
+.sik.yanlis{border-color:var(--yanlis); background:var(--yanlis-acik)}
+.sik.dogru{border-color:var(--dogru); background:var(--dogru-acik)}
+.sik:disabled{cursor:default}
+.geri{margin:.4rem 0 0; min-height:1.5rem}
+.geri.d{color:var(--dogru)} .geri.y{color:var(--yanlis)} .geri.i{color:var(--uyari)}
+
+/* etkileşim çizimleri */
+svg.cizim{width:100%; height:auto; display:block; background:var(--yuzey); border:1px solid var(--cizgi); border-radius:12px}
+svg text{fill:var(--metin); font-family:inherit}
+svg .soluk{fill:var(--soluk)}
+.kutu-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.6rem; margin:.7rem 0}
+.kart{background:var(--yuzey); border:1px solid var(--cizgi); border-radius:12px; padding:.6rem .8rem}
+.kart h4{margin:0 0 .2rem; font-size:1rem}
+.kart .buyuk{font-size:1.25rem; font-weight:700}
+.kayd{display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; margin:.6rem 0}
+.kayd label{font-weight:600}
+input[type=range]{flex:1 1 220px; min-height:44px; accent-color:var(--ana)}
+select{min-height:44px; padding:.2rem .5rem; border-radius:10px; border:1px solid var(--ana); background:var(--yuzey); color:var(--metin)}
+.olcu{height:14px; background:var(--cizgi); border-radius:999px; overflow:hidden}
+.olcu i{display:block; height:100%; background:var(--gunes); width:100%}
+
+footer{max-width:820px; margin:0 auto; padding:1rem 1rem 3rem; color:var(--soluk)}
+@keyframes akis{to{stroke-dashoffset:-24}}
+.akim{stroke-dasharray:8 8; animation:akis 1s linear infinite}
+@media (max-width:520px){
+  h1{font-size:1.4rem}
+  section.halka{padding:.8rem .8rem 1rem}
+}
+
+/* Sosyal 5 ek bileşenler */
+.sinif-kutu{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:.6rem; margin:.7rem 0}
+.sinif-kutu .kart{min-height:5rem}
+.kart.secili{border-color:var(--ana); background:var(--ana-acik)}
+.etk-kart{width:100%; text-align:left; min-height:44px; margin:.3rem 0; padding:.45rem .8rem; border-radius:10px; border:1px solid var(--cizgi); background:var(--yuzey); color:var(--metin); font:inherit; cursor:pointer}
+.etk-kart[aria-pressed="true"]{border-color:var(--ana); background:var(--ana-acik)}
+.etk-kart.dogru{border-color:var(--dogru); background:var(--dogru-acik)}
+.etk-kart.yanlis{border-color:var(--yanlis); background:var(--yanlis-acik)}
+.etk-satir{display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; margin:.35rem 0}
+.etk-satir .ad{flex:1 1 11rem}
+input[type=text]{font:inherit; min-height:44px; padding:.2rem .6rem; border-radius:10px; border:1px solid var(--ana); background:var(--yuzey); color:var(--metin); max-width:100%}
+.pusula{display:grid; grid-template-columns:repeat(3,1fr); gap:.3rem; max-width:20rem; margin:.6rem auto; text-align:center}
+.pusula div{padding:.5rem .2rem; border-radius:10px; background:var(--yuzey); border:1px solid var(--cizgi); min-height:3rem}
+.pusula .orta{background:var(--ana-acik); border-color:var(--ana); font-weight:700}
+</style>
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<header class="ust">
+  <span class="rozet">Taslak · öğretmen kontrolü bekliyor</span>
+  <h1>1. Öğrenme Alanı: Birlikte Yaşamak · Keşfet</h1>
+  <p class="giris">5. sınıf Sosyal Bilgiler, 1. Öğrenme Alanı. Sekiz küçük halkayı sırayla oku, dokun ve dene, kendini yokla. Hiçbir yere ad yazman gerekmez; ilerlemen yalnız bu cihazda kalır.</p>
+</header>
+
+<nav class="menu" aria-label="Halka içindekiler">
+  <div class="menu-ic">
+    <div class="ilerleme">
+      <span>Okunan: <b id="ilerSayi">0/8</b></span>
+      <div class="cubuk" role="progressbar" aria-label="Okunan halka sayısı" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="ilerCubuk"><i></i></div>
+      <button type="button" class="btn" id="sifirla">Sıfırla</button>
+    </div>
+    <div class="chips" id="chips">
+      <a href="#h1"><span class="no">H1</span> Gruplarım <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h2"><span class="no">H2</span> Roller <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h3"><span class="no">H3</span> Hak ve sorumluluk <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h4"><span class="no">H4</span> Kültür <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h5"><span class="no">H5</span> Saygı <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h6"><span class="no">H6</span> Yardımlaşma <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h7"><span class="no">H7</span> Proje fikri <span class="ok" aria-hidden="true">✓</span></a>
+      <a href="#h8"><span class="no">H8</span> Projeyi yürütme <span class="ok" aria-hidden="true">✓</span></a>
+    </div>
+  </div>
+</nav>
+
+<main id="icerik">
+
+<!-- ============ H1 ============ -->
+<section class="halka" id="h1" aria-labelledby="h1b">
+  <h2 id="h1b"><span class="no">H1</span>Dâhil olduğum gruplar</h2>
+  <p><strong>Grup</strong>, ortak bir amaç ya da bağ için bir araya gelen insanlardır. Sen her gün birkaç gruba dâhilsin.</p>
+  <p>Dört önemli grup var: <strong>aile</strong>, <strong>arkadaş</strong>, <strong>okul</strong> ve <strong>sosyal sorumluluk</strong> (topluma yararlı bir iş için bir araya gelenler).</p>
+  <!-- KONTROL: Program (SB.5.1.1) örnek grupları: aile, arkadaş, okul, sosyal sorumluluk. Terimler programla uyumlu. -->
+  <div class="ornek"><strong>Örnek</strong>
+    Selin'in ailesi var, sınıfında 25 öğrenci var, mahallede üç yakın arkadaşı var ve okulun "Yardım Kulübü"ne gidiyor. Selin dört gruba dâhildir.</div>
+  <div class="dene" id="denemeGrup">
+    <h3>Dokun ve dene: Gruplarım</h3>
+    <p>Dâhil olduğun grupları işaretle. İşaretlerin yalnız bu cihazda kalır.</p>
+    <div id="grupKap" class="satir">
+      <button type="button" class="btn" data-i="aile" aria-pressed="false">Aile</button>
+      <button type="button" class="btn" data-i="arkadas" aria-pressed="false">Arkadaşlarım</button>
+      <button type="button" class="btn" data-i="okul" aria-pressed="false">Okul / sınıf</button>
+      <button type="button" class="btn" data-i="sosyal" aria-pressed="false">Sosyal sorumluluk grubu</button>
+    </div>
+    <p id="grupOzet" aria-live="polite" class="not"></p>
+  </div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Grup demek yalnız aile demektir." Hayır. Arkadaşların, sınıfın ve gönüllü çalışma grupların da birer gruptur.</div>
+  <div class="yokla" data-yokla="h1"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h1" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H2 ============ -->
+<section class="halka" id="h2" aria-labelledby="h2b">
+  <h2 id="h2b"><span class="no">H2</span>Gruplardaki roller</h2>
+  <p><strong>Rol</strong>, bir grupta üstlendiğin görevdir. Aynı kişi farklı gruplarda farklı roller üstlenir.</p>
+  <ul>
+    <li><strong>Aile:</strong> çocuk, kardeş, abla, ağabey</li>
+    <li><strong>Arkadaş:</strong> lider, arabulucu</li>
+    <li><strong>Okul:</strong> sınıf başkanı, nöbetçi</li>
+    <li><strong>Sosyal sorumluluk:</strong> gönüllü, yönetici, kampanya sorumlusu</li>
+  </ul>
+  <!-- KONTROL: Rol örnekleri programın SB.5.1.1 uygulama örnekleriyle (rol kartları) aynıdır. -->
+  <div class="ornek"><strong>Örnek</strong>
+    Kerem evde "ağabey", sınıfta "nöbetçi", futbol takımında "lider" olabilir. Üç grupta üç farklı rolü vardır.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Bir kişinin tek bir rolü vardır." Hayır. Her grupta ayrı bir rolün olur; hatta bir grupta birden fazla rol de olabilir.</div>
+  <div class="yokla" data-yokla="h2"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h2" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H3 ============ -->
+<section class="halka" id="h3" aria-labelledby="h3b">
+  <h2 id="h3b"><span class="no">H3</span>Grup, rol, hak ve sorumluluk</h2>
+  <p>Her rolün <strong>hakları</strong> ve <strong>sorumlulukları</strong> vardır.</p>
+  <p><strong>Hak:</strong> Sana verilen, isteyebileceğin şeydir. Örneğin sevgi görmek, dinlenmek, söz söylemek.</p>
+  <p><strong>Sorumluluk:</strong> Rolün gereği yapman gereken iştir. Örneğin sınıfı temiz tutmak, ödevini yapmak.</p>
+  <p>Gruba göre hak ve sorumluluklar değişir. Evdeki sorumluluklarınla okuldaki sorumlulukların aynı değildir.</p>
+  <!-- KONTROL: "Hak" ve "sorumluluk" örnekleri ders kitabıyla uyumlu mu? -->
+  <div class="dene" id="denemeHak">
+    <h3>Dokun ve dene: Hak mı, sorumluluk mu?</h3>
+    <p>Her cümle için bir seçenek seç.</p>
+    <div id="hakKap"></div>
+    <p id="hakOzet" aria-live="polite" class="not"></p>
+  </div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Bir rol yalnız hak getirir." Hayır. Her rol hem hak hem sorumluluk getirir.</div>
+  <div class="yokla" data-yokla="h3"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h3" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H4 ============ -->
+<section class="halka" id="h4" aria-labelledby="h4b">
+  <h2 id="h4b"><span class="no">H4</span>Kültür ve kültürel özellikler</h2>
+  <p><strong>Kültür</strong>, bir toplumun ortak yaşayış biçimidir. İçinde şunlar vardır: dil, müzik, yemek, giyim, kutlama, gelenek ve görenekler.</p>
+  <p>Ülkemizin kültürü ile KKTC'nin kültürü birbirine çok benzer. İkisinde de Türkçe konuşulur, bayramlar ve tarihî bağlar ortaktır. Başka ülkelerin kültürlerinde ise farklı diller, yemekler ve kutlamalar da görürüz.</p>
+  <!-- KONTROL: KKTC benzerlikleri (dil, bayramlar, tarihî bağlar) ders kitabıyla uyumlu mu? Program: "KKTC ile aramızdaki benzerlikler, tarihî ve kültürel bağlar". -->
+  <div class="dene" id="denemeKultur">
+    <h3>Dokun ve dene: Kültür ögelerini sınıflandır</h3>
+    <p>Her öğenin hangi kültür ögesi olduğunu bul.</p>
+    <div id="kulturKap"></div>
+    <p id="kulturOzet" aria-live="polite" class="not"></p>
+  </div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Kültür yalnız müzik ve yemektir." Hayır. Dil, giyim, kutlama ve gelenekler de kültürün parçasıdır.</div>
+  <div class="yokla" data-yokla="h4"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h4" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H5 ============ -->
+<section class="halka" id="h5" aria-labelledby="h5b">
+  <h2 id="h5b"><span class="no">H5</span>Kültürel özelliklere saygı</h2>
+  <p>İnsanlar farklı kültürlere sahip olabilir. Farklı olmak kötü ya da garip olmak demek değildir.</p>
+  <p><strong>Saygı</strong>, farklı kültürlerin özelliklerini tanımak, kabul etmek ve onlara değer vermektir.</p>
+  <p>Saygı gösterdiğimizde insanlar birbirini daha iyi anlar. Birlikte yaşamak kolaylaşır.</p>
+  <!-- KONTROL: Örnekler genel tutuldu; belirli bir kültür ya da inanç hakkında genelleme yapılmadı. -->
+  <div class="ornek"><strong>Örnek</strong>
+    Sınıfa başka bir ülkeden yeni bir arkadaş geldi. O, evde kendi dilinde konuşuyor ve farklı bir yemek yiyor. Ona "Bu yemeğin adı ne?" diye sorarsan hem öğrenir hem saygı göstermiş olursun.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Bizim kültürümüze benzemeyen şeyler yanlıştır." Hayır. Farklı olmak yanlış olmak demek değildir.</div>
+  <div class="yokla" data-yokla="h5"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h5" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H6 ============ -->
+<section class="halka" id="h6" aria-labelledby="h6b">
+  <h2 id="h6b"><span class="no">H6</span>Yardımlaşma ve dayanışma</h2>
+  <p><strong>Yardımlaşma</strong>, ihtiyacı olan birine elinden gelen desteği vermektir. <strong>Dayanışma</strong>, insanların zor zamanlarda bir arada durmasıdır.</p>
+  <p>Yardımlaşma yalnız para vermek değildir. Zamanını, emeğini ve fikrini vermek de yardımlaşmadır.</p>
+  <p>Bazı yardım işlerini <strong>STK</strong> denen kuruluşlar yürütür. STK, Sivil Toplum Kuruluşu demektir. İnsanlar gönüllü olarak bir amaç için bir araya gelir; devlet kurumu değildir.</p>
+  <!-- KONTROL: STK tanımı ders kitabıyla uyumlu mu? Bir kuruluş adı verilmedi; öğretmen yerel örnek ekleyebilir. -->
+  <div class="ornek"><strong>Örnek</strong>
+    Bir mahallede sel olunca komşular birbirine yemek götürdü, evleri temizlemeye yardım etti. Bu dayanışma mahalleyi güçlendirdi.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Yardım etmek için zengin olmak gerekir." Hayır. Zamanın, emeğin ve fikrin de yardımdır.</div>
+  <div class="yokla" data-yokla="h6"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h6" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H7 ============ -->
+<section class="halka" id="h7" aria-labelledby="h7b">
+  <h2 id="h7b"><span class="no">H7</span>Proje fikri üretme ve müzakere</h2>
+  <p>Bir <strong>sosyal sorumluluk projesi</strong> topluma yararlı bir iş yapmaktır. Önce şunu sorarız: <em>Kimin neye ihtiyacı var?</em></p>
+  <p>Sonra herkes fikir üretir. Fikirleri <strong>müzakere</strong> ederiz: yani birlikte konuşup tartışırız.</p>
+  <p>Her fikrin <strong>güçlü</strong> ve <strong>zayıf</strong> yönlerine bakılır. Zayıf yönü iyileştirmek için çözüm aranır. Sonra sınıf ortak karar verir.</p>
+  <!-- KONTROL: Program (SB.5.1.3): "Güçlü ve Zayıf Yönler" tablosu, ortak karar. Çocuklar, yaşlılar veya okullara yönelik fikirler önerilir. -->
+  <div class="ornek"><strong>Örnek</strong>
+    Fikir: "Okul kütüphanesine kitap toplayalım." Güçlü yön: Çok kişi katılabilir. Zayıf yön: Kitapları nereye koyacağımız belli değil. Çözüm: Önce kütüphane görevlisine sorarız.</div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "En yüksek sesle söylenen fikir en iyisidir." Hayır. Fikirler, güçlü yönlerine bakılarak ve birlikte konuşularak seçilir.</div>
+  <div class="yokla" data-yokla="h7"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h7" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+<!-- ============ H8 ============ -->
+<section class="halka" id="h8" aria-labelledby="h8b">
+  <h2 id="h8b"><span class="no">H8</span>Projeyi yürütme ve görev paylaşımı</h2>
+  <p>Seçilen fikir bir <strong>tasarıya</strong> dönüşür. Sonra herkes bir görev alır. Görev paylaşımıyla iş eksiksiz yapılır.</p>
+  <p>Örnek görevler: <strong>yönetici</strong>, <strong>ihtiyaç saptama</strong>, <strong>kaynak belirleyici</strong>, <strong>kampanya sorumlusu</strong>, <strong>faaliyet yürütücüleri</strong>.</p>
+  <p>Proje, veli ve okul idaresinin gözetiminde yapılır. Sonunda broşür ve videolarla paylaşılır. Böylece başkaları da yardımlaşmaya katılır.</p>
+  <!-- KONTROL: Görev adları programın SB.5.1.3 uygulama örneğidir. Proje güvenliği için yetişkin gözetimi vurgulandı. -->
+  <div class="dene" id="denemeGorev">
+    <h3>Dokun ve dene: Hangi görev?</h3>
+    <p>Her iş için doğru görevi bul.</p>
+    <div id="gorevKap"></div>
+    <p id="gorevOzet" aria-live="polite" class="not"></p>
+  </div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Proje işini tek kişi yaparsa daha hızlı olur." Hayır. Görevler paylaşıldığında iş eksiksiz ve düzenli ilerler.</div>
+  <div class="yokla" data-yokla="h8"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h8" aria-pressed="false">Bu halkayı okudum</button></div>
+</section>
+
+</main>
+<footer>
+  <p>Sekiz halkayı da okuduktan sonra teşhis testine geçebilirsin: <a href="ogr-teshis-sos5-unite1.html">Teşhis testi</a>.</p>
+  <p class="not">Bu sayfa taslaktır; içerik öğretmen kontrolünden geçmeden yayına alınmaz.</p>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var ON='dd-sos5u1-';
+var $=function(s,k){return (k||document).querySelector(s)};
+var $$=function(s,k){return Array.prototype.slice.call((k||document).querySelectorAll(s))};
+var NS='http://www.w3.org/2000/svg';
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function sayi(x,o){return x.toFixed(o===undefined?1:o).replace('.',',')}
+function ls(f){try{return f()}catch(e){return null}}
+
+/* ---------- ilerleme ---------- */
+var H=['h1','h2','h3','h4','h5','h6','h7','h8'];
+var okunan={};
+function oku(){H.forEach(function(h){okunan[h]=ls(function(){return localStorage.getItem(ON+'okundu-'+h)})==='1'})}
+function ciz(){
+  var n=0;
+  H.forEach(function(h){
+    if(okunan[h])n++;
+    var b=$('[data-okundu="'+h+'"]');
+    b.setAttribute('aria-pressed',okunan[h]?'true':'false');
+    b.textContent=okunan[h]?'✓ Okudum (geri almak için dokun)':'Bu halkayı okudum';
+    $('#chips a[href="#'+h+'"]').classList.toggle('okundu',okunan[h]);
+  });
+  $('#ilerSayi').textContent=n+'/8';
+  var c=$('#ilerCubuk');c.setAttribute('aria-valuenow',n);c.firstElementChild.style.width=(n/8*100)+'%';
+}
+$$('[data-okundu]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var h=b.getAttribute('data-okundu');okunan[h]=!okunan[h];
+    ls(function(){localStorage.setItem(ON+'okundu-'+h,okunan[h]?'1':'0')});ciz();
+  });
+});
+$('#sifirla').addEventListener('click',function(){
+  if(!window.confirm('Okundu işaretlerinin hepsi silinsin mi?'))return;
+  H.forEach(function(h){okunan[h]=false;ls(function(){localStorage.removeItem(ON+'okundu-'+h)})});ciz();
+});
+oku();ciz();
+
+/* menüde bulunulan bölümü işaretle */
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        $$('#chips a').forEach(function(a){a.removeAttribute('aria-current')});
+        var a=$('#chips a[href="#'+e.target.id+'"]');
+        a.setAttribute('aria-current','true');
+        var ch=$('#chips');
+        if(ch.scrollWidth>ch.clientWidth){ch.scrollLeft=a.offsetLeft-ch.clientWidth/2+a.offsetWidth/2}
+      }
+    });
+  },{rootMargin:'-30% 0px -60% 0px'});
+  $$('section.halka').forEach(function(s){io.observe(s)});
+}
+
+/* ---------- kendini yokla ---------- */
+var SORU={
+ h1:[
+  {q:'Aşağıdakilerden hangisi bir gruba örnektir?',
+   s:['Aynı sınıfta ders gören öğrenciler','Sokaktan geçen birbirini tanımayan insanlar','Gökyüzündeki bulutlar'],d:0,
+   i:'Grupta insanlar ortak bir amaç ya da bağla bir arada bulunur.',
+   a:'Aynı sınıftaki öğrenciler ortak bir okul grubudur.'},
+  {q:'Aşağıdakilerden hangisi bir sosyal sorumluluk grubudur?',
+   s:['Yardım kampanyası için toplanan gönüllü öğrenciler','Aynı apartmanda oturanlar','Maç izleyenler'],d:0,
+   i:'Sosyal sorumluluk: topluma yararlı bir iş yapmak.',
+   a:'Topluma yarar için bir araya gelenler sosyal sorumluluk grubudur.'}],
+ h2:[
+  {q:'Sınıfın düzenine yardım eden öğrencinin rolü nedir?',
+   s:['Nöbetçi','Okul müdürü','Aile büyüğü'],d:0,
+   i:'Sınıfta bu işi sırayla yapan öğrenciyi düşün.',
+   a:'Nöbetçi öğrenci okul grubunda sınıfın düzenine yardım eder.'},
+  {q:'Aynı kişi hem abla hem sınıf başkanı olabilir mi?',
+   s:['Evet, farklı gruplarda farklı rolleri olabilir','Hayır, kişinin tek rolü olur','Hayır, sınıf başkanı olan abla olamaz'],d:0,
+   i:'Evde ve okulda rolün aynı mı?',
+   a:'Bir kişi birçok gruba dâhil olduğu için birçok rol üstlenir.'}],
+ h3:[
+  {q:'Aşağıdakilerden hangisi bir sorumluluktur?',
+   s:['Ödevini zamanında yapmak','Sevgi görmek','Güvende olmak'],d:0,
+   i:'Sorumluluk, yapman gereken iştir.',
+   a:'Ödevini yapmak bir sorumluluktur. Sevgi görmek ve güvende olmak ise haklardır.'},
+  {q:'Her grupta hak ve sorumluluklar aynı mıdır?',
+   s:['Hayır, role ve gruba göre değişir','Evet, tamamen aynıdır','Hiçbir grupta sorumluluk yoktur'],d:0,
+   i:'Evdeki görevlerin ve okuldaki görevlerin aynı mı?',
+   a:'Hak ve sorumluluklar gruba ve role göre farklıdır.'}],
+ h4:[
+  {q:'Aşağıdakilerden hangisi bir kültür ögesidir?',
+   s:['Geleneksel bir kutlama','Bir dağın yüksekliği','Havanın sıcaklığı'],d:0,
+   i:'Kültür bir toplumun yaşayış biçimini anlatır.',
+   a:'Kutlamalar, yemekler, giysiler ve dil kültürün ögeleridir.'},
+  {q:'KKTC ile Türkiye arasında hangisi ortaktır?',
+   s:['Türkçe konuşulması','Hiçbir ortak özellik yoktur','Hiç kimse Türkçe konuşmaz'],d:0,
+   i:'İki ülkenin ortak dili var mı?',
+   a:'İki ülkede de Türkçe konuşulur; tarihî ve kültürel bağlar vardır.'}],
+ h5:[
+  {q:'Kültürel özelliklere saygı göstermek ne demektir?',
+   s:['Farklı kültürleri tanımak ve onlara değer vermek','Farklı kültürleri küçümsemek','Farklı kültürleri görmezden gelmek'],d:0,
+   i:'Saygı gösterdiğimiz birine nasıl davranırız?',
+   a:'Saygı, farklı kültürlere değer vermek demektir.'},
+  {q:'Saygı birlikte yaşamayı nasıl etkiler?',
+   s:['Daha huzurlu ve uyumlu yaşanır','İnsanlar birbirinden uzaklaşır','Hiçbir etkisi olmaz'],d:0,
+   i:'Saygılı bir ortamda kavga mı çıkar, huzur mu olur?',
+   a:'Saygı, insanların birlikte huzurla yaşamasını sağlar.'}],
+ h6:[
+  {q:'Aşağıdakilerden hangisi yardımlaşmadır?',
+   s:['Komşunun poşetlerini taşımaya yardım etmek','Yalnız kendi işini yapmak','Ödevi başkasının yerine yazmak'],d:0,
+   i:'Birinin ihtiyacı anında el uzatmak.',
+   a:'Başkasına elinden gelen desteği vermek yardımlaşmadır.'},
+  {q:'STK ne demektir?',
+   s:['Sivil Toplum Kuruluşu','Sınıf Toplantı Kararı','Sosyal Tatil Kulübü'],d:0,
+   i:'Gönüllü olarak bir amaç için bir araya gelen insanlar.',
+   a:'STK, Sivil Toplum Kuruluşu demektir.'}],
+ h7:[
+  {q:'Sosyal sorumluluk projesinin ilk adımı nedir?',
+   s:['Kimin neye ihtiyacı olduğunu belirlemek','Hemen para toplamak','Sosyal medyada paylaşım yapmak'],d:0,
+   i:'Önce neden ve kimin için yapacağımızı bilmeliyiz.',
+   a:'Önce ihtiyacı belirleriz, sonra fikir üretiriz.'},
+  {q:'Fikirleri seçmeden önce ne yapmalıyız?',
+   s:['Güçlü ve zayıf yönlerini birlikte konuşmak','En yüksek sesi dinlemek','Kura çekmek'],d:0,
+   i:'Müzakere: birlikte konuşup tartışmak.',
+   a:'Fikirlerin güçlü ve zayıf yönleri birlikte tartışılır.'}],
+ h8:[
+  {q:'Görev paylaşımı neden yapılır?',
+   s:['Herkes bir iş üstlensin ve iş eksiksiz yapılsın diye','Bir kişi her şeyi yapsın diye','Hiç kimse çalışmasın diye'],d:0,
+   i:'Birlikte çalışırken işi bölüşürüz.',
+   a:'Görev paylaşımı işi düzenli ve eksiksiz yürütür.'},
+  {q:'Proje neden veli ve okul idaresinin gözetiminde yürütülür?',
+   s:['Güvenli ve düzenli olması için','Proje gizli kalsın diye','Öğrenciler görev almasın diye'],d:0,
+   i:'Çocukların yaptığı işte yetişkinler nasıl yardım eder?',
+   a:'Gözetim projenin güvenli ve düzenli yürümesini sağlar.'}]
+};
+
+$$('[data-yokla]').forEach(function(kutu){
+  var h=kutu.getAttribute('data-yokla');
+  SORU[h].forEach(function(q,qi){
+    var fs=document.createElement('fieldset');fs.className='soru';
+    var lg=document.createElement('legend');lg.textContent=(qi+1)+'. '+q.q;fs.appendChild(lg);
+    var ipB=document.createElement('button');ipB.type='button';ipB.className='btn';ipB.textContent='İpucu';
+    var gec=document.createElement('p');gec.className='geri';gec.setAttribute('aria-live','polite');
+    var yanlisSay=0,bitti=false;
+    var ipuT=document.createElement('p');ipuT.className='geri i';ipuT.hidden=true;ipuT.textContent='İpucu: '+q.i;
+    var btns=q.s.map(function(t,i){
+      var b=document.createElement('button');b.type='button';b.className='sik';b.textContent=t;
+      b.addEventListener('click',function(){
+        if(bitti)return;
+        if(i===q.d){
+          bitti=true;b.classList.add('dogru');b.setAttribute('aria-label',t+' (doğru)');
+          gec.className='geri d';gec.textContent='Doğru. '+q.a;
+          btns.forEach(function(x){x.disabled=true});ipB.hidden=true;ipuT.hidden=true;
+          if(gosB.parentNode)gosB.parentNode.removeChild(gosB);
+        }else{
+          yanlisSay++;b.classList.add('yanlis');b.disabled=true;b.setAttribute('aria-label',t+' (yanlış)');
+          gec.className='geri y';
+          gec.textContent='Henüz değil. Bir kez daha düşün; ipucuna bakabilirsin.';
+          ipuT.hidden=false;
+          if(yanlisSay>=2&&!gosB.parentNode){fs.appendChild(gosB)}
+        }
+      });
+      fs.appendChild(b);return b;
+    });
+    var gosB=document.createElement('button');gosB.type='button';gosB.className='btn';gosB.textContent='Cevabı göster';
+    gosB.addEventListener('click',function(){
+      bitti=true;btns.forEach(function(x,i){x.disabled=true;if(i===q.d)x.classList.add('dogru')});
+      gec.className='geri i';gec.textContent='Cevap: '+q.s[q.d]+'. '+q.a;ipB.hidden=true;ipuT.hidden=true;
+      if(gosB.parentNode)gosB.parentNode.removeChild(gosB);
+    });
+    ipB.addEventListener('click',function(){ipuT.hidden=!ipuT.hidden});
+    fs.appendChild(ipB);fs.appendChild(ipuT);fs.appendChild(gec);
+    kutu.appendChild(fs);
+  });
+});
+
+
+/* ---------- ortak etkileşim yardımcıları (Sosyal 5) ---------- */
+/* siniflandir: her öğe için kategori düğmeleri; doğru seçilince yeşil, yanlışta o düğme kapanır. */
+function siniflandir(kapId,ozetId,ogeler,kats){
+  var kap=$('#'+kapId); if(!kap) return;
+  var dogru=0;
+  ogeler.forEach(function(o,i){
+    var s=document.createElement('div');s.className='etk-satir';
+    var ad=document.createElement('span');ad.className='ad';ad.textContent=o.t;s.appendChild(ad);
+    var g=document.createElement('span');g.setAttribute('role','group');g.setAttribute('aria-label',o.t+' için bir seçenek seç');g.className='etk-satir';
+    var msg=document.createElement('p');msg.className='geri';msg.setAttribute('aria-live','polite');
+    var bitti=false;
+    kats.forEach(function(kt,ki){
+      var b=document.createElement('button');b.type='button';b.className='btn';b.textContent=kt;
+      b.addEventListener('click',function(){
+        if(bitti)return;
+        if(ki===o.k){bitti=true;b.classList.add('birincil');msg.className='geri d';msg.textContent='Doğru. '+o.a;dogru++;
+          Array.prototype.forEach.call(g.children,function(x){x.disabled=true});
+          $('#'+ozetId).textContent='Doğru: '+dogru+'/'+ogeler.length+(dogru===ogeler.length?' — hepsini buldun!':'');}
+        else{b.disabled=true;msg.className='geri y';msg.textContent='Henüz değil. Başka bir seçenek dene.';}
+      });
+      g.appendChild(b);
+    });
+    var k=document.createElement('div');k.className='kart';k.appendChild(s);k.appendChild(g);k.appendChild(msg);kap.appendChild(k);
+  });
+  $('#'+ozetId).textContent='Doğru: 0/'+ogeler.length;
+}
+/* secenekler: işaretlenebilir düğmeler (aria-pressed); seçili sayısını gösterir, cihazda saklanır (ON öneki). */
+function isaretle(kapId,ozetId,anahtar,metinFn){
+  var kap=$('#'+kapId); if(!kap) return;
+  var bs=$$('button[data-i]',kap);
+  function ciz(){var n=0;bs.forEach(function(b){if(b.getAttribute('aria-pressed')==='true')n++});$('#'+ozetId).textContent=metinFn(n);}
+  bs.forEach(function(b){
+    var key=ON+anahtar+'-'+b.getAttribute('data-i');
+    b.setAttribute('aria-pressed',ls(function(){return localStorage.getItem(key)})==='1'?'true':'false');
+    b.addEventListener('click',function(){var v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v?'true':'false');
+      ls(function(){localStorage.setItem(key,v?'1':'0')});ciz();});
+  });
+  ciz();
+}
+
+/* ---------- (1) gruplarım ---------- */
+isaretle('grupKap','grupOzet','grup',function(n){
+  return n===0?'Henüz bir grup işaretlemedin.':'Dâhil olduğun '+n+' grup işaretledin. Başka gruplar da olabilir: spor takımı, kurs, kulüp...';
+});
+/* ---------- (2) hak mı sorumluluk mu ---------- */
+siniflandir('hakKap','hakOzet',[
+  {t:'Sevgi görmek ve güvende olmak',k:0,a:'Bu, çocuğun hakkıdır.'},
+  {t:'Odanı toplamak',k:1,a:'Evdeki rolünün gereği yapman gereken iş: sorumluluk.'},
+  {t:'Derse hazırlıklı gelmek',k:1,a:'Öğrencinin sorumluluğudur.'},
+  {t:'Fikrini söyleyebilmek ve dinlenmek',k:0,a:'Bu, söz hakkıdır; bir haktır.'}
+],['Hak','Sorumluluk']);
+/* ---------- (3) kültür ögeleri ---------- */
+siniflandir('kulturKap','kulturOzet',[
+  {t:'Çorba',k:0,a:'Çorba bir yemektir.'},
+  {t:'Şal',k:1,a:'Şal bir giysidir.'},
+  {t:'Düğün töreni',k:2,a:'Tören bir kutlamadır.'},
+  {t:'Türkçe',k:3,a:'Türkçe bir dildir.'}
+],['Yemek','Giyim','Kutlama','Dil']);
+/* ---------- (4) görev eşleştirme ---------- */
+siniflandir('gorevKap','gorevOzet',[
+  {t:'Projede gerekli malzeme ve desteği belirlemek',k:0,a:'Bu, kaynak belirleyicinin işidir.'},
+  {t:'Kampanyayı duyurmak ve yürütmek',k:1,a:'Bu, kampanya sorumlusunun işidir.'},
+  {t:'Çalışmayı yönetmek ve işleri koordine etmek',k:2,a:'Bu, yöneticinin işidir.'}
+],['Kaynak belirleyici','Kampanya sorumlusu','Yönetici']);
+
+})();
+</script>
+</body>
+</html>
