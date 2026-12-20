@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Dersime Derman · 8. sınıf (LGS)</title>
-<meta name="description" content="8. sınıf Fen Bilimleri ve Matematik: konu anlatımı ve Kırık Halka teşhisi. Öğrenci adı toplanmaz.">
+<title>Dersime Derman · Konu anlatımı ve Kırık Halka teşhisi</title>
+<meta name="description" content="8. sınıf Fen Bilimleri ve Matematik, 5. sınıf Sosyal Bilgiler: konu anlatımı ve Kırık Halka teşhisi. Öğrenci adı toplanmaz.">
 <!-- Taslak içerik. Tek dosya, internetsiz (5. sınıf bağlantısı hariç, o yalnızca bir bağlantıdır). Aynı klasördeki ünite sayfalarına bağlanır. -->
 <style>
 :root{
@@ -71,14 +71,15 @@ footer p{margin:.4rem 0}
 <div class="kap">
 <header>
   <span class="rozet">Taslak içerik</span>
-  <h1>Dersime Derman · 8. sınıf (LGS)</h1>
+  <h1>Dersime Derman</h1>
   <p class="giris">Dersime Derman bir dedektif gibi çalışır: zincirin hangi halkasının kırık olduğunu bulur; sonra bir öğretmen gibi cevabı söylemeden ipucu verir ve o halkayı onarmana yardım eder.</p>
 </header>
 
 <main id="icerik">
   <div class="sekmeler" role="tablist" aria-label="Ders seçimi">
-    <button type="button" class="sekme" role="tab" id="sekme-fen" aria-controls="panel-fen" aria-selected="true">Fen Bilimleri</button>
-    <button type="button" class="sekme" role="tab" id="sekme-mat" aria-controls="panel-mat" aria-selected="false" tabindex="-1">Matematik</button>
+    <button type="button" class="sekme" role="tab" id="sekme-fen" aria-controls="panel-fen" aria-selected="true">8. sınıf Fen</button>
+    <button type="button" class="sekme" role="tab" id="sekme-mat" aria-controls="panel-mat" aria-selected="false" tabindex="-1">8. sınıf Matematik</button>
+    <button type="button" class="sekme" role="tab" id="sekme-sos" aria-controls="panel-sos" aria-selected="false" tabindex="-1">5. sınıf Sosyal Bilgiler</button>
   </div>
 
   <section class="panel" id="panel-fen" role="tabpanel" aria-labelledby="sekme-fen">
@@ -136,6 +137,33 @@ footer p{margin:.4rem 0}
       </article>
     </div>
   </section>
+  <section class="panel" id="panel-sos" role="tabpanel" aria-labelledby="sekme-sos" hidden>
+    <h2>Sosyal Bilgiler · 5. sınıf</h2>
+    <p class="alt">Üç öğrenme alanı (TYMM). Önce konu anlatımı, sonra teşhis testi.</p>
+    <div class="kartlar">
+      <article class="kart" data-klasor="sos5-unite1">
+        <span class="no">1. öğrenme alanı</span>
+        <h3>Birlikte Yaşamak</h3>
+        <ul><li>Gruplar, roller, hak ve sorumluluk</li><li>Kültürel özellikler ve saygı</li><li>Yardımlaşma ve dayanışma</li><li>Sosyal sorumluluk projesi</li></ul>
+        <div class="rozetler" data-rozet></div>
+        <div class="dugmeler"><a class="btn birincil" href="sos5-unite1/ogr-kesif-sos5-unite1.html">Konu anlatımı</a><a class="btn" href="sos5-unite1/ogr-teshis-sos5-unite1.html">Test ve teşhis</a></div>
+      </article>
+      <article class="kart" data-klasor="sos5-unite2">
+        <span class="no">2. öğrenme alanı</span>
+        <h3>Evimiz Dünya</h3>
+        <ul><li>Yön, harita ve göreceli konum</li><li>Doğal ve beşerî çevredeki değişim</li><li>Afetler ve AFAD</li><li>Kara sınırı olan komşu devletler</li></ul>
+        <div class="rozetler" data-rozet></div>
+        <div class="dugmeler"><a class="btn birincil" href="sos5-unite2/ogr-kesif-sos5-unite2.html">Konu anlatımı</a><a class="btn" href="sos5-unite2/ogr-teshis-sos5-unite2.html">Test ve teşhis</a></div>
+      </article>
+      <article class="kart" data-klasor="sos5-unite3">
+        <span class="no">3. öğrenme alanı</span>
+        <h3>Ortak Mirasımız</h3>
+        <ul><li>MÖ, MS, arkeoloji, Göbeklitepe</li><li>Anadolu'nun ilk yerleşimleri</li><li>Mezopotamya ve Anadolu medeniyetleri</li><li>Somut ve somut olmayan miras, UNESCO</li></ul>
+        <div class="rozetler" data-rozet></div>
+        <div class="dugmeler"><a class="btn birincil" href="sos5-unite3/ogr-kesif-sos5-unite3.html">Konu anlatımı</a><a class="btn" href="sos5-unite3/ogr-teshis-sos5-unite3.html">Test ve teşhis</a></div>
+      </article>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -152,7 +180,7 @@ function ls(f){try{return f()}catch(e){return null}}
 function al(a){return ls(function(){return localStorage.getItem(a)})}
 
 /* ---------- ders seçimi (sekmeler) ---------- */
-var sekmeler=$$('.sekme'),paneller={'sekme-fen':document.getElementById('panel-fen'),'sekme-mat':document.getElementById('panel-mat')};
+var sekmeler=$$('.sekme'),paneller={'sekme-fen':document.getElementById('panel-fen'),'sekme-mat':document.getElementById('panel-mat'),'sekme-sos':document.getElementById('panel-sos')};
 function sec(id,odakla){
   sekmeler.forEach(function(s){
     var a=s.id===id;s.setAttribute('aria-selected',a?'true':'false');s.tabIndex=a?0:-1;
@@ -172,9 +200,9 @@ sekmeler.forEach(function(s,i){
   });
 });
 var son=al('dd-8-ders');
-sec(son==='sekme-mat'?'sekme-mat':'sekme-fen',false);
-/* adres #mat ya da #fen ile doğrudan açılabilir */
-if(location.hash==='#mat')sec('sekme-mat',false);else if(location.hash==='#fen')sec('sekme-fen',false);
+sec(son==='sekme-mat'||son==='sekme-sos'?son:'sekme-fen',false);
+/* adres #mat, #fen ya da #sos ile doğrudan açılabilir */
+if(location.hash==='#mat')sec('sekme-mat',false);else if(location.hash==='#fen')sec('sekme-fen',false);else if(location.hash==='#sos')sec('sekme-sos',false);
 
 /* ---------- öğretmen kodu çözümü (mat8 teşhis sayfalarıyla aynı biçim) ----------
    Bit düzeni: ünite(2) | 8 halka x 2 bit (0 sorulmadı, 1 tamam, 2 kırık) | doğru(6) | soru(6) | mod(1) | ipucu(4); sonda kontrol karakteri. */
@@ -203,9 +231,9 @@ function rozet(kart,metin,sinif,href){
 }
 $$('.kart[data-klasor]').forEach(function(kart){
   try{
-    var kl=kart.getAttribute('data-klasor');           /* fen8-unite1 ya da mat8-unite1 */
-    var m=/^(fen|mat)8-unite(\d)$/.exec(kl);if(!m)return;
-    var on='dd-'+m[1]+'8u'+m[2]+'-';
+    var kl=kart.getAttribute('data-klasor');           /* fen8-unite1, mat8-unite1 ya da sos5-unite1 */
+    var m=/^(fen8|mat8|sos5)-unite(\d)$/.exec(kl);if(!m)return;
+    var on='dd-'+m[1]+'u'+m[2]+'-';
     var kesif=kl+'/ogr-kesif-'+kl+'.html';
     /* konu anlatımı: okundu işaretli halka sayısı */
     var okunan=0;
@@ -214,7 +242,7 @@ $$('.kart[data-klasor]').forEach(function(kart){
     /* teşhis */
     var ham=al(on+'son');if(!ham)return;
     var d=JSON.parse(ham),kirik=null,var_=false;
-    if(m[1]==='fen'){
+    if(m[1]!=='mat8'){
       if(typeof d.kirik==='string'&&/^h\d+$/.test(d.kirik)){var_=true;kirik=d.kirik}else if(d.kirik===null){var_=true}
     }else{
       var st=matKodCoz(d.kod);
