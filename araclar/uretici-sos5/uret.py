@@ -29,11 +29,12 @@ def teshis(n):
            f"  Tek dosya, internetsiz, öğrenci adı yok. Sonuç yalnız localStorage'da (\"dd-sos5u{n}-\" önekli anahtarlar).\n"
            f"  Halka kimlikleri sos5-unite{n}/README.md ile aynıdır; DEĞİŞTİRMEYİN.\n\n"
            f"  KONTROL listesi (öğretmen/ekip doğrulasın):\n{kon}\n-->")
+    sablon = sablon.replace("</style>", oku(D / "tema-pastel.css") + "</style>", 1)
     return (sablon.replace("{{BASLIK_VE_YORUM}}", bas)
                   .replace("/*@@VERI@@*/", dengeli).replace("/*@@SEKIL@@*/", sekil))
 
 def kesif(n):
-    css = oku(D / "kesif-css.txt")
+    css = oku(D / "kesif-css.txt").replace("</style>", oku(D / "tema-pastel.css") + "</style>", 1)
     ortak = oku(D / "kesif-ortak.js").replace("@@ON@@", f"dd-sos5u{n}-")
     yokla = oku(D / "kesif-yokla.js")
     yardimci = oku(D / "kesif-yardimci.js")

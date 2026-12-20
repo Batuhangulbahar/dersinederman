@@ -63,6 +63,34 @@ h1{font-size:1.75rem; line-height:1.25; margin:.4rem 0 .5rem}
 footer{margin-top:2rem; padding:1rem 0 2.5rem; border-top:1px solid var(--cizgi); color:var(--soluk)}
 footer p{margin:.4rem 0}
 @media (max-width:520px){ h1{font-size:1.45rem} .kart{padding:.85rem} }
+/* Sosyal 5 paneli: Renkli Pastel, 3B benzeri, belirgin çerçeve (8. sınıf sekmelerine dokunmaz) */
+#panel-sos{--zemin:#fff7ec; --yuzey:#ffffff; --metin:#2b2440; --soluk:#5f5678; --ana:#b83f22; --ana-acik:#ffe6dd; --ana-metin:#ffffff;
+  --dogru:#17695f; --dogru-acik:#dcf3ef; --uyari:#8a4b00; --uyari-acik:#fff1c7; --kenar:#2b2440; --golge-k:5px 5px 0 #2b2440; --golge-s:0 4px 0 #2b2440;
+  --p1:#e8f4ff; --p2:#fff1c7; --p3:#e6f9e9; --p4:#f6e8ff; --parlak:#ff7a59;
+  background:var(--zemin); color:var(--metin); border:3px solid var(--kenar); border-radius:28px; padding:.4rem 1.1rem 1.3rem; margin:.5rem 0 1rem; box-shadow:var(--golge-k)}
+@media (prefers-color-scheme: dark){
+  #panel-sos{--zemin:#1c1730; --yuzey:#2a2344; --metin:#f5f0ff; --soluk:#c0b7da; --ana:#ff9f84; --ana-acik:#4a2e3d; --ana-metin:#1c1730;
+    --dogru:#6fdcc9; --dogru-acik:#1f4a45; --uyari:#ffc866; --uyari-acik:#4a3a17; --kenar:#d9cfff; --golge-k:5px 5px 0 #0a0814; --golge-s:0 4px 0 #0a0814;
+    --p1:#27395c; --p2:#4a3d1c; --p3:#1f3f31; --p4:#3d2a58; --parlak:#ff9f84}
+}
+#panel-sos .kart{border:3px solid var(--kenar); border-radius:24px; box-shadow:var(--golge-k); background:var(--yuzey)}
+#panel-sos .kart:nth-child(4n+1){background:linear-gradient(var(--p1),var(--p1)) top/100% 10px no-repeat var(--yuzey)}
+#panel-sos .kart:nth-child(4n+2){background:linear-gradient(var(--p2),var(--p2)) top/100% 10px no-repeat var(--yuzey)}
+#panel-sos .kart:nth-child(4n+3){background:linear-gradient(var(--p3),var(--p3)) top/100% 10px no-repeat var(--yuzey)}
+#panel-sos .kart .no{border:2px solid var(--kenar); border-radius:12px; background:var(--parlak); color:#2b2440; box-shadow:0 2px 0 var(--kenar)}
+#panel-sos .rz{border:2px solid var(--kenar); background:var(--yuzey)}
+#panel-sos .rz.ok{background:var(--dogru-acik); color:var(--dogru)}
+#panel-sos .rz.uyari{background:var(--uyari-acik); color:var(--uyari)}
+#panel-sos .btn{border:3px solid var(--kenar); border-radius:16px; font-weight:700; background:var(--yuzey); color:var(--metin); box-shadow:var(--golge-s); position:relative; top:0}
+#panel-sos .btn:hover{background:var(--p2); filter:none}
+#panel-sos .btn.birincil{background:var(--ana); color:var(--ana-metin)}
+#panel-sos .btn.birincil:hover{background:var(--ana); filter:brightness(1.07)}
+#panel-sos .btn:active{top:4px; box-shadow:0 0 0 var(--kenar)}
+#panel-sos a:focus-visible,#panel-sos .btn:focus-visible{outline:4px solid var(--parlak); outline-offset:3px}
+@media (prefers-color-scheme: dark){ #panel-sos .kart .no{color:#1c1730} }
+@media (prefers-reduced-motion: reduce){ #panel-sos .btn:active{top:0; box-shadow:0 1px 0 var(--kenar)} }
+@media (prefers-reduced-motion: no-preference){ #panel-sos .btn{transition:top .08s,box-shadow .08s,background-color .15s} }
+@media (max-width:520px){ #panel-sos{padding:.3rem .7rem 1rem} #panel-sos .kart{box-shadow:4px 4px 0 var(--kenar)} }
 </style>
 </head>
 <body>
