@@ -88,3 +88,12 @@ progress::-moz-progress-bar{background:var(--dogru)}
 }
 @media (prefers-reduced-motion: no-preference){ .btn,.sik,.secenek,.etk-kart,.chips a{transition:top .08s,box-shadow .08s,background-color .15s} }
 @media (max-width:520px){ .kart,section.halka{box-shadow:4px 4px 0 var(--kenar)} }
+/* başlık bandı (yalnız keşif ve giriş): CSS zemin her zaman var, Vanta WAVES üstüne biner */
+:root{--bant:#ffa98a}
+@media (prefers-color-scheme: dark){ :root{--bant:#2a2150} }
+.bant{position:relative; overflow:hidden; border:3px solid var(--kenar); border-radius:24px; box-shadow:var(--golge-k); margin:.8rem 0 .2rem; padding:1rem 1.2rem;
+  background:linear-gradient(135deg,var(--p2),var(--p4) 55%,var(--p1)); color:var(--metin)}
+.bant>*{position:relative; z-index:1}
+.bant .vanta-canvas{position:absolute; inset:0; z-index:0}
+.bant h1{margin:.3rem 0 .4rem}
+.bant .giris{margin-bottom:.2rem; color:var(--metin)}

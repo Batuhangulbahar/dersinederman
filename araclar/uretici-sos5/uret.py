@@ -30,6 +30,7 @@ def teshis(n):
            f"  Halka kimlikleri sos5-unite{n}/README.md ile aynıdır; DEĞİŞTİRMEYİN.\n\n"
            f"  KONTROL listesi (öğretmen/ekip doğrulasın):\n{kon}\n-->")
     sablon = sablon.replace("</style>", oku(D / "tema-pastel.css") + "</style>", 1)
+    sablon = sablon.replace("{{EFEKT}}", oku(D / "efekt.js"))
     return (sablon.replace("{{BASLIK_VE_YORUM}}", bas)
                   .replace("/*@@VERI@@*/", dengeli).replace("/*@@SEKIL@@*/", sekil))
 
@@ -37,6 +38,7 @@ def kesif(n):
     css = oku(D / "kesif-css.txt").replace("</style>", oku(D / "tema-pastel.css") + "</style>", 1)
     ortak = oku(D / "kesif-ortak.js").replace("@@ON@@", f"dd-sos5u{n}-")
     yokla = oku(D / "kesif-yokla.js")
+    efekt = oku(D / "efekt.js")
     yardimci = oku(D / "kesif-yardimci.js")
     cfg = oku(V / f"kesif{n}_cfg.txt").split("\n")
     ad, giris = cfg[0], cfg[1]
@@ -56,7 +58,7 @@ def kesif(n):
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
 
-<header class="ust">
+<header class="ust bant" id="bant">
   <span class="rozet">Taslak · öğretmen kontrolü bekliyor</span>
   <h1>{n}. Öğrenme Alanı: {ad} · Keşfet</h1>
   <p class="giris">{giris}</p>
@@ -84,6 +86,12 @@ def kesif(n):
   <p class="not">Bu sayfa taslaktır; içerik öğretmen kontrolünden geçmeden yayına alınmaz.</p>
 </footer>
 
+<script src="../vendor/anime.umd.min.js"></script>
+<script src="../vendor/confetti.browser.js"></script>
+<script src="../vendor/three.min.js"></script>
+<script src="../vendor/vanta.waves.min.js"></script>
+<script>
+{efekt}</script>
 <script>
 {ortak}/* ---------- kendini yokla ---------- */
 {soru}{yokla}

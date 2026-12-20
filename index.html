@@ -90,6 +90,13 @@ footer p{margin:.4rem 0}
 @media (prefers-color-scheme: dark){ #panel-sos .kart .no{color:#1c1730} }
 @media (prefers-reduced-motion: reduce){ #panel-sos .btn:active{top:0; box-shadow:0 1px 0 var(--kenar)} }
 @media (prefers-reduced-motion: no-preference){ #panel-sos .btn{transition:top .08s,box-shadow .08s,background-color .15s} }
+#panel-sos{--bant:#ffa98a}
+@media (prefers-color-scheme: dark){ #panel-sos{--bant:#2a2150} }
+#panel-sos .bant{position:relative; overflow:hidden; border:3px solid var(--kenar); border-radius:20px; box-shadow:3px 3px 0 var(--kenar); margin:.8rem 0 1rem; padding:.2rem 1rem .6rem;
+  background:linear-gradient(135deg,var(--p2),var(--p4) 55%,var(--p1)); color:var(--metin)}
+#panel-sos .bant>*{position:relative; z-index:1}
+#panel-sos .bant .vanta-canvas{position:absolute; inset:0; z-index:0}
+#panel-sos .bant .alt{color:var(--metin)}
 @media (max-width:520px){ #panel-sos{padding:.3rem .7rem 1rem} #panel-sos .kart{box-shadow:4px 4px 0 var(--kenar)} }
 </style>
 </head>
@@ -166,8 +173,10 @@ footer p{margin:.4rem 0}
     </div>
   </section>
   <section class="panel" id="panel-sos" role="tabpanel" aria-labelledby="sekme-sos" hidden>
-    <h2>Sosyal Bilgiler · 5. sınıf</h2>
-    <p class="alt">Üç öğrenme alanı (TYMM). Önce konu anlatımı, sonra teşhis testi.</p>
+    <div class="bant" id="bant-sos">
+      <h2>Sosyal Bilgiler · 5. sınıf</h2>
+      <p class="alt">Üç öğrenme alanı (TYMM). Önce konu anlatımı, sonra teşhis testi.</p>
+    </div>
     <div class="kartlar">
       <article class="kart" data-klasor="sos5-unite1">
         <span class="no">1. öğrenme alanı</span>
@@ -216,6 +225,20 @@ function sec(id,odakla){
     if(a&&odakla)s.focus();
   });
   ls(function(){localStorage.setItem('dd-8-ders',id)});
+  if(id==='sekme-sos')sosEfekt();
+}
+/* Sosyal sekmesi: ağır paketler (three ~600 KB) yalnız bu sekme açılınca yüklenir; hepsi yerel, internetsiz */
+var sosOk=false;
+function betik(y,sonra){var e=document.createElement('script');e.src=y;e.onload=sonra;e.onerror=function(){};document.head.appendChild(e)}
+function sosEfekt(){
+  if(sosOk)return;sosOk=true;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  betik('araclar/uretici-sos5/efekt.js',function(){
+    betik('vendor/anime.umd.min.js',function(){
+      window.DDFX.giris($$('#panel-sos .kart'));
+      betik('vendor/three.min.js',function(){betik('vendor/vanta.waves.min.js',function(){window.DDFX.bant(document.getElementById('bant-sos'))})});
+    });
+  });
 }
 sekmeler.forEach(function(s,i){
   s.addEventListener('click',function(){sec(s.id)});

@@ -12,7 +12,7 @@ $$('[data-yokla]').forEach(function(kutu){
       b.addEventListener('click',function(){
         if(bitti)return;
         if(i===q.d){
-          bitti=true;b.classList.add('dogru');b.setAttribute('aria-label',t+' (doğru)');
+          bitti=true;b.classList.add('dogru');DDFX.zipla(b);b.setAttribute('aria-label',t+' (doğru)');
           gec.className='geri d';gec.textContent='Doğru. '+q.a;
           btns.forEach(function(x){x.disabled=true});ipB.hidden=true;ipuT.hidden=true;
           if(gosB.parentNode)gosB.parentNode.removeChild(gosB);

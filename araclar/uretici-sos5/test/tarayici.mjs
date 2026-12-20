@@ -75,5 +75,21 @@ res.teshisAkis=await ev(`(async()=>{
   return 'soru adımı '+n+' | başlık: '+(document.querySelector('h1,h2')||{}).textContent+' | kod: '+((document.querySelector('.kod')||{}).textContent||'-');})()`);
 await shot('teshis-sonuc',390,800,false);
 res.teshisYukleme=logs.slice();
+/* --- efektler: paketler yüklü mü, reduced-motion'da shader/konfeti kapalı mı, konsol hatası 0 --- */
+const efektTara=`(()=>({anime:typeof window.anime==='object',confetti:typeof window.confetti==='function',three:typeof window.THREE,vanta:!!(window.VANTA&&window.VANTA.WAVES),
+  bantCanvas:document.querySelectorAll('#bant canvas').length,konfetiCanvas:document.querySelectorAll('canvas').length-document.querySelectorAll('#bant canvas').length}))()`;
+logs=[];
+await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+await nav(`ogr-kesif-sos5-unite${N}.html`);await bekle(900);
+res.efektNormal=await ev(efektTara);
+await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+await nav(`ogr-kesif-sos5-unite${N}.html`);await bekle(900);
+res.efektAzaltilmis=await ev(efektTara);
+await ev(`document.querySelectorAll('[data-okundu]').forEach(b=>b.click())`);await bekle(300);
+res.azaltilmisKonfeti=await ev(`document.querySelectorAll('canvas').length`);
+await nav(`ogr-teshis-sos5-unite${N}.html`);
+res.teshisPaketler=await ev(`JSON.stringify({anime:typeof window.anime,confetti:typeof window.confetti,three:typeof window.THREE})`);
+res.efektKonsol=logs.slice();
+res.efektKontrol=(res.efektAzaltilmis.bantCanvas===0&&res.azaltilmisKonfeti===0&&res.efektKonsol.length===0&&res.efektNormal.anime&&res.efektNormal.confetti&&res.efektNormal.vanta)?'TAMAM':'HATA';
 console.log(JSON.stringify(res,null,1));
 chrome.kill();process.exit(0);

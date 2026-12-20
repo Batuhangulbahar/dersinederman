@@ -216,12 +216,21 @@ progress::-moz-progress-bar{background:var(--dogru)}
 }
 @media (prefers-reduced-motion: no-preference){ .btn,.sik,.secenek,.etk-kart,.chips a{transition:top .08s,box-shadow .08s,background-color .15s} }
 @media (max-width:520px){ .kart,section.halka{box-shadow:4px 4px 0 var(--kenar)} }
+/* başlık bandı (yalnız keşif ve giriş): CSS zemin her zaman var, Vanta WAVES üstüne biner */
+:root{--bant:#ffa98a}
+@media (prefers-color-scheme: dark){ :root{--bant:#2a2150} }
+.bant{position:relative; overflow:hidden; border:3px solid var(--kenar); border-radius:24px; box-shadow:var(--golge-k); margin:.8rem 0 .2rem; padding:1rem 1.2rem;
+  background:linear-gradient(135deg,var(--p2),var(--p4) 55%,var(--p1)); color:var(--metin)}
+.bant>*{position:relative; z-index:1}
+.bant .vanta-canvas{position:absolute; inset:0; z-index:0}
+.bant h1{margin:.3rem 0 .4rem}
+.bant .giris{margin-bottom:.2rem; color:var(--metin)}
 </style>
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
 
-<header class="ust">
+<header class="ust bant" id="bant">
   <span class="rozet">Taslak · öğretmen kontrolü bekliyor</span>
   <h1>3. Öğrenme Alanı: Ortak Mirasımız · Keşfet</h1>
   <p class="giris">5. sınıf Sosyal Bilgiler, 3. Öğrenme Alanı. Sekiz küçük halkayı sırayla oku, dokun ve dene, kendini yokla. Hiçbir yere ad yazman gerekmez; ilerlemen yalnız bu cihazda kalır.</p>
@@ -408,6 +417,77 @@ progress::-moz-progress-bar{background:var(--dogru)}
   <p class="not">Bu sayfa taslaktır; içerik öğretmen kontrolünden geçmeden yayına alınmaz.</p>
 </footer>
 
+<script src="../vendor/anime.umd.min.js"></script>
+<script src="../vendor/confetti.browser.js"></script>
+<script src="../vendor/three.min.js"></script>
+<script src="../vendor/vanta.waves.min.js"></script>
+<script>
+/* Efektler: anime.js (animasyon), canvas-confetti (kutlama), vanta+three (başlık bandı). Hepsi isteğe bağlı:
+   paket yoksa, WebGL yoksa ya da prefers-reduced-motion açıksa sessizce atlanır; sayfa aynen çalışır. */
+(function(g){
+'use strict';
+var mq=g.matchMedia?g.matchMedia('(prefers-reduced-motion: reduce)'):null;
+function azalt(){return !!(mq&&mq.matches)}
+function can(){return !azalt()&&g.anime&&typeof g.anime.animate==='function'}
+function guvenli(f){try{return f()}catch(e){return null}}
+var FX={
+  azalt:azalt,
+  /* kartların girişi: görününce bir kez, hafifçe yukarıdan */
+  giris:function(liste){
+    if(!can()||!('IntersectionObserver' in g))return;
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return;io.unobserve(e.target);
+      guvenli(function(){g.anime.animate(e.target,{opacity:[0,1],translateY:[16,0],duration:420,ease:'outCubic'})});
+    })},{threshold:.05});
+    liste.forEach(function(el){io.observe(el)});
+  },
+  /* doğru cevapta şık zıplaması */
+  zipla:function(el){
+    if(!can()||!el)return;
+    guvenli(function(){g.anime.animate(el,{scale:[1,1.06,.98,1],duration:480,ease:'outQuad'})});
+  },
+  /* rozet açılması */
+  rozet:function(el){
+    if(!can()||!el)return;
+    guvenli(function(){g.anime.animate(el,{scale:[0,1.4,1],rotate:[-25,0],duration:520,ease:'outBack'})});
+  },
+  /* ilerleme çubuğunun dolması (son değer her durumda satır içi atanır) */
+  cubuk:function(el,once,simdi){
+    el.style.width=simdi+'%';
+    if(!can())return;
+    guvenli(function(){g.anime.animate(el,{width:[once+'%',simdi+'%'],duration:500,ease:'outCubic'})});
+  },
+  /* kısa konfeti: en çok bir kez çağrılır; küçük, 28 parça */
+  konfeti:function(){
+    if(azalt()||typeof g.confetti!=='function')return;
+    guvenli(function(){
+      g.confetti({particleCount:28,spread:60,startVelocity:28,ticks:90,gravity:1.1,scalar:.9,origin:{y:.35},disableForReducedMotion:true,
+        colors:['#ff7a59','#ffb703','#2a9d8f','#7aa7ff','#c58bff']});
+    });
+  },
+  /* başlık bandında yumuşak dalga: Vanta WAVES; renkler tema değişkeninden */
+  bant:function(el){
+    if(!el||azalt()||!g.VANTA||!g.THREE||!g.VANTA.WAVES)return null;
+    var cv=document.createElement('canvas');
+    try{if(!(cv.getContext('webgl')||cv.getContext('experimental-webgl')))return null}catch(e){return null}
+    var ef=guvenli(function(){
+      var renk=getComputedStyle(el).getPropertyValue('--bant').trim()||'#ffa98a';
+      return g.VANTA.WAVES({el:el,mouseControls:false,touchControls:false,gyroControls:false,
+        color:parseInt(renk.replace('#',''),16),shininess:18,waveHeight:9,waveSpeed:.5,zoom:.9,scale:1,scaleMobile:1,forceAnimate:false});
+    });
+    if(!ef)return null;
+    /* düşük FPS (~25) */
+    var son=0,eski=ef.animationLoop;
+    ef.animationLoop=function(){var n=performance.now();if(n-son<40){ef.req=requestAnimationFrame(ef.animationLoop);return}son=n;return eski.call(ef)};
+    /* yönetim: azaltılmış hareket açılırsa kapat; renk şeması değişirse yeniden başlat */
+    var kapat=function(){guvenli(function(){ef.destroy()})};
+    if(mq&&mq.addEventListener)mq.addEventListener('change',function(){if(azalt())kapat()});
+    return ef;
+  }
+};
+g.DDFX=FX;
+})(window);
+</script>
 <script>
 (function(){
 'use strict';
@@ -423,7 +503,8 @@ function ls(f){try{return f()}catch(e){return null}}
 var H=['h1','h2','h3','h4','h5','h6','h7','h8'];
 var okunan={};
 function oku(){H.forEach(function(h){okunan[h]=ls(function(){return localStorage.getItem(ON+'okundu-'+h)})==='1'})}
-function ciz(){
+var oncekiN=-1;
+function ciz(tik){
   var n=0;
   H.forEach(function(h){
     if(okunan[h])n++;
@@ -433,12 +514,19 @@ function ciz(){
     $('#chips a[href="#'+h+'"]').classList.toggle('okundu',okunan[h]);
   });
   $('#ilerSayi').textContent=n+'/8';
-  var c=$('#ilerCubuk');c.setAttribute('aria-valuenow',n);c.firstElementChild.style.width=(n/8*100)+'%';
+  var c=$('#ilerCubuk');c.setAttribute('aria-valuenow',n);
+  var dolgu=c.firstElementChild,once=oncekiN<0?0:oncekiN/8*100;
+  if(tik)DDFX.cubuk(dolgu,once,n/8*100);else dolgu.style.width=(n/8*100)+'%';
+  if(tik&&oncekiN>=0&&n>oncekiN){
+    $$('#chips a.okundu .ok').forEach(function(x){if(x.parentNode.getAttribute('href')==='#'+tik)DDFX.rozet(x)});
+    if(n===8)DDFX.konfeti();
+  }
+  oncekiN=n;
 }
 $$('[data-okundu]').forEach(function(b){
   b.addEventListener('click',function(){
     var h=b.getAttribute('data-okundu');okunan[h]=!okunan[h];
-    ls(function(){localStorage.setItem(ON+'okundu-'+h,okunan[h]?'1':'0')});ciz();
+    ls(function(){localStorage.setItem(ON+'okundu-'+h,okunan[h]?'1':'0')});ciz(h);
   });
 });
 $('#sifirla').addEventListener('click',function(){
@@ -446,6 +534,7 @@ $('#sifirla').addEventListener('click',function(){
   H.forEach(function(h){okunan[h]=false;ls(function(){localStorage.removeItem(ON+'okundu-'+h)})});ciz();
 });
 oku();ciz();
+DDFX.giris($$('section.halka'));DDFX.bant($('#bant'));
 
 /* menüde bulunulan bölümü işaretle */
 if('IntersectionObserver' in window){
@@ -505,7 +594,7 @@ $$('[data-yokla]').forEach(function(kutu){
       b.addEventListener('click',function(){
         if(bitti)return;
         if(i===q.d){
-          bitti=true;b.classList.add('dogru');b.setAttribute('aria-label',t+' (doğru)');
+          bitti=true;b.classList.add('dogru');DDFX.zipla(b);b.setAttribute('aria-label',t+' (doğru)');
           gec.className='geri d';gec.textContent='Doğru. '+q.a;
           btns.forEach(function(x){x.disabled=true});ipB.hidden=true;ipuT.hidden=true;
           if(gosB.parentNode)gosB.parentNode.removeChild(gosB);

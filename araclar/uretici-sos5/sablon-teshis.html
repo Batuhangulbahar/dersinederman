@@ -100,6 +100,10 @@ progress{width:100%;height:.9rem;accent-color:var(--ana)}
 </main>
 <div id="duyuru" class="sr" role="status" aria-live="polite"></div>
 
+<script src="../vendor/anime.umd.min.js"></script>
+<script src="../vendor/confetti.browser.js"></script>
+<script>
+{{EFEKT}}</script>
 <script>
 /* =====================================================================
    Dersime Derman · 5. sınıf Sosyal Bilgiler · Kırık Halka teşhisi (ortak şablon; alan verisi ayrı üretilir)
@@ -449,6 +453,7 @@ function sec(v){
   S.secim=v;
   Array.prototype.forEach.call(kok.querySelectorAll(".secenek"),function(l){l.classList.toggle("secili",l.getAttribute("data-h")===v);});
   document.getElementById("b-ilerle").disabled=false;
+  Array.prototype.forEach.call(kok.querySelectorAll(".secenek.secili"),function(l){if(global.DDFX)DDFX.zipla(l);});
 }
 function bitirSoru(bilmiyor){
   var q=S.soru;
@@ -474,6 +479,7 @@ function teshisBitir(){
   yaz("son",kayit);
   var gecmis=oku("gecmis")||[]; gecmis.unshift({t:kayit.t,kod:kayit.kod,kirik:kayit.kirik}); yaz("gecmis",gecmis.slice(0,10));
   teshisSonucGoster(kayit,false);
+  if(global.DDFX)DDFX.konfeti();
 }
 
 function teshisSonucGoster(r,eski){
@@ -539,6 +545,7 @@ function serbestBitir(){
     '<div class="sira"><button class="btn dolu" id="b-yeni">Yeni deneme</button><button class="btn" id="b-teshis">Kırık halka teşhisine geç</button><button class="btn" id="b-ana">Ana ekran</button></div>');
   document.getElementById("b-yeni").onclick=function(){baslat("serbest");};
   document.getElementById("b-teshis").onclick=function(){baslat("teshis");};
+  if(global.DDFX)DDFX.konfeti();
   document.getElementById("b-ana").onclick=giris;
   duyur("Serbest test sonucu hazır");
 }

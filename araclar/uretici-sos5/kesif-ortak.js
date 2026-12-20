@@ -12,7 +12,8 @@ function ls(f){try{return f()}catch(e){return null}}
 var H=['h1','h2','h3','h4','h5','h6','h7','h8'];
 var okunan={};
 function oku(){H.forEach(function(h){okunan[h]=ls(function(){return localStorage.getItem(ON+'okundu-'+h)})==='1'})}
-function ciz(){
+var oncekiN=-1;
+function ciz(tik){
   var n=0;
   H.forEach(function(h){
     if(okunan[h])n++;
@@ -22,12 +23,19 @@ function ciz(){
     $('#chips a[href="#'+h+'"]').classList.toggle('okundu',okunan[h]);
   });
   $('#ilerSayi').textContent=n+'/8';
-  var c=$('#ilerCubuk');c.setAttribute('aria-valuenow',n);c.firstElementChild.style.width=(n/8*100)+'%';
+  var c=$('#ilerCubuk');c.setAttribute('aria-valuenow',n);
+  var dolgu=c.firstElementChild,once=oncekiN<0?0:oncekiN/8*100;
+  if(tik)DDFX.cubuk(dolgu,once,n/8*100);else dolgu.style.width=(n/8*100)+'%';
+  if(tik&&oncekiN>=0&&n>oncekiN){
+    $$('#chips a.okundu .ok').forEach(function(x){if(x.parentNode.getAttribute('href')==='#'+tik)DDFX.rozet(x)});
+    if(n===8)DDFX.konfeti();
+  }
+  oncekiN=n;
 }
 $$('[data-okundu]').forEach(function(b){
   b.addEventListener('click',function(){
     var h=b.getAttribute('data-okundu');okunan[h]=!okunan[h];
-    ls(function(){localStorage.setItem(ON+'okundu-'+h,okunan[h]?'1':'0')});ciz();
+    ls(function(){localStorage.setItem(ON+'okundu-'+h,okunan[h]?'1':'0')});ciz(h);
   });
 });
 $('#sifirla').addEventListener('click',function(){
@@ -35,6 +43,7 @@ $('#sifirla').addEventListener('click',function(){
   H.forEach(function(h){okunan[h]=false;ls(function(){localStorage.removeItem(ON+'okundu-'+h)})});ciz();
 });
 oku();ciz();
+DDFX.giris($$('section.halka'));DDFX.bant($('#bant'));
 
 /* menüde bulunulan bölümü işaretle */
 if('IntersectionObserver' in window){

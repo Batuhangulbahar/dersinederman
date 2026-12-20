@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm');
 const html=fs.readFileSync(process.argv[2],'utf8');
-const js=html.match(/<script>([\s\S]*)<\/script>/)[1];
+const js=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(t=>t.includes('DD_SOS5'));
 const w={};vm.runInNewContext(js,{window:w,globalThis:w,console});
 const A=w.DD_SOS5;const H=A.HALKA_ID;let bad=0;const err=m=>{console.log('HATA',m);bad++};
 const cnt={};A.SORULAR.forEach(q=>{cnt[q.dogru]=(cnt[q.dogru]||0)+1;
