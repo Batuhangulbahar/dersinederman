@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="tr" data-alan="2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Evimiz Dünya · Kırık Halka Testi (5. sınıf Sosyal Bilgiler, 2. öğrenme alanı)</title>
+<!--
+  Dersime Derman · 5. sınıf Sosyal Bilgiler · 2. öğrenme alanı · Test + Kırık Halka teşhisi (TYMM programı)
+  Tek dosya, internetsiz, öğrenci adı yok. Sonuç yalnız localStorage'da ("dd-sos5u2-" önekli anahtarlar).
+  Halka kimlikleri sos5-unite2/README.md ile aynıdır; DEĞİŞTİRMEYİN.
+
+  KONTROL listesi (öğretmen/ekip doğrulasın):
+  - Program: TYMM Sosyal Bilgiler 5. sınıf, 2. Öğrenme Alanı "Evimiz Dünya" (SB.5.2.1–5.2.4), 22 ders saati. Kaynak: tymm.meb.gov.tr/assets/pdf/sosyal-bilgiler-dersi_20260902_111029_619.pdf (s.43–47).
+  - Program "yaşadığı il" diyor; sayfalar il-bağımsızdır. Örnekler (Eskişehir–Ankara yönü, Edirne'nin batıda olması) ders kitabı/atlasla kontrol edilsin.
+  - h7: 8 kara komşu (Yunanistan, Bulgaristan, Gürcistan, Ermenistan, Azerbaycan [Nahçıvan üzerinden], İran, Irak, Suriye), başkentler (Atina, Sofya, Tiflis, Erivan, Bakü, Tahran, Bağdat, Şam) ve yön grupları (batı: Yunanistan, Bulgaristan; kuzeydoğu: Gürcistan; doğu: Ermenistan, Azerbaycan/Nahçıvan, İran; güney/güneydoğu: Irak, Suriye) ders kitabıyla uyumlu mu? Azerbaycan'ın "kara sınırı Nahçıvan'la" anlatımı kitapta nasıl geçiyor?
+  - Program Yunanistan, Bulgaristan, Suriye ve Gürcistan'ın deniz sınırı komşusu da olduğunu vurgular; sayfalarda yalnız anlatımda geçti, soru sorulmadı.
+  - h6: "acil durum çantası, toplanma alanı, eşyaları sabitleme" örnekleri AFAD önerileriyle uyumlu mu? AFAD tanımı (hazırlık, müdahale, yardım) kitapla aynı mı?
+  - h5-4: "yeşil vatan" tanımı ders kitabıyla uyumlu mu?
+  - Komşu devletlerin bayrak ve millî marş (bağımsızlık sembolleri) bilgisi programda var; sayfalarda ayrıntı yazılmadı, öğretmen eklesin.
+-->
+<style>
+:root{
+  --zemin:#f7f5ef; --yuzey:#ffffff; --metin:#1f2430; --soluk:#5b6270;
+  --ana:#2457c5; --ana-acik:#e6edfb; --dogru:#1f7a4d; --yanlis:#b3261e; --uyari:#a15c00;
+  --yaricap:14px; --golge:0 1px 3px rgba(0,0,0,.08);
+  --cizgi:#d9d6cc; --ana-uzeri:#ffffff;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --zemin:#14161c; --yuzey:#1e222b; --metin:#e8eaf0; --soluk:#a8aebc;
+    --ana:#8fb0ff; --ana-acik:#23304f; --dogru:#5fd29a; --yanlis:#ff8f86; --uyari:#f0b35a;
+    --golge:none; --cizgi:#363b48; --ana-uzeri:#0f1320;
+  }
+}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;background:var(--zemin);color:var(--metin);font-size:1.0625rem;line-height:1.55}
+.sar{max-width:46rem;margin:0 auto;padding:1rem 1rem 3rem}
+h1{font-size:1.6rem;line-height:1.25;margin:.4rem 0 .6rem}
+h2{font-size:1.3rem;line-height:1.3;margin:.2rem 0 .6rem}
+h3{font-size:1.1rem;margin:0 0 .3rem}
+p{margin:.4rem 0 .8rem}
+:focus-visible{outline:3px solid var(--ana);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+a{color:var(--ana)}
+.kart{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:var(--yaricap);box-shadow:var(--golge);padding:1rem 1.1rem;margin:0 0 1rem}
+.soluk{color:var(--soluk)}
+.kucuk{font-size:1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;min-width:44px;padding:.55rem 1.1rem;border-radius:var(--yaricap);border:2px solid var(--ana);background:var(--yuzey);color:var(--ana);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.dolu{background:var(--ana);color:var(--ana-uzeri)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn:hover:not([disabled]){filter:brightness(.96)}
+.sira{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0}
+.etiket{display:inline-block;font-size:1rem;font-weight:600;padding:.1rem .6rem;border-radius:999px;border:1.5px solid currentColor}
+.dogru{color:var(--dogru)} .yanlis{color:var(--yanlis)} .uyari{color:var(--uyari)}
+.onay{display:flex;align-items:center;gap:.6rem;min-height:44px}
+.onay input{width:1.4rem;height:1.4rem;accent-color:var(--ana)}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0;font-weight:600}
+.secenek{display:flex;align-items:flex-start;gap:.7rem;min-height:44px;padding:.65rem .8rem;margin:.5rem 0;border:2px solid var(--cizgi);border-radius:var(--yaricap);background:var(--yuzey);cursor:pointer}
+.secenek:hover{border-color:var(--ana)}
+.secenek input{margin-top:.3rem;width:1.3rem;height:1.3rem;accent-color:var(--ana);flex:none}
+.secenek.secili{border-color:var(--ana);background:var(--ana-acik)}
+.secenek b{flex:none;min-width:1.4rem}
+.ifade{margin:.4rem 0 .8rem;padding-left:0;list-style:none}
+.ifade li{margin:.25rem 0}
+.tablo{border-collapse:collapse;margin:.6rem 0;width:100%;font-size:1rem}
+.tablo th,.tablo td{border:1px solid var(--cizgi);padding:.4rem .6rem;text-align:left}
+.tablo th{background:var(--ana-acik)}
+.sekil{display:block;width:100%;max-width:30rem;height:auto;margin:.6rem auto;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:var(--yaricap)}
+.sv-m{fill:var(--metin);font:14px system-ui,sans-serif}
+.sv-ms{fill:var(--soluk);font:12.5px system-ui,sans-serif}
+.sv-c{stroke:var(--metin);fill:none;stroke-width:1.5}
+.sv-g{stroke:var(--cizgi);fill:none;stroke-width:1}
+.sv-yor{stroke:var(--soluk);fill:none;stroke-width:1.5;stroke-dasharray:5 4}
+.sv-gunes{fill:#f2b01e;stroke:#a96d00;stroke-width:1.5}
+.sv-dunya{fill:#4a90d9;stroke:#1d4f86;stroke-width:1.5}
+.sv-gece{fill:#0b1b33;fill-opacity:.55}
+.sv-eksen{stroke:var(--metin);stroke-width:2.2;stroke-linecap:round}
+.sv-kuzey{fill:#d63a2f}
+.sv-ok{stroke:var(--ana);fill:none;stroke-width:2.5}
+.sv-isin{fill:#f2b01e;fill-opacity:.35;stroke:none}
+.sv-isinc{stroke:#c98500;stroke-width:2}
+.sv-yuz{stroke:var(--metin);stroke-width:3}
+.sv-yuzv{stroke:var(--yanlis);stroke-width:6;stroke-linecap:butt}
+.sv-deniz{fill:#4a90d9;fill-opacity:.55}
+.sv-kara{fill:#c9a66b;fill-opacity:.7}
+.sv-bar{fill:var(--ana);fill-opacity:.55}
+.sv-cizgi2{stroke:var(--yanlis);stroke-width:2.5;fill:none}
+.sv-nokta{fill:var(--yanlis)}
+.sv-pt{fill:var(--ana-acik);stroke:var(--ana);stroke-width:2}
+.ipucu{border-left:5px solid var(--uyari);background:var(--ana-acik);padding:.6rem .8rem;border-radius:0 var(--yaricap) var(--yaricap) 0;margin:.6rem 0}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+progress{width:100%;height:.9rem;accent-color:var(--ana)}
+.halka-satir{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem 0;border-top:1px solid var(--cizgi)}
+.halka-satir:first-child{border-top:0}
+.halka-satir .ad{flex:1}
+.kod{font:700 1.6rem/1.2 ui-monospace,Consolas,monospace;letter-spacing:.08em;padding:.5rem .8rem;border:2px dashed var(--ana);border-radius:var(--yaricap);display:inline-block;background:var(--ana-acik);user-select:all}
+.kirik{border:2px solid var(--uyari)}
+.dogru-kutu{border-left:5px solid var(--dogru);padding-left:.7rem}
+.yanlis-kutu{border-left:5px solid var(--yanlis);padding-left:.7rem}
+.ust{display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap}
+@media (max-width:30rem){ h1{font-size:1.4rem} .btn{width:100%} .sira .btn{flex:1 1 100%} }
+@media (prefers-reduced-motion: no-preference){ .secenek,.btn{transition:background-color .15s,border-color .15s} }
+@media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+/* ===== Sosyal 5 teması: sade, göz yormayan; her öğrenme alanı tek renk ailesi =====
+   Sayfa stilinin sonuna eklenir (uret.py). <html data-alan="N"> alan rengini seçer.
+   Alan 1 gül kiremit · Alan 2 adaçayı yeşili · Alan 3 kum/hardal. Doğru/yanlış renkleri ortaktır (yumuşatılmış).
+   Kontrast hedefi: ana üstünde beyaz >= 4.5, metin/zemin >= 7 (bkz. test/tarayici.mjs kontrast denetimi). */
+:root{
+  --zemin:#faf8f4; --yuzey:#ffffff; --metin:#2e2c36; --soluk:#5e5a6b; --cizgi:#d9d3c8;
+  --kenar:#3a3746; --golgeR:rgba(58,55,70,.28);
+  --golge-k:3px 3px 0 var(--golgeR); --golge-s:0 3px 0 var(--golgeR); --golge:var(--golge-k);
+  --dogru:#2b6b4f; --dogru-acik:#e3f0e8; --yanlis:#a3403a; --yanlis-acik:#f7e4e1; --uyari:#7a5a12; --uyari-acik:#f4eedd;
+  --ana:#a9533f; --acik:#f6e7e1; --orta:#ebcbbe; --bant:#f1d5c9; --ana-metin:#ffffff; --ana-uzeri:#ffffff;
+  --ana-acik:var(--acik); --yaricap:18px; --gunes:var(--ana); color-scheme:light dark;
+}
+html[data-alan="2"]{--ana:#3e7258; --acik:#e4efe8; --orta:#c6ddcf; --bant:#d3e6da}
+html[data-alan="3"]{--ana:#82661f; --acik:#f4eedd; --orta:#e4d6ae; --bant:#ede2c2}
+@media (prefers-color-scheme: dark){
+  :root{
+    --zemin:#1d1b24; --yuzey:#26232f; --metin:#ece9f4; --soluk:#b6b1c6; --cizgi:#3d3949;
+    --kenar:#8e89a3; --golgeR:rgba(0,0,0,.45);
+    --dogru:#7fcfa6; --dogru-acik:#1e3328; --yanlis:#f0a096; --yanlis-acik:#3a2325; --uyari:#e3c27a; --uyari-acik:#3a3320;
+    --ana:#e8a18f; --acik:#2b2123; --orta:#3d2c2d; --bant:#3a2724; --ana-metin:#1d1b24; --ana-uzeri:#1d1b24;
+  }
+  html[data-alan="2"]{--ana:#8fc4a6; --acik:#1f2924; --orta:#2b3d32; --bant:#1f3328}
+  html[data-alan="3"]{--ana:#d6bc73; --acik:#29251a; --orta:#3d3521; --bant:#33291a}
+}
+:root{--t1:var(--acik); --t2:var(--acik); --t3:var(--orta)}
+@supports (background:color-mix(in srgb,red,blue)){ :root{--t2:color-mix(in srgb,var(--acik) 50%,var(--orta))} }
+body{background:var(--zemin); color:var(--metin)}
+h1,h2{color:var(--metin)}
+.rozet{border:2px solid var(--kenar); background:var(--t1); color:var(--metin); font-weight:700}
+.menu{border-bottom:2px solid var(--kenar)}
+/* kartlar */
+.kart,section.halka{border:2px solid var(--kenar); border-radius:18px; box-shadow:var(--golge-k)}
+section.halka{background:linear-gradient(var(--orta),var(--orta)) top/100% 8px no-repeat var(--yuzey)}
+section.halka .kart,.kutu-grid .kart,.sinif-kutu .kart{border-radius:14px; box-shadow:2px 2px 0 var(--golgeR); background:var(--yuzey)}
+.kart.kirik{border-color:var(--uyari)}
+.kart.secili{background:var(--t2)}
+section.halka h2 .no{border:2px solid var(--kenar); border-radius:10px; background:var(--ana); color:var(--ana-metin)}
+/* bölüm kutuları: aynı rengin farklı açıklıkları */
+.ornek,.yanilgi,.dene,.yokla{border:2px solid var(--kenar); border-left-width:6px; border-radius:14px; box-shadow:2px 2px 0 var(--golgeR)}
+.ornek{background:var(--t1)} .dene{background:var(--t2); border-style:solid} .yanilgi{background:var(--t3)}
+.yokla{background:var(--yuzey)}
+.ipucu{border:2px solid var(--kenar); border-left-width:6px; background:var(--t3); border-radius:14px}
+.kod{border:2px solid var(--kenar); background:var(--t2); border-radius:14px; box-shadow:2px 2px 0 var(--golgeR)}
+.tablo th{background:var(--t2)} .tablo th,.tablo td{border-color:var(--kenar)}
+svg.cizim,.sekil{border:2px solid var(--kenar); border-radius:14px; box-shadow:2px 2px 0 var(--golgeR)}
+/* düğmeler: hafif kabarık */
+.btn,.sik,.secenek,.etk-kart,.chips a,select,input[type=text]{border:2px solid var(--kenar)}
+.btn,.etk-kart,.sik,.secenek,.chips a{box-shadow:var(--golge-s); position:relative; top:0}
+.btn{border-radius:12px; font-weight:700; background:var(--yuzey); color:var(--metin)}
+.btn:hover:not([disabled]){background:var(--t1); filter:none}
+.btn.birincil,.btn.dolu,.btn[aria-pressed="true"]{background:var(--ana); color:var(--ana-metin)}
+.btn.birincil:hover,.btn.dolu:hover:not([disabled]){background:var(--ana); filter:brightness(1.08)}
+.btn.okundu-btn[aria-pressed="true"]{background:var(--ana); border-color:var(--kenar); color:var(--ana-metin)}
+.btn[disabled]{opacity:.55; box-shadow:none; top:3px}
+.sik,.secenek,.etk-kart{border-radius:12px; background:var(--yuzey)}
+.sik:hover:not(:disabled),.secenek:hover,.etk-kart:hover{background:var(--t1); border-color:var(--kenar)}
+.secenek.secili,.etk-kart[aria-pressed="true"]{background:var(--t3); box-shadow:0 0 0 var(--golgeR); top:3px}
+.sik.dogru,.etk-kart.dogru{background:var(--dogru-acik); border-color:var(--dogru)}
+.sik.yanlis,.etk-kart.yanlis{background:var(--yanlis-acik); border-color:var(--yanlis)}
+.btn:active:not([disabled]),.sik:active:not(:disabled),.secenek:active,.etk-kart:active,.chips a:active{top:3px; box-shadow:0 0 0 var(--golgeR)}
+select,input[type=text]{border-radius:12px; background:var(--yuzey); color:var(--metin)}
+/* içindekiler çipleri: tek renk ailesi */
+.chips{padding:.2rem .2rem .55rem}
+.chips a{border-radius:12px; color:var(--metin); font-weight:600; background:var(--t1)}
+.chips a .no{color:var(--ana)}
+.chips a.okundu{background:var(--t2)}
+.chips a[aria-current="true"]{background:var(--t3); top:2px; box-shadow:0 1px 0 var(--golgeR)}
+.chips a .ok{color:var(--dogru)}
+.pusula div{border:2px solid var(--kenar); background:var(--t1); border-radius:12px}
+.pusula .orta{background:var(--t3)}
+/* ilerleme çubukları */
+.ilerleme .cubuk,.olcu{height:18px; border:2px solid var(--kenar); border-radius:999px; background:var(--yuzey)}
+.ilerleme .cubuk i{background:var(--ana); border-radius:999px; box-shadow:inset 0 -3px 0 rgba(0,0,0,.14)}
+.olcu i{background:var(--ana); box-shadow:inset 0 -3px 0 rgba(0,0,0,.14)}
+progress{-webkit-appearance:none; appearance:none; height:18px; border:2px solid var(--kenar); border-radius:999px; background:var(--yuzey); overflow:hidden}
+progress::-webkit-progress-bar{background:var(--yuzey)}
+progress::-webkit-progress-value{background:var(--ana); box-shadow:inset 0 -3px 0 rgba(0,0,0,.14)}
+progress::-moz-progress-bar{background:var(--ana)}
+.etiket{border:2px solid currentColor; background:var(--yuzey)}
+.halka-satir{border-top:2px dashed var(--cizgi)}
+.dogru-kutu,.yanlis-kutu{border-left-width:6px}
+a{color:var(--ana)}
+:focus-visible{outline:3px solid var(--ana); outline-offset:3px}
+/* başlık bandı: Vanta dalgası bant rengine yakın, düşük kontrastlı */
+.bant{position:relative; overflow:hidden; border:2px solid var(--kenar); border-radius:18px; box-shadow:var(--golge-k); margin:.8rem 0 .2rem; padding:1rem 1.2rem;
+  background:linear-gradient(135deg,var(--bant),var(--t1)); color:var(--metin)}
+.bant>*{position:relative; z-index:1}
+.bant .vanta-canvas{position:absolute; inset:0; z-index:0; opacity:.45}
+.bant h1{margin:.3rem 0 .4rem}
+.bant .giris{margin-bottom:.2rem; color:var(--metin)}
+@media (prefers-reduced-motion: reduce){
+  .btn:active:not([disabled]),.sik:active:not(:disabled),.secenek:active,.etk-kart:active,.chips a:active{top:0; box-shadow:0 1px 0 var(--golgeR)}
+  .secenek.secili,.etk-kart[aria-pressed="true"],.chips a[aria-current="true"]{top:0}
+}
+@media (prefers-reduced-motion: no-preference){ .btn,.sik,.secenek,.etk-kart,.chips a{transition:top .08s,box-shadow .08s,background-color .15s} }
+@media (max-width:520px){ .kart,section.halka{box-shadow:2px 2px 0 var(--golgeR)} }
+</style>
+</head>
+<body>
+<main class="sar" id="uygulama" aria-live="off">
+  <noscript><p class="kart">Bu sayfanın çalışması için tarayıcıda JavaScript açık olmalı.</p></noscript>
+</main>
+<div id="duyuru" class="sr" role="status" aria-live="polite"></div>
+
+<script src="../vendor/anime.umd.min.js"></script>
+<script src="../vendor/confetti.browser.js"></script>
+<script>
+/* Efektler: anime.js (animasyon), canvas-confetti (kutlama), vanta+three (başlık bandı). Hepsi isteğe bağlı:
+   paket yoksa, WebGL yoksa ya da prefers-reduced-motion açıksa sessizce atlanır; sayfa aynen çalışır. */
+(function(g){
+'use strict';
+var mq=g.matchMedia?g.matchMedia('(prefers-reduced-motion: reduce)'):null;
+function azalt(){return !!(mq&&mq.matches)}
+function can(){return !azalt()&&g.anime&&typeof g.anime.animate==='function'}
+function guvenli(f){try{return f()}catch(e){return null}}
+var FX={
+  azalt:azalt,
+  /* kartların girişi: görününce bir kez, hafifçe yukarıdan */
+  giris:function(liste){
+    if(!can()||!('IntersectionObserver' in g))return;
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return;io.unobserve(e.target);
+      guvenli(function(){g.anime.animate(e.target,{opacity:[0,1],translateY:[16,0],duration:420,ease:'outCubic'})});
+    })},{threshold:.05});
+    liste.forEach(function(el){io.observe(el)});
+  },
+  /* doğru cevapta şık zıplaması */
+  zipla:function(el){
+    if(!can()||!el)return;
+    guvenli(function(){g.anime.animate(el,{scale:[1,1.06,.98,1],duration:480,ease:'outQuad'})});
+  },
+  /* rozet açılması */
+  rozet:function(el){
+    if(!can()||!el)return;
+    guvenli(function(){g.anime.animate(el,{scale:[0,1.4,1],rotate:[-25,0],duration:520,ease:'outBack'})});
+  },
+  /* ilerleme çubuğunun dolması (son değer her durumda satır içi atanır) */
+  cubuk:function(el,once,simdi){
+    el.style.width=simdi+'%';
+    if(!can())return;
+    guvenli(function(){g.anime.animate(el,{width:[once+'%',simdi+'%'],duration:500,ease:'outCubic'})});
+  },
+  /* kısa konfeti: en çok bir kez çağrılır; küçük, 28 parça */
+  konfeti:function(){
+    if(azalt()||typeof g.confetti!=='function')return;
+    guvenli(function(){
+      g.confetti({particleCount:28,spread:60,startVelocity:28,ticks:90,gravity:1.1,scalar:.9,origin:{y:.35},disableForReducedMotion:true,
+        colors:['#ff7a59','#ffb703','#2a9d8f','#7aa7ff','#c58bff']});
+    });
+  },
+  /* başlık bandında yumuşak dalga: Vanta WAVES; renkler tema değişkeninden */
+  bant:function(el){
+    if(!el||azalt()||!g.VANTA||!g.THREE||!g.VANTA.WAVES)return null;
+    var cv=document.createElement('canvas');
+    try{if(!(cv.getContext('webgl')||cv.getContext('experimental-webgl')))return null}catch(e){return null}
+    var ef=guvenli(function(){
+      var renk=getComputedStyle(el).getPropertyValue('--bant').trim()||'#f1d5c9';
+      return g.VANTA.WAVES({el:el,mouseControls:false,touchControls:false,gyroControls:false,
+        color:parseInt(renk.replace('#',''),16),shininess:8,waveHeight:6,waveSpeed:.3,zoom:.9,scale:1,scaleMobile:1,forceAnimate:false});
+    });
+    if(!ef)return null;
+    /* düşük FPS (~25) */
+    var son=0,eski=ef.animationLoop;
+    ef.animationLoop=function(){var n=performance.now();if(n-son<40){ef.req=requestAnimationFrame(ef.animationLoop);return}son=n;return eski.call(ef)};
+    /* yönetim: azaltılmış hareket açılırsa kapat; renk şeması değişirse yeniden başlat */
+    var kapat=function(){guvenli(function(){ef.destroy()})};
+    if(mq&&mq.addEventListener)mq.addEventListener('change',function(){if(azalt())kapat()});
+    return ef;
+  }
+};
+g.DDFX=FX;
+})(window);
+</script>
+<script>
+/* =====================================================================
+   Dersime Derman · 5. sınıf Sosyal Bilgiler · Kırık Halka teşhisi (ortak şablon; alan verisi ayrı üretilir)
+   Bölümler: 1) Halka tanımları  2) Soru bankası  3) Şekiller  4) Teşhis motoru
+             5) Öğretmen kodu (kodUret / kodCoz)  6) Arayüz
+   Bölüm 1–5 tarayıcıdan bağımsızdır (DOM kullanmaz); testler Node'da çalıştırır.
+   ===================================================================== */
+(function (global) {
+"use strict";
+
+/* ---------- 1) HALKALAR ---------- */
+var UNITE={no:2,ad:"Evimiz Dünya",kod:"S52",anahtar:"dd-sos5u2-",kesif:"ogr-kesif-sos5-unite2.html"};
+var HALKA_ID = ["h1","h2","h3","h4","h5","h6","h7","h8"];
+/* zincirler: A h1→h2→h3 (yön, göreceli konum); B h4→h5 (doğal-beşerî çevre ve değişim); C h6 (afet); D h7→h8 (komşu devletler) */
+var HALKALAR = {
+  h1:{ad:"Yön bulma ve harita okuma", zincir:"A", derinlik:1, onkosul:null,
+      yanilgi:"Ana yönleri ya da haritanın yön okunu karıştırmak; haritalarda kuzeyin her zaman yukarıda olmayabileceğini bilmemek."},
+  h2:{ad:"İlimin göreceli konumu", zincir:"A", derinlik:2, onkosul:"h1",
+      yanilgi:"Göreceli konumu ‘ilin tam adresi’ sanmak; oysa bir yerin çevresindeki yerlere, yeryüzü şekillerine ve sulara göre durumudur."},
+  h3:{ad:"Göreceli konumu tablo, harita ve sözle anlatma", zincir:"A", derinlik:3, onkosul:"h2",
+      yanilgi:"Konumu yalnız bir cümleyle söylemek; tablo, dilsiz harita ve bilgi kartıyla da gösterilebileceğini bilmemek."},
+  h4:{ad:"Doğal ve beşerî çevre; değişimin nedenleri", zincir:"B", derinlik:1, onkosul:null,
+      yanilgi:"Doğal çevre ile beşerî (insan yapımı) çevreyi karıştırmak; değişimin yalnız insandan kaynaklandığını sanmak."},
+  h5:{ad:"Değişimin etkilediği unsurlar, sonuçları ve çevreyi koruma", zincir:"B", derinlik:2, onkosul:"h4",
+      yanilgi:"Değişimin her zaman iyi ya da her zaman kötü olduğunu sanmak; neden ile sonucu karıştırmak."},
+  h6:{ad:"Afetler, AFAD ve etkilerini azaltma", zincir:"C", derinlik:1, onkosul:null,
+      yanilgi:"Afeti engellenemez bir kader sanmak; oysa hazırlık ve önlem etkileri azaltır."},
+  h7:{ad:"Kara sınırı olan komşu devletler", zincir:"D", derinlik:1, onkosul:null,
+      yanilgi:"Komşu devletleri, başkentlerini ya da yönlerini karıştırmak; deniz komşusu ile kara komşusunu ayırt edememek."},
+  h8:{ad:"Güvenilir kaynaktan bilgi bulma, doğrulama ve kaydetme", zincir:"D", derinlik:2, onkosul:"h7",
+      yanilgi:"İlk bulduğu bilgiye hemen inanmak; bilgiyi başka güvenilir kaynakla karşılaştırmayı unutmak."}
+};
+var MIN_SORU = {h3:2,h5:2,h6:2,h8:2};
+var GIRIS_SIRASI = ["h3","h5","h8","h6","h2","h7","h4","h1"];
+
+/* Q(id, halka, zorluk, soru kökü, DOĞRU şık, [[yanlış şık, yanılgı etiketi, açıklama] ×3], açıklama, ipucu)
+   Doğru şık A olarak yazılır; balance.js şıkları A–D arasında dengeler. */
+function Q(id,h,z,kok,d,y,ac,ip){
+  var L=["B","C","D"], sec={A:d}, not={};
+  y.forEach(function(w,i){ sec[L[i]]=w[0]; not[L[i]]=[w[1],w[2]]; });
+  return {id:id,h:h,z:z,kok:kok,sec:sec,dogru:"A",not:not,ac:ac,ip:ip};
+}
+
+var SORULAR = [
+{"id":"h1-1","h":"h1","z":1,"kok":"Dört ana yön hangi seçenekte doğru sıralanmıştır?","sec":{"A":"Kuzey, doğu, güney, batı","B":"Doğu, batı, kuzeybatı, güneydoğu","C":"Yukarı, aşağı, sağ, sol","D":"Kuzey, güney, doğu, kuzeydoğu"},"dogru":"A","not":{"B":["yon-karisma","Kuzeybatı ve güneydoğu ara yönlerdir. Ana yönler dört tanedir: kuzey, doğu, güney, batı."],"C":["yon-karisma","Yukarı, aşağı, sağ ve sol, bizim bulunduğumuz yere göre söylediğimiz yönlerdir. Ana yönler kuzey, doğu, güney, batıdır."],"D":["yon-karisma","Kuzeydoğu bir ara yöndür. Ana yönler kuzey, doğu, güney ve batıdır."]},"ac":"Ana yönler kuzey, doğu, güney ve batıdır. Kuzeydoğu, güneydoğu, güneybatı ve kuzeybatı ise ara yönlerdir.","ip":"Pusulada her köşede hangi harfler yazılır: K, D, G, B."},
+{"id":"h1-2","h":"h1","z":2,"kok":"Bir haritada yön oku kuzeyi gösteriyor. Okun gösterdiği yönün tersi hangi yöndür?","sec":{"A":"Batı","B":"Doğu","C":"Güney","D":"Kuzeydoğu"},"dogru":"C","not":{"A":["yon-karisma","Batı, kuzeyin solundadır. Kuzeyin tersi güneydir."],"B":["yon-karisma","Doğu, kuzeyin sağındadır; tersi değildir. Kuzeyin tersi güneydir."],"D":["yon-karisma","Kuzeydoğu bir ara yöndür ve kuzeye yakındır. Kuzeyin tersi güneydir."]},"ac":"Kuzeyin tersi güneydir; doğunun tersi ise batıdır.","ip":"Kuzey yukarıdaysa, tam karşısında hangi yön olur?"},
+{"id":"h1-3","h":"h1","z":2,"kok":"Bir haritada neyin ne anlama geldiğini açıklayan bölüme ne denir?","sec":{"A":"Başlık","B":"Açıklama (lejant)","C":"Ölçek","D":"Yön oku"},"dogru":"B","not":{"A":["harita-karisma","Başlık haritanın adını ve konusunu söyler. Sembollerin anlamı açıklamada (lejantta) yazılır."],"C":["harita-karisma","Ölçek, haritadaki uzaklığın gerçekte kaç kilometre olduğunu gösterir. Sembolleri açıklayan bölüm açıklamadır."],"D":["harita-karisma","Yön oku yönleri gösterir. Sembollerin anlamı açıklamada (lejantta) yazılır."]},"ac":"Açıklama (lejant) bölümü haritadaki renk ve sembollerin ne anlama geldiğini söyler.","ip":"Mavi çizgi nehir mi, yol mu? Bunu hangi bölüm söyler?"},
+{"id":"h1-4","h":"h1","z":3,"kok":"Selin haritada dağları kahverengi renkte gördü. Bu rengin dağı gösterdiğini nereden anlayabilir?","sec":{"A":"Yön okundan","B":"Her haritada kahverengi dağdır, bakmaya gerek yoktur","C":"Haritanın başlığından","D":"Haritanın açıklama (lejant) bölümünden"},"dogru":"D","not":{"A":["harita-karisma","Yön oku yalnız yönleri gösterir. Renkleri açıklayan bölüm lejanttır."],"B":["harita-karisma","Renklerin anlamı haritadan haritaya değişebilir. Her zaman açıklamaya bakmak gerekir."],"C":["harita-karisma","Başlık haritanın konusunu söyler; renklerin anlamını söylemez. Renklerin anlamı açıklamadadır."]},"ac":"Renklerin ve sembollerin anlamı haritanın açıklama (lejant) bölümünde yazılır.","ip":"Sembollerin anlamı hangi bölümde yazar?"},
+{"id":"h2-1","h":"h2","z":1,"kok":"“Göreceli konum” ne demektir?","sec":{"A":"Bir yerde yaşayan insan sayısıdır.","B":"Bir yerin yüzölçümüdür.","C":"Bir yerin kesin adresidir.","D":"Bir yerin çevresindeki yerlere göre bulunduğu yerdir."},"dogru":"D","not":{"A":["konum-karisma","İnsan sayısı nüfustur. Göreceli konum ise çevreye göre bulunduğu yerdir."],"B":["konum-karisma","Yüzölçümü bir yerin büyüklüğüdür. Göreceli konum, çevresindeki yerlere göre bulunduğu yeri anlatır."],"C":["konum-adres","Adres, bir evin sokak ve numarasıdır. Göreceli konum ise bir yerin çevresindeki yerlere göre durumudur."]},"ac":"Göreceli konum, bir yerin yön, komşu yerler, yeryüzü şekilleri ve sular gibi çevresindeki unsurlara göre nerede olduğunu anlatır.","ip":"‘Bir yerin yanında, kuzeyinde, dağın ardında’ gibi sözler hangi tür konum?"},
+{"id":"h2-2","h":"h2","z":2,"kok":"“Eskişehir, Ankara’nın batısındadır” cümlesi ne anlatır?","sec":{"A":"Eskişehir’in nüfusunu","B":"Eskişehir’in Ankara’ya göre yönünü","C":"Eskişehir’in tarihini","D":"Eskişehir’in iklimini"},"dogru":"B","not":{"A":["konum-karisma","Nüfus insan sayısıdır. Bu cümle iki il arasındaki yönü söyler."],"C":["konum-karisma","Tarihten söz etmiyor. Cümle, Ankara’ya göre bir yön söylüyor."],"D":["konum-karisma","İklimden söz etmiyor. Cümle, bir ile göre yönü anlatıyor."]},"ac":"Bu cümle, Eskişehir’in Ankara’ya göre hangi yönde olduğunu söyler. Bu bir göreceli konum bilgisidir.","ip":"‘Batısında’ kelimesi neyi anlatır?"},
+{"id":"h2-3","h":"h2","z":2,"kok":"Aşağıdakilerden hangisi bir ilin göreceli konum bilgisine örnek DEĞİLDİR?","sec":{"A":"İlin yıllık otomobil satış sayısı","B":"İlin güneyinde bir dağ sırasının bulunması","C":"İlin batısında bir gölün bulunması","D":"İlin doğusunda başka bir ilin bulunması"},"dogru":"A","not":{"B":["konum-karisma","Bu, yeryüzü şekline göre konum bilgisidir. Soru ‘örnek olmayanı’ soruyor."],"C":["konum-karisma","Bu, su kaynağına göre konum bilgisidir. Soru ‘örnek olmayanı’ soruyor."],"D":["konum-karisma","Bu, komşu ile göre konum bilgisidir. Soru ‘örnek olmayanı’ soruyor."]},"ac":"Göreceli konum; komşu iller, yeryüzü şekilleri, sular gibi çevreye göre yeri anlatır. Satış sayısı ise bir ekonomi bilgisidir.","ip":"Soru ‘örnek olmayanı’ soruyor. Hangisi çevrenin neresinde olduğunu söylemiyor?"},
+{"id":"h2-4","h":"h2","z":3,"kok":"Edirne, ülkemizin batısında yer alır ve komşu ülkelere çok yakındır. Bu bilgi bir ilin hangi özelliğini gösterir?","sec":{"A":"Ekonomik özelliğini","B":"Nüfus özelliğini","C":"Göreceli konum özelliğini (yön ve komşuya göre durumunu)","D":"İklim özelliğini"},"dogru":"C","not":{"A":["konum-karisma","Ekonomi üretim ve para işleridir. Burada konum anlatılıyor."],"B":["konum-karisma","Nüfus insan sayısıdır. Burada yön ve komşu yer anlatılıyor."],"D":["konum-karisma","İklim hava durumudur. Burada bir yerin yönü ve yakınlığı anlatılıyor."]},"ac":"Bir ilin hangi yönde olduğu ve kime yakın olduğu göreceli konum özelliğidir.","ip":"‘Batıda’ ve ‘yakın’ sözcükleri hangi başlığa girer?"},
+{"id":"h3-1","h":"h3","z":1,"kok":"İlinin göreceli konumunu görselleştirmek için aşağıdakilerden hangisi kullanılabilir?","sec":{"A":"Yalnız bir şarkı","B":"Türkiye dilsiz haritası üzerinde işaretleme","C":"Hiçbir şey kullanmamak","D":"Yalnız bir hikâye yazmak"},"dogru":"B","not":{"A":["gorsel-yanlis","Bir şarkı konumu göstermez. Görselleştirmek için tablo, harita veya görseller kullanılır."],"C":["gorsel-yanlis","Görselleştirmek için bir araç gerekir: tablo, harita, bilgi kartı gibi."],"D":["gorsel-yanlis","Hikâye görselleştirme değildir. Görselleştirme tablo, harita ya da kartlarla yapılır."]},"ac":"İlin göreceli konumu tablo, Türkiye dilsiz haritası veya görselli bilgi kartıyla gösterilebilir.","ip":"‘Görselleştirmek’ gözle görülür hâle getirmektir."},
+{"id":"h3-2","h":"h3","z":2,"kok":"Bir öğrenci ilinin komşu illerini, yönlerini ve yakınındaki bir gölü yazmak istiyor. Bunun için en uygun araç hangisidir?","sec":{"A":"Satırlara komşu, yön ve su kaynağı yazılan bir tablo","B":"Başka bir ilin nüfus bilgisi","C":"Hiç düzeni olmayan karalamalar","D":"Yalnız renkli bir resim, hiç yazı olmadan"},"dogru":"A","not":{"B":["gorsel-yanlis","Başka ilin nüfus bilgisi bu amacı karşılamaz. Kendi ilinin konum bilgisini yazmalıdır."],"C":["gorsel-yanlis","Karalamalar bilgiyi göstermez. Tablo düzenli ve okunaklı bir araçtır."],"D":["gorsel-yanlis","Yazısız bir resim hangi bilginin olduğunu açıklamaz. Tablo, bilgileri düzenli göstermek için uygundur."]},"ac":"Komşu, yön ve su kaynağı gibi bilgileri düzenli göstermek için tablo kullanılır.","ip":"Birden fazla bilgiyi satır satır düzenlemek için ne kullanılır?"},
+{"id":"h3-3","h":"h3","z":2,"kok":"“Özetlemek” için aşağıdakilerden hangisi doğrudur?","sec":{"A":"Konuyla ilgisiz şeyler anlatmak","B":"Hiçbir şey anlatmamak","C":"Önemli bilgileri kısaca ve kendi cümlelerinle anlatmak","D":"Bütün metni aynen tekrar etmek"},"dogru":"C","not":{"A":["ozet-yanlis","Özet konudan kopmaz; ana bilgileri verir."],"B":["ozet-yanlis","Özet, bilgilerin kısa ve anlaşılır biçimde anlatılmasıdır."],"D":["ozet-yanlis","Aynen tekrar etmek özet değildir. Özet, önemli bilgilerin kısaltılmasıdır."]},"ac":"Özet, önemli bilgileri kısa ve kendi sözlerinle anlatmaktır.","ip":"‘Özetle’ derken uzun bir şeyi nasıl kısaltırız?"},
+{"id":"h3-4","h":"h3","z":3,"kok":"Bir öğrenci ilinin göreceli konumunu sınıfa sunacak. Aşağıdaki cümlelerden hangisi, göreceli konumu en iyi özetler?","sec":{"A":"“İlimiz çok güzeldir ve insanları çok cana yakındır.”","B":"“İlimizde yaz aylarında hava sıcaktır.”","C":"“İlimizde birçok okul ve hastane vardır.”","D":"“İlimiz, ülkemizin batısındadır; doğusunda ve güneyinde komşu iller vardır, batısında ise bir akarsu geçer.”"},"dogru":"D","not":{"A":["ozet-yanlis","Bu cümle güzel bir duygu söylüyor ama yerin konumunu anlatmıyor."],"B":["ozet-yanlis","Bu cümle iklimle ilgili; konumla ilgili değil."],"C":["ozet-yanlis","Bu cümle ilin hizmetlerini anlatıyor; konumunu değil."]},"ac":"İyi bir özet; yön, komşu iller ve sular gibi çevreye göre konum bilgilerini kısaca söyler.","ip":"Hangi cümle yönleri ve çevredeki yerleri söylüyor?"},
+{"id":"h4-1","h":"h4","z":1,"kok":"Aşağıdakilerden hangisi doğal çevre ögesidir?","sec":{"A":"Akarsu","B":"Apartman","C":"Köprü","D":"Yol"},"dogru":"A","not":{"B":["cevre-karisma","Apartmanı insanlar yapar; beşerî çevre ögesidir."],"C":["cevre-karisma","Köprüyü insanlar yapar; beşerî çevre ögesidir."],"D":["cevre-karisma","Yolu insanlar yapar; beşerî çevre ögesidir."]},"ac":"Doğal çevre, doğanın kendiliğinden var ettiği dağ, akarsu, orman gibi ögelerdir. Köprü, apartman ve yol beşerî çevredir.","ip":"Hangisini insan yapmadı, doğada kendiliğinden var?"},
+{"id":"h4-2","h":"h4","z":2,"kok":"Aşağıdakilerden hangisi beşerî (insan yapımı) çevre ögesidir?","sec":{"A":"Orman","B":"Baraj","C":"Doğal göl","D":"Dağ"},"dogru":"B","not":{"A":["cevre-karisma","Orman doğal çevre ögesidir."],"C":["cevre-karisma","Doğal göl, doğal çevre ögesidir. Baraj gölü ise insan yapımıdır."],"D":["cevre-karisma","Dağ doğal çevre ögesidir."]},"ac":"Baraj insanlar tarafından yapılır; beşerî çevre ögesidir. Orman, doğal göl ve dağ doğal çevredir.","ip":"Hangisini insanlar inşa etmiştir?"},
+{"id":"h4-3","h":"h4","z":2,"kok":"Bir bölgede ormanlık alanlar kesilip tarla açılmıştır. Bu değişimin nedeni hangisidir?","sec":{"A":"Sadece Güneş’in doğması","B":"Yalnız ayın dolunay olması","C":"Hiçbir sebep yok, kendiliğinden olmuştur","D":"İnsan faaliyeti (tarım için alan açma)"},"dogru":"D","not":{"A":["degisim-neden","Güneş’in doğması orman kesilmesine sebep olmaz. Burada neden insan faaliyetidir."],"B":["degisim-neden","Ayın evresi ormanları kesmez. Neden insan faaliyetidir."],"C":["degisim-neden","Değişimin her zaman bir nedeni vardır. Burada neden, tarla açmak isteyen insanlardır."]},"ac":"Ormanların kesilip tarla açılması insan faaliyetinden kaynaklanan bir değişimdir.","ip":"Ormanı kim kesti? Sebep doğa mı, insan mı?"},
+{"id":"h4-4","h":"h4","z":3,"kok":"Aşağıdaki değişimlerden hangisinin nedeni doğal bir olaydır?","sec":{"A":"Yeni bir yol yapılması","B":"Yeni bir mahalle kurulması","C":"Güçlü bir sel yüzünden akarsu yatağının değişmesi","D":"Tarlaların alışveriş merkezine dönüşmesi"},"dogru":"C","not":{"A":["degisim-neden","Yol yapmak insan faaliyetidir; nedeni insandır."],"B":["degisim-neden","Mahalle kurmak insan faaliyetidir; nedeni insandır."],"D":["degisim-neden","Bu değişimi insanlar yapmıştır; nedeni insandır."]},"ac":"Sel gibi doğa olayları doğal çevrede değişime neden olabilir. Yol, mahalle ve alışveriş merkezi ise insan faaliyetleridir.","ip":"Hangi değişimde insan karar vermedi, doğa olayı oldu?"},
+{"id":"h5-1","h":"h5","z":1,"kok":"Bir ilde yeni yerleşim alanları kurulunca aşağıdakilerden hangisi etkilenir?","sec":{"A":"Ayın dönme hızı","B":"Arazi kullanımı ve bitki örtüsü","C":"Gökyüzündeki yıldızların sayısı","D":"Hiçbir şey etkilenmez"},"dogru":"B","not":{"A":["degisim-etki","Ay’ın hareketi bundan etkilenmez. Yerleşim alanları arazi kullanımını etkiler."],"C":["degisim-etki","Yerleşim alanı kurmak yıldızların sayısını etkilemez. Arazi ve bitki örtüsü etkilenir."],"D":["degisim-etki","Her değişimin etkilediği unsurlar vardır. Burada arazi ve bitki örtüsü etkilenir."]},"ac":"Yeni yerleşim alanları arazi kullanımını, bitki örtüsünü ve zaman zaman su kaynaklarını etkiler.","ip":"Evler yapılan yer önceden ne olabilirdi? Orası nasıl değişir?"},
+{"id":"h5-2","h":"h5","z":2,"kok":"“Nüfus arttı.” ve “Konut ihtiyacı arttı.” cümleleri için hangisi doğrudur?","sec":{"A":"‘Nüfus arttı’ sonuç, ‘konut ihtiyacı arttı’ nedendir.","B":"İkisi de nedendir.","C":"İkisi de sonuçtur.","D":"‘Nüfus arttı’ neden, ‘konut ihtiyacı arttı’ sonuçtur."},"dogru":"D","not":{"A":["neden-sonuc","Önce nüfus arttı, sonra konut ihtiyacı arttı. Neden önce gelir; sonuç ondan doğar."],"B":["neden-sonuc","‘Konut ihtiyacı arttı’ bir sonuçtur; nüfus artışından doğmuştur."],"C":["neden-sonuc","‘Nüfus arttı’ bir nedendir; konut ihtiyacının artmasına yol açar."]},"ac":"Neden, bir şeyin olmasına yol açan şeydir. Sonuç ise ondan doğan durumdur. Nüfus artışı nedendir; konut ihtiyacı sonuçtur.","ip":"Hangisi önce oldu, hangisi onun yüzünden oldu?"},
+{"id":"h5-3","h":"h5","z":2,"kok":"Bir ilde ormanlar azalırsa ne olabilir?","sec":{"A":"Toprak kayması ve taşkın riski artabilir.","B":"Hiçbir değişiklik olmaz.","C":"Havadaki oksijen artar.","D":"Toprak daha sağlam olur."},"dogru":"A","not":{"B":["degisim-etki","Ormanlar azalınca toprak, su ve hayvanlar etkilenir."],"C":["degisim-etki","Ağaçlar oksijen üretir. Ormanlar azalınca oksijen artmaz; azalır."],"D":["degisim-etki","Ağaç kökleri toprağı tutar. Ormanlar azalınca toprak kayması riski artar."]},"ac":"Ormanların azalması toprak kaymasını ve taşkın riskini artırabilir; canlıların yaşam alanları da küçülür.","ip":"Ağaç kökleri toprağa ne yapar?"},
+{"id":"h5-4","h":"h5","z":3,"kok":"“Yeşil vatan” fikri neyi vurgular?","sec":{"A":"Her yeri beton yapmayı","B":"Çevrenin kirlenmesinin önemsiz olduğunu","C":"Ülkemizin doğal varlıklarını korumanın önemini","D":"Ormanları kesmeyi"},"dogru":"C","not":{"A":["cevre-koruma","Beton yapı doğal alanları azaltır. Yeşil vatan, doğayı korumayı anlatır."],"B":["cevre-koruma","Çevreyi korumak önemlidir; yeşil vatan bunu vurgular."],"D":["cevre-koruma","Ormanları kesmek doğal varlıklara zarar verir. Yeşil vatan koruma fikridir."]},"ac":"Yeşil vatan, ülkemizin ormanlarını, sularını ve diğer doğal varlıklarını korumanın önemini anlatan bir kavramdır.","ip":"‘Yeşil’ doğayı, ‘vatan’ ülkemizi anlatır. Birlikte ne demek?"},
+{"id":"h6-1","h":"h6","z":1,"kok":"Afet nedir?","sec":{"A":"Her yağmur ve rüzgârdır.","B":"İnsanlara ve çevreye zarar veren, günlük hayatı etkileyen büyük olaylardır.","C":"Sadece yazın olan sıcak havadır.","D":"Yalnız savaştır."},"dogru":"B","not":{"A":["afet-karisma","Her yağmur ya da rüzgâr afet değildir. Afet, büyük zarar veren olaylardır."],"C":["afet-karisma","Sıcak hava tek başına afet sayılmaz. Afet, insanlara ve çevreye büyük zarar veren olaydır."],"D":["afet-karisma","Afet doğa olaylarından ya da insan faaliyetlerinden doğabilir; yalnız savaş demek değildir."]},"ac":"Afet, insanlara ve çevreye zarar veren ve toplumun günlük yaşamını etkileyen büyük olaylardır. Deprem, sel, heyelan örnektir.","ip":"Her yağmur zarar verir mi? Zarar veren büyük olaylara ne deriz?"},
+{"id":"h6-2","h":"h6","z":2,"kok":"Afetlerin etkilerini azaltmak için aşağıdakilerden hangisi yapılabilir?","sec":{"A":"Acil durum çantası hazırlamak ve toplanma alanını önceden öğrenmek","B":"Afet olunca ne yapılacağını öğrenmemek","C":"Hiçbir hazırlık yapmamak","D":"Ağır eşyaları sabitlemeden bırakmak"},"dogru":"A","not":{"B":["afet-hazirlik","Önceden öğrenmek hazırlıklı olmanın parçasıdır."],"C":["afet-hazirlik","Hazırlıksız olmak riski artırır. Hazırlık etkileri azaltır."],"D":["afet-hazirlik","Ağır eşyaları sabitlemek depremde zararı azaltır; sabitlememek riski artırır."]},"ac":"Acil durum çantası hazırlamak, toplanma alanını bilmek ve eşyaları sabitlemek afetlerin etkilerini azaltır.","ip":"Afet gelmeden önce neler hazırlanabilir?"},
+{"id":"h6-3","h":"h6","z":2,"kok":"AFAD ne iş yapar?","sec":{"A":"Sadece alışveriş merkezlerini yönetir.","B":"Spor maçlarını düzenler.","C":"Afet ve acil durumlarda hazırlık, müdahale ve yardım çalışmalarını yürütür.","D":"Hava durumunu yalnız radyoda okur."},"dogru":"C","not":{"A":["afad-karisma","AFAD alışveriş merkezlerini yönetmez; afet ve acil durumlarla ilgilenir."],"B":["afad-karisma","AFAD spor işleriyle ilgilenmez; afet ve acil durum çalışmaları yapar."],"D":["afad-karisma","AFAD’ın asıl görevi afet ve acil durum yönetimidir; hava durumunu okumak değil."]},"ac":"AFAD (Afet ve Acil Durum Yönetimi Başkanlığı), afetlere hazırlık, müdahale ve yardım çalışmalarını yürütür.","ip":"AFAD’ın adı hangi iki kelimeyi içeriyor?"},
+{"id":"h6-4","h":"h6","z":3,"kok":"Bir grup, okulda “afete hazırlık” farkındalık etkinliği yapacak. Aşağıdakilerden hangisi etkinlik için DOĞRU bir sıradır?","sec":{"A":"Hiç plan yapmadan afiş asmak, sonra planı yazmak","B":"Sadece değerlendirmek","C":"Uygulamak, plan yapmak, hiç değerlendirmemek","D":"Plan yapmak, uygulamak, sonra değerlendirmek"},"dogru":"D","not":{"A":["plan-sira","Plan, uygulamadan önce yapılır."],"B":["plan-sira","Önce plan yapılmalı ve uygulanmalı; sonra değerlendirilir."],"C":["plan-sira","Önce plan yapılır. Değerlendirmeden sonra eksikleri düzeltmek mümkün olur."]},"ac":"Farkındalık etkinliği önce planlanır, sonra uygulanır ve en sonda geri bildirimlerle değerlendirilir.","ip":"Bir iş yapılırken önce ne yapılır, en son ne yapılır?"},
+{"id":"h7-1","h":"h7","z":1,"kok":"Aşağıdakilerden hangisi ülkemizin kara sınırı olan komşu devletlerinden biridir?","sec":{"A":"İtalya","B":"Mısır","C":"Fransa","D":"Gürcistan"},"dogru":"D","not":{"A":["komsu-karisma","İtalya ile kara sınırımız yoktur."],"B":["komsu-karisma","Mısır ile kara sınırımız yoktur."],"C":["komsu-karisma","Fransa ile kara sınırımız yoktur."]},"ac":"Gürcistan, Türkiye’nin kuzeydoğusunda kara sınırı olan komşu devlettir.","ip":"Türkiye’nin kuzeydoğusundaki komşu hangisi?"},
+{"id":"h7-2","h":"h7","z":2,"kok":"Ülkemizin kara sınırı olan komşu devletleri kaç tanedir?","sec":{"A":"8","B":"3","C":"1","D":"12"},"dogru":"A","not":{"B":["komsu-sayi","Kara sınırımız olan komşu devlet sayısı üçten fazladır; sekiz tanedir."],"C":["komsu-sayi","Birden çok komşu devletimiz vardır; sekiz tanedir."],"D":["komsu-sayi","On iki komşu yoktur; kara sınırı olan komşu sayısı sekizdir."]},"ac":"Ülkemizin kara sınırı olan 8 komşu devleti vardır: Yunanistan, Bulgaristan, Gürcistan, Ermenistan, Azerbaycan (Nahçıvan), İran, Irak ve Suriye.","ip":"Komşuları yönlere ayırıp say: batı, kuzeydoğu, doğu, güney..."},
+{"id":"h7-3","h":"h7","z":2,"kok":"Aşağıdakilerden hangisinde bir devlet ile başkenti doğru eşleştirilmiştir?","sec":{"A":"Yunanistan – Bağdat","B":"Suriye – Atina","C":"Bulgaristan – Sofya","D":"Gürcistan – Tahran"},"dogru":"C","not":{"A":["komsu-baskent","Bağdat Irak’ın başkentidir. Yunanistan’ın başkenti Atina’dır."],"B":["komsu-baskent","Atina Yunanistan’ın başkentidir. Suriye’nin başkenti Şam’dır."],"D":["komsu-baskent","Tahran İran’ın başkentidir. Gürcistan’ın başkenti Tiflis’tir."]},"ac":"Bulgaristan’ın başkenti Sofya’dır. Yunanistan–Atina, Gürcistan–Tiflis, Suriye–Şam, Irak–Bağdat, İran–Tahran, Ermenistan–Erivan, Azerbaycan–Bakü.","ip":"Başkentleri tek tek hatırla: Atina, Sofya, Tiflis, Erivan, Bakü, Tahran, Bağdat, Şam."},
+{"id":"h7-4","h":"h7","z":3,"kok":"Hangi komşu devletimiz ülkemizin batısında yer alır?","sec":{"A":"İran ve Irak","B":"Yunanistan ve Bulgaristan","C":"Suriye ve Irak","D":"Gürcistan ve Ermenistan"},"dogru":"B","not":{"A":["komsu-yon","İran doğuda, Irak güneydoğuda yer alır."],"C":["komsu-yon","Suriye ve Irak güneyde (güneydoğuda) yer alır."],"D":["komsu-yon","Gürcistan kuzeydoğuda, Ermenistan doğuda yer alır."]},"ac":"Yunanistan ve Bulgaristan ülkemizin batısındadır. Gürcistan kuzeydoğuda; Ermenistan, Azerbaycan (Nahçıvan) ve İran doğuda; Irak ve Suriye güneyde (güneydoğuda) yer alır.","ip":"Batıdaki komşularımız, Avrupa tarafındadır."},
+{"id":"h8-1","h":"h8","z":1,"kok":"Komşu devletler hakkında bilgi toplarken en güvenilir kaynak hangisidir?","sec":{"A":"Duyduğum her şey","B":"Kaynağı belli olmayan bir sosyal medya paylaşımı","C":"Ders kitabı, atlas ve resmî kurumların internet siteleri","D":"Arkadaşımın tahminleri"},"dogru":"C","not":{"A":["kaynak-guven","Duyduğumuz her şey doğru olmayabilir. Kaynağı bilinen güvenilir kaynak kullanılır."],"B":["kaynak-guven","Kaynağı belli olmayan paylaşımlar yanlış olabilir. Güvenilir kaynak tercih edilmelidir."],"D":["kaynak-guven","Tahmin kesin bilgi değildir. Güvenilir bir kaynaktan doğrulamak gerekir."]},"ac":"Ders kitabı, atlas, ansiklopedi ve resmî kurumların siteleri güvenilir kaynaklardır.","ip":"Bilginin kimden geldiği belli olmalı."},
+{"id":"h8-2","h":"h8","z":2,"kok":"Bir öğrenci, bir komşu devletin başkenti hakkında bir sitede bir bilgi buldu. Bilgiyi kullanmadan önce ne yapmalıdır?","sec":{"A":"Hiçbir kaynağa bakmamalıdır.","B":"Hemen kullanmalıdır.","C":"Arkadaşının söylediğine bakmalıdır.","D":"Başka bir güvenilir kaynakla karşılaştırıp doğrulamalıdır."},"dogru":"D","not":{"A":["dogrulama","Bilgiyi doğrulamak için kaynaklara bakmak gerekir."],"B":["dogrulama","İlk bulduğumuz bilgi yanlış olabilir. Doğrulamak gerekir."],"C":["dogrulama","Arkadaşımızın söylediği güvenilir kaynak değildir. Resmî ya da kitap kaynaklarla doğrulamalıyız."]},"ac":"Bilgiyi kullanmadan önce başka güvenilir kaynaklarla karşılaştırıp doğrulamak gerekir.","ip":"Tek kaynaktan edinilen bilgiye hemen güvenilir mi?"},
+{"id":"h8-3","h":"h8","z":2,"kok":"Bulduğumuz bilgileri düzenli kaydetmek için hangisi uygundur?","sec":{"A":"Bilgileri karışık kâğıtlara rastgele yazmak","B":"Başkent, yön ve kaynak sütunları olan bir tablo","C":"Bilgileri hiçbir yere yazmamak","D":"Yalnız aklımızda tutmak"},"dogru":"B","not":{"A":["kayit-yanlis","Düzensiz kayıt işe yaramaz. Tablo düzenli bir yoldur."],"C":["kayit-yanlis","Yazmazsak unuturuz. Bilgiyi kaydetmek gerekir."],"D":["kayit-yanlis","Akılda tutmak unutulabilir. Kayıt altına almak daha güvenilirdir."]},"ac":"Bilgiler başkent, yön ve kaynak gibi sütunları olan bir tabloya düzenli biçimde kaydedilir.","ip":"Düzenli kayıt için hangi araç iyi bir yoldur?"},
+{"id":"h8-4","h":"h8","z":3,"kok":"Bir öğrenci “Komşularımız arasında Fransa vardır” bilgisini internette gördü. Ne yapmalıdır?","sec":{"A":"Ders kitabı ya da atlas gibi güvenilir bir kaynaktan kontrol etmelidir.","B":"Bütün internet sitelerine inanmalıdır.","C":"Bilgi doğrudur, kimseye sormadan not etmelidir.","D":"Bilgiyi unutmalı ve hiç kontrol etmemelidir."},"dogru":"A","not":{"B":["dogrulama","Her internet sitesi güvenilir değildir."],"C":["dogrulama","Her bilgi doğru olmayabilir. Kontrol etmeliyiz."],"D":["dogrulama","Şüphe ettiğimiz bilgiyi doğrulamalıyız."]},"ac":"Şüpheli bilgiyi güvenilir bir kaynaktan kontrol etmek gerekir. Fransa ile kara sınırımız yoktur.","ip":"Bu bilgi komşular listesine uyuyor mu? Güvenilir bir kaynakla kontrol et."}
+];
+
+var ANAHTAR = UNITE.anahtar;
+var MAKS_TESHIS = 15;
+var SERBEST_ADET = 10;
+
+/* ---------- 3) ŞEKİLLER (inline SVG, internetsiz) ---------- */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function f1(n){return Math.round(n*10)/10;}
+function svgSar(vb,aria,ic){return '<svg class="sekil" viewBox="'+vb+'" role="img" aria-label="'+esc(aria)+'" xmlns="http://www.w3.org/2000/svg">'+ic+'</svg>';}
+function okTanim(id){return '<defs><marker id="'+id+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ana)"/></marker></defs>';}
+function yay(cx,cy,r,a0,a1){ /* derece cinsinden, ekran koordinatı */
+  var p0=[cx+r*Math.cos(a0*Math.PI/180),cy+r*Math.sin(a0*Math.PI/180)];
+  var p1=[cx+r*Math.cos(a1*Math.PI/180),cy+r*Math.sin(a1*Math.PI/180)];
+  var buyuk=Math.abs(a1-a0)>180?1:0, yon=a1>a0?1:0;
+  return 'M'+f1(p0[0])+','+f1(p0[1])+' A'+r+','+r+' 0 '+buyuk+' '+yon+' '+f1(p1[0])+','+f1(p1[1]);
+}
+/* Dünya: gx,gy Güneş'in yönü (birim vektör). Gece yarısı Güneş'in tersindedir. Eksen yıl boyu aynı (sağa eğik). */
+function dunyaSvg(cx,cy,r,gx,gy){
+  var aci=Math.atan2(-gy,-gx)*180/Math.PI-180;
+  var dx=11.5, dy=26;
+  return '<circle class="sv-dunya" cx="'+cx+'" cy="'+cy+'" r="'+r+'"/>'+
+    '<path class="sv-gece" d="M0,'+(-r)+' A'+r+','+r+' 0 0 0 0,'+r+' Z" transform="translate('+cx+','+cy+') rotate('+f1(aci)+')"/>'+
+    '<line class="sv-eksen" x1="'+(cx-dx)+'" y1="'+(cy+dy)+'" x2="'+(cx+dx)+'" y2="'+(cy-dy)+'"/>'+
+    '<circle class="sv-kuzey" cx="'+(cx+dx)+'" cy="'+(cy-dy)+'" r="3.6"/>';
+}
+var SEKIL = {};
+
+
+/* ---------- 4) TEŞHİS MOTORU ---------- */
+var SORU_ID = {}; SORULAR.forEach(function(q){SORU_ID[q.id]=q;});
+function soruBul(id){return SORU_ID[id]||null;}
+
+/* Bir halkanın sayımı: say=true olan cevaplar "doğru" (ipucusuz doğru), diğerleri "yanlış". */
+function sayim(cev,h){
+  var r=0,w=0,mz=0;
+  cev.forEach(function(c){ if(c.halka!==h)return; if(c.say){r++; if(c.z>mz)mz=c.z;} else w++; });
+  return {r:r,w:w,n:r+w,mz:mz};
+}
+/* Durum kodu: 0 = bakılmadı, 1 = zayıf, 2 = sağlam. En az bir yanlış var ve yanlış >= doğru ise zayıf. */
+function durumHesapla(cev){
+  var d={};
+  HALKA_ID.forEach(function(h){
+    var s=sayim(cev,h);
+    d[h]= s.n===0 ? 0 : ((s.w>=1 && s.w>=s.r) ? 1 : 2);
+  });
+  return d;
+}
+/* Kırık halka sırası: önce en çok zayıf halkası olan zincir (A, B, C), zincir içinde önkoşula en yakın halka. */
+function calismaSirasi(durum){
+  var zayif=HALKA_ID.filter(function(h){return durum[h]===1;});
+  var say={}; zayif.forEach(function(h){var z=HALKALAR[h].zincir; say[z]=(say[z]||0)+1;});
+  zayif.sort(function(a,b){
+    var za=HALKALAR[a].zincir, zb=HALKALAR[b].zincir;
+    if(say[za]!==say[zb]) return say[zb]-say[za];
+    if(za!==zb) return za<zb?-1:1;
+    return HALKALAR[a].derinlik-HALKALAR[b].derinlik;
+  });
+  return zayif;
+}
+
+function karistir(dizi,rng){
+  var a=dizi.slice(), i, j, t;
+  for(i=a.length-1;i>0;i--){ j=Math.floor(rng()*(i+1)); t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+
+/**
+ * Uyarlamalı teşhis oturumu.
+ * Kurallar: (1) yanlış yapılan halkanın önkoşulu hiç sorulmadıysa hemen ona inilir;
+ * (2) hiç sorulmamış halkalar GIRIS_SIRASI ile yoklanır; (3) tek yanlış/eşit durumda aynı halkadan
+ * doğrulama sorusu sorulur; (4) hep doğru ama yalnız kolay soruyla sınanan halkaya daha zor soru sorulur.
+ * En çok MAKS_TESHIS soru. Zorluk: son cevaba göre bir basamak yukarı/aşağı (başlangıç 1).
+ */
+function yeniTeshis(rng){
+  rng=rng||Math.random;
+  var cev=[], sorulan={}, seviye=1;
+  function aday(h,hedef,filtre){
+    var l=SORULAR.filter(function(q){return q.h===h && !sorulan[q.id] && (!filtre||filtre(q));});
+    if(!l.length) return null;
+    var en=Math.min.apply(null,l.map(function(q){return Math.abs(q.z-hedef);}));
+    var k=l.filter(function(q){return Math.abs(q.z-hedef)===en;});
+    return k[Math.floor(rng()*k.length)];
+  }
+  function siradaki(){
+    var i,h,q,s;
+    if(cev.length>=MAKS_TESHIS) return null;
+    /* 1) iniş: son yanlıştan geriye, önkoşulu hiç sorulmamış halka */
+    for(i=cev.length-1;i>=0;i--){
+      if(!cev[i].say){
+        var p=HALKALAR[cev[i].halka].onkosul;
+        if(p && sayim(cev,p).n===0){ q=aday(p,Math.max(1,seviye)); if(q) return q; }
+      }
+    }
+    /* 2) kapsama */
+    for(i=0;i<GIRIS_SIRASI.length;i++){
+      h=GIRIS_SIRASI[i];
+      if(sayim(cev,h).n===0){ q=aday(h,seviye); if(q) return q; }
+    }
+    /* 3) doğrulama: köke yakın halka önce */
+    var belirsiz=HALKA_ID.filter(function(x){
+      var c=sayim(cev,x); return c.n<3 && ((c.r===0&&c.w===1)||(c.r===c.w&&c.r>0));
+    }).sort(function(a,b){return HALKALAR[a].derinlik-HALKALAR[b].derinlik||HALKA_ID.indexOf(a)-HALKA_ID.indexOf(b);});
+    for(i=0;i<belirsiz.length;i++){
+      h=belirsiz[i]; s=sayim(cev,h);
+      var sonYanlis=0; cev.forEach(function(c){if(c.halka===h&&!c.say)sonYanlis=c.z;});
+      q=aday(h,s.r===0?Math.max(1,sonYanlis-1):2); if(q) return q;
+    }
+    /* 3b) asgari soru sayısı */
+    for(i=0;i<GIRIS_SIRASI.length;i++){
+      h=GIRIS_SIRASI[i]; s=sayim(cev,h);
+      if(MIN_SORU[h] && s.n>0 && s.n<MIN_SORU[h]){ q=aday(h,Math.max(1,Math.min(3,seviye))); if(q) return q; }
+    }
+    /* 4) yükseltme: yalnız kolay soruyla "sağlam" çıkan halka */
+    for(i=0;i<GIRIS_SIRASI.length;i++){
+      h=GIRIS_SIRASI[i]; s=sayim(cev,h);
+      if(s.r>=1 && s.w===0 && s.mz<2){ q=aday(h,3,function(x){return x.z>s.mz;}); if(q) return q; }
+    }
+    return null;
+  }
+  function cevapla(id,secim,ipucu){
+    var q=soruBul(id); if(!q) throw new Error("bilinmeyen soru: "+id);
+    var dogru=(secim===q.dogru);
+    var rec={id:id,halka:q.h,z:q.z,secim:secim||null,dogru:dogru,ipucu:!!ipucu,say:dogru&&!ipucu};
+    cev.push(rec); sorulan[id]=true;
+    seviye = rec.say ? Math.min(3,seviye+1) : Math.max(1,seviye-1);
+    return rec;
+  }
+  function sonuc(){
+    var durum=durumHesapla(cev), sira=calismaSirasi(durum), ayr={};
+    HALKA_ID.forEach(function(h){
+      var notlar=[];
+      cev.forEach(function(c){
+        if(c.halka!==h||c.say) return;
+        var q=soruBul(c.id), t;
+        if(!c.secim) t="Bir soruda “bilmiyorum” dedin.";
+        else if(c.dogru) t="Bir soruyu ipucuyla doğru buldun; bu halka henüz oturmamış.";
+        else t=q.not[c.secim][1];
+        if(notlar.indexOf(t)<0) notlar.push(t);
+      });
+      ayr[h]={durum:durum[h],notlar:notlar,sayim:sayim(cev,h)};
+    });
+    return {durum:durum,kod:kodUret(durum),sayi:cev.length,kirik:sira.length?sira[0]:null,sira:sira,ayrinti:ayr};
+  }
+  return {cevaplar:cev,siradaki:siradaki,cevapla:cevapla,sonuc:sonuc,
+          get seviye(){return seviye;}, get sayi(){return cev.length;}};
+}
+
+/** Serbest test: her halkadan dengeli 10 soru seçer, zorluğa göre dizer (kolaydan zora). */
+function serbestSorular(rng){
+  rng=rng||Math.random;
+  var grup={}, sira=[], sec=[], i, k;
+  HALKA_ID.forEach(function(h){grup[h]=karistir(SORULAR.filter(function(q){return q.h===h;}),rng);});
+  var haO=karistir(HALKA_ID,rng);
+  k=0;
+  while(sec.length<SERBEST_ADET && k<100){
+    for(i=0;i<haO.length && sec.length<SERBEST_ADET;i++){ if(grup[haO[i]].length) sec.push(grup[haO[i]].shift()); }
+    k++;
+  }
+  sec=karistir(sec,rng);
+  sec.sort(function(a,b){return a.z-b.z;}); /* kararlı olmayabilir; zorluk sırası yeterli */
+  return sec.map(function(q){return q.id;});
+}
+function serbestDegerlendir(cevaplar){ /* cevaplar: [{id, secim}] */
+  var dogru=0, yanlislar=[];
+  cevaplar.forEach(function(c){
+    var q=soruBul(c.id), ok=(c.secim===q.dogru);
+    if(ok) dogru++; else yanlislar.push({id:c.id,secim:c.secim||null,halka:q.h});
+  });
+  return {dogru:dogru,toplam:cevaplar.length,yanlislar:yanlislar};
+}
+
+/* ---------- 5) ÖĞRETMEN KODU ----------
+   Biçim: "S5N" (N = alan no; Alan 2 için S52) + 4 veri karakteri + 1 kontrol karakteri = 8 karakter (gösterimde S5N-XXXX-C).
+   - "S5N": Sosyal 5. sınıf, N. öğrenme alanı (sürüm etiketi). Ad, numara, tarih YOKTUR.
+   - Veri: sekiz halkanın (h1…h8) her biri 0 = bakılmadı, 1 = zayıf, 2 = sağlam. Üçlü sayı sistemi:
+           n = Σ durum[hk] · 3^(k-1)   (0 … 6560), 31 karakterli alfabede 4 basamakla yazılır.
+   - Kontrol: ilk 7 karakterin değerlerinin (konum+1) ile ağırlıklı toplamının 31'e göre kalanı.
+     31 asal ve alfabe 31 karakter olduğu için tek karakter hatası ve yan yana iki karakterin yer
+     değiştirmesi her zaman yakalanır.
+   Alfabede 0/O, 1/I/L karışıklığı olmaması için O, I, L, U, Z yoktur; çözerken O→0, I ve L→1 kabul edilir. */
+var KOD_ALFABE="0123456789ABCDEFGHJKMNPQRSTVWXY";
+var KOD_ONEK=UNITE.kod;
+function kodDeger(ch){return KOD_ALFABE.indexOf(ch);}
+function kodKontrol(yedi){
+  var t=0,i;
+  for(i=0;i<yedi.length;i++) t+=(i+1)*kodDeger(yedi.charAt(i));
+  return KOD_ALFABE.charAt(t%31);
+}
+/**
+ * Halka durumlarından öğretmen kodu üretir.
+ * @param {Object} durum  {h1:0|1|2, … h8:0|1|2}; eksik halka 0 (bakılmadı) sayılır.
+ * @returns {string} "S5N-XXXX-C" biçiminde kod (tireler gösterim içindir; çözerken atılır).
+ */
+function kodUret(durum){
+  var n=0, kat=1;
+  HALKA_ID.forEach(function(h){
+    var v=durum && durum[h]!=null ? durum[h] : 0;
+    if(v!==0&&v!==1&&v!==2) throw new Error("geçersiz durum: "+h+"="+v);
+    n+=v*kat; kat*=3;
+  });
+  var veri="",i;
+  for(i=0;i<4;i++){ veri=KOD_ALFABE.charAt(n%31)+veri; n=Math.floor(n/31); }
+  var yedi=KOD_ONEK+veri;
+  return KOD_ONEK+"-"+veri+"-"+kodKontrol(yedi);
+}
+/**
+ * Öğretmen kodunu çözer.
+ * @param {string} girdi  Elle yazılmış kod (küçük harf, boşluk ve tire serbest).
+ * @returns {{gecerli:true, durum:Object}|{gecerli:false, neden:string}}
+ *   neden: "uzunluk" | "onek" | "karakter" | "kontrol" | "aralik"
+ */
+function kodCoz(girdi){
+  var k=String(girdi==null?"":girdi).toUpperCase().replace(/[\s\-_.]/g,"").replace(/O/g,"0").replace(/[IL]/g,"1");
+  if(k.length!==8) return {gecerli:false,neden:"uzunluk"};
+  if(k.indexOf(KOD_ONEK)!==0) return {gecerli:false,neden:"onek"};
+  var i;
+  for(i=0;i<8;i++) if(kodDeger(k.charAt(i))<0) return {gecerli:false,neden:"karakter"};
+  if(kodKontrol(k.substring(0,7))!==k.charAt(7)) return {gecerli:false,neden:"kontrol"};
+  var n=0; for(i=3;i<7;i++) n=n*31+kodDeger(k.charAt(i));
+  if(n>6560) return {gecerli:false,neden:"aralik"};
+  var durum={}, j;
+  for(j=0;j<HALKA_ID.length;j++){ durum[HALKA_ID[j]]=n%3; n=Math.floor(n/3); }
+  return {gecerli:true,durum:durum};
+}
+
+var API={ANAHTAR:ANAHTAR,MAKS_TESHIS:MAKS_TESHIS,SERBEST_ADET:SERBEST_ADET,HALKA_ID:HALKA_ID,HALKALAR:HALKALAR,SORULAR:SORULAR,
+  soruBul:soruBul,yeniTeshis:yeniTeshis,serbestSorular:serbestSorular,serbestDegerlendir:serbestDegerlendir,
+  durumHesapla:durumHesapla,calismaSirasi:calismaSirasi,kodUret:kodUret,kodCoz:kodCoz,SEKIL:SEKIL};
+global.DD_SOS5=API;
+
+/* ---------- 6) ARAYÜZ ---------- */
+if(typeof document==="undefined") return;
+
+var kok=document.getElementById("uygulama");
+var duyuruKutu=document.getElementById("duyuru");
+var K=UNITE.kesif;
+var S={mod:null,oturum:null,sorular:null,idx:0,soru:null,secim:null,ipucu:false,baslangic:0,sureAcik:false,sureZ:null,serbestCev:[],gecen:0};
+
+function depo(){try{var x=global.localStorage;x.setItem(ANAHTAR+"t","1");x.removeItem(ANAHTAR+"t");return x;}catch(e){return null;}}
+var DEPO=depo();
+function oku(a){try{return DEPO?JSON.parse(DEPO.getItem(ANAHTAR+a)):null;}catch(e){return null;}}
+function yaz(a,v){try{if(DEPO)DEPO.setItem(ANAHTAR+a,JSON.stringify(v));}catch(e){}}
+function sil(a){try{if(DEPO)DEPO.removeItem(ANAHTAR+a);}catch(e){}}
+function duyur(m){duyuruKutu.textContent="";setTimeout(function(){duyuruKutu.textContent=m;},30);}
+function odak(){var e=kok.querySelector("[data-odak]");if(e){e.setAttribute("tabindex","-1");e.focus({preventScroll:false});}}
+function bas(html){clearInterval(S.sureZ);S.sureZ=null;kok.innerHTML=html;odak();global.scrollTo(0,0);}
+function halkaLink(h){return K+"#"+h;}
+function tarih(ms){try{return new Date(ms).toLocaleDateString("tr-TR");}catch(e){return "";}}
+function sureYaz(sn){var d=Math.floor(sn/60), s=sn%60; return d+" dk "+(s<10?"0":"")+s+" sn";}
+
+var DURUM_ADI={0:"Bakılmadı",1:"Zayıf",2:"Sağlam"};
+var DURUM_SIMGE={0:"–",1:"⚠",2:"✔"};
+var DURUM_SINIF={0:"soluk",1:"uyari",2:"dogru"};
+
+function giris(){
+  S.mod=null;
+  var son=oku("son");
+  var onc="";
+  if(son&&son.durum){
+    var kirikAd=son.kirik?("Kırık halka: "+son.kirik.toUpperCase()+" — "+HALKALAR[son.kirik].ad):"Zayıf halka bulunmadı";
+    onc='<section class="kart" aria-labelledby="oncb"><h2 id="oncb">Son teşhisin</h2>'+
+      '<p>'+esc(tarih(son.t))+' · '+esc(kirikAd)+'<br>Öğretmen kodu: <span class="kod" style="font-size:1.1rem;padding:.1rem .5rem">'+esc(son.kod)+'</span></p>'+
+      '<div class="sira"><button class="btn" id="b-eski">Sonucu göster</button><button class="btn" id="b-sil">Kaydı sil</button></div></section>';
+  }
+  bas('<h1 data-odak id="ana-baslik">'+esc(UNITE.ad)+' · Kırık Halka Testi</h1>'+
+    '<p>5. sınıf Sosyal Bilgiler, '+UNITE.no+'. Öğrenme Alanı. Birkaç soruyla bu konunun hangi basamağında takıldığını bulalım. <b>Adını yazman gerekmez;</b> sonuçların yalnız bu cihazda kalır.</p>'+
+    '<section class="kart" aria-labelledby="t1"><h2 id="t1">Kırık halka teşhisi</h2>'+
+    '<p>En çok '+MAKS_TESHIS+' soru. Bir konuda yanılırsan bir önceki konuya iner, nerede takıldığını bulur. Sonda “önce şunu çalış” önerisi alırsın.</p>'+
+    '<p class="soluk kucuk">İstersen her soruda ipucu alabilirsin; ama ipucuyla bulduğun cevap bu konuyu henüz pekiştirmediğin anlamına gelir. “Bilmiyorum” demekten çekinme: teşhis için en dürüst cevap odur.</p>'+
+    '<div class="sira"><button class="btn dolu" id="b-teshis">Teşhisi başlat</button></div></section>'+
+    '<section class="kart" aria-labelledby="t2"><h2 id="t2">Serbest test</h2>'+
+    '<p>'+SERBEST_ADET+' soruluk deneme. Sonda yanlışların açıklanır.</p>'+
+    '<label class="onay"><input type="checkbox" id="sure-ac"> Süre sayacı göster</label>'+
+    '<div class="sira"><button class="btn dolu" id="b-serbest">Testi başlat</button></div></section>'+
+    onc+
+    '<p class="soluk kucuk">Önce konuyu keşfetmek istersen: <a href="'+K+'">Konu anlatımı</a>. Bu sayfa taslaktır; içerik öğretmen kontrolünden geçmeden yayına alınmaz.</p>');
+  document.getElementById("b-teshis").onclick=function(){baslat("teshis");};
+  document.getElementById("b-serbest").onclick=function(){S.sureAcik=document.getElementById("sure-ac").checked;baslat("serbest");};
+  var be=document.getElementById("b-eski");
+  if(be){be.onclick=function(){teshisSonucGoster(son,true);}; document.getElementById("b-sil").onclick=function(){if(global.confirm("Kayıtlı sonucu bu cihazdan silmek istiyor musun?")){sil("son");sil("serbest");giris();}};}
+}
+
+function baslat(mod){
+  S.mod=mod; S.baslangic=Date.now(); S.serbestCev=[]; S.idx=0;
+  if(mod==="teshis"){S.oturum=yeniTeshis(); S.soru=S.oturum.siradaki();}
+  else {S.sorular=serbestSorular(); S.soru=soruBul(S.sorular[0]);}
+  soruGoster();
+}
+
+function sekilHtml(q){return q.sekil?SEKIL[q.sekil]():"";}
+function tabloHtml(t){
+  if(!t) return "";
+  return '<table class="tablo"><thead><tr>'+t.b.map(function(x){return '<th scope="col">'+esc(x)+'</th>';}).join("")+'</tr></thead><tbody>'+
+    t.s.map(function(r){return '<tr>'+r.map(function(x,i){return i===0?'<th scope="row">'+esc(x)+'</th>':'<td>'+esc(x)+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table>';
+}
+var ROMA=["I","II","III"];
+function soruGoster(){
+  var q=S.soru; S.secim=null; S.ipucu=false;
+  var n=(S.mod==="teshis")?S.oturum.sayi+1:S.idx+1;
+  var toplam=(S.mod==="teshis")?("en çok "+MAKS_TESHIS):SERBEST_ADET;
+  var maks=(S.mod==="teshis")?MAKS_TESHIS:SERBEST_ADET;
+  var html='<div class="ust"><p class="soluk" style="margin:0" id="sayac">'+(S.mod==="teshis"?"Teşhis":"Serbest test")+' · Soru '+n+' / '+toplam+'</p>'+
+    (S.mod==="serbest"&&S.sureAcik?'<p class="soluk" style="margin:0" id="sure" aria-hidden="true">Süre: 0 dk 00 sn</p>':'')+'</div>'+
+    '<progress max="'+maks+'" value="'+(n-1)+'" aria-label="İlerleme"></progress>'+
+    '<section class="kart" style="margin-top:.8rem" aria-labelledby="sk">'+
+    '<h2 id="sk" data-odak style="font-size:1.1rem">'+esc(q.kok)+'</h2>'+
+    (q.ifadeler?'<ul class="ifade">'+q.ifadeler.map(function(t,i){return '<li><b>'+ROMA[i]+'.</b> '+esc(t)+'</li>';}).join("")+'</ul>':'')+
+    tabloHtml(q.tablo)+sekilHtml(q)+
+    (q.son?'<p><b>'+esc(q.son)+'</b></p>':'')+
+    '<form id="f" onsubmit="return false"><fieldset><legend class="sr">Cevap şıkları</legend>'+
+    ["A","B","C","D"].map(function(h){return '<label class="secenek" data-h="'+h+'"><input type="radio" name="s" value="'+h+'"><span><b>'+h+')</b> '+esc(q.sec[h])+'</span></label>';}).join("")+
+    '</fieldset></form>'+
+    '<div id="ip-yer"></div>'+
+    '<div class="sira"><button class="btn" id="b-ip" type="button">İpucu al</button><button class="btn" id="b-bil" type="button">Bilmiyorum</button>'+
+    '<button class="btn dolu" id="b-ilerle" type="button" disabled>'+((S.mod==="serbest"&&S.idx===SERBEST_ADET-1)?"Bitir":"Cevabı kaydet ve ilerle")+'</button></div>'+
+    '<p class="soluk kucuk" style="margin-bottom:0">Klavye: A, B, C, D tuşlarıyla şık seçebilirsin. İpucuyla bulunan cevap, konuyu pekiştirmiş saymaz.</p>'+
+    '</section>';
+  bas(html);
+  var secenekler=kok.querySelectorAll(".secenek");
+  Array.prototype.forEach.call(kok.querySelectorAll('input[name="s"]'),function(inp){
+    inp.addEventListener("change",function(){sec(inp.value);});
+  });
+  document.getElementById("b-ip").onclick=function(){
+    S.ipucu=true; document.getElementById("ip-yer").innerHTML='<div class="ipucu" role="note"><b>İpucu:</b> '+esc(q.ip)+'</div>';
+    this.disabled=true; duyur("İpucu gösterildi");
+  };
+  document.getElementById("b-bil").onclick=function(){S.secim=null;bitirSoru(true);};
+  document.getElementById("b-ilerle").onclick=function(){bitirSoru(false);};
+  if(S.mod==="serbest"&&S.sureAcik){
+    var onceki=S.gecen||0;
+    if(n===1){S.serbestBas=Date.now();}
+    S.sureZ=setInterval(function(){var e=document.getElementById("sure");if(e)e.textContent="Süre: "+sureYaz(Math.floor((Date.now()-S.serbestBas)/1000));},1000);
+  }
+  void secenekler;
+}
+function sec(v){
+  S.secim=v;
+  Array.prototype.forEach.call(kok.querySelectorAll(".secenek"),function(l){l.classList.toggle("secili",l.getAttribute("data-h")===v);});
+  document.getElementById("b-ilerle").disabled=false;
+  Array.prototype.forEach.call(kok.querySelectorAll(".secenek.secili"),function(l){if(global.DDFX)DDFX.zipla(l);});
+}
+function bitirSoru(bilmiyor){
+  var q=S.soru;
+  if(!bilmiyor&&!S.secim) return;
+  var secim=bilmiyor?null:S.secim;
+  if(S.mod==="teshis"){
+    S.oturum.cevapla(q.id,secim,S.ipucu);
+    var s=S.oturum.siradaki();
+    if(!s){teshisBitir();return;}
+    S.soru=s; soruGoster();
+  } else {
+    S.serbestCev.push({id:q.id,secim:secim,ipucu:S.ipucu});
+    S.idx++;
+    if(S.idx>=S.sorular.length){serbestBitir();return;}
+    S.soru=soruBul(S.sorular[S.idx]); soruGoster();
+  }
+}
+
+function teshisBitir(){
+  var r=S.oturum.sonuc();
+  var kayit={t:Date.now(),durum:r.durum,kod:r.kod,kirik:r.kirik,sira:r.sira,sayi:r.sayi,notlar:{}};
+  HALKA_ID.forEach(function(h){kayit.notlar[h]=r.ayrinti[h].notlar;});
+  yaz("son",kayit);
+  var gecmis=oku("gecmis")||[]; gecmis.unshift({t:kayit.t,kod:kayit.kod,kirik:kayit.kirik}); yaz("gecmis",gecmis.slice(0,10));
+  teshisSonucGoster(kayit,false);
+  if(global.DDFX)DDFX.konfeti();
+}
+
+function teshisSonucGoster(r,eski){
+  var ana=r.kirik;
+  var baslik, kutu;
+  if(ana){
+    baslik='Kırık halka: '+ana.toUpperCase()+' — '+esc(HALKALAR[ana].ad);
+    kutu='<section class="kart kirik" aria-labelledby="kb"><h2 id="kb" data-odak>'+baslik+'</h2>'+
+      '<p><b>Önce bunu çalış.</b> '+esc(HALKALAR[ana].yanilgi)+'</p>'+
+      '<div class="sira"><a class="btn dolu" href="'+halkaLink(ana)+'">'+ana.toUpperCase()+' konusuna git</a></div>'+
+      (r.sira&&r.sira.length>1?'<p class="soluk kucuk">Sonra bunlara da bak: '+r.sira.slice(1).map(function(h){return '<a href="'+halkaLink(h)+'">'+h.toUpperCase()+' · '+esc(HALKALAR[h].ad)+'</a>';}).join(", ")+'.</p>':'')+'</section>';
+  } else {
+    var bakilan=HALKA_ID.some(function(h){return r.durum[h]!==0;});
+    kutu='<section class="kart" aria-labelledby="kb"><h2 id="kb" data-odak>'+(bakilan?'Zayıf halka bulunmadı':'Sonuç çıkmadı')+'</h2>'+
+      '<p>'+(bakilan?'Sorulan konularda sağlam görünüyorsun. İstersen serbest testle kendini dene.':'Henüz yeterli soru cevaplanmadı.')+'</p></section>';
+  }
+  var satirlar=HALKA_ID.map(function(h){
+    var d=r.durum[h], n=(r.notlar&&r.notlar[h])||[];
+    return '<div class="halka-satir"><div class="ad"><h3>'+h.toUpperCase()+' · '+esc(HALKALAR[h].ad)+'</h3>'+
+      (d===1?(n.length?'<ul style="margin:.2rem 0;padding-left:1.2rem">'+n.map(function(t){return '<li>'+esc(t)+'</li>';}).join("")+'</ul>':'')+'<a href="'+halkaLink(h)+'">Konuya git</a>':'')+
+      (d===0?'<span class="soluk">Soru sınırı dolduğu için bu halkaya bakılmadı.</span>':'')+
+      '</div><span class="etiket '+DURUM_SINIF[d]+'">'+DURUM_SIMGE[d]+' '+DURUM_ADI[d]+'</span></div>';
+  }).join("");
+  bas('<h1 style="font-size:1.4rem">Teşhis sonucun</h1>'+(eski?'<p class="soluk">Kayıt tarihi: '+esc(tarih(r.t))+'</p>':'')+kutu+
+    '<section class="kart" aria-labelledby="hb"><h2 id="hb" style="font-size:1.15rem">Halka halka durum</h2>'+satirlar+'</section>'+
+    '<section class="kart" aria-labelledby="kod"><h2 id="kod" style="font-size:1.15rem">Öğretmenine gösterilecek kod</h2>'+
+    '<p>Bu kodda adın yok; yalnızca yukarıdaki durumlar var. Öğretmenin isterse kodu açar.</p>'+
+    '<p><span class="kod" id="kodmetin">'+esc(r.kod)+'</span></p>'+
+    '<div class="sira"><button class="btn" id="b-kopya">Kodu kopyala</button></div></section>'+
+    '<div class="sira"><button class="btn dolu" id="b-yeni">Yeniden başla</button><button class="btn" id="b-sb">Serbest teste geç</button><button class="btn" id="b-ana">Ana ekran</button></div>');
+  var kb=document.getElementById("b-kopya");
+  kb.onclick=function(){
+    var m=r.kod;
+    function tamam(){duyur("Kod kopyalandı");kb.textContent="Kopyalandı ✔";}
+    function yedek(){var rg=document.createRange();rg.selectNodeContents(document.getElementById("kodmetin"));var se=global.getSelection();se.removeAllRanges();se.addRange(rg);try{document.execCommand("copy");tamam();}catch(e){duyur("Kodu elle kopyala");}}
+    if(global.navigator&&navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m).then(tamam,yedek);}else yedek();
+  };
+  document.getElementById("b-yeni").onclick=function(){baslat("teshis");};
+  document.getElementById("b-sb").onclick=function(){S.sureAcik=false;baslat("serbest");};
+  document.getElementById("b-ana").onclick=giris;
+  duyur("Teşhis sonucu hazır");
+}
+
+function serbestBitir(){
+  var gecen=Math.floor((Date.now()-S.baslangic)/1000);
+  var d=serbestDegerlendir(S.serbestCev);
+  yaz("serbest",{t:Date.now(),dogru:d.dogru,toplam:d.toplam,sure:S.sureAcik?gecen:null});
+  var yan=d.yanlislar.map(function(y){
+    var q=soruBul(y.id);
+    var cev=y.secim?('<b>'+y.secim+')</b> '+esc(q.sec[y.secim])):'<i>Bilmiyorum dedin</i>';
+    return '<section class="kart yanlis-kutu"><h3>'+esc(q.kok)+'</h3>'+
+      (q.ifadeler?'<ul class="ifade">'+q.ifadeler.map(function(t,i){return '<li><b>'+ROMA[i]+'.</b> '+esc(t)+'</li>';}).join("")+'</ul>':'')+
+      (q.son?'<p><b>'+esc(q.son)+'</b></p>':'')+
+      '<p><span class="yanlis"><b>Senin cevabın:</b></span> '+cev+'</p>'+
+      (y.secim?'<p><b>Neden olmadı?</b> '+esc(q.not[y.secim][1])+'</p>':'')+
+      '<p><span class="dogru"><b>Doğru cevap:</b></span> <b>'+q.dogru+')</b> '+esc(q.sec[q.dogru])+'</p>'+
+      '<p>'+esc(q.ac)+'</p><p><a href="'+halkaLink(q.h)+'">'+q.h.toUpperCase()+' · '+esc(HALKALAR[q.h].ad)+' konusuna git</a></p></section>';
+  }).join("");
+  bas('<h1 data-odak style="font-size:1.4rem">Serbest test sonucu</h1>'+
+    '<section class="kart"><h2 style="font-size:1.15rem" id="skor">'+d.dogru+' / '+d.toplam+' doğru</h2>'+
+    (S.sureAcik?'<p>Süre: '+esc(sureYaz(gecen))+'</p>':'')+
+    '<p>'+(d.yanlislar.length?'Yanlış yaptığın '+d.yanlislar.length+' soru aşağıda açıklandı.':'Hepsini doğru yaptın. Harika!')+'</p></section>'+yan+
+    '<div class="sira"><button class="btn dolu" id="b-yeni">Yeni deneme</button><button class="btn" id="b-teshis">Kırık halka teşhisine geç</button><button class="btn" id="b-ana">Ana ekran</button></div>');
+  document.getElementById("b-yeni").onclick=function(){baslat("serbest");};
+  document.getElementById("b-teshis").onclick=function(){baslat("teshis");};
+  if(global.DDFX)DDFX.konfeti();
+  document.getElementById("b-ana").onclick=giris;
+  duyur("Serbest test sonucu hazır");
+}
+
+document.addEventListener("keydown",function(e){
+  if(!S.soru||!document.getElementById("f")) return;
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  var t=e.target&&e.target.tagName;
+  if(t==="BUTTON"||t==="A"||t==="TEXTAREA") return;
+  var k=(e.key||"").toUpperCase();
+  if("ABCD".indexOf(k)>=0&&k.length===1){
+    var inp=kok.querySelector('input[value="'+k+'"]'); if(inp){inp.checked=true;sec(k);inp.focus();}
+  }
+});
+
+giris();
+})(typeof window!=="undefined"?window:globalThis);
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+/* ===== Sosyal 5 teması: sade, göz yormayan; her öğrenme alanı tek renk ailesi =====
+   Sayfa stilinin sonuna eklenir (uret.py). <html data-alan="N"> alan rengini seçer.
+   Alan 1 gül kiremit · Alan 2 adaçayı yeşili · Alan 3 kum/hardal. Doğru/yanlış renkleri ortaktır (yumuşatılmış).
+   Kontrast hedefi: ana üstünde beyaz >= 4.5, metin/zemin >= 7 (bkz. test/tarayici.mjs kontrast denetimi). */
+:root{
+  --zemin:#faf8f4; --yuzey:#ffffff; --metin:#2e2c36; --soluk:#5e5a6b; --cizgi:#d9d3c8;
+  --kenar:#3a3746; --golgeR:rgba(58,55,70,.28);
+  --golge-k:3px 3px 0 var(--golgeR); --golge-s:0 3px 0 var(--golgeR); --golge:var(--golge-k);
+  --dogru:#2b6b4f; --dogru-acik:#e3f0e8; --yanlis:#a3403a; --yanlis-acik:#f7e4e1; --uyari:#7a5a12; --uyari-acik:#f4eedd;
+  --ana:#a9533f; --acik:#f6e7e1; --orta:#ebcbbe; --bant:#f1d5c9; --ana-metin:#ffffff; --ana-uzeri:#ffffff;
+  --ana-acik:var(--acik); --yaricap:18px; --gunes:var(--ana); color-scheme:light dark;
+}
+html[data-alan="2"]{--ana:#3e7258; --acik:#e4efe8; --orta:#c6ddcf; --bant:#d3e6da}
+html[data-alan="3"]{--ana:#82661f; --acik:#f4eedd; --orta:#e4d6ae; --bant:#ede2c2}
+@media (prefers-color-scheme: dark){
+  :root{
+    --zemin:#1d1b24; --yuzey:#26232f; --metin:#ece9f4; --soluk:#b6b1c6; --cizgi:#3d3949;
+    --kenar:#8e89a3; --golgeR:rgba(0,0,0,.45);
+    --dogru:#7fcfa6; --dogru-acik:#1e3328; --yanlis:#f0a096; --yanlis-acik:#3a2325; --uyari:#e3c27a; --uyari-acik:#3a3320;
+    --ana:#e8a18f; --acik:#2b2123; --orta:#3d2c2d; --bant:#3a2724; --ana-metin:#1d1b24; --ana-uzeri:#1d1b24;
+  }
+  html[data-alan="2"]{--ana:#8fc4a6; --acik:#1f2924; --orta:#2b3d32; --bant:#1f3328}
+  html[data-alan="3"]{--ana:#d6bc73; --acik:#29251a; --orta:#3d3521; --bant:#33291a}
+}
+:root{--t1:var(--acik); --t2:var(--acik); --t3:var(--orta)}
+@supports (background:color-mix(in srgb,red,blue)){ :root{--t2:color-mix(in srgb,var(--acik) 50%,var(--orta))} }
+body{background:var(--zemin); color:var(--metin)}
+h1,h2{color:var(--metin)}
+.rozet{border:2px solid var(--kenar); background:var(--t1); color:var(--metin); font-weight:700}
+.menu{border-bottom:2px solid var(--kenar)}
+/* kartlar */
+.kart,section.halka{border:2px solid var(--kenar); border-radius:18px; box-shadow:var(--golge-k)}
+section.halka{background:linear-gradient(var(--orta),var(--orta)) top/100% 8px no-repeat var(--yuzey)}
+section.halka .kart,.kutu-grid .kart,.sinif-kutu .kart{border-radius:14px; box-shadow:2px 2px 0 var(--golgeR); background:var(--yuzey)}
+.kart.kirik{border-color:var(--uyari)}
+.kart.secili{background:var(--t2)}
+section.halka h2 .no{border:2px solid var(--kenar); border-radius:10px; background:var(--ana); color:var(--ana-metin)}
+/* bölüm kutuları: aynı rengin farklı açıklıkları */
+.ornek,.yanilgi,.dene,.yokla{border:2px solid var(--kenar); border-left-width:6px; border-radius:14px; box-shadow:2px 2px 0 var(--golgeR)}
+.ornek{background:var(--t1)} .dene{background:var(--t2); border-style:solid} .yanilgi{background:var(--t3)}
+.yokla{background:var(--yuzey)}
+.ipucu{border:2px solid var(--kenar); border-left-width:6px; background:var(--t3); border-radius:14px}
+.kod{border:2px solid var(--kenar); background:var(--t2); border-radius:14px; box-shadow:2px 2px 0 var(--golgeR)}
+.tablo th{background:var(--t2)} .tablo th,.tablo td{border-color:var(--kenar)}
+svg.cizim,.sekil{border:2px solid var(--kenar); border-radius:14px; box-shadow:2px 2px 0 var(--golgeR)}
+/* düğmeler: hafif kabarık */
+.btn,.sik,.secenek,.etk-kart,.chips a,select,input[type=text]{border:2px solid var(--kenar)}
+.btn,.etk-kart,.sik,.secenek,.chips a{box-shadow:var(--golge-s); position:relative; top:0}
+.btn{border-radius:12px; font-weight:700; background:var(--yuzey); color:var(--metin)}
+.btn:hover:not([disabled]){background:var(--t1); filter:none}
+.btn.birincil,.btn.dolu,.btn[aria-pressed="true"]{background:var(--ana); color:var(--ana-metin)}
+.btn.birincil:hover,.btn.dolu:hover:not([disabled]){background:var(--ana); filter:brightness(1.08)}
+.btn.okundu-btn[aria-pressed="true"]{background:var(--ana); border-color:var(--kenar); color:var(--ana-metin)}
+.btn[disabled]{opacity:.55; box-shadow:none; top:3px}
+.sik,.secenek,.etk-kart{border-radius:12px; background:var(--yuzey)}
+.sik:hover:not(:disabled),.secenek:hover,.etk-kart:hover{background:var(--t1); border-color:var(--kenar)}
+.secenek.secili,.etk-kart[aria-pressed="true"]{background:var(--t3); box-shadow:0 0 0 var(--golgeR); top:3px}
+.sik.dogru,.etk-kart.dogru{background:var(--dogru-acik); border-color:var(--dogru)}
+.sik.yanlis,.etk-kart.yanlis{background:var(--yanlis-acik); border-color:var(--yanlis)}
+.btn:active:not([disabled]),.sik:active:not(:disabled),.secenek:active,.etk-kart:active,.chips a:active{top:3px; box-shadow:0 0 0 var(--golgeR)}
+select,input[type=text]{border-radius:12px; background:var(--yuzey); color:var(--metin)}
+/* içindekiler çipleri: tek renk ailesi */
+.chips{padding:.2rem .2rem .55rem}
+.chips a{border-radius:12px; color:var(--metin); font-weight:600; background:var(--t1)}
+.chips a .no{color:var(--ana)}
+.chips a.okundu{background:var(--t2)}
+.chips a[aria-current="true"]{background:var(--t3); top:2px; box-shadow:0 1px 0 var(--golgeR)}
+.chips a .ok{color:var(--dogru)}
+.pusula div{border:2px solid var(--kenar); background:var(--t1); border-radius:12px}
+.pusula .orta{background:var(--t3)}
+/* ilerleme çubukları */
+.ilerleme .cubuk,.olcu{height:18px; border:2px solid var(--kenar); border-radius:999px; background:var(--yuzey)}
+.ilerleme .cubuk i{background:var(--ana); border-radius:999px; box-shadow:inset 0 -3px 0 rgba(0,0,0,.14)}
+.olcu i{background:var(--ana); box-shadow:inset 0 -3px 0 rgba(0,0,0,.14)}
+progress{-webkit-appearance:none; appearance:none; height:18px; border:2px solid var(--kenar); border-radius:999px; background:var(--yuzey); overflow:hidden}
+progress::-webkit-progress-bar{background:var(--yuzey)}
+progress::-webkit-progress-value{background:var(--ana); box-shadow:inset 0 -3px 0 rgba(0,0,0,.14)}
+progress::-moz-progress-bar{background:var(--ana)}
+.etiket{border:2px solid currentColor; background:var(--yuzey)}
+.halka-satir{border-top:2px dashed var(--cizgi)}
+.dogru-kutu,.yanlis-kutu{border-left-width:6px}
+a{color:var(--ana)}
+:focus-visible{outline:3px solid var(--ana); outline-offset:3px}
+/* başlık bandı: Vanta dalgası bant rengine yakın, düşük kontrastlı */
+.bant{position:relative; overflow:hidden; border:2px solid var(--kenar); border-radius:18px; box-shadow:var(--golge-k); margin:.8rem 0 .2rem; padding:1rem 1.2rem;
+  background:linear-gradient(135deg,var(--bant),var(--t1)); color:var(--metin)}
+.bant>*{position:relative; z-index:1}
+.bant .vanta-canvas{position:absolute; inset:0; z-index:0; opacity:.45}
+.bant h1{margin:.3rem 0 .4rem}
+.bant .giris{margin-bottom:.2rem; color:var(--metin)}
+@media (prefers-reduced-motion: reduce){
+  .btn:active:not([disabled]),.sik:active:not(:disabled),.secenek:active,.etk-kart:active,.chips a:active{top:0; box-shadow:0 1px 0 var(--golgeR)}
+  .secenek.secili,.etk-kart[aria-pressed="true"],.chips a[aria-current="true"]{top:0}
+}
+@media (prefers-reduced-motion: no-preference){ .btn,.sik,.secenek,.etk-kart,.chips a{transition:top .08s,box-shadow .08s,background-color .15s} }
+@media (max-width:520px){ .kart,section.halka{box-shadow:2px 2px 0 var(--golgeR)} }
