@@ -43,7 +43,8 @@ dersinederman/
 ├── fen5/                    # 5. sınıf Fen Bilimleri: 7 üniteli tek sayfa (seçilen tema, olduğu gibi)
 ├── fen5-unite1/             # Ünite klasörü (yeni üniteler aynı düzende eklenir)
 ├── fen8-unite1..3/          # 8. sınıf Fen: Mevsimler ve İklim · Yaşamı Kolaylaştıran Kuvvet · Yaşamın Gizemi
-├── mat8-unite1..3/          # 8. sınıf Matematik: Sayılar ve Nicelikler · Cebirsel Düşünme ve Değişimler · Geometrik Şekiller
+├── mat8/                    # 8. sınıf Matematik 3B dersler (Sayı Adaları): 3 ada, 24 ders
+├── mat8-unite1..3/          # 8. sınıf Matematik yazılı anlatım + teşhis: Sayılar ve Nicelikler · Cebirsel Düşünme ve Değişimler · Geometrik Şekiller
 ├── sos5-unite1..3/          # 5. sınıf Sosyal Bilgiler: Birlikte Yaşamak · Evimiz Dünya · Ortak Mirasımız
 ├── araclar/                 # Sayfa üreticileri (uretici-fen8, uretici-mat8, uretici-sos5: sayfaları verilerden yeniden üretir)
 ├── testler/                 # Rol yapma test senaryoları ve sonuçları

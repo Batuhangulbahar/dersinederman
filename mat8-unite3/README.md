@@ -22,7 +22,7 @@ Program ve kaynak bilgisi için bkz. [`../mat8-unite1/README.md`](../mat8-unite1
 
 ## Konu zinciri (iki sayfanın ortak sözleşmesi)
 
-Halka kimlikleri iki sayfada **aynen** kullanılır. Teşhis sonucu "Önce H3'ü çalış" derken keşif sayfasındaki `#h3` bölümüne bağlantı verir. Zincirde her halkanın önkoşulu bir önceki halkadır (sınıf sütunu, halkanın ilk öğrenildiği sınıf düzeyini gösterir).
+Halka kimlikleri iki sayfada **aynen** kullanılır. Teşhis sonucu "Önce H3'ü çalış" derken 3B derslerdeki aynı halkaya (`../mat8/index.html#t3h3`) bağlantı verir; yazılı anlatımda karşılığı `#h3` bölümüdür. Zincirde her halkanın önkoşulu bir önceki halkadır (sınıf sütunu, halkanın ilk öğrenildiği sınıf düzeyini gösterir).
 
 | Kimlik | Halka | Önkoşul (sınıf) | Sık yanılgı |
 |---|---|---|---|

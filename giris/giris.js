@@ -18,11 +18,11 @@
           {ad:"Yaşamı Kolaylaştıran Kuvvet", a:"Basit makineler ve iş kolaylığı", k:"fen8-unite2/ogr-kesif-fen8-unite2.html", t:"fen8-unite2/ogr-teshis-fen8-unite2.html"},
           {ad:"Yaşamın Gizemi", a:"DNA, kalıtım, mutasyon, adaptasyon", k:"fen8-unite3/ogr-kesif-fen8-unite3.html", t:"fen8-unite3/ogr-teshis-fen8-unite3.html"}
         ]},
-      {id:"mat", ad:"Matematik", simge:"📐", renk:"mor", not:"3 tema: konu anlatımı + teşhis",
+      {id:"mat", ad:"Matematik", simge:"📐", renk:"mor", not:"3 ada, 24 ders: 3B konu anlatımı + teşhis",
         uniteler:[
-          {ad:"Sayılar ve Nicelikler", a:"Üslü ifadeler, karekök, gerçek sayılar", k:"mat8-unite1/ogr-kesif-mat8-unite1.html", t:"mat8-unite1/ogr-teshis-mat8-unite1.html"},
-          {ad:"Cebirsel Düşünme ve Değişimler", a:"Koordinat sistemi, doğrusal fonksiyon, eğim", k:"mat8-unite2/ogr-kesif-mat8-unite2.html", t:"mat8-unite2/ogr-teshis-mat8-unite2.html"},
-          {ad:"Geometrik Şekiller", a:"Üçgenler, eşlik ve benzerlik, Pisagor", k:"mat8-unite3/ogr-kesif-mat8-unite3.html", t:"mat8-unite3/ogr-teshis-mat8-unite3.html"}
+          {ad:"Sayılar ve Nicelikler", a:"Üslü ifadeler, karekök, gerçek sayılar", k:"mat8/index.html#t1", t:"mat8-unite1/ogr-teshis-mat8-unite1.html"},
+          {ad:"Cebirsel Düşünme ve Değişimler", a:"Koordinat sistemi, doğrusal fonksiyon, eğim", k:"mat8/index.html#t2", t:"mat8-unite2/ogr-teshis-mat8-unite2.html"},
+          {ad:"Geometrik Şekiller", a:"Üçgenler, eşlik ve benzerlik, Pisagor", k:"mat8/index.html#t3", t:"mat8-unite3/ogr-teshis-mat8-unite3.html"}
         ]}
     ]
   };

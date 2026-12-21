@@ -405,7 +405,7 @@ function sonucCiz(d,gecmis,kutu){
   if(kirik!==null){
     h+='<div class="sonuc-kutu"><h3 style="margin-top:0">Önce H'+(kirik+1)+': '+HAL[kirik].ad+'</h3>'+
        '<p>Önce bu halkayı çalış, sonra bir üstüne geç.</p>'+
-       '<p><a class="btn birincil" style="display:inline-flex;align-items:center;text-decoration:none" href="'+KESIF+'#'+HAL[kirik].id+'">Konu anlatımında H'+(kirik+1)+'\'e git</a></p></div>';
+       '<p><a class="btn birincil" style="display:inline-flex;align-items:center;text-decoration:none" href="'+KESIF+HAL[kirik].id+'">3B derste H'+(kirik+1)+'\'e git</a></p></div>';
   }else if(d.st.indexOf(1)>=0){
     h+='<div class="sonuc-kutu"><h3 style="margin-top:0">Kontrol edilen halkaların hepsi tamam</h3><p>Zinciri sağlam görünüyor. Serbest denemeyle farklı sorularda kendini sınayabilirsin.</p></div>';
   }else{
@@ -415,7 +415,7 @@ function sonucCiz(d,gecmis,kutu){
   HAL.forEach(function(x,i){
     var s=d.st[i],t=s===1?'Tamam':s===2?'Kırık':'Sorulmadı',c=s===1?'ok':s===2?'kirik':'yok';
     h+='<li><span class="durum '+c+'">'+t+'</span> <span><b>H'+(i+1)+'</b> '+x.ad+'</span>'+
-       (s===2?' <a href="'+KESIF+'#'+x.id+'">Konuya git</a>':'')+'</li>';
+       (s===2?' <a href="'+KESIF+x.id+'">Konuya git</a>':'')+'</li>';
   });
   h+='</ul>';
   h+='<p>'+d.soru+' sorudan '+d.dogru+' doğru'+(d.ipucu?' · ipucu kullanılan soru: '+d.ipucu:'')+(d.mod?' · serbest deneme':' · uyarlamalı teşhis')+'.</p>';
@@ -464,7 +464,7 @@ def teshis_page(U):
             sor.append({'h': h_i, 'q': q['q'], 's': opts, 'i': q['i'], 'a': q['a']})
     sor = mj(sor)
     hal = [{'id': h['id'], 'ad': m(h['ad'])} for h in hs]
-    script = TESHIS_JS % dict(UNITE=n, ON=js(f'dd-mat8u{n}-'), KESIF=js(f'ogr-kesif-mat8-unite{n}.html'),
+    script = TESHIS_JS % dict(UNITE=n, ON=js(f'dd-mat8u{n}-'), KESIF=js(f'../mat8/index.html#t{n}'),
                               HAL=js(hal), SORULAR=js(sor), BASLA=U.get('basla', 3))
     out = head(f'8. Sınıf Matematik · {U["tema"]} · Kırık Halka teşhisi')
     out += ''.join(f'<!-- KONTROL: {k} -->\n' for k in U.get('kontrol_teshis', []))
@@ -482,7 +482,7 @@ def teshis_page(U):
   <div class="satir">
     <button type="button" class="btn birincil" id="basla">Teşhisi başlat</button>
     <button type="button" class="btn" id="serbest">10 soruluk serbest deneme</button>
-    <a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="ogr-kesif-mat8-unite{n}.html">Önce konu anlatımı</a>
+    <a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="../mat8/index.html#t{n}">Önce 3B dersler</a>
   </div>
   <p class="not">Her soruda ipucu isteyebilirsin. İpucu cevabı söylemez.</p>
   <p id="sonKod" hidden>Bu cihazdaki son sonuç kodu: <span class="kod" id="sonKodMetin"></span> <button type="button" class="btn" id="sonKodGoster">Çöz</button></p>
@@ -514,7 +514,7 @@ def teshis_page(U):
 </section>
 </main>
 <footer>
-  <p>Konu anlatımı: <a href="ogr-kesif-mat8-unite{n}.html">Keşfet sayfası</a>. Program: Türkiye Yüzyılı Maarif Modeli, 8. sınıf Matematik ({U["kod"]}).</p>
+  <p>Konu anlatımı: <a href="../mat8/index.html#t{n}">3B dersler</a> ya da <a href="ogr-kesif-mat8-unite{n}.html">yazılı anlatım</a>. Program: Türkiye Yüzyılı Maarif Modeli, 8. sınıf Matematik ({U["kod"]}).</p>
   <p class="not">Taslak; içerik öğretmen kontrolünden geçmeden yayına alınmaz.</p>
 </footer>
 <script>{script}</script>
@@ -558,7 +558,7 @@ def readme(U):
 
 ## Konu zinciri (iki sayfanın ortak sözleşmesi)
 
-Halka kimlikleri iki sayfada **aynen** kullanılır. Teşhis sonucu "Önce H3'ü çalış" derken keşif sayfasındaki `#h3` bölümüne bağlantı verir. Zincirde her halkanın önkoşulu bir önceki halkadır (sınıf sütunu, halkanın ilk öğrenildiği sınıf düzeyini gösterir).
+Halka kimlikleri iki sayfada **aynen** kullanılır. Teşhis sonucu "Önce H3'ü çalış" derken 3B derslerdeki aynı halkaya (`../mat8/index.html#t{n}h3`) bağlantı verir; yazılı anlatımda karşılığı `#h3` bölümüdür. Zincirde her halkanın önkoşulu bir önceki halkadır (sınıf sütunu, halkanın ilk öğrenildiği sınıf düzeyini gösterir).
 
 | Kimlik | Halka | Önkoşul (sınıf) | Sık yanılgı |
 |---|---|---|---|
