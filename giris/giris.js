@@ -6,23 +6,23 @@
       {id:"fen", ad:"Fen Bilimleri", simge:"🔬", renk:"nane", not:"7 üniteli, 3B etkileşimli tek sayfa", dogrudan:"fen5/fen-bilimleri-5.html"},
       {id:"sosyal", ad:"Sosyal Bilgiler", simge:"🌍", renk:"gunes", not:"3 öğrenme alanı: konu anlatımı + teşhis",
         uniteler:[
-          {ad:"Birlikte Yaşamak", k:"sos5-unite1/ogr-kesif-sos5-unite1.html", t:"sos5-unite1/ogr-teshis-sos5-unite1.html"},
-          {ad:"Evimiz Dünya", k:"sos5-unite2/ogr-kesif-sos5-unite2.html", t:"sos5-unite2/ogr-teshis-sos5-unite2.html"},
-          {ad:"Ortak Mirasımız", k:"sos5-unite3/ogr-kesif-sos5-unite3.html", t:"sos5-unite3/ogr-teshis-sos5-unite3.html"}
+          {ad:"Birlikte Yaşamak", a:"Gruplar ve roller, kültür, yardımlaşma", k:"sos5-unite1/ogr-kesif-sos5-unite1.html", t:"sos5-unite1/ogr-teshis-sos5-unite1.html"},
+          {ad:"Evimiz Dünya", a:"Harita ve konum, çevre, afetler, komşularımız", k:"sos5-unite2/ogr-kesif-sos5-unite2.html", t:"sos5-unite2/ogr-teshis-sos5-unite2.html"},
+          {ad:"Ortak Mirasımız", a:"Göbeklitepe, Anadolu ve Mezopotamya, ortak miras", k:"sos5-unite3/ogr-kesif-sos5-unite3.html", t:"sos5-unite3/ogr-teshis-sos5-unite3.html"}
         ]}
     ],
     "8": [
       {id:"fen", ad:"Fen Bilimleri", simge:"🧪", renk:"nane", not:"3 ünite: konu anlatımı + teşhis",
         uniteler:[
-          {ad:"Mevsimler ve İklim", k:"fen8-unite1/ogr-kesif-fen8-unite1.html", t:"fen8-unite1/ogr-teshis-fen8-unite1.html"},
-          {ad:"Yaşamı Kolaylaştıran Kuvvet", k:"fen8-unite2/ogr-kesif-fen8-unite2.html", t:"fen8-unite2/ogr-teshis-fen8-unite2.html"},
-          {ad:"Yaşamın Gizemi", k:"fen8-unite3/ogr-kesif-fen8-unite3.html", t:"fen8-unite3/ogr-teshis-fen8-unite3.html"}
+          {ad:"Mevsimler ve İklim", a:"Dünya'nın hareketleri, mevsimler, iklim", k:"fen8-unite1/ogr-kesif-fen8-unite1.html", t:"fen8-unite1/ogr-teshis-fen8-unite1.html"},
+          {ad:"Yaşamı Kolaylaştıran Kuvvet", a:"Basit makineler ve iş kolaylığı", k:"fen8-unite2/ogr-kesif-fen8-unite2.html", t:"fen8-unite2/ogr-teshis-fen8-unite2.html"},
+          {ad:"Yaşamın Gizemi", a:"DNA, kalıtım, mutasyon, adaptasyon", k:"fen8-unite3/ogr-kesif-fen8-unite3.html", t:"fen8-unite3/ogr-teshis-fen8-unite3.html"}
         ]},
       {id:"mat", ad:"Matematik", simge:"📐", renk:"mor", not:"3 tema: konu anlatımı + teşhis",
         uniteler:[
-          {ad:"Sayılar ve Nicelikler", k:"mat8-unite1/ogr-kesif-mat8-unite1.html", t:"mat8-unite1/ogr-teshis-mat8-unite1.html"},
-          {ad:"Cebirsel Düşünme ve Değişimler", k:"mat8-unite2/ogr-kesif-mat8-unite2.html", t:"mat8-unite2/ogr-teshis-mat8-unite2.html"},
-          {ad:"Geometrik Şekiller", k:"mat8-unite3/ogr-kesif-mat8-unite3.html", t:"mat8-unite3/ogr-teshis-mat8-unite3.html"}
+          {ad:"Sayılar ve Nicelikler", a:"Üslü ifadeler, karekök, gerçek sayılar", k:"mat8-unite1/ogr-kesif-mat8-unite1.html", t:"mat8-unite1/ogr-teshis-mat8-unite1.html"},
+          {ad:"Cebirsel Düşünme ve Değişimler", a:"Koordinat sistemi, doğrusal fonksiyon, eğim", k:"mat8-unite2/ogr-kesif-mat8-unite2.html", t:"mat8-unite2/ogr-teshis-mat8-unite2.html"},
+          {ad:"Geometrik Şekiller", a:"Üçgenler, eşlik ve benzerlik, Pisagor", k:"mat8-unite3/ogr-kesif-mat8-unite3.html", t:"mat8-unite3/ogr-teshis-mat8-unite3.html"}
         ]}
     ]
   };
@@ -101,7 +101,7 @@
     var liste = e("ol", {class:"uniteler r-"+c.renk}, c.uniteler.map(function(u, i){
       return e("li", {class:"unite r-"+c.renk}, [
         e("span", {class:"no", "aria-hidden":"true", text:String(i+1)}),
-        e("h2", {text:u.ad}),
+        e("div", {class:"bilgi"}, [e("h2", {text:u.ad}), e("p", {text:u.a})]),
         e("div", {class:"eylem"}, [
           e("a", {href:u.k, "aria-label":u.ad+": konu anlatımı", text:"📖 Konu anlatımı"}),
           e("a", {class:"bos", href:u.t, "aria-label":u.ad+": teşhis testi", text:"🧩 Teşhis testi"})

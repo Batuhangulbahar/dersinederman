@@ -38,7 +38,9 @@ Aşamalar ve geçiş ölçütleri: [`docs/YOL-HARITASI.md`](docs/YOL-HARITASI.md
 dersinederman/
 ├── README.md
 ├── CONTRIBUTING.md          # Ekip çalışma kuralları
-├── index.html               # Giriş sayfası: 8. sınıf Fen ve Matematik, 5. sınıf Sosyal Bilgiler (GitHub Pages ana sayfası)
+├── index.html               # Giriş sayfası: sınıf ve ders seçimi (GitHub Pages ana sayfası)
+├── giris/                   # Giriş sayfasının teması ve ders listesi (ders sayfaları kendi temasını taşır)
+├── fen5/                    # 5. sınıf Fen Bilimleri: 7 üniteli tek sayfa (seçilen tema, olduğu gibi)
 ├── fen5-unite1/             # Ünite klasörü (yeni üniteler aynı düzende eklenir)
 ├── fen8-unite1..3/          # 8. sınıf Fen: Mevsimler ve İklim · Yaşamı Kolaylaştıran Kuvvet · Yaşamın Gizemi
 ├── mat8-unite1..3/          # 8. sınıf Matematik: Sayılar ve Nicelikler · Cebirsel Düşünme ve Değişimler · Geometrik Şekiller

@@ -38,7 +38,6 @@ a{color:inherit}
 .b2{width:7rem;height:7rem;background:var(--mor);right:6%;top:18%}
 .b3{width:5rem;height:5rem;background:var(--nane);left:12%;top:12%}
 .b4{width:9rem;height:9rem;background:var(--pembe);right:-3rem;bottom:8%}
-.b5{width:3.5rem;height:3.5rem;background:var(--mercan);left:46%;bottom:6%}
 
 .ust,main,.alt{position:relative;z-index:1}
 .ust{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;padding:1rem clamp(1rem,4vw,2.5rem)}
@@ -111,6 +110,7 @@ main{flex:1;width:100%;max-width:64rem;margin:0 auto;padding:1rem clamp(1rem,4vw
   background:var(--r);border:3px solid var(--murekkep);font-weight:900;font-size:1.5rem;
 }
 .unite h2{font-size:1.25rem;font-weight:800}
+.unite p{color:var(--soluk);font-size:1rem;margin-top:.2rem}
 .unite .eylem{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.7rem}
 @media (min-width:40rem){ .unite{grid-template-columns:auto 1fr auto} .unite .eylem{grid-column:auto} }
 .eylem a{
@@ -146,7 +146,7 @@ main{flex:1;width:100%;max-width:64rem;margin:0 auto;padding:1rem clamp(1rem,4vw
   .izgara>li:nth-child(4),.uniteler>li:nth-child(4){animation-delay:.24s}
   .balon{animation:yuz 7s ease-in-out infinite}
   .b2{animation-duration:9s;animation-delay:-2s}.b3{animation-duration:6s;animation-delay:-4s}
-  .b4{animation-duration:10s;animation-delay:-1s}.b5{animation-duration:8s;animation-delay:-3s}
+  .b4{animation-duration:10s;animation-delay:-1s}
   .giris h1 em{animation:sal 3.5s ease-in-out infinite}
   .logo:hover .logo-isaret{transform:rotate(6deg) scale(1.08)}
   .logo-isaret{transition:transform .2s}
