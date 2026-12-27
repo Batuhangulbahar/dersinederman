@@ -1,0 +1,155 @@
+/* Dersime Derman · giriş, sınıf ve ders seçimi · Seçenek A: sıcak ve oyunsu.
+   Yalnız bu ekranların teması; ders sayfaları kendi temasını taşır. */
+:root{
+  --zemin:#fff3dc; --zemin2:#ffe7bd;
+  --murekkep:#2a1f45; --soluk:#5a4d75;
+  --kart:#ffffff;
+  --mercan:#ff8a5c; --mercan-g:#c8532a;
+  --gunes:#ffc93c;  --gunes-g:#c9961a;
+  --nane:#4fd1b5;   --nane-g:#1f8f79;
+  --mor:#a99bff;    --mor-g:#5f4fd0;
+  --pembe:#ff9ec4;  --pembe-g:#c9507f;
+  --odak:#2a1f45;
+  --yaricap:28px;
+  font-family:ui-rounded,"Nunito","Segoe UI","Trebuchet MS",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:112.5%;-webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100vh; display:flex; flex-direction:column;
+  color:var(--murekkep); line-height:1.5;
+  background:
+    radial-gradient(60rem 40rem at 90% -10%, #ffd9b8 0, transparent 60%),
+    radial-gradient(50rem 36rem at -10% 20%, #d9f3ea 0, transparent 60%),
+    var(--zemin);
+  overflow-x:hidden;
+}
+h1,h2,h3{line-height:1.15;margin:0}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--odak);outline-offset:3px;border-radius:12px}
+.atla{position:absolute;left:1rem;top:-4rem;background:var(--murekkep);color:#fff;padding:.6rem 1rem;border-radius:12px;z-index:10}
+.atla:focus{top:1rem}
+
+/* süs balonları */
+.sahne{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.balon{position:absolute;border-radius:50%;opacity:.55}
+.b1{width:11rem;height:11rem;background:var(--gunes);left:-3rem;top:55%}
+.b2{width:7rem;height:7rem;background:var(--mor);right:6%;top:18%}
+.b3{width:5rem;height:5rem;background:var(--nane);left:12%;top:12%}
+.b4{width:9rem;height:9rem;background:var(--pembe);right:-3rem;bottom:8%}
+
+.ust,main,.alt{position:relative;z-index:1}
+.ust{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;padding:1rem clamp(1rem,4vw,2.5rem)}
+.logo{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:800;font-size:1.25rem;border-radius:16px}
+.logo-isaret{
+  display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:14px;
+  background:var(--mercan);color:var(--murekkep);font-weight:900;font-size:1.4rem;
+  box-shadow:0 4px 0 var(--mercan-g);transform:rotate(-6deg);
+}
+.logo b{color:var(--mercan-g)}
+.yol{display:flex;flex-wrap:wrap;gap:.4rem;font-weight:700;font-size:.9rem}
+.yol a,.yol span{padding:.3rem .8rem;border-radius:999px;background:#ffffffcc;text-decoration:none}
+.yol a:hover{background:#fff}
+.yol [aria-current]{background:var(--murekkep);color:#fff}
+
+main{flex:1;width:100%;max-width:64rem;margin:0 auto;padding:1rem clamp(1rem,4vw,2.5rem) 3rem;outline:none}
+.ekran{display:block}
+.giris{text-align:center;padding-top:clamp(1rem,5vw,3.5rem)}
+.etiket{display:inline-block;background:var(--gunes);color:var(--murekkep);font-weight:800;padding:.35rem 1rem;border-radius:999px;box-shadow:0 3px 0 var(--gunes-g);font-size:.95rem}
+.giris h1{font-size:clamp(2.4rem,8vw,4.6rem);font-weight:900;margin:1rem 0 .5rem;letter-spacing:-.02em}
+.giris h1 em{font-style:normal;color:var(--mercan-g);display:inline-block}
+.giris .alt-baslik{font-size:clamp(1.05rem,2.6vw,1.35rem);color:var(--soluk);max-width:34rem;margin:0 auto 2rem}
+.ozellikler{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;list-style:none;padding:0;margin:2rem 0 0}
+.ozellikler li{background:#fff;border-radius:999px;padding:.4rem 1rem;font-weight:700;font-size:.95rem;box-shadow:0 3px 0 #0000001a}
+
+.dugme{
+  display:inline-flex;align-items:center;gap:.6rem;border:0;cursor:pointer;
+  font:inherit;font-weight:800;font-size:1.25rem;text-decoration:none;
+  color:#fff;background:var(--murekkep);padding:.9rem 2rem;border-radius:999px;
+  box-shadow:0 6px 0 #0d0820;transition:transform .12s,box-shadow .12s;
+}
+.dugme:hover{transform:translateY(-2px);box-shadow:0 8px 0 #0d0820}
+.dugme:active{transform:translateY(5px);box-shadow:0 1px 0 #0d0820}
+.dugme.ikincil{background:#fff;color:var(--murekkep);box-shadow:0 5px 0 #0000002a;font-size:1rem;padding:.6rem 1.3rem}
+
+.baslik-blok{text-align:center;margin:1rem 0 2rem}
+.baslik-blok h1{font-size:clamp(1.9rem,5.5vw,3rem);font-weight:900}
+.baslik-blok p{color:var(--soluk);margin-top:.5rem;font-size:1.1rem}
+
+.izgara{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));list-style:none;padding:0;margin:0}
+.kart{
+  --r:var(--mercan);--g:var(--mercan-g);
+  position:relative;display:flex;flex-direction:column;gap:.5rem;min-height:15rem;
+  padding:1.5rem;border-radius:var(--yaricap);text-decoration:none;color:var(--murekkep);
+  background:var(--r);border:3px solid var(--murekkep);
+  box-shadow:0 8px 0 var(--murekkep);
+  transition:transform .15s,box-shadow .15s;overflow:hidden;
+}
+.kart::after{ /* hafif parlama */
+  content:"";position:absolute;right:-2.5rem;top:-2.5rem;width:9rem;height:9rem;border-radius:50%;background:#ffffff55;
+}
+.kart:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 12px 0 var(--murekkep)}
+.kart:active{transform:translateY(6px);box-shadow:0 2px 0 var(--murekkep)}
+.kart .buyuk{font-size:4.2rem;font-weight:900;line-height:1;position:relative;z-index:1}
+.kart h2{font-size:1.6rem;font-weight:900;position:relative;z-index:1}
+.kart p{font-weight:600;position:relative;z-index:1;font-size:1rem}
+.kart .git{margin-top:auto;font-weight:800;position:relative;z-index:1}
+.kart .rozet{align-self:flex-start;background:var(--murekkep);color:#fff;border-radius:999px;padding:.15rem .8rem;font-size:.85rem;font-weight:800;position:relative;z-index:1}
+.kart .simge{font-size:3.2rem;line-height:1;position:relative;z-index:1}
+.r-mercan{--r:var(--mercan)} .r-gunes{--r:var(--gunes)} .r-nane{--r:var(--nane)} .r-mor{--r:var(--mor)} .r-pembe{--r:var(--pembe)}
+
+.uniteler{display:grid;gap:1.25rem;list-style:none;padding:0;margin:0}
+.unite{
+  display:grid;gap:.9rem 1.5rem;grid-template-columns:auto 1fr;align-items:center;
+  background:var(--kart);border:3px solid var(--murekkep);border-radius:var(--yaricap);
+  padding:1.1rem 1.4rem;box-shadow:0 7px 0 var(--murekkep);
+}
+.unite .no{
+  display:grid;place-items:center;width:3.4rem;height:3.4rem;border-radius:50%;
+  background:var(--r);border:3px solid var(--murekkep);font-weight:900;font-size:1.5rem;
+}
+.unite h2{font-size:1.25rem;font-weight:800}
+.unite p{color:var(--soluk);font-size:1rem;margin-top:.2rem}
+.unite .eylem{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.7rem}
+@media (min-width:40rem){ .unite{grid-template-columns:auto 1fr auto} .unite .eylem{grid-column:auto} }
+.eylem a{
+  text-decoration:none;font-weight:800;padding:.55rem 1.1rem;border-radius:999px;
+  border:3px solid var(--murekkep);background:var(--r);color:var(--murekkep);
+  box-shadow:0 4px 0 var(--murekkep);transition:transform .1s,box-shadow .1s;
+}
+.eylem a.bos{background:#fff}
+.eylem a:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--murekkep)}
+.eylem a:active{transform:translateY(3px);box-shadow:0 1px 0 var(--murekkep)}
+.geri{margin-top:2rem;text-align:center}
+.panel{background:#fff;border-radius:var(--yaricap);padding:1.5rem;border:3px solid var(--murekkep)}
+
+.alt{padding:1.2rem clamp(1rem,4vw,2.5rem) 2rem;text-align:center;color:var(--soluk);font-size:.9rem}
+.alt p{max-width:42rem;margin:0 auto}
+.duyuru{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (max-width:30rem){
+  html{font-size:106%}
+  .kart{min-height:12rem}
+  .ust{padding-block:.75rem}
+}
+
+/* küçük giriş animasyonları: yalnız hareket tercih edilmiyorsa kapalı değilse */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes cikis{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+  @keyframes yuz{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+  @keyframes sal{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+  .ekran>*{animation:cikis .5s cubic-bezier(.2,.9,.3,1.2) both}
+  .izgara>li,.uniteler>li{animation:cikis .5s cubic-bezier(.2,.9,.3,1.2) both}
+  .izgara>li:nth-child(2),.uniteler>li:nth-child(2){animation-delay:.08s}
+  .izgara>li:nth-child(3),.uniteler>li:nth-child(3){animation-delay:.16s}
+  .izgara>li:nth-child(4),.uniteler>li:nth-child(4){animation-delay:.24s}
+  .balon{animation:yuz 7s ease-in-out infinite}
+  .b2{animation-duration:9s;animation-delay:-2s}.b3{animation-duration:6s;animation-delay:-4s}
+  .b4{animation-duration:10s;animation-delay:-1s}
+  .giris h1 em{animation:sal 3.5s ease-in-out infinite}
+  .logo:hover .logo-isaret{transform:rotate(6deg) scale(1.08)}
+  .logo-isaret{transition:transform .2s}
+}
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+h1:focus{outline:none}

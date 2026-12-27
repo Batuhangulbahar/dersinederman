@@ -1,0 +1,6 @@
+  - Program: TYMM Sosyal Bilgiler 5. sınıf, 1. Öğrenme Alanı "Birlikte Yaşamak" (SB.5.1.1–5.1.3), 16 ders saati. Kaynak: tymm.meb.gov.tr/assets/pdf/sosyal-bilgiler-dersi_20260902_111029_619.pdf (s.39–41).
+  - Soru dili programın örnek uygulamalarına dayanır: rol örnekleri (çocuk, kardeş, abla/ağabey; lider, arabulucu; sınıf başkanı, nöbetçi; gönüllü, yönetici, kampanya sorumlusu), görev paylaşımı (yönetici, ihtiyaç saptama, kaynak belirleyici, kampanya sorumlusu, faaliyet yürütücüleri), "Güçlü ve Zayıf Yönler" tablosu.
+  - h3: hak ve sorumluluk örnekleri öğretmen/ders kitabıyla uyumlu mu? (ör. "sevgi görmek, güvende olmak" hak; "oda toplamak" sorumluluk.)
+  - h4-3: KKTC–Türkiye benzerlikleri (dil, bayramlar, tarihî bağlar) ders kitabındaki ifadelerle aynı düzeyde mi?
+  - h6-3: STK tanımı ("gönüllü, devlet kurumu olmayan") ders kitabındaki tanımla uyumlu mu?
+  - Tüm sorularda belirli bir ilden/ülkeden örnek verilmedi; ünitenin öğrenci etkinlikleri kendi çevresinden doldurulur.

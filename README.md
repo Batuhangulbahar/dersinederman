@@ -38,11 +38,17 @@ Aşamalar ve geçiş ölçütleri: [`docs/YOL-HARITASI.md`](docs/YOL-HARITASI.md
 dersinederman/
 ├── README.md
 ├── CONTRIBUTING.md          # Ekip çalışma kuralları
-├── index.html               # 8. sınıf giriş sayfası (GitHub Pages ana sayfası)
+├── index.html               # Giriş sayfası: sınıf ve ders seçimi (GitHub Pages ana sayfası)
+├── giris/                   # Giriş sayfasının teması ve ders listesi (ders sayfaları kendi temasını taşır)
+├── fen5/                    # 5. sınıf Fen Bilimleri: 7 üniteli tek sayfa (seçilen tema, olduğu gibi)
 ├── fen5-unite1/             # Ünite klasörü (yeni üniteler aynı düzende eklenir)
-├── fen8-unite1..3/          # 8. sınıf Fen: Mevsimler ve İklim · Yaşamı Kolaylaştıran Kuvvet · Yaşamın Gizemi
-├── mat8-unite1..3/          # 8. sınıf Matematik: Sayılar ve Nicelikler · Cebirsel Düşünme ve Değişimler · Geometrik Şekiller
-├── araclar/                 # Sayfa üreticileri (ör. uretici-mat8/: mat8 sayfalarını verilerden yeniden üretir)
+├── fen8/                    # 8. sınıf Fen Bilimleri 3B dersler (Fen Adaları): 3 ada, 3 ünite
+├── fen8-unite1..3/          # 8. sınıf Fen yazılı anlatım + teşhis: Mevsimler ve İklim · Yaşamı Kolaylaştıran Kuvvet · Yaşamın Gizemi
+├── mat8/                    # 8. sınıf Matematik 3B dersler (Sayı Adaları): 3 ada, 24 ders
+├── mat8-unite1..3/          # 8. sınıf Matematik yazılı anlatım + teşhis: Sayılar ve Nicelikler · Cebirsel Düşünme ve Değişimler · Geometrik Şekiller
+├── sos5-ortak/              # Sosyal 5 konu kartlarının ortak görünümü, davranışı ve çizimleri
+├── sos5-unite1..3/          # 5. sınıf Sosyal Bilgiler (konu kartları + teşhis): Birlikte Yaşamak · Evimiz Dünya · Ortak Mirasımız
+├── araclar/                 # Sayfa üreticileri (uretici-fen8, uretici-mat8, uretici-sos5: sayfaları verilerden yeniden üretir)
 ├── testler/                 # Rol yapma test senaryoları ve sonuçları
 ├── docs/                    # Kararlar, notlar
 └── .github/                 # Pull request ve sorun şablonları

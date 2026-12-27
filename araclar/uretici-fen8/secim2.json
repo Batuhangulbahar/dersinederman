@@ -1,0 +1,218 @@
+{
+ "h1": {
+  "kisa": "İş ve enerji",
+  "sorular": [
+   {
+    "q": "Hangisinde fiziksel anlamda iş yapılır?",
+    "s": [
+     "Kutu kaldırmak",
+     "Duvarı itmek",
+     "Çanta tutmak"
+    ],
+    "d": 0,
+    "a": "Kuvvet var ve kutu kuvvet yönünde hareket ediyor.",
+    "i": "Kuvvet de yer değiştirme de gerekir."
+   },
+   {
+    "q": "Sürtünme yok. Yüke 4 birim enerji kazandırmak için kaç birim iş gerekir?",
+    "s": [
+     "4 birim",
+     "2 birim",
+     "Hiç"
+    ],
+    "d": 0,
+    "a": "Makine enerji üretmez; yaptığın iş kadar enerji aktarılır.",
+    "i": "Enerji yoktan var olmaz."
+   }
+  ]
+ },
+ "h2": {
+  "kisa": "Basit makine",
+  "sorular": [
+   {
+    "q": "Bir makineyle kuvvetten kazanıyorsun. Yol için ne olur?",
+    "s": [
+     "Yoldan kaybedersin",
+     "Yoldan da kazanırsın",
+     "Yol değişmez"
+    ],
+    "d": 0,
+    "a": "Kuvvetten kazanç varsa yoldan kayıp olur.",
+    "i": "İkisini birden kazanabilir misin?"
+   },
+   {
+    "q": "Giriş 50 N, çıkış 100 N. Yük 1 m giderse sen kaç metre çekersin?",
+    "s": [
+     "2 m",
+     "1 m",
+     "Yarım metre"
+    ],
+    "d": 0,
+    "a": "Kuvvet yarıya indiği için yol 2 katına çıkar.",
+    "i": "Kuvvet yarıya inince yol ne olur?"
+   }
+  ]
+ },
+ "h3": {
+  "kisa": "Kaldıraç",
+  "sorular": [
+   {
+    "q": "Kuvvet kolu, yük kolunun 2 katı. Gereken kuvvet ne kadardır?",
+    "s": [
+     "Yükün yarısı",
+     "Yükün 2 katı",
+     "Yük kadar"
+    ],
+    "d": 0,
+    "a": "Kuvvet kolu 2 katına çıkınca kuvvet yarıya iner.",
+    "i": "Kapıyı menteşeye yakın itmek zor, uzak itmek kolaydır."
+   },
+   {
+    "q": "Kaldıraçta yükün yarısı kadar kuvvet yetiyor. Elin, yüke göre ne kadar yol alır?",
+    "s": [
+     "2 katı",
+     "Yarısı",
+     "Aynısı"
+    ],
+    "d": 0,
+    "a": "Kuvvetten 2 kat kazandın, yoldan 2 kat kaybettin.",
+    "i": "Kuvvetten kazanç varsa yoldan kayıp olur."
+   }
+  ]
+ },
+ "h4": {
+  "kisa": "Makaralar",
+  "sorular": [
+   {
+    "q": "Tek hareketli makarayla 60 N’luk yük kaç N ile dengelenir? (Makara ağırlıksız.)",
+    "s": [
+     "30 N",
+     "60 N",
+     "120 N"
+    ],
+    "d": 0,
+    "a": "Yük iki ip parçasına paylaşılır: yarısı yeter.",
+    "i": "Hareketli makara yükle birlikte çıkar."
+   },
+   {
+    "q": "Sabit makara ne işe yarar?",
+    "s": [
+     "Kuvvetin yönünü değiştirir",
+     "Kuvveti yarıya indirir",
+     "Yolu kısaltır"
+    ],
+    "d": 0,
+    "a": "Sabit makara yalnız yönü değiştirir.",
+    "i": "Bayrak direğinde ipi ne yöne çekersin?"
+   }
+  ]
+ },
+ "h5": {
+  "kisa": "Eğik düzlem",
+  "sorular": [
+   {
+    "q": "Aynı yüksekliğe daha uzun bir rampayla çıkarsan gereken kuvvet ne olur?",
+    "s": [
+     "Azalır",
+     "Artar",
+     "Değişmez"
+    ],
+    "d": 0,
+    "a": "Rampa uzadıkça eğim azalır; kuvvet azalır, yol uzar.",
+    "i": "Dik yokuş mu yorar, yatık yokuş mu?"
+   },
+   {
+    "q": "Sık dişli vida, seyrek dişliye göre tahtaya nasıl girer?",
+    "s": [
+     "Az kuvvetle, çok turla",
+     "Çok kuvvetle, az turla",
+     "Az kuvvetle, az turla"
+    ],
+    "d": 0,
+    "a": "Sık diş uzun rampa gibidir: kuvvet azalır, tur artar.",
+    "i": "Vida, sarılmış bir rampadır."
+   }
+  ]
+ },
+ "h6": {
+  "kisa": "Çıkrık ve çarklar",
+  "sorular": [
+   {
+    "q": "Çıkrığın kolu silindirin 3 katı. 90 N’luk yük kaç N ile dengelenir?",
+    "s": [
+     "30 N",
+     "90 N",
+     "270 N"
+    ],
+    "d": 0,
+    "a": "Kol 3 kat ise kuvvet üçte bire iner.",
+    "i": "Kuvvetten kazanmak için kol büyük olmalı."
+   },
+   {
+    "q": "Dişleri birbirine geçen iki çark nasıl döner?",
+    "s": [
+     "Zıt yönde",
+     "Aynı yönde",
+     "Biri döner, biri durur"
+    ],
+    "d": 0,
+    "a": "Bir çarkın dişi ötekini ters yöne iter.",
+    "i": "İki çarkın değdiği yeri düşün."
+   }
+  ]
+ },
+ "h7": {
+  "kisa": "Sınıflandırma",
+  "sorular": [
+   {
+    "q": "Hangisi basit makine değildir?",
+    "s": [
+     "Elektrik motoru",
+     "Vida",
+     "Makara"
+    ],
+    "d": 0,
+    "a": "Elektrik motoru sekiz basit makineden biri değildir.",
+    "i": "Sekiz basit makineyi say."
+   },
+   {
+    "q": "Hangisi bileşik makineyi anlatır?",
+    "s": [
+     "Basit makineler birlikte çalışır",
+     "Elektrikle çalışır",
+     "Tek parçadan oluşur"
+    ],
+    "d": 0,
+    "a": "Bisiklet gibi: birkaç basit makine birlikte çalışır.",
+    "i": "Bisikleti düşün."
+   }
+  ]
+ },
+ "h8": {
+  "kisa": "Model tasarlama",
+  "sorular": [
+   {
+    "q": "Model tasarlarken ilk iş hangisi?",
+    "s": [
+     "Problemi belirlemek",
+     "Malzeme kesmek",
+     "Başka modeli kopyalamak"
+    ],
+    "d": 0,
+    "a": "Önce neyi kolaylaştıracağını bilmelisin.",
+    "i": "Neyi çözmek istiyorsun?"
+   },
+   {
+    "q": "Kaldıraç modelin çok kuvvet istiyor. Ne yaparsın?",
+    "s": [
+     "Kuvvet kolunu uzatırım",
+     "Yük kolunu uzatırım",
+     "Modeli bırakırım"
+    ],
+    "d": 0,
+    "a": "Uzun kuvvet kolu gereken kuvveti küçültür.",
+    "i": "Hangi kol uzayınca kuvvet azalıyordu?"
+   }
+  ]
+ }
+}

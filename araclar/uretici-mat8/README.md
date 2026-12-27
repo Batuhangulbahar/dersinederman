@@ -14,7 +14,13 @@ py -3 araclar/uretici-mat8/build.py 2          # yalnız 2. tema
 py -3 araclar/uretici-mat8/build.py 1 3 --out C:/gecici/cikti   # başka klasöre yaz (karşılaştırma için)
 ```
 
-Her tema için `mat8-uniteN/README.md`, `mat8-uniteN/ogr-kesif-mat8-uniteN.html` ve `mat8-uniteN/ogr-teshis-mat8-uniteN.html` yazılır (UTF-8, LF). Çıktı, `f809451…ac17267` commitlerindeki dosyalarla **bayt bayt aynıdır** (12 Aralık 2026'da `git show HEAD:…` ile karşılaştırıldı).
+3B derslerin metin ve soruları da aynı verilerden gelir. `uN.py` değişince ayrıca şunu çalıştırın (`mat8/veri.js` yazılır):
+
+```
+py -3 araclar/uretici-mat8/veri3d.py
+```
+
+Her tema için `mat8-uniteN/README.md`, `mat8-uniteN/ogr-kesif-mat8-uniteN.html` ve `mat8-uniteN/ogr-teshis-mat8-uniteN.html` yazılır (UTF-8, LF). Teşhis sayfasındaki konu bağlantıları 3B derslere (`mat8/index.html#tNhM`) gider; yazılı anlatım sayfaları yerinde durur.
 
 ## Dosyalar
 
@@ -24,6 +30,7 @@ Her tema için `mat8-uniteN/README.md`, `mat8-uniteN/ogr-kesif-mat8-uniteN.html`
 | `common.py` | Ortak şablonlar: `kesif_page`, `teshis_page`, `readme`; matematik işaretleme `m()` ve teşhis betiği (uyarlamalı akış, öğretmen kodu `kodla` / `coz`) |
 | `base.css` | Fen sayfalarındaki ortak CSS (README'deki değişkenler, koyu mod, 44 px hedef, reduced-motion) |
 | `u1.py`, `u2.py`, `u3.py` | Tema verileri: halkalar, metinler, sorular, yanılgı notları, KONTROL işaretleri, etkileşim betiği (`ekjs`) |
+| `veri3d.py` | `mat8/veri.js` dosyasını yazar (3B derslerin anlatım metni ve soruları) |
 | `test/` | İsteğe bağlı tarayıcı testi (aşağıda) |
 
 ## Veri biçimi (`uN.py`)

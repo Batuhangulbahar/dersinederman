@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="tr" data-alan="2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evimiz Dünya · 5. sınıf Sosyal Bilgiler</title>
+<!-- Taslak: içerik öğretmen kontrolünden geçmeden yayına alınmaz. İnternetsiz çalışır; dış kaynak yok. Program: TYMM Sosyal Bilgiler Dersi Öğretim Programı, 5. sınıf, 2. öğrenme alanı (tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi). Bu dosya üretilir: araclar/uretici-sos5/uret.py -->
+<link rel="stylesheet" href="../sos5-ortak/ortak.css">
+<link rel="stylesheet" href="../sos5-ortak/kart.css">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <a class="don bas-tepki" href="../index.html#/sinif/5/sosyal">‹ Dersler</a>
+  <div class="baslik"><h1>Evimiz Dünya</h1><span>5. sınıf Sosyal Bilgiler</span></div>
+  <span class="ilerleme"><b id="ilerSayi">0/8</b><span class="cubuk" role="progressbar" aria-label="Biten konu sayısı" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="ilerCubuk"><i></i></span></span>
+  <button type="button" class="btn kucuk" data-hareket>Hareketi aç</button>
+</header>
+<main id="icerik" class="sahne" tabindex="-1"><div class="ray">
+<!-- ============ H1 ============ -->
+<section class="halka" id="h1" aria-labelledby="h1b">
+  <figure data-cizim="h1"></figure>
+  <h2 id="h1b"><span class="no">1</span> Yön bulma ve harita okuma</h2>
+  <p>Dört <strong>ana yön</strong> vardır: kuzey, doğu, güney, batı. Aralarındaki yönlere <strong>ara yön</strong> denir: kuzeydoğu, güneydoğu, güneybatı, kuzeybatı.</p>
+  <p>Güneş doğudan doğar, batıdan batar. Pusula iğnesinin bir ucu hep kuzeyi gösterir. Kuzeyin tersi güney, doğunun tersi batıdır.</p>
+  <p>Haritada renklerin ve sembollerin anlamı <strong>açıklama (lejant)</strong> bölümünde yazılır. Yönü <strong>yön oku</strong> gösterir.</p>
+  <!-- KONTROL: Yön ve harita bilgisi programda "temel kabul" (4. sınıftan gelir). Yalnız hatırlatma amaçlı kısa anlatıldı. -->
+  <div class="pusula" aria-label="Yön tablosu">
+    <div>Kuzeybatı</div><div><strong>Kuzey</strong></div><div>Kuzeydoğu</div>
+    <div><strong>Batı</strong></div><div class="orta">Sen</div><div><strong>Doğu</strong></div>
+    <div>Güneybatı</div><div><strong>Güney</strong></div><div>Güneydoğu</div>
+  </div>
+  <div class="dene" id="denemeYon">
+    <h3>Dokun ve dene: Hangi yön?</h3>
+    <div id="yonKap"></div>
+    <p id="yonOzet" aria-live="polite" class="not"></p>
+  </div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Haritada kuzey her zaman yukarıdadır." Çoğu haritada öyledir ama emin olmak için yön okuna bak.</div>
+  <div class="yokla" data-yokla="h1"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h1" aria-pressed="false">Bu konuyu bitirdim</button></div>
+</section>
+
+<!-- ============ H2 ============ -->
+<section class="halka" id="h2" aria-labelledby="h2b">
+  <figure data-cizim="h2"></figure>
+  <h2 id="h2b"><span class="no">2</span> İlimin göreceli konumu</h2>
+  <p><strong>Göreceli konum</strong>, bir yerin çevresindeki yerlere göre nerede olduğudur. Tam adres değildir.</p>
+  <p>Şunlara bakarak anlatırız: <strong>komşu iller</strong>, <strong>yeryüzü şekilleri</strong> (dağ, ova), <strong>su kaynakları</strong> (göl, akarsu, deniz) ve önemli <strong>tarihî yerler</strong>.</p>
+  <!-- KONTROL: Örnek iller (Eskişehir–Ankara, Konya–Ankara, Van–Ankara yönleri) ders kitabı/atlasla kontrol edilsin. Program ilin kendi çevresinden örnek ister; sayfa il-bağımsız tutuldu. -->
+  <div class="ornek"><strong>Örnek</strong>
+    "Eskişehir, Ankara'nın batısındadır." Bu cümle Eskişehir'in Ankara'ya göre yönünü söyler. Bu bir göreceli konum bilgisidir.</div>
+  <div class="dene" id="denemeKonum">
+    <h3>Dokun ve dene: Hangi yönde?</h3>
+    <p>Ankara'ya göre yönü bul.</p>
+    <div id="konumKap"></div>
+    <p id="konumOzet" aria-live="polite" class="not"></p>
+  </div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Göreceli konum, bir yerin tam adresidir." Hayır. Çevresindeki yerlere göre durumudur.</div>
+  <div class="yokla" data-yokla="h2"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h2" aria-pressed="false">Bu konuyu bitirdim</button></div>
+</section>
+
+<!-- ============ H3 ============ -->
+<section class="halka" id="h3" aria-labelledby="h3b">
+  <figure data-cizim="h3"></figure>
+  <h2 id="h3b"><span class="no">3</span> Göreceli konumu anlatma</h2>
+  <p>Konumu üç yolla gösterebilirsin: <strong>tablo</strong>, <strong>Türkiye dilsiz haritası</strong> ya da görselli <strong>bilgi kartı</strong>. Sonra kısa bir <strong>özet</strong> yaparsın.</p>
+  <p>Özet kısa olur ve önemli bilgileri içerir: yön, komşu iller, su kaynağı, yeryüzü şekli.</p>
+  <!-- KONTROL: Araçlar programın SB.5.2.1 uygulama örnekleridir (tablo, Türkiye dilsiz mülki idare haritası, bilgi kartı, sözlü sunum). -->
+  <div class="dene" id="denemeOzet">
+    <h3>Dokun ve dene: Konum cümlem</h3>
+    <p>Kendi ilinle bir cümle kur. Yazdıkların hiçbir yere gönderilmez.</p>
+    <div class="satir"><label for="ozIl">İlim:</label><input type="text" id="ozIl" maxlength="30" autocomplete="off"></div>
+    <div class="satir"><label for="ozKom">Komşu ilim:</label><input type="text" id="ozKom" maxlength="30" autocomplete="off"></div>
+    <div class="satir"><label for="ozYon">Komşu ilim, benim ilime göre hangi yönde?</label>
+      <select id="ozYon"><option>kuzeyinde</option><option>kuzeydoğusunda</option><option>doğusunda</option><option>güneydoğusunda</option><option>güneyinde</option><option>güneybatısında</option><option>batısında</option><option>kuzeybatısında</option></select></div>
+    <div class="satir"><label for="ozSu">Yakınında bir su kaynağı var mı?</label><input type="text" id="ozSu" maxlength="30" autocomplete="off" placeholder="örneğin bir akarsu"></div>
+    <p id="ozCikti" aria-live="polite" class="not"></p>
+  </div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Konumu yalnız yazıyla anlatabilirim." Tablo, harita ve bilgi kartı da konumu güzel gösterir.</div>
+  <div class="yokla" data-yokla="h3"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h3" aria-pressed="false">Bu konuyu bitirdim</button></div>
+</section>
+
+<!-- ============ H4 ============ -->
+<section class="halka" id="h4" aria-labelledby="h4b">
+  <figure data-cizim="h4"></figure>
+  <h2 id="h4b"><span class="no">4</span> Doğal ve beşerî çevre; değişimin nedenleri</h2>
+  <p><strong>Doğal çevre</strong>, doğanın kendiliğinden var ettiği yerlerdir: dağ, akarsu, orman, göl.</p>
+  <p><strong>Beşerî çevre</strong>, insanların yaptığı yerlerdir: yol, köprü, apartman, baraj, tarla.</p>
+  <p>Çevre zamanla değişir. Değişimin <strong>nedeni</strong> doğa olayı da olabilir (sel gibi), insan faaliyeti de olabilir (yol yapmak, orman kesmek gibi).</p>
+  <!-- KONTROL: "Beşerî çevre" tanımı ders kitabıyla uyumlu mu? Tarla beşerî çevre sayıldı (arazi kullanımı). -->
+  <div class="dene" id="denemeCevre">
+    <h3>Dokun ve dene: Doğal mı, beşerî mi?</h3>
+    <div id="cevreKap"></div>
+    <p id="cevreOzet" aria-live="polite" class="not"></p>
+  </div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Çevredeki bütün değişimleri insanlar yapar." Hayır. Sel gibi doğa olayları da çevreyi değiştirir.</div>
+  <div class="yokla" data-yokla="h4"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h4" aria-pressed="false">Bu konuyu bitirdim</button></div>
+</section>
+
+<!-- ============ H5 ============ -->
+<section class="halka" id="h5" aria-labelledby="h5b">
+  <figure data-cizim="h5"></figure>
+  <h2 id="h5b"><span class="no">5</span> Değişimin etkilediği unsurlar ve sonuçları</h2>
+  <p>Bir değişim şunları etkileyebilir: <strong>su kaynakları</strong>, <strong>bitki örtüsü</strong>, <strong>arazi kullanımı</strong>, <strong>yerleşim alanları</strong>, <strong>ulaşım</strong> ve <strong>nüfus</strong>.</p>
+  <p><strong>Neden</strong> bir şeyin olmasına yol açar. <strong>Sonuç</strong> ise ondan doğan durumdur.</p>
+  <p>Gelecek nesillere temiz bir çevre bırakmak için su kaynaklarını, ormanları ve yerleşim alanlarını korumalıyız. <strong>Yeşil vatan</strong> fikri, doğal varlıklarımızı korumanın önemini anlatır.</p>
+  <!-- KONTROL: "Yeşil vatan" tanımı ders kitabıyla uyumlu mu? Etkilenen unsurlar listesi programdan (su kaynakları, bitki örtüsü, arazi kullanımı, yerleşim, ulaşım, nüfus). -->
+  <div class="dene" id="denemeNeden">
+    <h3>Dokun ve dene: Neden mi, sonuç mu?</h3>
+    <div id="nedenKap"></div>
+    <p id="nedenOzet" aria-live="polite" class="not"></p>
+  </div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Neden ile sonuç aynı şeydir." Hayır. Neden önce gelir; sonuç ondan doğar.</div>
+  <div class="yokla" data-yokla="h5"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h5" aria-pressed="false">Bu konuyu bitirdim</button></div>
+</section>
+
+<!-- ============ H6 ============ -->
+<section class="halka" id="h6" aria-labelledby="h6b">
+  <figure data-cizim="h6"></figure>
+  <h2 id="h6b"><span class="no">6</span> Afetler, AFAD ve etkilerini azaltma</h2>
+  <p><strong>Afet</strong>, insanlara ve çevreye zarar veren büyük olaydır. Deprem, sel, heyelan örnektir.</p>
+  <p><strong>AFAD</strong> (Afet ve Acil Durum Yönetimi Başkanlığı), afetlere hazırlık, müdahale ve yardım çalışmaları yapar.</p>
+  <p>Hazırlıklı olursak etkiler azalır. Acil durum çantası hazırlamak, toplanma alanını öğrenmek ve ağır eşyaları sabitlemek gibi.</p>
+  <p>Bir <strong>farkındalık etkinliği</strong> da yapabiliriz: önce <em>plan</em>, sonra <em>uygulama</em>, en sonda <em>değerlendirme</em>. Afet anında doğru bilgi için AFAD gibi güvenilir kaynaklara bakarız.</p>
+  <!-- KONTROL: Çök-kapan-tutun, acil durum çantası ve toplanma alanı örnekleri AFAD önerileriyle uyumlu mu? Programda "Deprem değil ihmal öldürür" sözü geçiyor. -->
+  <div class="dene" id="denemeAfet">
+    <h3>Dokun ve dene: Ne zaman yapılır?</h3>
+    <div id="afetKap"></div>
+    <p id="afetOzet" aria-live="polite" class="not"></p>
+  </div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Afetler önlenemez, hazırlık yapmak boşuna." Hayır. Hazırlık ve bilgi, zararı azaltır.</div>
+  <div class="yokla" data-yokla="h6"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h6" aria-pressed="false">Bu konuyu bitirdim</button></div>
+</section>
+
+<!-- ============ H7 ============ -->
+<section class="halka" id="h7" aria-labelledby="h7b">
+  <figure data-cizim="h7"></figure>
+  <h2 id="h7b"><span class="no">7</span> Kara sınırı olan komşu devletler</h2>
+  <p>Ülkemizin kara sınırı olan <strong>8 komşu devleti</strong> vardır. Yönlerine göre:</p>
+  <ul>
+    <li><strong>Batı:</strong> Yunanistan (başkenti Atina), Bulgaristan (başkenti Sofya)</li>
+    <li><strong>Kuzeydoğu:</strong> Gürcistan (başkenti Tiflis)</li>
+    <li><strong>Doğu:</strong> Ermenistan (Erivan), Azerbaycan (Bakü; sınırımız Nahçıvan üzerindendir), İran (Tahran)</li>
+    <li><strong>Güney:</strong> Irak (Bağdat), Suriye (Şam)</li>
+  </ul>
+  <p>Yunanistan, Bulgaristan, Suriye ve Gürcistan ile ayrıca deniz sınırımız da vardır.</p>
+  <!-- KONTROL: Komşu listesi, başkentler, yön grupları ve Azerbaycan/Nahçıvan anlatımı ders kitabı ve atlasla uyumlu mu? Programda: "başkentleri, bağımsızlık sembolleri ve ülkemize göre konumları". Bayrak ve millî marş ayrıntısı yazılmadı. -->
+  <div class="dene" id="denemeKomsu">
+    <h3>Dokun ve dene: Başkent eşleştir</h3>
+    <div id="komsuKap"></div>
+    <p id="komsuOzet" aria-live="polite" class="not"></p>
+  </div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "Deniz komşusu olan her ülkeyle kara sınırımız da vardır." Hayır. Örneğin kara sınırımız olan komşular 8 tanedir; deniz komşuları farklı olabilir.</div>
+  <div class="yokla" data-yokla="h7"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h7" aria-pressed="false">Bu konuyu bitirdim</button></div>
+</section>
+
+<!-- ============ H8 ============ -->
+<section class="halka" id="h8" aria-labelledby="h8b">
+  <figure data-cizim="h8"></figure>
+  <h2 id="h8b"><span class="no">8</span> Güvenilir kaynaktan bilgi bulma</h2>
+  <p>Bilgi toplarken önce <strong>kaynak</strong> seçeriz. Ders kitabı, atlas, ansiklopedi ve resmî kurumların siteleri güvenilirdir.</p>
+  <p>Bulduğumuz bilgiyi <strong>başka bir güvenilir kaynakla karşılaştırıp doğrularız</strong>. Sonra bilgiyi bir <strong>tabloya kaydederiz</strong>.</p>
+  <!-- KONTROL: Program (SB.5.2.4): kaynakları belirleme, bilgi bulma, doğrulama, kaydetme. -->
+  <div class="dene" id="denemeKaynak">
+    <h3>Dokun ve dene: Güvenilir mi?</h3>
+    <div id="kaynakKap"></div>
+    <p id="kaynakOzet" aria-live="polite" class="not"></p>
+  </div>
+  <div class="yanilgi"><strong>Doğru sanılan yanlış</strong>
+    "İnternette gördüğüm her bilgi doğrudur." Hayır. Her bilgiyi güvenilir kaynakla karşılaştır.</div>
+  <div class="yokla" data-yokla="h8"><h3>Kendini yokla</h3></div>
+  <div class="sag-alt"><button type="button" class="btn okundu-btn" data-okundu="h8" aria-pressed="false">Bu konuyu bitirdim</button></div>
+</section>
+
+<section class="son" id="son" aria-labelledby="sonb">
+  <div class="son-ic">
+    <svg id="kalabalik" viewBox="0 0 800 170" aria-hidden="true"></svg>
+    <h2 id="sonb">Sekiz konu bitti mi?</h2>
+    <p class="sayac"><strong id="sonSayi">0/8</strong> konu bitti</p>
+    <p>Kırık Halka testi hangi konuda takıldığını gösterir.</p>
+    <div class="satir orta"><a class="btn birincil basla" href="ogr-teshis-sos5-unite2.html">Teste geç</a><button type="button" class="btn kucuk" id="sifirla">Sıfırla</button></div>
+    <p class="not">Ad yazman gerekmez; ilerlemen yalnız bu cihazda kalır. Taslak: içerik öğretmen kontrolünden geçmeden yayına alınmaz.</p>
+  </div>
+</section>
+</div></main>
+<footer class="alt">
+  <button type="button" class="yon bas-tepki" id="onceki" aria-label="Önceki konu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <nav class="chips" id="chips" aria-label="Konular">
+    <a href="#h1"><span class="no">1</span> <span class="ad">Yön ve harita</span> <span class="ok" aria-hidden="true">✓</span></a>
+    <a href="#h2"><span class="no">2</span> <span class="ad">Göreceli konum</span> <span class="ok" aria-hidden="true">✓</span></a>
+    <a href="#h3"><span class="no">3</span> <span class="ad">Konumu anlatma</span> <span class="ok" aria-hidden="true">✓</span></a>
+    <a href="#h4"><span class="no">4</span> <span class="ad">Doğal ve beşerî çevre</span> <span class="ok" aria-hidden="true">✓</span></a>
+    <a href="#h5"><span class="no">5</span> <span class="ad">Değişim ve sonuçları</span> <span class="ok" aria-hidden="true">✓</span></a>
+    <a href="#h6"><span class="no">6</span> <span class="ad">Afetler</span> <span class="ok" aria-hidden="true">✓</span></a>
+    <a href="#h7"><span class="no">7</span> <span class="ad">Komşu devletler</span> <span class="ok" aria-hidden="true">✓</span></a>
+    <a href="#h8"><span class="no">8</span> <span class="ad">Güvenilir bilgi</span> <span class="ok" aria-hidden="true">✓</span></a>
+    <a href="#son" class="test"><span class="no">Test</span></a>
+  </nav>
+  <button type="button" class="yon bas-tepki" id="sonraki" aria-label="Sonraki konu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <p class="simdi" aria-live="polite"></p>
+</footer>
+<script src="../vendor/confetti.browser.js"></script>
+<script>window.DDTEK=1</script>
+<script src="../sos5-ortak/ortak.js"></script>
+<script src="../sos5-ortak/cizim.js"></script>
+<script src="../sos5-ortak/cizim2.js"></script>
+<script>
+(function(){
+'use strict';
+var ON='dd-sos5u2-';
+var $=function(s,k){return (k||document).querySelector(s)};
+var $$=function(s,k){return Array.prototype.slice.call((k||document).querySelectorAll(s))};
+var NS='http://www.w3.org/2000/svg';
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function sayi(x,o){return x.toFixed(o===undefined?1:o).replace('.',',')}
+function ls(f){try{return f()}catch(e){return null}}
+
+/* ---------- ilerleme ---------- */
+var H=['h1','h2','h3','h4','h5','h6','h7','h8'];
+var okunan={};
+function oku(){H.forEach(function(h){okunan[h]=ls(function(){return localStorage.getItem(ON+'okundu-'+h)})==='1'})}
+var oncekiN=-1;
+function ciz(tik){
+  var n=0;
+  H.forEach(function(h){
+    if(okunan[h])n++;
+    var b=$('[data-okundu="'+h+'"]');
+    b.setAttribute('aria-pressed',okunan[h]?'true':'false');
+    b.textContent=okunan[h]?'✓ Bitti, geri al':'Bu konuyu bitirdim';
+    $('#chips a[href="#'+h+'"]').classList.toggle('okundu',okunan[h]);
+  });
+  $('#ilerSayi').textContent=n+'/8';
+  var c=$('#ilerCubuk');c.setAttribute('aria-valuenow',n);
+  var dolgu=c.firstElementChild,once=oncekiN<0?0:oncekiN/8*100;
+  if(tik)DDFX.cubuk(dolgu,once,n/8*100);else dolgu.style.width=(n/8*100)+'%';
+  if(tik&&oncekiN>=0&&n>oncekiN){
+    $$('#chips a.okundu .ok').forEach(function(x){if(x.parentNode.getAttribute('href')==='#'+tik)DDFX.rozet(x)});
+    if(n===8)DDFX.konfeti();
+  }
+  oncekiN=n;
+}
+$$('[data-okundu]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var h=b.getAttribute('data-okundu');okunan[h]=!okunan[h];
+    ls(function(){localStorage.setItem(ON+'okundu-'+h,okunan[h]?'1':'0')});ciz(h);
+  });
+});
+$('#sifirla').addEventListener('click',function(){
+  if(!window.confirm('Bitti işaretlerinin hepsi silinsin mi?'))return;
+  H.forEach(function(h){okunan[h]=false;ls(function(){localStorage.removeItem(ON+'okundu-'+h)})});ciz();
+});
+oku();ciz();
+
+
+/* ---------- kendini yokla ---------- */
+var SORU={
+ h1:[
+  {q:'Kuzeyin tersi hangi yöndür?',s:['Güney','Doğu','Batı'],d:0,i:'Kuzey yukarıdaysa tam karşısında hangi yön olur?',a:'Kuzeyin tersi güneydir.'},
+  {q:'Haritadaki sembollerin anlamı nerede yazar?',s:['Açıklama (lejant)','Başlık','Yön oku'],d:0,i:'Mavi çizginin ne olduğunu hangi bölüm söyler?',a:'Sembolleri açıklama (lejant) bölümü anlatır.'}],
+ h2:[
+  {q:'Göreceli konum ne demektir?',s:['Bir yerin çevresine göre bulunduğu yer','Bir yerin tam adresi','Bir yerin nüfusu'],d:0,i:'‘Batısında’, ‘komşusu’ gibi sözler hangi konum?',a:'Göreceli konum, çevredeki yerlere göre konumdur.'},
+  {q:'Aşağıdakilerden hangisi göreceli konum bilgisidir?',s:['İlin batısında bir göl bulunması','İlin yıllık yağış miktarı','İlin okul sayısı'],d:0,i:'Hangisi çevrenin neresinde olduğunu söylüyor?',a:'Bir yerin batısındaki göl, çevreye göre konumu anlatır.'}],
+ h3:[
+  {q:'Göreceli konumu göstermek için hangisi kullanılabilir?',s:['Tablo ya da dilsiz harita','Yalnız bir şarkı','Hiçbir şey'],d:0,i:'Görselleştirmek için bir araç gerekir.',a:'Tablo, harita ve bilgi kartı kullanılabilir.'},
+  {q:'Özet nedir?',s:['Önemli bilgileri kısaca anlatmak','Metni aynen tekrar etmek','Konudan uzaklaşmak'],d:0,i:'Uzun bir şeyi kısaltmak.',a:'Özet, önemli bilgilerin kısaca anlatılmasıdır.'}],
+ h4:[
+  {q:'Aşağıdakilerden hangisi doğal çevre ögesidir?',s:['Akarsu','Köprü','Apartman'],d:0,i:'Hangisini insan yapmadı?',a:'Akarsu doğal çevredir. Köprü ve apartman beşerî çevredir.'},
+  {q:'Ormanın kesilip tarla açılmasının nedeni nedir?',s:['İnsan faaliyeti','Güneş’in doğması','Ayın dolunay olması'],d:0,i:'Ormanı kim kesti?',a:'Bu değişimin nedeni insanlardır.'}],
+ h5:[
+  {q:'Ormanlar azalırsa ne olabilir?',s:['Toprak kayması riski artar','Toprak daha sağlam olur','Hiçbir şey olmaz'],d:0,i:'Ağaç kökleri toprağa ne yapar?',a:'Kökler toprağı tutar; ormanlar azalırsa toprak kayabilir.'},
+  {q:'“Yeşil vatan” neyi vurgular?',s:['Doğal varlıkları korumanın önemini','Betonlaşmayı','Çevreyi kirletmeyi'],d:0,i:'Yeşil: doğa, vatan: ülkemiz.',a:'Yeşil vatan, doğal varlıkları korumayı anlatır.'}],
+ h6:[
+  {q:'AFAD ne iş yapar?',s:['Afet ve acil durumlarda çalışmalar yürütür','Spor maçı düzenler','Alışveriş merkezi yönetir'],d:0,i:'AFAD: Afet ve Acil Durum...',a:'AFAD afetlere hazırlık, müdahale ve yardım çalışmaları yapar.'},
+  {q:'Aşağıdakilerden hangisi afete hazırlıktır?',s:['Toplanma alanını önceden öğrenmek','Hiçbir hazırlık yapmamak','Ağır eşyaları gelişigüzel bırakmak'],d:0,i:'Afet gelmeden önce ne yapılabilir?',a:'Toplanma alanını önceden öğrenmek hazırlıktır.'}],
+ h7:[
+  {q:'Kara sınırı olan komşu devletimiz kaç tanedir?',s:['8','3','12'],d:0,i:'Yönlere göre say: batı, kuzeydoğu, doğu, güney.',a:'Kara sınırı olan 8 komşu devletimiz vardır.'},
+  {q:'Bulgaristan’ın başkenti neresidir?',s:['Sofya','Atina','Tiflis'],d:0,i:'Atina Yunanistan’ın, Tiflis Gürcistan’ındır.',a:'Bulgaristan’ın başkenti Sofya’dır.'}],
+ h8:[
+  {q:'Hangisi güvenilir bir kaynaktır?',s:['Ders kitabı ve atlas','Kaynağı belli olmayan paylaşım','Duyduğum söylenti'],d:0,i:'Kaynağı belli ve kontrol edilmiş bilgi.',a:'Ders kitabı ve atlas güvenilir kaynaklardır.'},
+  {q:'Bir bilgiyi bulunca ne yapmalıyız?',s:['Başka güvenilir kaynakla doğrulamalıyız','Hemen kullanmalıyız','Hiç yazmamalıyız'],d:0,i:'Tek kaynağa hemen güvenilir mi?',a:'Bilgiyi başka güvenilir kaynakla karşılaştırıp doğrularız.'}]
+};
+
+$$('[data-yokla]').forEach(function(kutu){
+  var h=kutu.getAttribute('data-yokla');
+  SORU[h].forEach(function(q,qi){
+    var fs=document.createElement('fieldset');fs.className='soru';
+    var lg=document.createElement('legend');lg.textContent=(qi+1)+'. '+q.q;fs.appendChild(lg);
+    var ipB=document.createElement('button');ipB.type='button';ipB.className='btn';ipB.textContent='İpucu';
+    var gec=document.createElement('p');gec.className='geri';gec.setAttribute('aria-live','polite');
+    var yanlisSay=0,bitti=false;
+    var ipuT=document.createElement('p');ipuT.className='geri i';ipuT.hidden=true;ipuT.textContent='İpucu: '+q.i;
+    var btns=q.s.map(function(t,i){
+      var b=document.createElement('button');b.type='button';b.className='sik';b.textContent=t;
+      b.addEventListener('click',function(){
+        if(bitti)return;
+        if(i===q.d){
+          bitti=true;b.classList.add('dogru');DDFX.zipla(b);b.setAttribute('aria-label',t+' (doğru)');
+          gec.className='geri d';gec.textContent='Doğru. '+q.a;
+          btns.forEach(function(x){x.disabled=true});ipB.hidden=true;ipuT.hidden=true;
+          if(gosB.parentNode)gosB.parentNode.removeChild(gosB);
+        }else{
+          yanlisSay++;b.classList.add('yanlis');b.disabled=true;b.setAttribute('aria-label',t+' (yanlış)');
+          gec.className='geri y';
+          gec.textContent='Henüz değil. Bir kez daha düşün; ipucuna bakabilirsin.';
+          ipuT.hidden=false;
+          if(yanlisSay>=2&&!gosB.parentNode){fs.appendChild(gosB)}
+        }
+      });
+      fs.appendChild(b);return b;
+    });
+    var gosB=document.createElement('button');gosB.type='button';gosB.className='btn';gosB.textContent='Cevabı göster';
+    gosB.addEventListener('click',function(){
+      bitti=true;btns.forEach(function(x,i){x.disabled=true;if(i===q.d)x.classList.add('dogru')});
+      gec.className='geri i';gec.textContent='Cevap: '+q.s[q.d]+'. '+q.a;ipB.hidden=true;ipuT.hidden=true;
+      if(gosB.parentNode)gosB.parentNode.removeChild(gosB);
+    });
+    ipB.addEventListener('click',function(){ipuT.hidden=!ipuT.hidden});
+    /* şıklar her açılışta karışır (kaynakta doğru şık ilk sırada) */
+    for(var m=btns.length-1,sr=btns.slice();m>0;m--){var r=Math.floor(Math.random()*(m+1)),t=sr[m];sr[m]=sr[r];sr[r]=t}
+    sr.forEach(function(b){fs.appendChild(b)});
+    fs.appendChild(ipB);fs.appendChild(ipuT);fs.appendChild(gec);
+    kutu.appendChild(fs);
+  });
+});
+
+
+/* ---------- ortak etkileşim yardımcıları (Sosyal 5) ---------- */
+/* siniflandir: her öğe için kategori düğmeleri; doğru seçilince yeşil, yanlışta o düğme kapanır. */
+function siniflandir(kapId,ozetId,ogeler,kats){
+  var kap=$('#'+kapId); if(!kap) return;
+  var dogru=0;
+  ogeler.forEach(function(o,i){
+    var s=document.createElement('div');s.className='etk-satir';
+    var ad=document.createElement('span');ad.className='ad';ad.textContent=o.t;s.appendChild(ad);
+    var g=document.createElement('span');g.setAttribute('role','group');g.setAttribute('aria-label',o.t+' için bir seçenek seç');g.className='etk-satir';
+    var msg=document.createElement('p');msg.className='geri';msg.setAttribute('aria-live','polite');
+    var bitti=false;
+    var sira=(o.kats||kats).map(function(kt,ki){return {kt:kt,ki:ki};});
+    for(var m=sira.length-1;m>0;m--){var r=Math.floor(Math.random()*(m+1));var tmp=sira[m];sira[m]=sira[r];sira[r]=tmp;}
+    sira.forEach(function(e){var kt=e.kt,ki=e.ki;
+      var b=document.createElement('button');b.type='button';b.className='btn';b.textContent=kt;
+      b.addEventListener('click',function(){
+        if(bitti)return;
+        if(ki===o.k){bitti=true;b.classList.add('birincil');msg.className='geri d';msg.textContent='Doğru. '+o.a;dogru++;
+          Array.prototype.forEach.call(g.children,function(x){x.disabled=true});
+          $('#'+ozetId).textContent='Doğru: '+dogru+'/'+ogeler.length+(dogru===ogeler.length?', hepsini buldun!':'');}
+        else{b.disabled=true;msg.className='geri y';msg.textContent='Henüz değil. Başka bir seçenek dene.';}
+      });
+      g.appendChild(b);
+    });
+    var k=document.createElement('div');k.className='kart';k.appendChild(s);k.appendChild(g);k.appendChild(msg);kap.appendChild(k);
+  });
+  $('#'+ozetId).textContent='Doğru: 0/'+ogeler.length;
+}
+/* secenekler: işaretlenebilir düğmeler (aria-pressed); seçili sayısını gösterir, cihazda saklanır (ON öneki). */
+function isaretle(kapId,ozetId,anahtar,metinFn){
+  var kap=$('#'+kapId); if(!kap) return;
+  var bs=$$('button[data-i]',kap);
+  function ciz(){var n=0;bs.forEach(function(b){if(b.getAttribute('aria-pressed')==='true')n++});$('#'+ozetId).textContent=metinFn(n);}
+  bs.forEach(function(b){
+    var key=ON+anahtar+'-'+b.getAttribute('data-i');
+    b.setAttribute('aria-pressed',ls(function(){return localStorage.getItem(key)})==='1'?'true':'false');
+    b.addEventListener('click',function(){var v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v?'true':'false');
+      ls(function(){localStorage.setItem(key,v?'1':'0')});ciz();});
+  });
+  ciz();
+}
+
+/* ---------- (1) yön ---------- */
+siniflandir('yonKap','yonOzet',[
+  {t:'Güneş’in doğduğu yön',k:1,a:'Güneş doğudan doğar.'},
+  {t:'Güneş’in battığı yön',k:3,a:'Güneş batıdan batar.'},
+  {t:'Pusula iğnesinin bir ucunun gösterdiği yön',k:0,a:'Pusula iğnesi kuzeyi gösterir.'},
+  {t:'Kuzeyin tersi yön',k:2,a:'Kuzeyin tersi güneydir.'}
+],['Kuzey','Doğu','Güney','Batı']);
+/* ---------- (2) göreceli konum ---------- */
+siniflandir('konumKap','konumOzet',[
+  {t:'Eskişehir, Ankara’ya göre hangi yönde?',k:3,a:'Eskişehir Ankara’nın batısındadır.'},
+  {t:'Konya, Ankara’ya göre hangi yönde?',k:2,a:'Konya Ankara’nın güneyindedir.'},
+  {t:'Van, Ankara’ya göre hangi yönde?',k:1,a:'Van Ankara’nın doğusundadır.'}
+],['Kuzey','Doğu','Güney','Batı']);
+/* ---------- (3) konum cümlem ---------- */
+(function(){
+  var il=$('#ozIl'); if(!il) return;
+  var kom=$('#ozKom'), yon=$('#ozYon'), su=$('#ozSu'), cik=$('#ozCikti');
+  function g(){
+    var a=il.value.trim(), b=kom.value.trim(), c=su.value.trim();
+    if(!a||!b){cik.textContent='İlini ve bir komşu ilini yaz; cümlen burada görünsün.';return;}
+    cik.textContent='“'+a+', '+b+' iline göre '+({kuzeyinde:'güneyinde',kuzeydoğusunda:'güneybatısında',doğusunda:'batısında',güneydoğusunda:'kuzeybatısında',güneyinde:'kuzeyinde',güneybatısında:'kuzeydoğusunda',batısında:'doğusunda',kuzeybatısında:'güneydoğusunda'}[yon.value])+' yer alır.'+(c?' Yakınında '+c+' vardır.':'')+'”';
+  }
+  [il,kom,su].forEach(function(e){e.addEventListener('input',g)});yon.addEventListener('change',g);g();
+})();
+/* ---------- (4) doğal / beşerî ---------- */
+siniflandir('cevreKap','cevreOzet',[
+  {t:'Dağ',k:0,a:'Dağ doğal çevredir.'},
+  {t:'Köprü',k:1,a:'Köprüyü insanlar yapar.'},
+  {t:'Akarsu',k:0,a:'Akarsu doğal çevredir.'},
+  {t:'Apartman',k:1,a:'Apartmanı insanlar yapar.'},
+  {t:'Orman',k:0,a:'Orman doğal çevredir.'},
+  {t:'Yol',k:1,a:'Yolu insanlar yapar.'}
+],['Doğal çevre','Beşerî çevre']);
+/* ---------- (5) neden / sonuç ---------- */
+siniflandir('nedenKap','nedenOzet',[
+  {t:'Ormanlar kesildi.',k:0,a:'Bu bir nedendir; sonrasında toprak kayabilir.'},
+  {t:'Toprak kayması riski arttı.',k:1,a:'Bu, ormanların kesilmesinin sonucudur.'},
+  {t:'Fabrika atıkları akarsuya karıştı.',k:0,a:'Bu bir nedendir.'},
+  {t:'Akarsudaki balıklar azaldı.',k:1,a:'Bu, kirlenmenin sonucudur.'}
+],['Neden','Sonuç']);
+/* ---------- (6) afet ---------- */
+siniflandir('afetKap','afetOzet',[
+  {t:'Acil durum çantası hazırlamak',k:0,a:'Hazırlık afetten önce yapılır.'},
+  {t:'Toplanma alanını öğrenmek',k:0,a:'Önceden öğrenilir.'},
+  {t:'Deprem anında çök-kapan-tutun yapmak',k:1,a:'Deprem sırasında yapılır.'},
+  {t:'Güvenilir kurumların duyurularını takip etmek',k:2,a:'Afetten sonra doğru bilgi için güvenilir kaynaklar izlenir.'}
+],['Afetten önce','Afet sırasında','Afetten sonra']);
+/* ---------- (7) komşu başkentleri ---------- */
+siniflandir('komsuKap','komsuOzet',[
+  {t:'Yunanistan',k:0,kats:['Atina','Sofya','Tiflis','Şam'],a:'Yunanistan’ın başkenti Atina’dır.'},
+  {t:'Bulgaristan',k:1,kats:['Atina','Sofya','Tiflis','Şam'],a:'Bulgaristan’ın başkenti Sofya’dır.'},
+  {t:'Gürcistan',k:2,kats:['Atina','Sofya','Tiflis','Şam'],a:'Gürcistan’ın başkenti Tiflis’tir.'},
+  {t:'Suriye',k:3,kats:['Atina','Sofya','Tiflis','Şam'],a:'Suriye’nin başkenti Şam’dır.'},
+  {t:'İran',k:0,kats:['Tahran','Bağdat','Erivan','Bakü'],a:'İran’ın başkenti Tahran’dır.'},
+  {t:'Irak',k:1,kats:['Tahran','Bağdat','Erivan','Bakü'],a:'Irak’ın başkenti Bağdat’tır.'}
+],[]);
+/* ---------- (8) kaynak ---------- */
+siniflandir('kaynakKap','kaynakOzet',[
+  {t:'Ders kitabı',k:0,a:'Ders kitabı güvenilir kaynaktır.'},
+  {t:'Atlas',k:0,a:'Atlas güvenilir kaynaktır.'},
+  {t:'Kaynağı belli olmayan sosyal medya paylaşımı',k:1,a:'Kaynağı belli olmayan paylaşım yanıltabilir.'},
+  {t:'Resmî kurumun internet sitesi',k:0,a:'Resmî kurum siteleri güvenilirdir.'}
+],['Güvenilir','Güvenilir değil']);
+
+})();
+</script>
+<script src="../sos5-ortak/kart.js"></script>
+</body>
+</html>
