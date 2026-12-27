@@ -23,20 +23,21 @@ function kopru(D,a,b,ana){const n=13,sar=1.1,p=t=>a.clone().lerp(b,t).add(V(0,-M
   for(let i=0;i<=n;i++){const q=D.mesh(new T3.BoxGeometry(.95,.08,.3),duz(i%2?'#c98f55':'#b87d45'),0,0,0,ana),t=p(i/n);q.position.copy(t);q.lookAt(p(Math.min(1,i/n+.02)).add(i===n?b.clone().sub(a).multiplyScalar(.02):V()));}
   [1,-1].forEach(s=>{const k=[];for(let i=0;i<=16;i++)k.push(p(i/16).addScaledVector(yan,s).add(V(0,.6-Math.sin(Math.PI*i/16)*.12,0)));D.mesh(new T3.TubeGeometry(new T3.CatmullRomCurve3(k),30,.035,5),duz('#8a6238'),0,0,0,ana);
     [a,b].forEach(e=>D.mesh(new T3.CylinderGeometry(.07,.09,1,6),duz('#8a5a35'),e.x+yan.x*s,e.y+.35,e.z+yan.z*s,ana));});}
-function vagon(D,olcek=1){const g=new T3.Group();g.scale.setScalar(olcek);const k=(w,h,d,c,x,y,z)=>D.mesh(YK,govde(c),x,y,z,g).scale.set(w,h,d);k(1.15,.42,.62,'#e4573d',0,.46,0);k(.5,.5,.58,'#ffc43d',-.3,.86,0);k(.62,.1,.7,'#2f4d8f',-.3,1.14,0);
-  D.mesh(new T3.CylinderGeometry(.09,.13,.36,12),govde('#2f4d8f'),.33,.82,0,g);[-.36,.36].forEach(x=>[-.33,.33].forEach(z=>{const t=D.mesh(new T3.CylinderGeometry(.2,.2,.1,18),govde('#33415f'),x,.2,z,g);t.rotation.x=Math.PI/2;}));return g;}
+function vagon(D,olcek=1,[govdeR,kabin,koyu]=['#e4573d','#ffc43d','#2f4d8f']){const g=new T3.Group();g.scale.setScalar(olcek);const k=(w,h,d,c,x,y,z)=>D.mesh(YK,govde(c),x,y,z,g).scale.set(w,h,d);k(1.15,.42,.62,govdeR,0,.46,0);k(.5,.5,.58,kabin,-.3,.86,0);k(.62,.1,.7,koyu,-.3,1.14,0);
+  D.mesh(new T3.CylinderGeometry(.09,.13,.36,12),govde(koyu),.33,.82,0,g);[-.36,.36].forEach(x=>[-.33,.33].forEach(z=>{const t=D.mesh(new T3.CylinderGeometry(.2,.2,.1,18),govde('#33415f'),x,.2,z,g);t.rotation.x=Math.PI/2;}));return g;}
 const YK=DD.yuvarlakKup(.12,6);
 
 const T=DD.T={
  ad:'Sayı Adaları',slogan:'Üç ada, üç tema.',aciklama:'Bir adaya dokun, taşları sırayla geç, konuyu kendi elinle dene.',fov:34,cizgi:'#2f4d8f',
- palet:['#e4573d','#2f7fd1','#ffc43d','#2fa37c'],tepsi:['#f6b3a5','#a9d0f2','#ffe6a3'],
- tahta:{zemin:'#fffdf6',cizgi:'#b9cfdf',eksen:'#2f4d8f',yazi:'#2f4d8f',font:'"Segoe UI",sans-serif',kenar:'#c98f55',isilti:.18},
- kupGeo:()=>YK,kupMat:()=>new T3.MeshStandardMaterial({color:0xffffff,roughness:.5}),govde,arac:D=>vagon(D,.95),
+ tepsi:['#ffcdb8','#d6cfff','#ffe59c'],
+ tahta:{zemin:'#fffdf6',cizgi:'#d9d0ea',eksen:'#2a1f45',yazi:'#2a1f45',font:'"Segoe UI",sans-serif',kenar:'#2a1f45',isilti:.18},
+ kupGeo:()=>YK,kupMat:()=>new T3.MeshStandardMaterial({color:0xffffff,roughness:.5}),govde,arac:D=>vagon(D,.95,['#ff8a5c','#ffc93c','#2a1f45']),
  ortam(s,D){
   const gok=D.doku(8,512,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);[[0,'#2f8fd0'],[.38,'#6fc3ea'],[.54,'#bfe6f2'],[.62,'#fff0d2'],[.72,'#c9e9f0'],[1,'#7cc7e6']].forEach(a=>g.addColorStop(...a));c.fillStyle=g;c.fillRect(0,0,w,h);});
-  const k=new T3.Mesh(new T3.SphereGeometry(180,24,24),new T3.MeshBasicMaterial({map:gok,side:T3.BackSide,fog:false}));s.add(k);
+  const k=new T3.Mesh(new T3.SphereGeometry(180,24,24),new T3.MeshBasicMaterial({map:gok,side:T3.BackSide,fog:false}));s.add(k);T.gok=k.material;T.gokler=[gok,D.doku(8,512,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);[[0,'#ffd9b8'],[.42,'#ffe9cd'],[.6,'#fff3dc'],[1,'#fff3dc']].forEach(a=>g.addColorStop(...a));c.fillStyle=g;c.fillRect(0,0,w,h);})];
   s.add(new T3.HemisphereLight(R('#dff3ff'),R('#b99a7c'),.66));const g=new T3.DirectionalLight(R('#fff0d0'),.86);g.position.set(-13,24,15);g.castShadow=true;g.shadow.mapSize.set(2048,2048);Object.assign(g.shadow.camera,{left:-19,right:19,top:19,bottom:-19,near:1,far:70});g.shadow.normalBias=.04;g.shadow.radius=5;s.add(g);
   const b=[[-24,3,-26,3.4],[21,6,-34,4.2],[2,10,-44,5],[-15,-7,-13,2.8],[15,-8,-10,3],[0,-10,5,3.2],[33,-3,-20,3.4],[-35,-6,-22,3.8]].map(q=>bulut(D,...q,s));
+  T.bulutlar=b;
   return t=>b.forEach((m,i)=>m.position.x+=Math.sin(t*.12+i*2)*.004);
  },
  harita(g,D){
@@ -67,8 +68,13 @@ const T=DD.T={
    gorunum:()=>D.DIK?{hedef:V(0,-.8,1.5),yaw:0,egim:.62,en:14.6,boy:29.5,serbest:[.6,.25]}:{hedef:V(0,1,-.6),yaw:0,egim:.3,en:29,boy:15,serbest:[.7,.3]},
    tik(t){grup.forEach((a,i)=>a.position.y=yer[i][1]+Math.sin(t*.7+i*1.7)*.05);const q=(Math.sin(t*.55)+1)/2*3.6-1.7;tr.position.set(q,(q+2.5)*.5+.12,0);bl.position.set((D.DIK?5:-8.3)+Math.sin(t*.2)*.9,(D.DIK?3.4:4.6)+Math.sin(t*.5)*.3,(D.DIK?-9.5:-3)+Math.cos(t*.2));}};
  },
- dersZemin(g,D,i){ada(D,7,6,[23,51,77][i],g).position.y=-.13;const c=[[1,1,0,0,0],[1,1,1,0,1],[0,0,1,1,0]][i],a=[[-5.6,-2.6,1.3],[-4.5,-4.4,1.5],[4.7,-4.2,1.4],[5.8,-2.2,1.1],[-6.1,1,.8]].map((q,j)=>[...q,c[j]]);a.forEach(([x,z,s,c])=>agac(D,x,z,s,c,g));
+ dersZemin(g,D,i){const dis=g;g=dis.userData.sus=new T3.Group();dis.add(g);ada(D,7,6,[23,51,77][i],g).position.y=-.13;const c=[[1,1,0,0,0],[1,1,1,0,1],[0,0,1,1,0]][i],a=[[-5.6,-2.6,1.3],[-4.5,-4.4,1.5],[4.7,-4.2,1.4],[5.8,-2.2,1.1],[-6.1,1,.8]].map((q,j)=>[...q,c[j]]);a.forEach(([x,z,s,c])=>agac(D,x,z,s,c,g));
   const d=D.mesh(new T3.CylinderGeometry(5,5.1,.12,48),govde('#e9c48f'),0,-.05,0,g);d.castShadow=false;const h=D.mesh(new T3.TorusGeometry(5,.09,8,64),govde('#c98f55'),0,.02,0,g);h.rotation.x=Math.PI/2;}
 };
+/* adım adım derslerin sahnesi: giriş ekranının renkleri; ada, ağaç ve bulut yerine sade bir tabla ile renkli balonlar */
+T.sade=(v,zemin)=>{T.bulutlar.forEach(b=>b.visible=!v);T.gok.map=T.gokler[v?1:0];if(!zemin)return;const u=zemin.userData;u.sus.visible=!v;
+  if(v&&!u.sade){const D=DD,g=u.sade=new T3.Group();zemin.add(g);D.mesh(new T3.CylinderGeometry(5.6,5.6,.3,64),govde('#ffe0a6'),0,-.2,0,g);D.mesh(new T3.CylinderGeometry(5.7,5.7,.32,64),govde('#2a1f45'),0,-.34,0,g).castShadow=false;
+    [['#ffc93c',-13,-1.5,-13,3],['#a99bff',11.5,6.5,-14,2],['#4fd1b5',-9.5,7,-15,1.4],['#ff9ec4',13.5,-1,-12,2.4]].forEach(([c,x,y,z,r])=>{const m=new T3.Mesh(new T3.SphereGeometry(r,40,28),new T3.MeshBasicMaterial({color:R(c),transparent:true,opacity:.55}));m.position.set(x,y,z);g.add(m);});}
+  if(u.sade)u.sade.visible=v;};
 T.YK=YK;T.duz=duz;
 })();

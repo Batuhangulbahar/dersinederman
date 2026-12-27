@@ -3,8 +3,9 @@
 'use strict';
 const T3=THREE, V=(x=0,y=0,z=0)=>new T3.Vector3(x,y,z), $=s=>document.querySelector(s);
 const DIK=innerWidth/innerHeight<.8; // telefon: harita yukarıdan aşağıya dizilir
-const AZ=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const D=window.DD={V,AZ,DIK};
+/* Cihaz "hareketi azalt" diyorsa hareket yoktur; öğrenci adım adım derste isterse açar, seçim cihazda kalır. */
+const AZ_CIHAZ=matchMedia('(prefers-reduced-motion: reduce)').matches,HAREKET='dd-mat8-hareket';let AZ=AZ_CIHAZ;try{if(localStorage.getItem(HAREKET))AZ=false;}catch(_){}
+const D=window.DD={V,DIK,get AZ(){return AZ;}};
 
 /* ---------- yardımcılar ---------- */
 D.renk=h=>new T3.Color(h).convertSRGBToLinear();
@@ -47,7 +48,7 @@ D.Kayan=Kayan;
 
 /* ---------- hareketli küp havuzu ---------- */
 class Kupler{
-  constructor(geo,mat,adet,ana){this.m=new T3.InstancedMesh(geo,mat,adet);this.m.castShadow=this.m.receiveShadow=true;this.m.frustumCulled=false;ana.add(this.m);
+  constructor(geo,mat,adet,ana){this.m=new T3.InstancedMesh(geo,mat,adet);this.m.castShadow=this.m.receiveShadow=true;this.m.frustumCulled=false;ana.add(this.m);this.c=new T3.InstancedMesh(geo,D.P.kontur,adet);this.c.frustumCulled=false;ana.add(this.c);
     this.it=[];const b=new T3.Color(1,1,1);for(let i=0;i<adet;i++){this.it.push({p:V(),y:0,s:V(),p0:V(),y0:0,s0:V(),p1:V(),y1:0,s1:V(),t:9,sure:1,yay:0});this.m.setColorAt(i,b);}
     this.o=new T3.Object3D();this.canli=true;}
   git(i,p,s,yaw=0,renk=null,gecik=0,yay=0,sure=.55){const k=this.it[i];if(k.s.x<.001)k.p.copy(p),k.y=yaw;
@@ -56,14 +57,14 @@ class Kupler{
   guncelle(dt){if(!this.canli)return;let c=false;const o=this.o;
     this.it.forEach((k,i)=>{k.t=Math.min(k.t+dt,k.sure);const a=yumusak(Math.max(0,k.t/k.sure));if(k.t<k.sure)c=true;
       k.p.lerpVectors(k.p0,k.p1,a);k.s.lerpVectors(k.s0,k.s1,a);k.y=k.y0+(k.y1-k.y0)*a;
-      o.position.copy(k.p);o.position.y+=Math.sin(Math.PI*a)*k.yay;o.rotation.y=k.y;o.scale.copy(k.s);o.updateMatrix();this.m.setMatrixAt(i,o.matrix);});
+      o.position.copy(k.p);o.position.y+=Math.sin(Math.PI*a)*k.yay;o.rotation.y=k.y;o.scale.copy(k.s);o.updateMatrix();this.m.setMatrixAt(i,o.matrix);if(k.s.x>.01){const e=Math.min(.06,k.s.x*.075);o.scale.addScalar(e);o.updateMatrix();}this.c.setMatrixAt(i,o.matrix);});this.c.instanceMatrix.needsUpdate=true;
     this.m.instanceMatrix.needsUpdate=true;this.canli=c;}
 }
 
 D.Kupler=Kupler;
 
 /* ---------- dersler ---------- */
-D.dersler={};D.ders=(id,o)=>D.dersler[id]=o;
+D.dersler={};D.ders=(id,o)=>D.dersler[id]=o;D.adimlar={};
 const ANAHTAR='dd-mat8-3d';let kayit={};try{kayit=JSON.parse(localStorage.getItem(ANAHTAR))||{};}catch(_){}
 const kaydet=()=>{try{localStorage.setItem(ANAHTAR,JSON.stringify(kayit));}catch(_){}};
 
@@ -89,7 +90,7 @@ D.basla=function(T,VERI){
   let W=1,Hh=1,ekran='harita',tema=-1,ders=null,dersNo=-1;
   function olc(){W=innerWidth;Hh=innerHeight;rnd.setSize(W,Hh,false);kam.aspect=W/Hh;
     const ust=$('#ust').getBoundingClientRect().bottom,p=$('#panel'),b={x:0,y:ust,w:W,h:Hh-ust};
-    if(!p.hidden){const r=p.getBoundingClientRect();if(r.width>W*.6)b.h=r.top-ust;else b.w=r.left;}
+    if(!p.hidden){const r=p.getBoundingClientRect();if(r.width>W*.6||(p.classList.contains('adimli')&&Math.abs(r.left-(W-r.right))<8))b.h=r.top-ust;else b.w=r.left;}
     else b.h=$('#karsila').getBoundingClientRect().top-ust;
     b.h=Math.max(b.h,120);K.bos=b;}
   const uzaklik=g=>{const t=2*Math.tan(kam.fov*Math.PI/360);return Math.max(g.boy/(t*K.bos.h/Hh),g.en/(t*K.bos.w/Hh));};
@@ -139,7 +140,7 @@ D.basla=function(T,VERI){
     else{const f=a=>haritaAc(a);ilk===true?f(true):ekran==='ders'?gecis(()=>f(true)):f(false);}}
   addEventListener('hashchange',yonlen);
   addEventListener('keydown',e=>{if(e.key==='Escape'){if(ekran==='ders')git('t'+(tema+1));else if(ekran==='tema')git('');}});
-  function sakla(){if(ders)ders.g0.visible=false;ders=null;zemin.forEach(z=>{if(z)z.g.visible=false;});hg.visible=true;}
+  function sakla(){soruKup.visible=false;$('#panel').className='';T.sade(false);if(ders)ders.g0.visible=false;ders=null;zemin.forEach(z=>{if(z)z.g.visible=false;});hg.visible=true;}
   function haritaAc(anlik){const eski=tema;sakla();ekran='harita';tema=-1;document.body.className='';$('#panel').hidden=true;$('#karsila').hidden=false;dugum.forEach(d=>d.acik=true);harita.yakinda(false);haritaYaz();bak(harita.gorunum(),anlik);document.title='Sayı Adaları · 8. sınıf Matematik';if(eski>=0)requestAnimationFrame(()=>requestAnimationFrame(()=>dugum[eski].d.focus({preventScroll:true})));}
   function temaAc(i,anlik){sakla();ekran='tema';tema=i;document.body.className='temada';$('#karsila').hidden=true;dugum.forEach(d=>d.acik=false);harita.yakinda(true);haritaYaz();
     const p=$('#panel'),t=VERI[i];p.hidden=false;p.scrollTop=0;
@@ -150,35 +151,48 @@ D.basla=function(T,VERI){
   function dersAc(i,j){const v=VERI[i].dersler[j],d=D.dersler[`t${i+1}${v.id}`];sakla();ekran='ders';tema=i;dersNo=j;ders=d;
     if(!zemin[i]){const g=new T3.Group();sahne.add(g);T.dersZemin(g,D,i);zemin[i]={g};}
     if(!d.g0){d.g0=new T3.Group();sahne.add(d.g0);d.kur(d.g0);}
-    d.g0.visible=true;hg.visible=false;zemin[i].g.visible=true;document.body.className='derste';$('#karsila').hidden=true;panelKur(i,j,v,d);bak(d.gorunum,true);document.title=`${v.ad} · Sayı Adaları`;$('#panel h2').focus({preventScroll:true});}
+    d.g0.visible=true;hg.visible=false;zemin[i].g.visible=true;document.body.className='derste sade';$('#karsila').hidden=true;T.sade(true,zemin[i].g);adimKur(i,j,v,d);bak(d.gorunum,true);document.title=`${v.ad} · Sayı Adaları`;$('#panel h2').focus({preventScroll:true});}
 
-  function panelKur(i,j,v,d){const p=$('#panel'),kimlik=`t${i+1}${v.id}`,ds=VERI[i].dersler;p.hidden=false;p.scrollTop=0;
-    p.innerHTML=`<div class="bas"><button type="button" class="geri">← Dersler</button><p class="tema">${i+1}. Tema · ${j+1}. ders</p><h2 tabindex="-1">${v.ad}</h2><p class="ozet">${d.ozet}</p></div>
-    <div class="alet"><div class="kontrol"></div><output class="sonuc" aria-live="polite"></output><p class="not"></p></div>
-    <p class="yanilgi"><b>Dikkat</b> ${d.dikkat}</p>
-    <details class="anlatim"><summary>Konu anlatımı ve çözümlü örnek</summary><div>${v.anlatim}<h3>Örnek</h3><p>${v.ornek}</p><h3>Çözümlü örnek</h3>${v.cozum}<h3>Doğru sanılan yanlış</h3><p>${v.yanilgi}</p></div></details>
-    <section class="yokla" aria-label="Kendini yokla"><h3>Kendini yokla</h3></section>
-    <nav class="gec" aria-label="Dersler arası">${j?`<a href="#t${i+1}${ds[j-1].id}">← ${ds[j-1].kisa}</a>`:'<span></span>'}${j<7?`<a class="ileri" href="#t${i+1}${ds[j+1].id}">${ds[j+1].kisa} →</a>`:`<a class="ileri" href="../mat8-unite${i+1}/ogr-teshis-mat8-unite${i+1}.html">Kırık Halka testi →</a>`}</nav>`;
+  const yildiz=k=>{if(kayit[k])return'';kayit[k]=1;kaydet();return' <b>★ Yıldızı kaptın!</b>';};
+  /* tek soru; cevap(doğru mu) geri dönüşü, varsa sonuca eklenecek yazıyı verir */
+  function soruYap(s,no,tohum,cevap){const f=document.createElement('fieldset'),r=D.rng(tohum);f.innerHTML=`<legend>${no}${s.q}</legend><div class="sik"></div><p class="donut" role="status"></p>`;
+    s.s.map((t,x)=>[t,x,r()]).sort((a,b)=>a[2]-b[2]).forEach(([t,x])=>{const b=document.createElement('button');b.type='button';b.innerHTML=t;b.onclick=()=>{const o=x===s.d;f.querySelectorAll('.sik button').forEach(z=>z.className='');b.className=o?'iyi':'kotu';
+      f.querySelector('.donut').innerHTML=(o?`<b>Doğru.</b> ${s.a}`:`<b>Olmadı.</b> İpucu: ${s.i}`)+cevap(o);};f.querySelector('.sik').appendChild(b);});
+    return f;}
+
+  /* Adım adım ders: D.adimlar[ders](d) listesindeki her öğe tek ekrandır (alanlar README'de). */
+  const soruKup=D.P.yaziKup(sahne,'?','#ffc93c',1.7),toz=new D.P.Toz(sahne);soruKup.visible=false;
+  function adimKur(i,j,v,d){const p=$('#panel'),kimlik=`t${i+1}${v.id}`,ds=VERI[i].dersler,A=D.adimlar[kimlik](d),dogru=new Set(),deger={},denendi=new Set(),sorular=A.filter(a=>a.soru!==undefined).length;let no=0,satir=0;
+    p.hidden=false;p.className='adimli'+(d.yan?' yan':'');
+    p.innerHTML=`<div class="abas"><button type="button" class="geri">← Dersler</button><b>${v.kisa}</b>${AZ_CIHAZ?'<button type="button" class="hareket"></button>':''}<span class="sayac"></span></div><div class="cizgi" aria-hidden="true">${A.map(()=>'<i></i>').join('')}</div>
+    <div class="govde"></div><div class="ayak"><button type="button" class="once">Geri</button><button type="button" class="sonra"></button></div>`;
+    const G=p.querySelector('.govde'),once=p.querySelector('.once'),sonra=p.querySelector('.sonra'),ekle=h=>G.insertAdjacentHTML('beforeend',h),goster=g=>{d.g0.visible=g;soruKup.visible=!g;};
     p.querySelector('.geri').onclick=()=>git('t'+(i+1));
-    const kk=p.querySelector('.kontrol'),tazele=[],say=D.say;
-    const yenile=()=>{p.querySelector('.sonuc').innerHTML=d.ciz();const n=d.not?d.not():'';p.querySelector('.not').innerHTML=n;p.querySelector('.not').hidden=!n;tazele.forEach(f=>f());};
-    d.kontrol().forEach((k,q)=>{const s=document.createElement('div');s.className='satir '+k.t+(k.genis?' genis':'');kk.appendChild(s);
-      if(k.t==='sec'){s.innerHTML=`<span class="ad">${k.ad}</span><div class="grup" role="group" aria-label="${k.ad}"></div>`;k.sec.forEach(([deger,t])=>{const b=document.createElement('button');b.type='button';b.innerHTML=t;b.onclick=()=>{k.ver(deger);yenile();};s.lastChild.appendChild(b);tazele.push(()=>b.setAttribute('aria-pressed',k.al()===deger));});}
-      if(k.t==='adim'){s.innerHTML=`<span class="ad">${k.ad}</span><div class="grup" role="group" aria-label="${k.duz||k.ad}"><button type="button" aria-label="Azalt">−</button><b></b><button type="button" aria-label="Artır">+</button></div>`;const [e,a]=s.querySelectorAll('button'),w=x=>{k.ver(Math.round((k.al()+x)*100)/100);yenile();};e.onclick=()=>w(-(k.adim||1));a.onclick=()=>w(k.adim||1);tazele.push(()=>{s.querySelector('b').innerHTML=k.yaz?k.yaz(k.al()):say(k.al());e.disabled=k.al()<=k.min();a.disabled=k.al()>=k.max();});}
-      if(k.t==='kaydir'){s.innerHTML=`<label class="ad" for="k${q}">${k.ad}</label><input id="k${q}" type="range"><b></b>`;const r=s.querySelector('input');r.oninput=()=>{k.ver(Math.round(+r.value*100)/100);yenile();};tazele.push(()=>{r.min=k.min();r.max=k.max();r.step=k.adim||1;r.value=k.al();const y=k.yaz?k.yaz(k.al()):say(k.al());s.querySelector('b').innerHTML=y;r.setAttribute('aria-valuetext',y);});}
-      if(k.t==='dugme')k.dugmeler.forEach(b0=>{const b=document.createElement('button');b.type='button';b.className=b0.ana?'ana':'';b.onclick=()=>{b0.yap();yenile();};s.appendChild(b);tazele.push(()=>b.textContent=typeof b0.ad==='function'?b0.ad():b0.ad);});});
-    const bitti=new Set();
-    v.yokla.forEach((s,q)=>{const f=document.createElement('fieldset'),r=D.rng(i*997+j*131+q*17+5);f.innerHTML=`<legend>${q+1}. ${s.q}</legend><div class="sik"></div><p class="donut" role="status"></p>`;
-      s.s.map((t,x)=>[t,x,r()]).sort((a,b)=>a[2]-b[2]).forEach(([t,x])=>{const b=document.createElement('button');b.type='button';b.innerHTML=t;b.onclick=()=>{const o=x===s.d;f.querySelectorAll('.sik button').forEach(z=>z.className='');b.className=o?'iyi':'kotu';
-        if(o)bitti.add(q);let y=o?`<b>Doğru.</b> ${s.a}`:`<b>Olmadı.</b> İpucu: ${s.i}`;if(o&&bitti.size===v.yokla.length&&!kayit[kimlik]){kayit[kimlik]=1;kaydet();y+=' <b>★ Yıldızı kaptın!</b>';}f.querySelector('.donut').innerHTML=y;};f.querySelector('.sik').appendChild(b);});
-      p.querySelector('.yokla').appendChild(f);});
-    yenile();}
+    const ileriYaz=()=>{const a=A[no];sonra.textContent=a.son?(ds[j+1]?`Sıradaki ders: ${ds[j+1].kisa}`:'Kırık Halka testi'):a.satirlar&&satir<a.satirlar.length?(satir?'Sonraki satır':'Çözmeye başla'):a.soru!==undefined&&!dogru.has(no)?'Soruyu geç':'Devam';};
+    const kuralYaz=(a,ipucu)=>G.querySelector('.kural').innerHTML=denendi.has(no)?`<b>Kural</b><span>${a.kural}</span>`:`<em>${ipucu}</em>`;
+    function ac(n,odak=true){no=n;satir=0;const a=A[no];p.scrollTop=0;goster(!a.gizli&&a.soru===undefined);
+      p.querySelector('.sayac').textContent=`${no+1} / ${A.length}`;p.querySelectorAll('.cizgi i').forEach((e,x)=>e.className=x<=no?'dolu':'');
+      G.innerHTML=`<h2 tabindex="-1">${a.ad}</h2>${a.metin?`<p class="soz">${a.metin}</p>`:''}`;once.style.visibility=no?'':'hidden';
+      if(a.ayar){const k=a.ayar,L=k.liste,mn=L?0:k.min,mx=L?L.length-1:k.max,adim=k.adim||1,al=()=>L?L[deger[no]]:deger[no];if(!(no in deger))deger[no]=k.ilk||0;
+        ekle(`<div class="deneme"><div class="tek" role="group" aria-label="${k.ad}"><button type="button" aria-label="${L?'Önceki':'Azalt'}">${L?'‹':'−'}</button><span><b></b><small>${k.ad}</small></span><button type="button" aria-label="${L?'Sonraki':'Artır'}">${L?'›':'+'}</button></div><output class="esit" aria-live="polite"></output></div><p class="kural"></p>`);
+        const [e,r]=G.querySelectorAll('.tek button'),taze=()=>{const x=al();G.querySelector('.tek b').innerHTML=k.yaz?k.yaz(x):D.say(x);e.disabled=deger[no]<=mn;r.disabled=deger[no]>=mx;G.querySelector('.esit').innerHTML=a.ciz(x);kuralYaz(a,k.dene||`Dene: ${L?'›':'+'} düğmesine bas.`);};
+        const w=x=>{deger[no]=Math.round((deger[no]+x)*100)/100;denendi.add(no);taze();};e.onclick=()=>w(-(L?1:adim));r.onclick=()=>w(L?1:adim);taze();}
+      else if(a.dugme){deger[no]=false;ekle('<div class="deneme"><button type="button" class="eylem"></button><output class="esit" aria-live="polite"></output></div><p class="kural"></p>');const b=G.querySelector('.eylem'),taze=()=>{b.textContent=a.dugme[+deger[no]];G.querySelector('.esit').innerHTML=a.ciz(deger[no]);kuralYaz(a,'Dene: düğmeye bas.');};b.onclick=()=>{deger[no]=!deger[no];denendi.add(no);taze();};taze();}
+      else if(a.ciz){const y=a.ciz();if(typeof y==='string')ekle(`<div class="esit">${y}</div>`);}
+      if(a.satirlar)ekle('<ol class="cozum" aria-live="polite"></ol>');
+      if(a.soru!==undefined)G.appendChild(soruYap(v.yokla[a.soru],'',i*997+j*131+a.soru*17+5,o=>{if(a.yardim){goster(true);a.yardim(o);}if(!o)return a.yardim?` ${a.ipucu||'Sahneye bak.'}`:'';[-2,0,2].forEach((x,q)=>toz.patla(V(x,2.6+q%2*.6,.6),1.7));dogru.add(no);ileriYaz();return dogru.size===sorular?yildiz(kimlik):'';}));
+      if(a.son)ekle(`<ul class="kurallar">${a.ozet.map(([x,y,z])=>`<li><b>${x}</b><span>${y}</span><em>${z}</em></li>`).join('')}</ul><p class="durum">${kayit[kimlik]?'★ Bu dersi tamamladın.':'Yıldız için iki soruyu da doğru çöz.'} <a href="../mat8-unite${i+1}/ogr-kesif-mat8-unite${i+1}.html">Yazılı anlatımı aç</a></p>`);
+      ileriYaz();bak(a.bak||d.gorunum);if(odak)G.querySelector('h2').focus({preventScroll:true});}
+    once.onclick=()=>ac(no-1);
+    sonra.onclick=()=>{const a=A[no];if(a.satirlar&&satir<a.satirlar.length){const [y,f]=a.satirlar[satir++];G.querySelector('.cozum').insertAdjacentHTML('beforeend',`<li>${y}</li>`);if(f){goster(true);f();}ileriYaz();}else if(!a.son)ac(no+1);else if(ds[j+1])git(`t${i+1}${ds[j+1].id}`);else location.href=`../mat8-unite${i+1}/ogr-teshis-mat8-unite${i+1}.html`;};
+    const hb=p.querySelector('.hareket');if(hb){const y=()=>hb.textContent=AZ?'Hareketi aç':'Hareketi kapat';y();hb.onclick=()=>{AZ=!AZ;try{AZ?localStorage.removeItem(HAREKET):localStorage.setItem(HAREKET,'1');}catch(_){}y();if(!AZ){if(d.sifirla)d.sifirla();ac(no,false);bak(A[no].bak||d.gorunum,true);}};}
+    ac(0,false);}
 
   /* ---------- döngü ---------- */
   let son=performance.now(),top=0;
   function dongu(now){requestAnimationFrame(dongu);const dt=Math.min((now-son)/1000,.05);son=now;if(document.hidden)return;if(!AZ)top+=dt;
     K.sal=ekran==='harita'?Math.sin(top*.16)*harita.salla:0;
-    ortamTik(top,dt);if(ekran==='ders'){if(ders.tik)ders.tik(dt,top);}else harita.tik(top,dt);kamera(dt);rnd.render(sahne,kam);yaziCiz();}
+    ortamTik(top,dt);if(ekran==='ders'){if(ders.tik)ders.tik(dt,top);soruKup.position.set(0,1.5+Math.sin(top*2)*.09,.1);soruKup.rotation.y=Math.sin(top*1.3)*.35;toz.tik(dt);}else harita.tik(top,dt);kamera(dt);rnd.render(sahne,kam);yaziCiz();}
   yonlen(true);requestAnimationFrame(dongu);
   D.durum=()=>({ekran,tema,ders:dersNo,ucgen:rnd.info.render.triangles,cagri:rnd.info.render.calls});
 };
