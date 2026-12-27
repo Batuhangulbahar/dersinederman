@@ -1,0 +1,110 @@
+{
+ "h1": {
+  "kisa": "İş ve enerji",
+  "sorular": [
+   {
+    "q": "Hangisinde fiziksel anlamda iş yapılır?",
+    "s": [
+     "Kutu kaldırmak",
+     "Duvarı itmek",
+     "Çanta tutmak"
+    ],
+    "d": 0,
+    "a": "Kuvvet var ve kutu kuvvet yönünde hareket ediyor.",
+    "i": "Kuvvet de yer değiştirme de gerekir."
+   },
+   {
+    "q": "Sürtünme yok. Yüke 4 birim enerji kazandırmak için kaç birim iş gerekir?",
+    "s": [
+     "4 birim",
+     "2 birim",
+     "Hiç"
+    ],
+    "d": 0,
+    "a": "Makine enerji üretmez; yaptığın iş kadar enerji aktarılır.",
+    "i": "Enerji yoktan var olmaz."
+   }
+  ]
+ },
+ "h2": {
+  "kisa": "Basit makine",
+  "sorular": [
+   {
+    "q": "Bir makineyle kuvvetten kazanıyorsun. Yol için ne olur?",
+    "s": [
+     "Yoldan kaybedersin",
+     "Yoldan da kazanırsın",
+     "Yol değişmez"
+    ],
+    "d": 0,
+    "a": "Kuvvetten kazanç varsa yoldan kayıp olur.",
+    "i": "İkisini birden kazanabilir misin?"
+   },
+   {
+    "q": "Giriş 50 N, çıkış 100 N. Yük 1 m giderse sen kaç metre çekersin?",
+    "s": [
+     "2 m",
+     "1 m",
+     "Yarım metre"
+    ],
+    "d": 0,
+    "a": "Kuvvet yarıya indiği için yol 2 katına çıkar.",
+    "i": "Kuvvet yarıya inince yol ne olur?"
+   }
+  ]
+ },
+ "h3": {
+  "kisa": "Kaldıraç",
+  "sorular": [
+   {
+    "q": "Kuvvet kolu, yük kolunun 2 katı. Gereken kuvvet ne kadardır?",
+    "s": [
+     "Yükün yarısı",
+     "Yükün 2 katı",
+     "Yük kadar"
+    ],
+    "d": 0,
+    "a": "Kuvvet kolu 2 katına çıkınca kuvvet yarıya iner.",
+    "i": "Kapıyı menteşeye yakın itmek zor, uzak itmek kolaydır."
+   },
+   {
+    "q": "Kaldıraçta yükün yarısı kadar kuvvet yetiyor. Elin, yüke göre ne kadar yol alır?",
+    "s": [
+     "2 katı",
+     "Yarısı",
+     "Aynısı"
+    ],
+    "d": 0,
+    "a": "Kuvvetten 2 kat kazandın, yoldan 2 kat kaybettin.",
+    "i": "Kuvvetten kazanç varsa yoldan kayıp olur."
+   }
+  ]
+ },
+ "h4": {
+  "kisa": "Makaralar",
+  "sorular": [
+   {
+    "q": "Tek hareketli makarayla 60 N’luk yük kaç N ile dengelenir? (Makara ağırlıksız.)",
+    "s": [
+     "30 N",
+     "60 N",
+     "120 N"
+    ],
+    "d": 0,
+    "a": "Yük iki ip parçasına paylaşılır: yarısı yeter.",
+    "i": "Hareketli makara yükle birlikte çıkar."
+   },
+   {
+    "q": "Sabit makara ne işe yarar?",
+    "s": [
+     "Kuvvetin yönünü değiştirir",
+     "Kuvveti yarıya indirir",
+     "Yolu kısaltır"
+    ],
+    "d": 0,
+    "a": "Sabit makara yalnız yönü değiştirir.",
+    "i": "Bayrak direğinde ipi ne yöne çekersin?"
+   }
+  ]
+ }
+}

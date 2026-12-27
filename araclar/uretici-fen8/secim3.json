@@ -1,0 +1,74 @@
+{
+ "h1": {
+  "kisa": "Çekirdek ve bölünme",
+  "sorular": [
+   { "q": "Kalıtım maddesi hücrenin neresindedir?", "s": ["Çekirdekte", "Hücre zarında", "Kofulda"], "d": 0,
+     "a": "Kalıtım maddesi çekirdektedir; çekirdek hücrenin yönetim merkezidir.", "i": "Hücreyi yöneten bölümü düşün." },
+   { "q": "Eşeyli üremede yavru nasıl oluşur?", "s": ["İki üreme hücresi birleşir", "Tek canlı ikiye bölünür", "Bir daldan yeni bitki çıkar"], "d": 0,
+     "a": "İki üreme hücresinin birleşmesine döllenme denir; yavru iki ebeveynden özellik alır.", "i": "Eşeyli üremede iki ebeveyn vardır." }
+  ]
+ },
+ "h2": {
+  "kisa": "DNA ve kromozom",
+  "sorular": [
+   { "q": "DNA’nın yapı birimi hangisidir?", "s": ["Nükleotid", "Gen", "Kromozom"], "d": 0,
+     "a": "Nükleotidler birbirine bağlanıp DNA’yı oluşturur.", "i": "Zinciri kuran tek parçayı düşün." },
+   { "q": "Gen nedir?", "s": ["DNA’nın bir özelliği belirleyen bölümü", "Tek bir nükleotid", "Çekirdeğin dışındaki bir organel"], "d": 0,
+     "a": "Gen, DNA’nın bir özelliği belirleyen bölümüdür; çok sayıda nükleotidden oluşur.", "i": "Gen, DNA’nın tamamı mı, bir parçası mı?" }
+  ]
+ },
+ "h3": {
+  "kisa": "DNA’nın yapısı",
+  "sorular": [
+   { "q": "Bir nükleotid hangi üç parçadan oluşur?", "s": ["Fosfat, şeker, baz", "Protein, yağ, şeker", "Fosfat, su, mineral"], "d": 0,
+     "a": "Her nükleotidde bir fosfat, bir şeker ve bir azotlu organik baz vardır.", "i": "Yan kolda iki parça, basamakta bir parça vardı." },
+   { "q": "Bir zincirde <b>G A T</b> yazıyor. Karşı zincirde ne yazar?", "s": ["C T A", "G A T", "T C G"], "d": 0,
+     "a": "G’nin eşi C, A’nın eşi T, T’nin eşi A’dır.", "i": "A ile T, G ile C eşleşir." }
+  ]
+ },
+ "h4": {
+  "kisa": "Mitoz ve mayoz",
+  "sorular": [
+   { "q": "Yaranın kapanmasını hangi bölünme sağlar?", "s": ["Mitoz", "Mayoz", "İkisi de sağlamaz"], "d": 0,
+     "a": "Mitoz vücut hücrelerinde olur; büyümeyi ve onarımı sağlar.", "i": "Yeni hücreler eskisiyle aynı olmalı." },
+   { "q": "Mayozla oluşan hücrelerde kromozom sayısı ana hücreye göre nasıldır?", "s": ["Yarısı kadardır", "Aynıdır", "İki katıdır"], "d": 0,
+     "a": "Mayozda kromozom sayısı yarıya iner; döllenmede yeniden tamamlanır.", "i": "İki üreme hücresi birleşince sayı tamamlanıyordu." }
+  ]
+ },
+ "h5": {
+  "kisa": "Kalıtım kavramları",
+  "sorular": [
+   { "q": "Özelliğin dışarıdan görünen hâline ne denir?", "s": ["Fenotip", "Genotip", "Alel"], "d": 0,
+     "a": "Fenotip görünen özelliktir; genotip ise alel çiftidir (ör. Aa).", "i": "Harfler başka, görünüş başka bir addı." },
+   { "q": "Hangisi melez döldür?", "s": ["Aa", "AA", "aa"], "d": 0,
+     "a": "Aa iki farklı alel taşır; AA ve aa saf döldür.", "i": "Melez: iki alel birbirinden farklı." }
+  ]
+ },
+ "h6": {
+  "kisa": "Çaprazlama",
+  "sorular": [
+   { "q": "Bebeğin cinsiyetini hangi ebeveynden gelen eşey kromozomu belirler?", "s": ["Babadan gelen", "Anneden gelen", "İkisi de belirlemez"], "d": 0,
+     "a": "Anne hep X verir; babadan X gelirse kız, Y gelirse erkek olur.", "i": "Y kromozomu yalnız bir ebeveynde var." },
+   { "q": "Aa × Aa bezelye çaprazlamasında yuvarlak : kırışık oranı nedir?", "s": ["3 : 1", "1 : 2 : 1", "1 : 1"], "d": 0,
+     "a": "AA, Aa, Aa yuvarlak; yalnız aa kırışıktır. 1 : 2 : 1 ise genotip oranıdır.", "i": "Dört kutudan kaçı aa?" }
+  ]
+ },
+ "h7": {
+  "kisa": "Akraba evliliği",
+  "sorular": [
+   { "q": "Akraba evliliğinde kalıtsal hastalık riski neden artar?", "s": ["İkisinin de aynı çekinik aleli taşıma olasılığı artar", "Hastalık akrabalar arasında bulaşır", "Her seferinde yeni mutasyon olur"], "d": 0,
+     "a": "Akrabalar ortak büyüklerinden aynı çekinik aleli almış olabilir.", "i": "Ortak büyüklerden ne geçer?" },
+   { "q": "Akraba evliliği için hangisi doğrudur?", "s": ["Risk artar ama her çocukta görülmez", "Her çocuk hasta doğar", "Akraba olmayanlarda hiç risk yoktur"], "d": 0,
+     "a": "Olasılık artar, kesinleşmez. Akraba olmayan evliliklerde de daha düşük olasılıkla görülebilir.", "i": "“Olasılık artar” ile “kesin olur” aynı şey değil." }
+  ]
+ },
+ "h8": {
+  "kisa": "Mutasyon ve uyum",
+  "sorular": [
+   { "q": "Mutasyon nedir?", "s": ["DNA’daki bilginin değişmesi", "Hücrenin ikiye bölünmesi", "Canlının çevreye uyması"], "d": 0,
+     "a": "Mutasyon, DNA’daki kalıtsal bilgide oluşan değişikliktir.", "i": "Değişen şey nerede duruyor?" },
+   { "q": "Koyu ağaçta kuşlar açık renkli böcekleri daha çok yiyor. Birkaç nesil sonra ne beklenir?", "s": ["Koyu böceklerin oranı artar", "Bütün böcekler birden koyulaşır", "Oran hiç değişmez"], "d": 0,
+     "a": "Koyu böcekler daha çok yaşayıp çoğalır; böcek renk değiştirmez, oran değişir.", "i": "Hangi böcek daha az yakalanır?" }
+  ]
+ }
+}

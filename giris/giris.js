@@ -12,11 +12,11 @@
         ]}
     ],
     "8": [
-      {id:"fen", ad:"Fen Bilimleri", simge:"🧪", renk:"nane", not:"3 ünite: konu anlatımı + teşhis",
+      {id:"fen", ad:"Fen Bilimleri", simge:"🧪", renk:"nane", not:"3 ada, 3 ünite: 3B konu anlatımı + teşhis",
         uniteler:[
-          {ad:"Mevsimler ve İklim", a:"Dünya'nın hareketleri, mevsimler, iklim", k:"fen8-unite1/ogr-kesif-fen8-unite1.html", t:"fen8-unite1/ogr-teshis-fen8-unite1.html"},
-          {ad:"Yaşamı Kolaylaştıran Kuvvet", a:"Basit makineler ve iş kolaylığı", k:"fen8-unite2/ogr-kesif-fen8-unite2.html", t:"fen8-unite2/ogr-teshis-fen8-unite2.html"},
-          {ad:"Yaşamın Gizemi", a:"DNA, kalıtım, mutasyon, adaptasyon", k:"fen8-unite3/ogr-kesif-fen8-unite3.html", t:"fen8-unite3/ogr-teshis-fen8-unite3.html"}
+          {ad:"Mevsimler ve İklim", a:"Dünya'nın hareketleri, mevsimler, iklim", k:"fen8/index.html#t1", t:"fen8-unite1/ogr-teshis-fen8-unite1.html"},
+          {ad:"Yaşamı Kolaylaştıran Kuvvet", a:"Basit makineler ve iş kolaylığı", k:"fen8/index.html#t2", t:"fen8-unite2/ogr-teshis-fen8-unite2.html"},
+          {ad:"Yaşamın Gizemi", a:"DNA, kalıtım, mutasyon, adaptasyon", k:"fen8/index.html#t3", t:"fen8-unite3/ogr-teshis-fen8-unite3.html"}
         ]},
       {id:"mat", ad:"Matematik", simge:"📐", renk:"mor", not:"3 ada, 24 ders: 3B konu anlatımı + teşhis",
         uniteler:[
