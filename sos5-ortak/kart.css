@@ -1,0 +1,80 @@
+/* 2 · Kartlar */
+:root{--pay:58px;--ara:18px;--w:min(calc(100vw - 2*var(--pay)),1560px)}
+body{height:100vh;height:100dvh;overflow:hidden;background:var(--sayfa);display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
+
+/* üst */
+.ust{display:flex;align-items:center;gap:.8rem;padding:.55rem clamp(.5rem,2vw,1.4rem)}
+.don{display:inline-flex;align-items:center;min-height:46px;padding:0 1.1rem;border-radius:999px;background:#fff;color:var(--murekkep);font-weight:600;text-decoration:none;white-space:nowrap}
+.baslik{margin-right:auto;line-height:1.25}.baslik h1{margin:0;font-size:1.15rem;letter-spacing:-.01em}.baslik span{font-size:.82rem;color:var(--soluk)}
+.ust .btn{background:#fff;white-space:nowrap}.ust .btn:hover{background:var(--acik)}
+.ilerleme{display:flex;align-items:center;gap:.5rem}
+.ilerleme .cubuk{display:block;width:clamp(44px,10vw,130px);height:8px;border-radius:9px;background:#fff;overflow:hidden}
+.ilerleme .cubuk i{display:block;height:100%;width:0;background:var(--ana);border-radius:9px}
+.hareket .ilerleme .cubuk i{transition:width .45s cubic-bezier(.2,.8,.2,1)}
+
+/* kart rayı */
+.sahne{min-width:0;min-height:0;overflow:hidden;overflow:clip;padding:4px 0 10px;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;outline-offset:-4px}
+.ray{display:flex;gap:var(--ara);height:100%;padding:0 calc((100% - var(--w))/2)}
+.surukleniyor,.surukleniyor *{cursor:grabbing!important}
+.ray>section{flex:0 0 var(--w);min-width:0;height:100%;overflow:hidden;background:#fff;border-radius:32px;box-shadow:0 6px 18px rgba(110,45,30,.13);padding:18px;cursor:grab;
+ display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);grid-template-rows:minmax(0,1fr);gap:22px}
+.ray>section:focus{outline:none}
+.ray figure{display:flex;align-items:center;justify-content:center;min-height:0;min-width:0;overflow:hidden;padding:3%;border-radius:22px;background:var(--acik)}
+.ray figure svg{width:100%;height:100%}
+.yan{display:flex;flex-direction:column;min-height:0;min-width:0;padding-top:8px;cursor:auto}
+.yan h2{display:flex;align-items:center;gap:.6rem;margin:0 0 .7rem;font-size:clamp(1.3rem,2.3vw,2rem);line-height:1.15;letter-spacing:-.02em}
+.yan h2 .no{flex:none;display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--orta);color:var(--ana2);font-size:.75em;letter-spacing:0}
+.yan .secici{flex:none;width:100%}
+.parcalar{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;padding:3px 12px 20px 4px;scrollbar-width:thin;scrollbar-color:var(--orta) transparent}
+.parcalar.alti-var{-webkit-mask-image:linear-gradient(#000 calc(100% - 40px),transparent);mask-image:linear-gradient(#000 calc(100% - 40px),transparent)}
+.parca{max-width:40rem}.parca>:first-child{margin-top:0}.parca>:first-child>h3:first-child{margin-top:0}
+.sag-alt{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.okundu-btn[aria-pressed=true]+.sonraki-konu{background:var(--ana);color:#fff}
+
+/* son kart */
+.ray>section.son{display:flex;overflow-y:auto;text-align:center}
+.son-ic{margin:auto;max-width:44rem;padding:.5rem}
+.son-ic h2{margin:.6rem 0 .2rem;font-size:clamp(1.6rem,3vw,2.6rem);line-height:1.12;letter-spacing:-.02em}
+.sayac{font-size:1.15rem;margin:.2rem 0}.sayac strong{color:var(--ana);font-variant-numeric:tabular-nums}
+.son .satir{justify-content:center;margin:1rem 0}
+.son .basla{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:54px;padding:0 2rem;font-size:1.1rem}
+.son .not{font-size:.82rem;max-width:30rem;margin-inline:auto}
+
+/* alt: oklar ve numaralı çubuk */
+.alt{display:flex;align-items:center;justify-content:center;gap:.6rem;padding:.1rem .5rem calc(.6rem + env(safe-area-inset-bottom))}
+.yon{flex:none;display:grid;place-items:center;width:52px;height:52px;border:0;border-radius:50%;background:#fff;cursor:pointer}
+.yon svg{width:24px;height:24px;fill:none;stroke:var(--ana);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.yon:disabled{opacity:.4;cursor:default}
+.chips{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.55)}
+.chips a{position:relative;display:flex;align-items:center;justify-content:center;gap:.45rem;min-width:46px;height:46px;border-radius:999px;color:var(--murekkep);font-weight:700;text-decoration:none;white-space:nowrap}
+.chips a:hover{background:#fff}
+.chips a[aria-current]{background:var(--ana);color:#fff;padding:0 1.05rem}
+.chips .ad{display:none}.chips [aria-current] .ad{display:inline;font-weight:600}
+.chips .ok{display:none;position:absolute;top:-3px;right:-1px;width:18px;height:18px;border-radius:50%;background:var(--dogru);color:#fff;font-size:11px;line-height:1;place-items:center;border:2px solid #fff;width:20px;height:20px}
+.chips .okundu .ok{display:grid}
+.chips .test{padding:0 .85rem}
+.simdi{display:none;margin:0}
+
+@media (min-width:1600px) and (min-height:900px){html{font-size:125%}}
+@media (max-width:1040px) and (min-width:820px){.chips a{min-width:44px}.chips [aria-current] .ad{display:none}}
+@media (max-width:819px){
+ :root{--pay:18px;--ara:8px}
+ .ust{gap:.4rem;padding:.4rem .5rem;font-size:.85rem}
+ .don{padding:0 .8rem}.ust .btn{padding:0 .8rem}
+ .baslik{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .ilerleme{margin:0 auto}
+ .ray>section{grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(110px,23vh,210px) minmax(0,1fr);gap:10px;padding:12px;border-radius:26px}
+ .ray figure{padding:2px}
+ .yan{padding-top:0}.yan h2{margin-bottom:.5rem}
+ .secici{margin-bottom:.6rem}
+ .parcalar{padding:3px 6px 20px 3px}
+ .ray>section.son{display:flex}
+ .alt{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;grid-template-areas:"c c c" "o s i";gap:.35rem .5rem;padding-inline:4px}
+ .chips{grid-area:c;gap:2px;padding:2px}
+ .chips a,.chips a[aria-current]{flex:1;min-width:0;padding:0}
+ .chips .ad,.chips [aria-current] .ad,.chips .test{display:none}
+ #onceki{grid-area:o}#sonraki{grid-area:i}
+ .yon{width:48px;height:48px;justify-self:center}
+ .simdi{display:block;grid-area:s;text-align:center;font-weight:600;font-size:.9rem;line-height:1.3}
+}
+@media (max-width:379px){.chips{gap:0;padding:0}.don,.ust .btn{padding:0 .6rem}}

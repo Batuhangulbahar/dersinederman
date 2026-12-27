@@ -19,7 +19,7 @@ function ciz(tik){
     if(okunan[h])n++;
     var b=$('[data-okundu="'+h+'"]');
     b.setAttribute('aria-pressed',okunan[h]?'true':'false');
-    b.textContent=okunan[h]?'✓ Okudum (geri almak için dokun)':'Bu halkayı okudum';
+    b.textContent=okunan[h]?'✓ Bitti, geri al':'Bu konuyu bitirdim';
     $('#chips a[href="#'+h+'"]').classList.toggle('okundu',okunan[h]);
   });
   $('#ilerSayi').textContent=n+'/8';
@@ -39,25 +39,9 @@ $$('[data-okundu]').forEach(function(b){
   });
 });
 $('#sifirla').addEventListener('click',function(){
-  if(!window.confirm('Okundu işaretlerinin hepsi silinsin mi?'))return;
+  if(!window.confirm('Bitti işaretlerinin hepsi silinsin mi?'))return;
   H.forEach(function(h){okunan[h]=false;ls(function(){localStorage.removeItem(ON+'okundu-'+h)})});ciz();
 });
 oku();ciz();
-DDFX.giris($$('section.halka'));DDFX.bant($('#bant'));
 
-/* menüde bulunulan bölümü işaretle */
-if('IntersectionObserver' in window){
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(e.isIntersecting){
-        $$('#chips a').forEach(function(a){a.removeAttribute('aria-current')});
-        var a=$('#chips a[href="#'+e.target.id+'"]');
-        a.setAttribute('aria-current','true');
-        var ch=$('#chips');
-        if(ch.scrollWidth>ch.clientWidth){ch.scrollLeft=a.offsetLeft-ch.clientWidth/2+a.offsetWidth/2}
-      }
-    });
-  },{rootMargin:'-30% 0px -60% 0px'});
-  $$('section.halka').forEach(function(s){io.observe(s)});
-}
 

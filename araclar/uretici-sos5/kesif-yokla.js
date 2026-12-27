@@ -33,6 +33,9 @@ $$('[data-yokla]').forEach(function(kutu){
       if(gosB.parentNode)gosB.parentNode.removeChild(gosB);
     });
     ipB.addEventListener('click',function(){ipuT.hidden=!ipuT.hidden});
+    /* şıklar her açılışta karışır (kaynakta doğru şık ilk sırada) */
+    for(var m=btns.length-1,sr=btns.slice();m>0;m--){var r=Math.floor(Math.random()*(m+1)),t=sr[m];sr[m]=sr[r];sr[r]=t}
+    sr.forEach(function(b){fs.appendChild(b)});
     fs.appendChild(ipB);fs.appendChild(ipuT);fs.appendChild(gec);
     kutu.appendChild(fs);
   });

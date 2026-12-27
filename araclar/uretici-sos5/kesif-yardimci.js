@@ -17,7 +17,7 @@ function siniflandir(kapId,ozetId,ogeler,kats){
         if(bitti)return;
         if(ki===o.k){bitti=true;b.classList.add('birincil');msg.className='geri d';msg.textContent='Doğru. '+o.a;dogru++;
           Array.prototype.forEach.call(g.children,function(x){x.disabled=true});
-          $('#'+ozetId).textContent='Doğru: '+dogru+'/'+ogeler.length+(dogru===ogeler.length?' — hepsini buldun!':'');}
+          $('#'+ozetId).textContent='Doğru: '+dogru+'/'+ogeler.length+(dogru===ogeler.length?', hepsini buldun!':'');}
         else{b.disabled=true;msg.className='geri y';msg.textContent='Henüz değil. Başka bir seçenek dene.';}
       });
       g.appendChild(b);

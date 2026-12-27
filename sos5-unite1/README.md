@@ -7,7 +7,7 @@
 | `ogr-kesif-sos5-unite1.html` | Öğrenci | Konu anlatımı + "Dokun ve dene" etkinlikleri + kendini yokla |
 | `ogr-teshis-sos5-unite1.html` | Öğrenci | Test + Kırık Halka teşhisi (hangi halkadan başlamalı) |
 
-Her iki sayfa da **tek dosya HTML**, internetsiz çalışır (dış CDN, yazı tipi, görsel bağlantısı yok), öğrenci adı istemez, sonuç yalnız cihazda (`localStorage`) kalır. Sayfalar `araclar/uretici-sos5` ile üretilir; elle değiştirmeyin, `veri/` dosyalarını düzenleyip yeniden üretin.
+Teşhis sayfası tek dosya HTML, konu kartları `sos5-ortak/` dosyalarını kullanır; ikisi de internetsiz çalışır (dış CDN, yazı tipi, görsel bağlantısı yok), öğrenci adı istemez, sonuç yalnız cihazda (`localStorage`) kalır. Sayfalar `araclar/uretici-sos5` ile üretilir; elle değiştirmeyin, `veri/` dosyalarını düzenleyip yeniden üretin.
 
 ## Konu zinciri (iki sayfanın ortak sözleşmesi)
 
