@@ -358,94 +358,88 @@ DD.VERI=[
    },
    {
     "id": "h5",
-    "kisa": "Eğik düzlem ve vida",
+    "kisa": "Eğik düzlem",
     "ad": "Eğik düzlem ve vida",
     "yokla": [
      {
-      "q": "Eğik düzlemle ilgili aşağıdakilerden hangisi doğrudur?",
+      "q": "Aynı yüksekliğe daha uzun bir rampayla çıkarsan gereken kuvvet ne olur?",
       "s": [
-       "Eğim azaldıkça (yol uzadıkça) yükü çıkarmak için gereken kuvvet azalır.",
-       "Eğim azaldıkça gereken kuvvet artar.",
-       "Yükü yukarı çıkarmak için her zaman yükün ağırlığı kadar kuvvet gerekir.",
-       "Yapılan iş azalır."
+       "Azalır",
+       "Artar",
+       "Değişmez"
       ],
       "d": 0,
-      "a": "Eğik düzlemde eğim azaldıkça yol uzar ama gereken kuvvet azalır. Yapılan iş değişmez.",
-      "i": "Yük arabasını dik mi yoksa uzun bir rampadan mı çıkarmak daha kolay?"
+      "a": "Rampa uzadıkça eğim azalır; kuvvet azalır, yol uzar.",
+      "i": "Dik yokuş mu yorar, yatık yokuş mu?"
      },
      {
-      "q": "İki vidadan K'nın diş araları (adım) sık, L'nin seyrektir. İkisi de aynı ahşaba aynı derinliğe sokuluyor. Buna göre aşağıdakilerden hangisi doğrudur?",
+      "q": "Sık dişli vida, seyrek dişliye göre tahtaya nasıl girer?",
       "s": [
-       "L vidası daha az kuvvetle sokulur.",
-       "İkisinde de gereken kuvvet eşittir.",
-       "K vidası daha az kuvvetle, ama daha çok dönüşle sokulur.",
-       "K vidası daha çok kuvvetle, daha az dönüşle sokulur."
+       "Az kuvvetle, çok turla",
+       "Çok kuvvetle, az turla",
+       "Az kuvvetle, az turla"
       ],
-      "d": 2,
-      "a": "Vida, silindire sarılmış eğik düzlemdir. Dişler sıksa eğim azdır: kuvvet azalır ama aynı derinliğe inmek için daha çok dönmek gerekir.",
-      "i": "Sık dişli vida hangi rampa gibi: dik mi yatık mı?"
+      "d": 0,
+      "a": "Sık diş uzun rampa gibidir: kuvvet azalır, tur artar.",
+      "i": "Vida, sarılmış bir rampadır."
      }
     ]
    },
    {
     "id": "h6",
-    "kisa": "Çıkrık",
+    "kisa": "Çıkrık ve çarklar",
     "ad": "Çıkrık, çark ve kasnaklar",
     "yokla": [
      {
-      "q": "Bir çıkrıkta kuvvetten kazanç sağlanması için hangi koşul gerekir?",
+      "q": "Çıkrığın kolu silindirin 3 katı. 90 N’luk yük kaç N ile dengelenir?",
       "s": [
-       "Kolun dönme yarıçapı, ipin sarıldığı silindirin yarıçapından küçük olmalıdır.",
-       "Kolun dönme yarıçapı, ipin sarıldığı silindirin yarıçapından büyük olmalıdır.",
-       "Kolun ve silindirin yarıçapları eşit olmalıdır.",
-       "Silindir mümkün olduğunca kalın olmalıdır."
+       "30 N",
+       "90 N",
+       "270 N"
       ],
-      "d": 1,
-      "a": "Çıkrık, kol yarıçapı silindir yarıçapından büyük olduğunda kuvvetten kazanç sağlar.",
-      "i": "Kuyudaki çıkrığın kolu mu uzun, ipin sarıldığı silindir mi?"
+      "d": 0,
+      "a": "Kol 3 kat ise kuvvet üçte bire iner.",
+      "i": "Kuvvetten kazanmak için kol büyük olmalı."
      },
      {
-      "q": "Kolunun yarıçapı, ipin sarıldığı silindirin yarıçapının 3 katı olan çıkrıkla 90 N'luk yük dengelenecektir. Sürtünme önemsizdir. Gereken kuvvet kaç N'dur?",
+      "q": "Dişleri birbirine geçen iki çark nasıl döner?",
       "s": [
-       "270 N",
-       "90 N",
-       "30 N",
-       "3 N"
+       "Zıt yönde",
+       "Aynı yönde",
+       "Biri döner, biri durur"
       ],
-      "d": 2,
-      "a": "Kol, silindirin 3 katı uzunluğunda olduğu için kuvvet 3 kat azalır: 90 N ÷ 3 = 30 N.",
-      "i": "Kol 3 kat uzunsa kuvvet 3 kat artar mı, azalır mı?"
+      "d": 0,
+      "a": "Bir çarkın dişi ötekini ters yöne iter.",
+      "i": "İki çarkın değdiği yeri düşün."
      }
     ]
    },
    {
     "id": "h7",
-    "kisa": "Basit makineleri sınıflandırma ve bileşik makine",
+    "kisa": "Sınıflandırma",
     "ad": "Basit makineleri sınıflandırma ve bileşik makine",
     "yokla": [
      {
-      "q": "Aşağıdakilerden hangisi basit makine değildir?",
+      "q": "Hangisi basit makine değildir?",
       "s": [
-       "Kaldıraç",
-       "Makara",
+       "Elektrik motoru",
        "Vida",
-       "Elektrik motoru"
+       "Makara"
       ],
-      "d": 3,
-      "a": "Kaldıraç, makara, eğik düzlem, vida, çıkrık, çark ve kasnaklar basit makinedir. Elektrik motoru, elektrik enerjisini hareket enerjisine dönüştüren bir araçtır.",
-      "i": "Hangisi bizim uyguladığımız kuvvetle değil, elektrikle çalışıyor?"
+      "d": 0,
+      "a": "Elektrik motoru sekiz basit makineden biri değildir.",
+      "i": "Sekiz basit makineyi say."
      },
      {
-      "q": "Aşağıdaki basit makinelerden hangisi yalnızca kuvvetin yönünü değiştirmek amacıyla kullanılır?",
+      "q": "Hangisi bileşik makineyi anlatır?",
       "s": [
-       "Hareketli makara",
-       "Eğik düzlem",
-       "Sabit makara",
-       "Pense (uzun saplı kaldıraç)"
+       "Basit makineler birlikte çalışır",
+       "Elektrikle çalışır",
+       "Tek parçadan oluşur"
       ],
-      "d": 2,
-      "a": "Sabit makara yerinde durur ve yalnızca kuvvetin yönünü değiştirir (örneğin bayrak çekerken aşağı çekip bayrağı yukarı çıkarmak).",
-      "i": "Bayrağı yukarı çıkarmak için ipi hangi yöne çekersin?"
+      "d": 0,
+      "a": "Bisiklet gibi: birkaç basit makine birlikte çalışır.",
+      "i": "Bisikleti düşün."
      }
     ]
    },
@@ -455,28 +449,26 @@ DD.VERI=[
     "ad": "Model tasarlama: uygun basit makineyi seçme ve modeli yenileme",
     "yokla": [
      {
-      "q": "Günlük yaşamdaki bir işi kolaylaştıracak bir basit makine modeli tasarlarken ilk yapılması gereken aşağıdakilerden hangisidir?",
+      "q": "Model tasarlarken ilk iş hangisi?",
       "s": [
-       "Hemen malzemeleri kesmeye başlamak",
-       "Çözülmesi gereken problemi ve ihtiyacı belirlemek",
-       "Modeli denemeden başarılı ilan etmek",
-       "Arkadaşının modelini aynen yapmak"
+       "Problemi belirlemek",
+       "Malzeme kesmek",
+       "Başka modeli kopyalamak"
       ],
-      "d": 1,
-      "a": "Tasarım sürecinde önce problem ve ihtiyaç belirlenir; sonra uygun basit makine seçilir, model yapılır, denenir ve kanıtlara göre yenilenir.",
-      "i": "Çözmek istediğin sorunu bilmeden hangi aracı seçebilirsin?"
+      "d": 0,
+      "a": "Önce neyi kolaylaştıracağını bilmelisin.",
+      "i": "Neyi çözmek istiyorsun?"
      },
      {
-      "q": "Ağır bir sandığı, yerden 1 m yüksekteki kamyon kasasına yükleyecek bir kişi, sandığı kaldırmadan daha az kuvvetle çıkarmak istiyor. Aşağıdakilerden hangisini kullanması en uygundur?",
+      "q": "Kaldıraç modelin çok kuvvet istiyor. Ne yaparsın?",
       "s": [
-       "Sabit makara",
-       "Uzun bir rampa (eğik düzlem)",
-       "Kasnak ve kayış",
-       "Çark"
+       "Kuvvet kolunu uzatırım",
+       "Yük kolunu uzatırım",
+       "Modeli bırakırım"
       ],
-      "d": 1,
-      "a": "Yükü kaldırmadan daha az kuvvetle çıkarmanın yolu uzun bir rampadır; eğik düzlem kuvvetten kazanç sağlar.",
-      "i": "Hangi araç yükü daha uzun bir yoldan, ama daha az kuvvetle çıkarır?"
+      "d": 0,
+      "a": "Uzun kuvvet kolu gereken kuvveti küçültür.",
+      "i": "Hangi kol uzayınca kuvvet azalıyordu?"
      }
     ]
    }

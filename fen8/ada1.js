@@ -111,7 +111,7 @@ D.ders('t1h1',{
   P.top(O,P.KIR,.16).position.set(R,1,0);this.bas=D.etiket('başlangıç',O,V(R,.3,.9),'kucuk');this.ay=D.etiket('',O,V(),'sayi');
   this.mod='';this.th=this.hth=0;this.f=this.hf=0;
   this.gorunum={hedef:V(-.2,1.7,.35),yaw:0,egim:.95,en:D.DIK?9.6:10.6,boy:5.2,serbest:[.4,.25]};
-  this.yukari={hedef:V(0,1,.45),yaw:0,egim:.66,en:D.DIK?9.6:10.4,boy:5.6,serbest:[.4,.25]};},
+  this.yukari={hedef:V(0,1,-.6),yaw:0,egim:.66,en:D.DIK?9.6:10.4,boy:6.1,serbest:[.4,.25]};},
  /* h: saat (6, 12, 18, 24); öğle = Güneş'e bakan yan. Dönüş yönü kuzeyden bakınca saat yönünün tersi. */
  saat(h){const yeni=this.mod!=='gun';this.mod='gun';this.G.visible=true;this.O.visible=false;this.hth=(h-12)/12*PI;if(yeni||D.AZ)this.th=this.hth;this.don();},
  /* n: kaç çeyrek tur (1..4) */
@@ -138,7 +138,7 @@ D.ders('t1h2',{
   this.sec=halka(O,.85,P.KIR,0,.07);this.K=new D.Kayan(6);
   this.mod='';this.eg=this.heg=0;
   this.gorunum={hedef:V(0,2.15,0),yaw:0,egim:.14,en:D.DIK?9.4:10.4,boy:5,serbest:[.6,.3]};
-  this.yukari={hedef:V(0,1.1,.75),yaw:0,egim:.66,en:D.DIK?9.6:10.4,boy:6.2,serbest:[.4,.25]};},
+  this.yukari={hedef:V(0,1.1,-.1),yaw:0,egim:.66,en:D.DIK?9.6:10.4,boy:6.4,serbest:[.4,.25]};},
  egik(v){const yeni=this.mod!=='yakin';this.mod='yakin';this.Y.visible=true;this.O.visible=false;this.heg=v?EGIK:0;if(yeni||D.AZ)this.eg=this.heg;this.don();},
  don(){const {eg,cy}=this;this.d.e.rotation.z=-eg;this.sek.visible=eg>.03;if(this.sek.visible){this.sek.geometry.dispose();this.sek.geometry=P.dilim(2.25,eg,.05);this.sek.rotation.z=PI/2-eg;}
   this.aci.yaz(eg>EGIK/2?'23,5°':'0°').koy(Math.sin(eg/2)*2.62,cy+Math.cos(eg/2)*2.62,0);},

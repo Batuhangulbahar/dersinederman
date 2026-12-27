@@ -106,5 +106,113 @@
     "i": "Bayrak direğinde ipi ne yöne çekersin?"
    }
   ]
+ },
+ "h5": {
+  "kisa": "Eğik düzlem",
+  "sorular": [
+   {
+    "q": "Aynı yüksekliğe daha uzun bir rampayla çıkarsan gereken kuvvet ne olur?",
+    "s": [
+     "Azalır",
+     "Artar",
+     "Değişmez"
+    ],
+    "d": 0,
+    "a": "Rampa uzadıkça eğim azalır; kuvvet azalır, yol uzar.",
+    "i": "Dik yokuş mu yorar, yatık yokuş mu?"
+   },
+   {
+    "q": "Sık dişli vida, seyrek dişliye göre tahtaya nasıl girer?",
+    "s": [
+     "Az kuvvetle, çok turla",
+     "Çok kuvvetle, az turla",
+     "Az kuvvetle, az turla"
+    ],
+    "d": 0,
+    "a": "Sık diş uzun rampa gibidir: kuvvet azalır, tur artar.",
+    "i": "Vida, sarılmış bir rampadır."
+   }
+  ]
+ },
+ "h6": {
+  "kisa": "Çıkrık ve çarklar",
+  "sorular": [
+   {
+    "q": "Çıkrığın kolu silindirin 3 katı. 90 N’luk yük kaç N ile dengelenir?",
+    "s": [
+     "30 N",
+     "90 N",
+     "270 N"
+    ],
+    "d": 0,
+    "a": "Kol 3 kat ise kuvvet üçte bire iner.",
+    "i": "Kuvvetten kazanmak için kol büyük olmalı."
+   },
+   {
+    "q": "Dişleri birbirine geçen iki çark nasıl döner?",
+    "s": [
+     "Zıt yönde",
+     "Aynı yönde",
+     "Biri döner, biri durur"
+    ],
+    "d": 0,
+    "a": "Bir çarkın dişi ötekini ters yöne iter.",
+    "i": "İki çarkın değdiği yeri düşün."
+   }
+  ]
+ },
+ "h7": {
+  "kisa": "Sınıflandırma",
+  "sorular": [
+   {
+    "q": "Hangisi basit makine değildir?",
+    "s": [
+     "Elektrik motoru",
+     "Vida",
+     "Makara"
+    ],
+    "d": 0,
+    "a": "Elektrik motoru sekiz basit makineden biri değildir.",
+    "i": "Sekiz basit makineyi say."
+   },
+   {
+    "q": "Hangisi bileşik makineyi anlatır?",
+    "s": [
+     "Basit makineler birlikte çalışır",
+     "Elektrikle çalışır",
+     "Tek parçadan oluşur"
+    ],
+    "d": 0,
+    "a": "Bisiklet gibi: birkaç basit makine birlikte çalışır.",
+    "i": "Bisikleti düşün."
+   }
+  ]
+ },
+ "h8": {
+  "kisa": "Model tasarlama",
+  "sorular": [
+   {
+    "q": "Model tasarlarken ilk iş hangisi?",
+    "s": [
+     "Problemi belirlemek",
+     "Malzeme kesmek",
+     "Başka modeli kopyalamak"
+    ],
+    "d": 0,
+    "a": "Önce neyi kolaylaştıracağını bilmelisin.",
+    "i": "Neyi çözmek istiyorsun?"
+   },
+   {
+    "q": "Kaldıraç modelin çok kuvvet istiyor. Ne yaparsın?",
+    "s": [
+     "Kuvvet kolunu uzatırım",
+     "Yük kolunu uzatırım",
+     "Modeli bırakırım"
+    ],
+    "d": 0,
+    "a": "Uzun kuvvet kolu gereken kuvveti küçültür.",
+    "i": "Hangi kol uzayınca kuvvet azalıyordu?"
+   }
+  ]
  }
 }

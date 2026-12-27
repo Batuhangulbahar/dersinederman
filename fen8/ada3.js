@@ -184,7 +184,7 @@ D.ders('t3h4',{
  mitoz(v){if(!v)return this.ana();this.diz([[-1.9,1.75,1.3,[0,1,2,3],'4 kromozom'],[1.9,1.75,1.3,[0,1,2,3],'4 kromozom']],'mitoz: 2 hücre');},
  mayoz(n){if(n===0)return this.ana();const iki='2 kromozom';
   if(n===1)return this.diz([[-1.9,1.75,1.2,[0,3],iki],[1.9,1.75,1.2,[1,2],iki]],'mayoz · 1. aşama');
-  const y=DIK?[[-1.35,2.75],[1.35,2.75],[-1.35,.85],[1.35,.85]]:[[-3.6,1.75],[-1.2,1.75],[1.2,1.75],[3.6,1.75]],s=DIK?.66:1,tur=[[0,3],[0,3],[1,2],[1,2]];
+  const y=DIK?[[-1.35,2.75],[1.35,2.75],[-1.35,.85],[1.35,.85]]:[[-3.9,1.75],[-1.3,1.75],[1.3,1.75],[3.9,1.75]],s=DIK?.66:1,tur=[[0,3],[0,3],[1,2],[1,2]];
   this.diz(y.map(([x,yy],i)=>[x,yy,s,tur[i],iki]),'mayoz · 2. aşama');},
  dollen(v){const b='2 kromozom';if(!v)return this.diz([[-1.9,1.75,1.1,[0,2],b],[1.9,1.75,1.1,[1,3],b]],'2 üreme hücresi');
   this.diz([[0,1.75,1.45,[0,1,2,3],'4 kromozom']],'döllenme');},
@@ -197,13 +197,13 @@ D.ders('t3h4',{
 D.ders('t3h5',{
  kur(g){const M=this.M=modlar(g,['tek','iki']),t=M.g.tek,i=M.g.iki;
   this.bz=bezelye(t,1.15,-1.8,1.55);this.kt=new P.CanliKup(t);
-  etiket(t,'anneden',.95,2.65);etiket(t,'babadan',2.55,2.65);this.es=etiket(t,'',-1.8,3.35,0,'sayi');
+  etiket(t,'anneden',.8,2.65);etiket(t,'babadan',2.75,2.65);this.es=etiket(t,'',-1.8,3.35,0,'sayi');
   etiket(t,'alel çifti',1.75,.7);
   this.cift=[bezelye(i,1,-2,1.75),bezelye(i,1,2,1.75)];this.ki=new P.CanliKup(i);
   this.f=[-2,2].map(x=>etiket(i,'yuvarlak',x,3.25,0,'sayi'));this.gt=['AA','Aa'].map((h,n)=>etiket(i,'genotip',n?2:-2,-.2));
   this.gorunum={hedef:V(0,1.7,0),yaw:.08,egim:.1,en:DIK?7.8:10,boy:4.6,serbest:[.5,.2]};this.sek=0;},
  goster(g){this.M.ac('tek');const [a,b]=g,kirisik=g==='aa';this.bz.kirisik(kirisik);this.sek=D.AZ?0:1;
-  this.kt.diz([['u0'+a,a,V(.95,1.65,0),1.1,ALEL[a]],['u1'+b,b,V(2.55,1.65,0),1.1,ALEL[b]]],belir);
+  this.kt.diz([['u0'+a,a,V(.8,1.65,0),1.1,ALEL[a]],['u1'+b,b,V(2.75,1.65,0),1.1,ALEL[b]]],belir);
   this.es.yaz(kirisik?'kırışık tohum':'yuvarlak tohum');},
  /* AA ve Aa yan yana: harfler (genotip) ya da görünüş (fenotip) */
  ikili(genotip){this.M.ac('iki');
@@ -215,15 +215,15 @@ D.ders('t3h5',{
 /* ---------- t3h6 · Çaprazlama karesi ve cinsiyet ----------
    Çaprazlama yalnız bezelyede ve baskın/çekinik alelle.
    KONTROL: karedeki dört kutu olasılıktır; dört yavruda her zaman tam bu sayılar çıkmaz (ders "beklenen" diye söyler). */
-const KX=[-.15,1.95],KY=[2.15,.3],BY=3.62,BX=-1.85;
+const KX=[-.15,1.95],KY=[2.75,.9],BY=4.22,BX=-1.85;
 D.ders('t3h6',{
  yan:true,
  kur(g){const M=this.M=modlar(g,['kare','cins']),k=M.g.kare,c=M.g.cins;
   this.bz=[];KY.forEach(y=>KX.forEach(x=>{P.kutu(k,P.MUR,2,1.75,.1,x,y,-.3,P.DUZ);P.kutu(k,'#fffdf6',1.9,1.65,.12,x,y,-.24,P.DUZ);const b=bezelye(k,.4,x,y+.3,.15);b.visible=false;this.bz.push(b);}));
-  this.kk=new P.CanliKup(k);etiket(k,'anne',BX,3.3);etiket(k,'baba',.9,4.4);
+  this.kk=new P.CanliKup(k);etiket(k,'anne',BX,3.9);etiket(k,'baba',.9,5);
   this.kc=new P.CanliKup(c);this.cocuk=insan(c,P.YES,0,0,1.05);
-  etiket(c,'anne',-2,3.75);etiket(c,'baba',2,3.75);this.ec=etiket(c,'',0,-.3,.4,'sayi');
-  this.gorunum={hedef:V(.1,2,0),yaw:.05,egim:.08,en:6.4,boy:5.6,serbest:[.35,.18]};},
+  etiket(c,'anne',-2,3.75);etiket(c,'baba',2,3.75);this.ec=etiket(c,'',1.75,.7,.4,'sayi');
+  this.gorunum={hedef:V(.1,2.45,0),yaw:.05,egim:.08,en:6.4,boy:5.9,serbest:[.35,.18]};},
  /* anne ve baba iki harfli genotip; dolu: kutular yazılsın mı */
  kare(anne,baba,dolu=true){this.M.ac('kare');const ist=[];
   [...anne].forEach((h,r)=>ist.push([`m${r}${h}`,h,V(BX,KY[r],0),.8,ALEL[h]]));[...baba].forEach((h,s)=>ist.push([`f${s}${h}`,h,V(KX[s],BY,0),.8,ALEL[h]]));
@@ -260,7 +260,7 @@ D.ders('t3h7',{
   etiket(y,'bir aile',-2.3,3.72);etiket(y,'başka aile',2.3,3.72);etiket(y,'Aa',-2.5,.75,0,'sayi');etiket(y,'AA',2.5,.75,0,'sayi');etiket(y,'akraba değil',0,.02);
   /* iki taşıyıcının çocuğu */
   const c=M.g.cocuk;insan(c,P.KIR,-2.6,1.1,.95);insan(c,P.YES,2.6,1.1,.95);this.cc=insan(c,P.SARI,0,0,1.05);this.kco=new P.CanliKup(c);
-  etiket(c,'anne: Aa',-2.6,2.95,0,'sayi');etiket(c,'baba: Aa',2.6,2.95,0,'sayi');this.eA=etiket(c,'akraba değil',0,3.4);this.eC=etiket(c,'',0,-.3,.4,'sayi');
+  etiket(c,'anne: Aa',-2.6,2.95,0,'sayi');etiket(c,'baba: Aa',2.6,2.95,0,'sayi');this.eA=etiket(c,'akraba değil',0,3.4);this.eC=etiket(c,'',0,2.9,0,'sayi');
   this.gorunum={hedef:V(0,1.75,0),yaw:.06,egim:.1,en:DIK?7.8:10.4,boy:4.7,serbest:[.35,.18]};},
  tasiyici(){this.M.ac('tek');this.kt.diz([['uA','A',V(1,1.75,0),1.1,ALEL.A],['ua','a',V(2.4,1.75,0),1.1,ALEL.a]],belir);},
  aile(akraba){this.M.ac(akraba?'akraba':'yabanci');},
